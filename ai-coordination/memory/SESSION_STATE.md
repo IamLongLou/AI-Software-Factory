@@ -24,7 +24,7 @@ The Factory exists to learn through research, exploration and experimentation, w
 - First pilot: projects/telegram-auto-backup/.
 - ChatGPT Web Memory remains a separate Private repository and is not accessible to Orchestrator/Agents.
 
-The documentation migration is being reviewed on branch refactor/factory-monorepo-layout. Do not assume it has been merged into main until the Product Owner approves the PR.
+The documentation migration is under review in Pull Request #4: https://github.com/IamLongLou/AI-Software-Factory/pull/4 (branch refactor/factory-monorepo-layout). It is not merged into main. Do not treat the new layout as canonical until the Product Owner approves and merges the PR.
 
 ## 3. Approved governance
 

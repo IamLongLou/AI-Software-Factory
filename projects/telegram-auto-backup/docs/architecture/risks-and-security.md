@@ -1,26 +1,26 @@
-# Bảo vệ thông tin xác thực, An toàn & Quản trị Rủi ro
+# Bảo vệ thông tin xác thực, an toàn và quản trị rủi ro
 
 Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8** (đã hiệu chỉnh theo QA-01, QA-02, QA-05).
 
 ## 1. Bảo vệ thông tin xác thực trên Windows
 
-### 1.1. Danh sách bí mật cần bảo vệ
+### 1.1. Danh sách thông tin bí mật cần bảo vệ
 - `Bot Token`
 - `API ID`
 - `API Hash`
 - `Group Chat ID`
 
-### 1.2. Kiến trúc lưu trữ an toàn (Không yêu cầu quyền Administrator)
-- **Nguyên tắc:** Không lưu plaintext trong SQLite, file `.json`, `.env` phân phối, biến môi trường toàn cục, log hay source code.
+### 1.2. Kiến trúc lưu trữ an toàn (không yêu cầu quyền Administrator)
+- **Nguyên tắc:** Không lưu dữ liệu dạng plaintext trong SQLite, tệp `.json`, `.env` phân phối, biến môi trường toàn cục, log hoặc mã nguồn.
 - **Phương án chính — Windows Credential Manager (`WinCred`):**
   - Java Backend dùng **JNA (`net.java.dev.jna:jna-platform`)** gọi `Advapi32` (`CredWriteW`, `CredReadW`, `CredDeleteW`) dưới quyền tài khoản Windows thông thường (Standard User, không cần UAC/Administrator), lưu từng khóa với prefix `TelegramAutoBackup/*`.
 - **Phương án bổ trợ/Fallback — Windows DPAPI (`CryptProtectData`):**
   - Nếu máy người dùng có Group Policy hạn chế Credential Manager hoặc dữ liệu vượt giới hạn blob, dùng `Crypt32Util.cryptProtectData()` (scope `CurrentUser`, không cần Admin) mã hóa lưu vào `%LOCALAPPDATA%\TelegramAutoBackup\secrets.dat`.
-- **UI Masking & Log Redaction:**
+- **Che thông tin trên giao diện và lọc dữ liệu nhạy cảm khỏi nhật ký:**
   - Giao diện chỉ nhận input mới hoặc hiển thị trạng thái đã cấu hình dạng che giấu (`****89AB`).
   - Bộ lọc Log Redaction trong Java và Electron che mọi chuỗi khớp token (`\d{8,12}:[A-Za-z0-9_-]{30,}`), `api_hash`, `bot_token` bằng `[REDACTED]` trước khi ghi xuống `operation_logs`, file log hoặc `stderr`.
 
-### 1.3. Giới hạn của `.gitignore` & Quy trình kiểm tra trước khi Commit / Push
+### 1.3. Giới hạn của `.gitignore` và quy trình kiểm tra trước khi commit/push
 > **Lưu ý quan trọng:** `.gitignore` **KHÔNG** bảo vệ tuyệt đối mọi bí mật. `.gitignore` không chặn được tệp đã từng `git add` trước đó, không ngăn được bí mật viết nhầm trực tiếp vào source code/test, và không xóa được bí mật đã lọt vào lịch sử Git.
 
 **Quy trình bắt buộc trước mỗi lần `git commit` và `git push`:**
@@ -29,12 +29,12 @@ Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8** (đã hiệu chỉnh
 3. Khuyến nghị cài đặt secret scanner cục bộ (`gitleaks` / pre-commit hook) chặn chuỗi dạng Bot Token và high-entropy secret trước khi commit.
 4. **Quy trình ứng phó nếu lỡ lộ bí mật:** Thu hồi (`Revoke`) Bot Token ngay lập tức qua `@BotFather` và đổi API/Group test; xóa dữ liệu nhạy cảm khỏi lịch sử Git bằng `git filter-repo` trước khi tiếp tục dùng repository.
 
-### 1.4. Tôn trọng Antivirus & Windows Security
+### 1.4. Tôn trọng phần mềm diệt virus và Windows Security
 - Tuyệt đối không thêm mã vô hiệu hóa hay loại trừ Windows Defender, không dùng kỹ thuật đóng gói/obfuscation đáng ngờ. Khuyến nghị Code Signing khi phát hành.
 
-## 2. Xử lý File lớn, Queue, Retry, FloodWait & Crash Reconciliation
+## 2. Xử lý tệp lớn, hàng đợi, retry, FloodWait và Crash Reconciliation
 
-### 2.1. Tính nguyên tử giới hạn & Kịch bản Crash Window
+### 2.1. Giới hạn tính nguyên tử và kịch bản Crash Window
 - **Sự thật kiến trúc:** Không tồn tại giao dịch phân tán (2-Phase Commit) xuyên qua Telegram Cloud và SQLite cục bộ. Một `SQLite Transaction` chỉ bảo đảm tính nguyên tử bên trong file DB cục bộ.
 - **Kịch bản crash có thể xảy ra:**
   1. Java đang upload file lên Telegram Group và quá trình truyền tải hoàn tất phía Telegram (tin nhắn + file đã tồn tại trên Group).
@@ -50,13 +50,13 @@ Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8** (đã hiệu chỉnh
      - **Nếu không tìm thấy trên Telegram:** Chuyển lại `QUEUED` để upload lại từ đầu.
      - **Lưu ý phụ thuộc:** Cơ chế đối soát `getChatHistory` phụ thuộc vào việc Bot có quyền đọc lịch sử tin nhắn trong Group (Privacy Mode / quyền Group Admin). Trường hợp Bot bị chặn đọc lịch sử, hệ thống ghi cảnh báo và fallback về `QUEUED` để ưu tiên không mất bản sao lưu.
 
-### 2.2. Streaming SHA-256, Rate Limiter, Retry & FloodWait
+### 2.2. Streaming SHA-256, Rate Limiter, Retry và FloodWait
 - **Streaming SHA-256:** Đọc từng chunk `1 MB`, không nạp toàn bộ file vào heap.
 - **Queue & Rate Limiter:** Hàng đợi SQLite + Token Bucket + mặc định 1–2 worker đồng thời.
 - **Retry:** Exponential Backoff + Jitter cho lỗi mạng tạm thời; dừng retry với lỗi vĩnh viễn (`FileNotFound`, `AccessDenied`).
 - **FloodWait:** Bắt `FLOOD_WAIT_X` -> tạm dừng toàn bộ queue ít nhất `X + 2` giây -> phát `telegram.floodWait` lên UI.
 
-## 3. Ma trận Rủi ro kỹ thuật & Biện pháp giảm thiểu
+## 3. Ma trận rủi ro kỹ thuật và biện pháp giảm thiểu
 
 | ID | Rủi ro | Mức độ | Biện pháp giảm thiểu |
 |---|---|---|---|

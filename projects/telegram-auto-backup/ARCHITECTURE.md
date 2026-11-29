@@ -20,7 +20,7 @@ Tài liệu này mô tả kiến trúc mục tiêu của **Telegram Auto Backup 
 
 1. `ipc` — JSON-RPC 2.0 server trên `System.in` / `System.out` (NDJSON UTF-8), bộ định tuyến lệnh và event emitter (`task.progress`, `task.stateChanged`, `telegram.floodWait`, `log.entry`).
 2. `config` và `security` — Quản lý settings (SQLite) và bảo vệ bí mật (`Bot Token`, `API ID`, `API Hash`, `Group Chat ID`) qua Windows Credential Manager / DPAPI, không cần quyền Administrator.
-3. `scanner` — Duyệt cây thư mục trên nhiều ổ đĩa, chuẩn hóa đường dẫn dài Windows (`\\\\?\\`), áp dụng `exclusion_rules`, đọc `LastWriteTime`, tính SHA-256 streaming với buffer 1 MB.
+3. `scanner` — Duyệt cây thư mục trên nhiều ổ đĩa, chuẩn hóa đường dẫn dài Windows (`\\\\?\`), áp dụng `exclusion_rules`, đọc `LastWriteTime`, tính SHA-256 streaming với buffer 1 MB.
 4. `versioning` — Đối chiếu `sha256` với phiên bản gần nhất của tệp; quyết định `SKIPPED` hoặc tạo `FileVersion` mới gắn với `LastWriteTime` và hậu tố số trong ngày.
 5. `queue` và `backup` — Quản lý `BackupJob` và `BackupItem` bền vững trên SQLite, hàng đợi upload có thứ tự ưu tiên, worker pool kiểm soát concurrency và Crash Reconciliation.
 6. `telegram` — Giao tiếp MTProto Bot Auth, gửi tài liệu kích thước lớn, tải tài liệu theo `file_id`/`message_id`, xử lý `FloodWait` và đối soát tin nhắn gần nhất sau crash.

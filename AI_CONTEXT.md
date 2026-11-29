@@ -18,7 +18,7 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 - Agent của một project không được sửa project khác hoặc chính sách cấp Factory nếu task không cấp rõ phạm vi đó.
 - Mỗi project phải có README.md, AI_CONTEXT.md và PROJECT_STATE.md riêng.
 
-## 3. Thứ tự tài liệu bắt buộc phải đọc
+## 3. Thứ tự tài liệu
 
 Với mỗi task:
 1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.

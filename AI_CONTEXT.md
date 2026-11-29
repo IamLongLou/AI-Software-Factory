@@ -43,13 +43,13 @@ Nếu chưa có project được giao, không tự giả định project và kh�
 Vì repository này là Public:
 - Chỉ commit tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được chọn lọc để công khai.
 - Không commit API key, mật khẩu, token, private key, cookie, session, dữ liệu người dùng thật, nội dung backup thật hoặc thông tin cá nhân.
-- Không commit transcript hội thoại ChatGPT, prompt nội bộ/thử nghiệm, ghi chú riêng hoặc bản nháp chưa được người dùng duyệt công khai.
-- Mẫu prompt hoặc chỉ dẫn dùng chung chỉ được công khai khi đã được Product Owner chấp thuận riêng và đã rà soát nội dung.
+- Không commit thông tin cá nhân, nội dung trao đổi chưa được phép công bố, chỉ dẫn thử nghiệm chưa được duyệt, hoặc bản nháp chưa được Product Owner chấp thuận.
+- Tài liệu hướng dẫn, ví dụ và chỉ dẫn dùng chung chỉ được công bố sau khi đã được Product Owner chấp thuận và rà soát nội dung.
 - Không coi `.gitignore` là biện pháp bảo vệ secret duy nhất.
 - Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo mật Windows.
 - Không tự nâng quyền hoặc tự cấp thêm quyền cho Agent.
 - Dùng dữ liệu giả lập cho kiểm thử, trừ khi kế hoạch kiểm thử an toàn riêng đã được duyệt.
-- Không để Orchestrator, AI Studio hoặc coding agent truy cập Bộ nhớ thảo luận ChatGPT riêng. Chỉ tài liệu đã được duyệt và làm sạch mới được chuyển qua quy trình cầu nối.
+- Chỉ đưa vào repository các tài liệu, quyết định và kết quả đã được phép công bố; không đưa dữ liệu nhạy cảm hoặc nội dung chưa được duyệt lên đây.
 
 ## 6. Chính sách tài nguyên và provider
 

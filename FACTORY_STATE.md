@@ -14,6 +14,7 @@
 - Mô hình tổ chức kết hợp và lực lượng chuyên gia vẫn đang được thiết kế.
 - PowerShell Orchestrator chưa được triển khai.
 - Execution Gateway vẫn đang được thiết kế; chưa có cơ chế thực thi trên Windows hoặc điều khiển máy tính nào được triển khai.
+- Đã chấp thuận định hướng YandexGPT làm Cố vấn AI số 2, kết hợp đánh giá độc lập và tranh biện, kích hoạt thủ công và tự động qua GitHub. Đây mới là thiết kế; chưa có tài khoản/API/workflow/secrets được cấu hình hoặc kiểm thử.
 
 ## Các ranh giới Execution Gateway đã được duyệt
 
@@ -41,6 +42,7 @@ Người dùng xác nhận:
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu từ brief đã duyệt.
 - **Codex CLI:** công cụ AI hỗ trợ coding/review; việc xác thực trước đây đã được kiểm chứng trên một số profile, nhưng không công khai mã profile hoặc thông tin tài khoản.
 - **Gemini API:** tích hợp REST trực tiếp qua module PowerShell đã được thử nghiệm thành công; model phản hồi trong lần kiểm tra được ghi nhận là `gemini-3.6-flash`.
+- **YandexGPT:** đã chấp thuận vai trò Cố vấn AI số 2 và kiến trúc tích hợp; chưa được kết nối hoặc kiểm thử.
 - **PowerShell Orchestrator:** đang được thiết kế, chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud là các ứng viên nghiên cứu, không được coi là tích hợp đang hoạt động nếu chưa kết nối và kiểm thử.
 
@@ -51,4 +53,5 @@ Không công khai đường dẫn ổ đĩa cá nhân, tên profile tài khoản
 1. Tiếp tục thiết kế cơ chế thực thi ranh giới Workspace trên Windows cho Execution Gateway.
 2. Xác định cơ cấu công ty, AI Employee Registry và quy trình SDLC/đảm bảo chất lượng.
 3. Thiết kế định tuyến provider, kiểm soát quota và kiến trúc Orchestrator.
-4. Chỉ triển khai sau khi người dùng chấp thuận rõ ràng phạm vi tương ứng.
+4. Chuẩn bị kiểm chứng Yandex Cloud account, model, API, billing và quota; sau đó mới triển khai thử YandexGPT manual review qua GitHub Actions.
+5. Chỉ triển khai sau khi người dùng chấp thuận rõ ràng phạm vi tương ứng.

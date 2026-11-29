@@ -1,38 +1,52 @@
 # AI Coordination System — SaoLuuTelegram
 
 ## Mục đích
-Thư mục này là quy trình phối hợp thủ công có kiểm soát giữa Google AI Studio (Gemini), ChatGPT, Gemini Chat và DeepSeek khi phát triển Telegram Auto Backup.
 
-GitHub là **nguồn dữ liệu chuẩn** cho mã nguồn, tài liệu, nhiệm vụ, báo cáo review và lịch sử thay đổi.
+Thư mục này quản lý quy trình phối hợp giữa Product Owner, ChatGPT Web, Google AI Studio Build, PowerShell Orchestrator và các AI model/provider thực thi.
 
-> GitHub không tự làm các chatbot nói chuyện với nhau. Mỗi AI chỉ thấy repository khi người dùng đã kết nối/cấp quyền hoặc cung cấp file/diff. Người dùng vẫn phải chuyển giao nhiệm vụ và kết quả giữa các dịch vụ, trừ khi có tích hợp tự động riêng.
+GitHub là **nguồn dữ liệu chuẩn** cho mã nguồn, quyết định, handoff package, nhiệm vụ, báo cáo review và lịch sử thay đổi. Khu vực staging/intake chỉ là nơi tiếp nhận; repository sản phẩm và `main` vẫn là nguồn chuẩn cuối cùng.
 
-## Bắt đầu một phiên AI mới
-1. Đọc `../AI_CONTEXT.md`.
-2. Đọc `AI_WORKFLOW.md`.
-3. Đọc `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
-4. Đọc `../ARCHITECTURE.md` cùng ADR liên quan đến nhiệm vụ.
-5. Xác nhận branch và commit đang được review trước khi nhận việc.
+## Quy trình chính: chỉ ba hành động của Product Owner
+
+1. **ChatGPT Web:** trao đổi để xác định sản phẩm, kiến trúc và yêu cầu; nhận Product Brief cùng một prompt hoàn chỉnh để dán vào Google AI Studio.
+2. **Google AI Studio Build:** tạo nền tảng ban đầu, ghi báo cáo/manifest và đồng bộ handoff package lên GitHub intake.
+3. **PowerShell Orchestrator:** mở Orchestrator, nêu mục tiêu phát triển tiếp theo. Orchestrator xác minh handoff, chia task, chọn model, quản lý worktree, theo dõi, kiểm thử và tạo PR.
+
+Quy trình chi tiết và mẫu bàn giao: [handoff/README.md](handoff/README.md).
 
 ## Vai trò mặc định
-- **Google AI Studio Build:** lập trình viên chính; tạo/sửa code và cập nhật repository.
-- **Gemini Chat:** trợ lý nghiên cứu, phản biện, đề xuất giải pháp độc lập.
-- **ChatGPT:** reviewer/QA độc lập; báo lỗi, đưa patch đề xuất và kiểm tra lại sau sửa.
-- **DeepSeek:** trợ lý debug/ý kiến thứ hai; không tự quyết định kiến trúc.
-- **Người dùng:** Product Owner; duyệt phạm vi, quyền ghi, tích hợp vào `main` và các quyết định kỹ thuật.
+
+- **Product Owner:** tổng chỉ huy; duyệt phạm vi, quyết định sản phẩm, merge và deploy.
+- **ChatGPT Web:** cố vấn chính; phân tích, thiết kế, kiến trúc, Product Brief và prompt cho AI Studio.
+- **Google AI Studio Build:** tạo cấu trúc/project foundation ban đầu và bàn giao qua GitHub.
+- **PowerShell Orchestrator:** bộ điều phối trung tâm; intake, AI Planner, Model Router, Agent Manager, Quality Control, Usage Manager.
+- **AI Planner:** model được cấu hình, ban đầu có thể dùng Gehihi 01; nhiệm vụ là chia mục tiêu thành các task có cấu trúc.
+- **Coding Agents:** OpenCode/CLI/API kết nối Z.ai, Qwen, Mistral, Groq, Cerebras và các provider phù hợp.
+- **Codex 01/02/08:** tài nguyên chuyên gia/review cho việc phù hợp; không dùng quota Codex cho mọi tác vụ thường ngày.
+- **GitHub:** bộ nhớ và nguồn dữ liệu chung; không tự làm các chatbot chia sẻ lịch sử hội thoại.
 
 ## Tài liệu điều phối
-- `AI_WORKFLOW.md`: quy tắc và quy trình.
-- `TASK_BOARD.md`: trạng thái công việc.
-- `REVIEW_REPORT.md`: báo cáo kiểm tra độc lập.
-- `GEMINI_REPORT.md`: ghi nhận ý kiến Gemini phụ trợ.
-- `DEEPSEEK_REPORT.md`: ghi nhận ý kiến DeepSeek.
-- `HANDOFF.md`: bàn giao giữa các phiên/AI.
-- `CHANGELOG.md`: lịch sử hoạt động điều phối.
+
+- `AI_WORKFLOW.md`: vai trò, quyền, vòng đời task, review, test và bảo mật.
+- `TASK_BOARD.md`: trạng thái nhiệm vụ.
+- `HANDOFF.md`: bàn giao trạng thái dự án.
+- `handoff/README.md`: quy trình ba giai đoạn.
+- `handoff/templates/`: mẫu Product Brief, AI Studio prompt/report, manifest và Orchestrator intake receipt.
+- `REVIEW_REPORT.md`, `GEMINI_REPORT.md`, `DEEPSEEK_REPORT.md`: báo cáo phản biện khi sử dụng.
+
+## Bắt đầu một phiên AI mới
+
+1. Đọc `../AI_CONTEXT.md`.
+2. Đọc `AI_WORKFLOW.md` và `handoff/README.md`.
+3. Đọc `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
+4. Đọc `../ARCHITECTURE.md` và ADR liên quan.
+5. Xác nhận repository, branch và commit trước khi nhận việc.
 
 ## Nguyên tắc an toàn
+
 - Không đưa Bot Token, API Hash, session, mật khẩu, file database thật hay dữ liệu cá nhân vào GitHub hoặc báo cáo AI.
-- Không chạy upload Telegram thật nếu chưa có môi trường thử nghiệm và sự phê duyệt.
-- Không ghi “đã test thành công” nếu không có lệnh, môi trường và kết quả thực thi.
-- Không cho hai AI cùng sửa một file/branch đồng thời.
-- Không force-push hoặc ghi đè lịch sử.
+- Không chạy upload Telegram thật nếu chưa có môi trường thử nghiệm và phê duyệt rõ.
+- Không tuyên bố kiểm thử thành công khi chưa có lệnh và bằng chứng thực tế.
+- Không cho hai AI cùng ghi lên một branch.
+- Không force-push, auto-merge hoặc ghi trực tiếp vào `main`.
+- Không chạy local model mặc định; ưu tiên API từ xa để giảm tải CPU/GPU/RAM.

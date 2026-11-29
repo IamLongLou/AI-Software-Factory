@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "handoff_id": "<PROJECT-YYYYMMDD-###>",
+  "product": {
+    "id": "<stable-product-id>",
+    "name": "<product-name>",
+    "canonical_repository": "<owner/canonical-repository>",
+    "intake_repository": "<owner/staging-repository-or-canonical-repo>",
+    "target_branch": "main"
+  },
+  "state": {
+    "status": "AI_STUDIO_READY",
+    "created_by": "Google AI Studio Build",
+    "created_at": "<ISO-8601 timestamp>",
+    "product_owner_approved_brief": true
+  },
+  "source": {
+    "brief_path": "ai-coordination/handoffs/<HANDOFF_ID>/PRODUCT_BRIEF.md",
+    "report_path": "ai-coordination/handoffs/<HANDOFF_ID>/AI_STUDIO_HANDOFF.md",
+    "manifest_path": "ai-coordination/handoffs/<HANDOFF_ID>/manifest.json",
+    "repository": "<owner/repository>",
+    "branch": "<branch>",
+    "commit_sha": ""
+  },
+  "architecture": {
+    "approved_stack": [],
+    "implemented_stack": [],
+    "deviations": []
+  },
+  "deliverables": {
+    "created_files": [],
+    "modified_files": [],
+    "deleted_files": [],
+    "not_implemented": []
+  },
+  "verification": {
+    "overall": "PARTIAL",
+    "checks": [
+      {
+        "name": "<check-name>",
+        "command_or_action": "<exact-command-or-action>",
+        "result": "NOT_RUN",
+        "evidence": ""
+      }
+    ]
+  },
+  "security": {
+    "secret_review": "UNVERIFIED",
+    "synthetic_data_only": true,
+    "real_telegram_operations_performed": false,
+    "production_deployment_performed": false,
+    "notes": []
+  },
+  "open_issues": [],
+  "orchestrator": {
+    "intake_status": "PENDING",
+    "observed_commit_sha": "",
+    "validation_report_path": "",
+    "import_branch": "",
+    "pull_request_url": ""
+  }
+}

@@ -1,16 +1,16 @@
-# Kiến trúc tổng thể hệ thống (System Architecture)
+# Kiến trúc tổng thể hệ thống
 
 Tài liệu chi tiết cho **Bước 1 — Mục 1 & 2** (đã hiệu chỉnh theo `docs/reports/QA_CORRECTIONS.md`). Xem sơ đồ trực quan tại `system-architecture.mmd`.
 
-## 1. Bức tranh tổng thể & Chuẩn hóa Workspace
-**Telegram Auto Backup – Desktop Edition** sử dụng mô hình **Multi-process Desktop Architecture** gồm 3 tầng tách biệt rõ ràng:
-1. **Presentation Layer (`apps/desktop/renderer/`):** Nguồn mã React UI duy nhất. Không chứa business logic hay quyền truy cập tệp/mạng trực tiếp. Root `/src/` chỉ là template mặc định của Google AI Studio Build và không phát triển bản UI song song.
-2. **Desktop Shell Layer (`apps/desktop/electron/`):** Cửa sổ desktop gọn gàng, System Tray, Windows Notifications, native folder dialogs và quản lý tiến trình Java Backend.
-3. **Core Engine Layer (`backend/java/`):** Tiến trình Java 21 độc lập thực thi toàn bộ nghiệp vụ, SQLite, bảo mật Windows và Telegram MTProto.
+## 1. Tổng quan kiến trúc và chuẩn hóa Workspace
+**Telegram Auto Backup – Desktop Edition** sử dụng mô hình kiến trúc desktop đa tiến trình (**Multi-process Desktop Architecture**) gồm ba tầng tách biệt:
+1. **Tầng trình bày (Presentation Layer) (`apps/desktop/renderer/`):** Nguồn mã React UI duy nhất. Không chứa business logic hay quyền truy cập tệp/mạng trực tiếp. Root `/src/` chỉ là template mặc định của Google AI Studio Build và không phát triển bản UI song song.
+2. **Tầng vỏ ứng dụng desktop (Desktop Shell Layer) (`apps/desktop/electron/`):** Cửa sổ desktop gọn gàng, System Tray, Windows Notifications, native folder dialogs và quản lý tiến trình Java Backend.
+3. **Tầng bộ máy lõi (Core Engine Layer) (`backend/java/`):** Tiến trình Java 21 độc lập thực thi toàn bộ nghiệp vụ, SQLite, bảo mật Windows và Telegram MTProto.
 
 > **Tách biệt dependency AI Studio:** `@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL` không thuộc về sản phẩm desktop và bị loại hoàn toàn khỏi `apps/desktop/`.
 
-## 2. Chi tiết 8 thành phần kiến trúc
+## 2. Chi tiết tám thành phần kiến trúc
 1. **React Renderer (`apps/desktop/renderer/`):** 8 trang giao diện (`Dashboard`, `Backup`, `Task Manager`, `History`, `Restore`, `Telegram Configuration`, `Settings`, `Logs`), Light/Dark mode, chỉ giao tiếp qua `window.backupApi`.
 2. **Electron Preload (`apps/desktop/electron/preload/`):** `contextBridge` API hẹp, `contextIsolation: true`, `nodeIntegration: false`.
 3. **Electron Main (`apps/desktop/electron/main/`):** Quản lý cửa sổ không full-screen, System Tray, Windows Notifications, spawn Java `--ipc=stdio`, truyền nhận JSON-RPC 2.0 (NDJSON trên `stdin`/`stdout`) và graceful shutdown.

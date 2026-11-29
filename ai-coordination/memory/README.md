@@ -1,50 +1,53 @@
-# AI Team Memory
+# Bộ nhớ vận hành AI Team
 
-**Workspace:** AI Team Memory  
-**Canonical repository:** IamLongLou/AI-Software-Factory (Private)  
-**Audience:** Product Owner, PowerShell Orchestrator and AI Agents explicitly granted access to the Factory repository.
+**Không gian:** Bộ nhớ vận hành AI Team  
+**Repository chuẩn:** \`IamLongLou/AI-Software-Factory\` (Public)  
+**Đối tượng sử dụng:** Product Owner, PowerShell Orchestrator và AI Agent được giao quyền phù hợp.
 
-## Purpose
+## Mục đích
 
-This folder stores Factory-wide approved decisions, coordination state, bridge records and operational context shared across projects. It does not replace project-specific memory/state.
+Thư mục này lưu quyết định Factory đã duyệt, trạng thái điều phối, bridge record đã làm sạch và bối cảnh vận hành được phép chia sẻ giữa các project. Nó không thay thế bộ nhớ/trạng thái riêng của từng project.
 
-## Two independent memory spaces
+Vì repository là Public, mọi nội dung trong thư mục này đều có thể được người ngoài đọc. Chỉ ghi thông tin kỹ thuật/vận hành đã được phép công khai. Không lưu hội thoại riêng, prompt nội bộ/thử nghiệm, credential hoặc dữ liệu cá nhân.
 
-| Memory space | Repository | Stores | Access |
+## Hai không gian bộ nhớ độc lập
+
+| Không gian bộ nhớ | Nơi lưu | Nội dung | Quyền truy cập |
 |---|---|---|---|
-| ChatGPT Web Memory | IamLongLou/ChatGPT-Web-Memory-SaoLuuTelegram (Private) | Structured summaries of private discussions, reasoning, alternatives and open topics | User and ChatGPT Web only |
-| AI Team Memory | IamLongLou/AI-Software-Factory (Private) | Approved Factory rules, shared decisions, sanitized bridge records and coordination state | User, Orchestrator and assigned Agents |
+| Bộ nhớ thảo luận ChatGPT | Repository Private riêng | Hội thoại theo phiên, phân tích, lý do lựa chọn, phương án, prompt nội bộ và chủ đề còn mở | Chỉ người dùng và ChatGPT Web |
+| Bộ nhớ vận hành AI Team | \`IamLongLou/AI-Software-Factory\` (Public) | Quy tắc Factory đã duyệt, trạng thái dùng chung, bridge record đã làm sạch và bối cảnh điều phối được phép công khai | Công khai; Agent chỉ sử dụng trong phạm vi công việc được giao |
 
-Never give Orchestrator, AI Studio or coding Agents access to ChatGPT Web Memory. Only explicitly approved and sanitized information may cross through BRIDGE_CONTRACT.md.
+Không cấp quyền cho Orchestrator, AI Studio hoặc coding Agent truy cập Bộ nhớ thảo luận ChatGPT. Chỉ thông tin được người dùng chấp thuận rõ ràng và đã làm sạch mới được chuyển qua \`BRIDGE_CONTRACT.md\`.
 
-## Files
+## Các tệp
 
-- SESSION_STATE.md — current Factory-wide operational state.
-- APPROVED_DECISIONS.md — Product Owner-approved Factory decisions.
-- BRIDGE_CONTRACT.md — rules for transferring approved information from ChatGPT Web Memory.
-- SESSION_LOG_TEMPLATE.md — operational session-log format.
-- bridge-records/ — audit trail for approved transfers.
+- \`SESSION_STATE.md\` — trạng thái vận hành hiện tại của toàn Factory.
+- \`APPROVED_DECISIONS.md\` — quyết định Factory đã được Product Owner chấp thuận.
+- \`BRIDGE_CONTRACT.md\` — quy tắc chuyển thông tin đã duyệt từ bộ nhớ riêng.
+- \`SESSION_LOG_TEMPLATE.md\` — mẫu nhật ký phiên vận hành của AI Team.
+- \`bridge-records/\` — lịch sử các lần chuyển nội dung đã được chấp thuận.
 
-Project-specific status, task boards, ADRs, test evidence and handoffs belong inside projects/<project-id>/.
+Trạng thái, task board, ADR, bằng chứng kiểm thử và handoff riêng của project nằm trong \`projects/<project-id>/\`.
 
-## Checkpoint policy
+## Chính sách điểm lưu
 
-1. Save after an important approved decision, meaningful milestone, verified result, blocker resolution or explicit user request.
-2. Record exact date, project ID, repository, branch, commit SHA, files changed, commands actually run, results, open issues and next action.
-3. Do not claim background chat synchronization or automatic tab-close detection.
-4. Store concise structured summaries, not raw chat transcripts by default.
-5. Never store credentials, API keys, Telegram tokens/API hashes, sessions, real backup data, personal data or secrets.
+1. Lưu sau quyết định quan trọng đã duyệt, cột mốc có ý nghĩa, kết quả được xác minh, trở ngại được giải quyết hoặc yêu cầu rõ ràng của người dùng.
+2. Ghi ngày, Project ID, repository, branch, commit SHA, tệp thay đổi, lệnh thực sự đã chạy, kết quả, vấn đề còn mở và hành động tiếp theo.
+3. Không tuyên bố có đồng bộ chat nền hoặc tự động phát hiện lúc đóng tab.
+4. Lưu bản tóm tắt có cấu trúc, không lưu transcript chat thô theo mặc định.
+5. Không lưu credential, API key, Telegram token/API hash, session, dữ liệu backup thật, dữ liệu cá nhân hoặc secret.
+6. Không ghi prompt nội bộ/thử nghiệm vào repository Public. Nếu cần lưu prompt, hãy lưu trong bộ nhớ Private.
 
-## Recovery order
+## Thứ tự khôi phục bối cảnh
 
-1. Read root AI_CONTEXT.md, PROJECTS.md and FACTORY_STATE.md.
-2. Read ai-coordination/AI_WORKFLOW.md and this memory folder.
-3. Identify the assigned project in PROJECTS.md.
-4. Read that project's README.md, AI_CONTEXT.md, PROJECT_STATE.md and task board.
-5. Verify the exact branch, base commit and task scope.
+1. Đọc AI_CONTEXT.md, PROJECTS.md và FACTORY_STATE.md ở root.
+2. Đọc \`ai-coordination/AI_WORKFLOW.md\` và thư mục bộ nhớ này.
+3. Xác định project được giao trong PROJECTS.md.
+4. Đọc README.md, AI_CONTEXT.md, PROJECT_STATE.md và task board của project đó.
+5. Xác minh branch, commit nền và phạm vi task chính xác.
 
-The Orchestrator must not read, clone or request credentials for the ChatGPT Web Memory repository.
+Orchestrator không được đọc, clone hoặc yêu cầu credential để truy cập repository Bộ nhớ thảo luận ChatGPT Private.
 
-## Human control
+## Quyền kiểm soát của con người
 
-The user remains Commander and final authority. Agents may update operational state within their permissions but may not silently change project scope, approved architecture, security policy, production behavior or merge code into main.
+Người dùng vẫn là Commander và người ra quyết định cuối cùng. Agent có thể cập nhật trạng thái vận hành trong phạm vi quyền hạn, nhưng không được âm thầm thay đổi phạm vi project, kiến trúc đã duyệt, chính sách bảo mật, hành vi production hoặc merge code vào main.

@@ -6,12 +6,12 @@
 
 ## Nguyên tắc chung
 
-- **Human-led:** Người dùng là Commander / Founder / Product Owner và có quyền quyết định cuối cùng.
-- **Free-first, quota-resilient, token-efficient:** Ưu tiên dịch vụ miễn phí hoặc hạn mức rộng, đa nhà cung cấp hợp lệ, kiểm soát quota và không tìm cách vượt giới hạn nhà cung cấp.
-- **Cloud-first:** Ưu tiên inference từ xa để bảo vệ CPU, GPU và RAM của máy người dùng.
-- **Least privilege:** Agent chỉ nhận quyền tối thiểu cho nhiệm vụ và project được giao.
-- **Quality and evidence:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
-- **No silent changes:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
+- **Con người giữ quyền chỉ huy:** Người dùng là Commander / Founder / Product Owner và có quyền quyết định cuối cùng.
+- **Ưu tiên miễn phí, chống phụ thuộc hạn mức và tiết kiệm token:** Ưu tiên dịch vụ miễn phí hoặc hạn mức rộng, đa nhà cung cấp hợp lệ, kiểm soát quota và không tìm cách vượt giới hạn nhà cung cấp.
+- **Ưu tiên dịch vụ đám mây:** Ưu tiên inference từ xa để bảo vệ CPU, GPU và RAM của máy người dùng.
+- **Quyền tối thiểu cần thiết:** Agent chỉ nhận quyền cần thiết cho nhiệm vụ và project được giao.
+- **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
+- **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
 Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) để đọc sứ mệnh, quy trình học tập, mô hình tổ chức và nguyên tắc vận hành.
 

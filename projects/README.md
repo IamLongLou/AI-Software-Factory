@@ -1,15 +1,15 @@
-# Projects
+# Các Project
 
-This directory contains every product, prototype and project-specific experiment created by AI Software Factory.
+Thư mục này chứa mọi sản phẩm, prototype và thử nghiệm riêng được tạo bởi AI Software Factory.
 
-Each child folder is an isolated project boundary. Project code, dependency manifests, build configuration, AI Studio scaffold, requirements, technical documents, test evidence and project task tracking belong inside that project's folder.
+Mỗi thư mục con là một ranh giới project độc lập. Mã nguồn, manifest dependency, cấu hình build, scaffold AI Studio, yêu cầu, tài liệu kỹ thuật, bằng chứng kiểm thử và task tracking của project phải nằm trong thư mục đó.
 
-Factory-wide rules, shared AI workflows, handoff templates and AI Team Memory stay at repository root under ai-coordination/.
+Quy tắc Factory, quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành AI Team nằm ở root repository dưới \`ai-coordination/\`.
 
-## Current projects
+## Project hiện tại
 
-- [telegram-auto-backup](telegram-auto-backup/README.md) — Telegram Auto Backup – Desktop Edition, the first pilot project.
+- [telegram-auto-backup](telegram-auto-backup/README.md) — Telegram Auto Backup – Desktop Edition, project thử nghiệm đầu tiên.
 
-## Naming
+## Quy tắc đặt tên
 
-Use stable lowercase kebab-case IDs, for example projects/telegram-auto-backup/ or projects/new-product-id/. Do not place project-specific files directly in this directory or at repository root.
+Dùng Project ID ổn định theo dạng chữ thường, ngăn cách bằng dấu gạch ngang, ví dụ \`projects/telegram-auto-backup/\` hoặc \`projects/new-product-id/\`. Không đặt tệp riêng của project trực tiếp trong thư mục này hoặc tại root repository.

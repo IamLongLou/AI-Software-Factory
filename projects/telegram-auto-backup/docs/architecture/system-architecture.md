@@ -1,6 +1,6 @@
 # Kiến trúc tổng thể hệ thống (System Architecture)
 
-Tài liệu chi tiết cho **Bước 1 — Mục 1 & 2** (đã hiệu chỉnh theo `QA_CORRECTIONS.md`). Xem sơ đồ trực quan tại `system-architecture.mmd`.
+Tài liệu chi tiết cho **Bước 1 — Mục 1 & 2** (đã hiệu chỉnh theo `docs/reports/QA_CORRECTIONS.md`). Xem sơ đồ trực quan tại `system-architecture.mmd`.
 
 ## 1. Bức tranh tổng thể & Chuẩn hóa Workspace
 **Telegram Auto Backup – Desktop Edition** sử dụng mô hình **Multi-process Desktop Architecture** gồm 3 tầng tách biệt rõ ràng:

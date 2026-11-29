@@ -10,7 +10,7 @@ Tài liệu chi tiết cho **Bước 1 — Mục 6** (đã hiệu chỉnh theo p
 | **2. Telegram Bot API Local Server** (`telegram-bot-api` C++ binary) | Chạy daemon C++ cục bộ nối MTProto thay mặt Bot, Java gọi HTTP `127.0.0.1` | Theo tài liệu Bot API của Telegram: hỗ trợ upload lên tới **2,000 MB (2 GB)** qua local server | Phương án dự phòng — phức tạp vì Electron phải quản lý 2 tiến trình con (Java + C++ daemon) |
 | **3. Telegram MTProto Bot qua TDLight Java** (`it.tdlight:tdlight-java`) | Java wrapper (JNI) bao bọc thư viện C++ **TDLib**, chạy trực tiếp trong tiến trình Java Backend | Theo kiến trúc TDLib/MTProto kỳ vọng hỗ trợ tệp lớn tới ~2 GB cho Bot, **NHƯNG giới hạn thực tế đối với Bot Authentication qua TDLight Java trên Windows x64 CHƯA ĐƯỢC XÁC MINH** | **Ứng viên ưu tiên #1 — Bắt buộc đo kiểm thực tế ở Spike Giai đoạn 1** |
 
-> **Quy tắc nghiêm ngặt:** Không được coi "2 GB" là giới hạn đã xác minh của TDLight Java với Bot Authentication cho đến khi chạy thực tế trên Windows x64 + Java 21 và ghi nhận kết quả vào `TEST_REPORT.md`.
+> **Quy tắc nghiêm ngặt:** Không được coi "2 GB" là giới hạn đã xác minh của TDLight Java với Bot Authentication cho đến khi chạy thực tế trên Windows x64 + Java 21 và ghi nhận kết quả vào `docs/reports/TEST_REPORT.md`.
 
 ## 2. Đánh giá chi tiết các ứng viên
 

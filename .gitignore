@@ -1,4 +1,5 @@
 node_modules/
+**/node_modules/
 build/
 dist/
 coverage/
@@ -10,8 +11,8 @@ coverage/
 # Electron & Desktop packaging
 out/
 release/
-apps/desktop/dist/
-apps/desktop/release/
+**/apps/desktop/dist/
+**/apps/desktop/release/
 *.exe
 *.msi
 *.nsis
@@ -19,6 +20,7 @@ apps/desktop/release/
 
 # Java & Maven
 target/
+**/target/
 *.jar
 *.war
 *.class

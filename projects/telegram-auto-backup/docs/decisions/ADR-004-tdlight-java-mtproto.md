@@ -17,4 +17,4 @@ Phương án dự phòng nếu TDLight Java thất bại ở Spike: `Telegram Bo
 
 ## Hệ quả
 - **Tích cực:** Có khả năng xử lý tệp lớn trực tiếp trong tiến trình Java thông qua TDLib C++ với event tiến độ byte-level (`UpdateFile`).
-- **Đánh đổi:** Phụ thuộc native binary Windows; mọi khẳng định về ngưỡng kích thước tối đa đều phải chờ số liệu Spike trong `TEST_REPORT.md`.
+- **Đánh đổi:** Phụ thuộc native binary Windows; mọi khẳng định về ngưỡng kích thước tối đa đều phải chờ số liệu Spike trong `docs/reports/TEST_REPORT.md`.

@@ -153,3 +153,15 @@ The only recurring human workflow is:
 3. Open the Orchestrator and state the next objective.
 
 The Orchestrator performs the intermediate intake, routing, task tracking, and reporting. It stops for human approval only at the defined safety and product-decision gates.
+
+
+## 9. Monorepo destination contract
+
+This repository is a Factory monorepo. Every handoff must identify an explicit Project ID.
+
+- AI Studio intake/staging is not the canonical project folder.
+- The Orchestrator must validate the source repository, branch, commit SHA, manifest, secrets, architecture and file conflicts before import.
+- Accepted product files must be imported under projects/<project-id>/; never place a project's package.json, src/, backend/, apps/, docs/ or other product files at Factory root.
+- Shared Factory policy, AI coordination rules and templates stay at root / ai-coordination/.
+- If AI Studio cannot target a nested folder safely, use a dedicated private intake repository or isolated branch and let the Orchestrator perform the controlled path mapping.
+- The Product Owner reviews the resulting PR. Do not write directly to canonical main.

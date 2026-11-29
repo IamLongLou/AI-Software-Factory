@@ -8,7 +8,7 @@ Only decisions explicitly accepted by the Product Owner belong here. Proposed id
 **Decision:** Maintain two independent Private GitHub repositories/workspaces.
 
 1. `ChatGPT-Web-Memory-SaoLuuTelegram`: dedicated to long-form ChatGPT Web discussion continuity, ideas, alternatives, reasoning summaries, open topics, and checkpoints.
-2. `SaoLuuTelegram`: AI Team Memory and canonical product repository for approved requirements, implementation context, tasks, code, test evidence, handoffs, and operational reports.
+2. `AI-Software-Factory`: AI Team Memory and canonical product repository for approved requirements, implementation context, tasks, code, test evidence, handoffs, and operational reports.
 
 **Boundary:** General team agents and Orchestrator must not receive access to ChatGPT Web Memory. Only approved and sanitized decisions/requirements are transferred through the bridge.
 
@@ -70,3 +70,22 @@ Checkpoint triggers:
 **Scope limitation:** This approval does not approve the complete Execution Gateway v0.2 proposal, code implementation, Windows security mechanism, implementation language/framework, package installation or any Windows system change. Technical mechanisms and detailed policies remain proposals until separately reviewed and approved.
 
 **Bridge record:** ai-coordination/memory/bridge-records/BRG-2026-11-30-execution-gateway-boundaries.md
+
+
+## MEM-008 — Factory monorepo and project isolation
+
+**Status:** APPROVED  
+**Date:** 2026-11-30  
+**Product Owner approval:** The user accepted the repository consolidation plan and specified that shared Factory material must remain at the repository root while Telegram and all future projects live inside a dedicated projects/ directory.
+
+**Decision:**
+- IamLongLou/AI-Software-Factory is the umbrella Factory monorepo.
+- Root files and ai-coordination/ contain shared Factory governance, rules, state, workflows, templates and AI Team Memory.
+- Each product/experiment must live under projects/<project-id>/.
+- Telegram Auto Backup is the first project at projects/telegram-auto-backup/.
+- Project-specific source, dependencies, build/scaffold, docs, tests, task board and project state belong inside that project folder.
+- Future projects must be registered in PROJECTS.md and must not add product-specific files directly at repository root.
+
+**Scope limitation:** This approves the monorepo organizational boundary. It does not approve changing the product architecture, starting the Telegram Technical Spike, implementing the Orchestrator/Gateway, or merging any documentation migration. Those require their own gates.
+
+**Migration implementation:** Branch refactor/factory-monorepo-layout, Pull Request #4, pending Product Owner review.

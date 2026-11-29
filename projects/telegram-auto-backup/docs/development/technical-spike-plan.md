@@ -1,6 +1,6 @@
 # Kế hoạch Triển khai Technical Spike (Giai đoạn 1)
 
-Tài liệu này là kế hoạch thực thi chi tiết cho **Giai đoạn 1 (Technical Spike)** ngay sau khi người dùng phê duyệt Bước 1 & Bước 2 và các điều chỉnh trong `QA_CORRECTIONS.md`.
+Tài liệu này là kế hoạch thực thi chi tiết cho **Giai đoạn 1 (Technical Spike)** ngay sau khi người dùng phê duyệt Bước 1 & Bước 2 và các điều chỉnh trong `docs/reports/QA_CORRECTIONS.md`.
 
 > **Nguyên tắc an toàn Spike:** Không dùng token thật trong repository; không yêu cầu người dùng dán `Bot Token` hoặc `API Hash` vào khung chat; mọi thông tin test chỉ đọc cục bộ trên máy Windows của người vận hành thông qua biến môi trường tạm thời hoặc file ngoài repository đã bị ignore.
 
@@ -22,7 +22,7 @@ Xác minh khả năng biên dịch, đóng gói và chạy Java 21 với các de
 
 ### Tiêu chí đạt Phần A
 - `mvn test` thành công trên JDK 21 (Windows x64).
-- Ghi nhận chính xác tọa độ Maven TDLight Java + native Windows x64 đã kiểm chứng vào `TEST_REPORT.md` và cập nhật `ADR-004`.
+- Ghi nhận chính xác tọa độ Maven TDLight Java + native Windows x64 đã kiểm chứng vào `docs/reports/TEST_REPORT.md` và cập nhật `ADR-004`.
 
 ---
 
@@ -46,7 +46,7 @@ Kiểm chứng thực tế TDLight Java với **Bot Authentication** trên Windo
 ### Tiêu chí đạt Phần B
 - Bot Auth thành công không cần SĐT/OTP.
 - Upload & Download thành công file `> 50 MB` khớp `SHA-256` 100%.
-- Xác định bằng số liệu thực tế giới hạn kích thước file tối đa của TDLight Bot và ghi vào `TEST_REPORT.md`.
+- Xác định bằng số liệu thực tế giới hạn kích thước file tối đa của TDLight Bot và ghi vào `docs/reports/TEST_REPORT.md`.
 
 ---
 

@@ -1,67 +1,73 @@
-# AI Coordination System — SaoLuuTelegram
+# AI Coordination — AI Software Factory
 
-## Mục đích
+## Purpose
 
-Thư mục này quản lý quy trình phối hợp giữa Product Owner, ChatGPT Web, Google AI Studio Build, PowerShell Orchestrator và các AI model/provider thực thi.
+This folder contains the reusable coordination system for the entire Factory: workflow rules, handoff protocol/templates, AI Team Memory and shared review templates. It is not the home of any one product's source code or task board.
 
-GitHub là **nguồn dữ liệu chuẩn** cho mã nguồn, quyết định, handoff package, nhiệm vụ, báo cáo review và lịch sử thay đổi. Khu vực staging/intake chỉ là nơi tiếp nhận; repository sản phẩm và `main` vẫn là nguồn chuẩn cuối cùng.
+## Repository boundaries
 
-## Quy trình chính: chỉ ba hành động của Product Owner
+- Factory-wide rules, shared templates and AI Team Memory: repository root and ai-coordination/.
+- Product/experiment source, build manifests, requirements, architecture, task board, tests and status: projects/<project-id>/.
+- ChatGPT Web discussion memory: separate Private repository, not accessible to Orchestrator or project Agents.
+- Every task and handoff must identify its Project ID. A project Agent must not modify another project or Factory-wide rules unless the task explicitly grants that scope.
 
-1. **ChatGPT Web:** trao đổi để xác định sản phẩm, kiến trúc và yêu cầu; nhận Product Brief cùng một prompt hoàn chỉnh để dán vào Google AI Studio.
-2. **Google AI Studio Build:** tạo nền tảng ban đầu, ghi báo cáo/manifest và đồng bộ handoff package lên GitHub intake.
-3. **PowerShell Orchestrator:** mở Orchestrator, nêu mục tiêu phát triển tiếp theo. Orchestrator xác minh handoff, chia task, chọn model, quản lý worktree, theo dõi, kiểm thử và tạo PR.
+## Standard workflow
 
-Quy trình chi tiết và mẫu bàn giao: [handoff/README.md](handoff/README.md).
+1. ChatGPT Web helps the user research, analyze and prepare a Product/Experiment Brief.
+2. The user approves the scope and key decisions.
+3. Google AI Studio Build may create the initial scaffold/prototype from the approved brief.
+4. The handoff enters an isolated intake destination. AI Studio is not assumed to understand or target a nested monorepo project directory.
+5. Orchestrator validates the source repository, branch, commit SHA, manifest, architecture, secrets and conflicts.
+6. Accepted project artifacts are imported under projects/<project-id>/ on an isolated branch/worktree.
+7. Agents implement, review and test within assigned scope.
+8. The Product Owner reviews the Pull Request and makes final merge/release decisions.
 
-## Hai bộ nhớ độc lập
+See [handoff/README.md](handoff/README.md) for the detailed protocol.
 
-- **ChatGPT Web Memory:** repository Private riêng `IamLongLou/ChatGPT-Web-Memory-SaoLuuTelegram`, chỉ dành cho ChatGPT Web và người dùng. Lưu lịch sử thảo luận có cấu trúc, bối cảnh, phương án, câu hỏi mở và checkpoint. Không cấp quyền cho Orchestrator hay các AI thực thi.
-- **AI Team Memory:** thư mục [memory/](memory/README.md) trong repository Private này. Lưu quyết định đã duyệt, trạng thái sản phẩm, task, handoff, code/test evidence và nhật ký vận hành.
+## Separate memory systems
 
-Chỉ các quyết định và yêu cầu đã được người dùng phê duyệt, sau khi loại bỏ thông tin nhạy cảm, mới được chuyển qua [Bridge Contract](memory/BRIDGE_CONTRACT.md). Không mirror toàn bộ chat transcript.
+- **ChatGPT Web Memory:** IamLongLou/ChatGPT-Web-Memory-SaoLuuTelegram (Private). Stores structured ChatGPT discussion context, ideas, proposals, open questions and checkpoints. User and ChatGPT Web only.
+- **AI Team Memory:** this repository's memory/ folder. Stores Factory-wide approved decisions, coordination state and sanitized bridge records for the Orchestrator/Agents.
 
-Tài liệu:
-- [Current team memory checkpoint](memory/SESSION_STATE.md)
-- [Approved decisions](memory/APPROVED_DECISIONS.md)
-- [Session log template](memory/SESSION_LOG_TEMPLATE.md)
-- [Memory policy](memory/README.md)
-- [Latest approved bridge: Execution Gateway boundaries (MEM-007)](memory/bridge-records/BRG-2026-11-30-execution-gateway-boundaries.md)
+Only explicitly approved and sanitized information crosses the boundary through [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md). Never mirror raw private chat transcripts.
 
-## Vai trò mặc định
+## Roles
 
-- **Product Owner:** tổng chỉ huy; duyệt phạm vi, quyết định sản phẩm, merge và deploy.
-- **ChatGPT Web:** cố vấn chính; phân tích, thiết kế, kiến trúc, Product Brief và prompt cho AI Studio.
-- **Google AI Studio Build:** tạo cấu trúc/project foundation ban đầu và bàn giao qua GitHub.
-- **PowerShell Orchestrator:** bộ điều phối trung tâm; intake, AI Planner, Model Router, Agent Manager, Quality Control, Usage Manager.
-- **AI Planner:** model được cấu hình, ban đầu có thể dùng Gehihi 01; nhiệm vụ là chia mục tiêu thành các task có cấu trúc.
-- **Coding Agents:** OpenCode/CLI/API kết nối Z.ai, Qwen, Mistral, Groq, Cerebras và các provider phù hợp.
-- **Codex 01/02/08:** tài nguyên chuyên gia/review cho việc phù hợp; không dùng quota Codex cho mọi tác vụ thường ngày.
-- **GitHub:** bộ nhớ và nguồn dữ liệu chung; không tự làm các chatbot chia sẻ lịch sử hội thoại.
+- **Product Owner:** human Commander and final decision-maker.
+- **ChatGPT Web:** primary research, analysis and design advisor.
+- **Google AI Studio Build:** initial project scaffold/prototype builder after approval.
+- **PowerShell Orchestrator:** planned coordination and execution control plane; not yet implemented.
+- **AI Planner / Coding Agents / Reviewers:** roles to be configured after model/runtime capability, permission and quota evaluation. OpenCode and additional providers remain candidates, not approved active integrations.
+- **GitHub:** canonical shared artifact, change and review history.
 
-## Tài liệu điều phối
+## Shared documents
 
-- `AI_WORKFLOW.md`: vai trò, quyền, vòng đời task, review, test và bảo mật.
-- `TASK_BOARD.md`: trạng thái nhiệm vụ.
-- `HANDOFF.md`: bàn giao trạng thái dự án.
-- `handoff/README.md`: quy trình ba giai đoạn.
-- `handoff/templates/`: mẫu Product Brief, AI Studio prompt/report, manifest và Orchestrator intake receipt.
-- `memory/`: bộ nhớ vận hành của toàn đội AI.
-- `REVIEW_REPORT.md`, `GEMINI_REPORT.md`, `DEEPSEEK_REPORT.md`: báo cáo phản biện khi sử dụng.
+- [AI_WORKFLOW.md](AI_WORKFLOW.md) — roles, lifecycle, Git, review, testing, security and resource rules.
+- [handoff/README.md](handoff/README.md) — three-stage handoff protocol.
+- [handoff/templates/](handoff/templates/) — Product Brief, Build prompt, handoff report, manifest and intake templates.
+- [memory/README.md](memory/README.md) — AI Team Memory policy.
+- [memory/SESSION_STATE.md](memory/SESSION_STATE.md) — Factory-wide operational state.
+- [memory/APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) — decisions explicitly approved by the Product Owner.
+- [memory/BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) — controlled transfer from ChatGPT Web Memory.
+- [reports/AGENT_REVIEW_TEMPLATE.md](reports/AGENT_REVIEW_TEMPLATE.md) — common independent review / second-opinion template.
 
-## Bắt đầu một phiên AI mới
+Project task boards and project state are kept inside each project's directory, not at this shared level.
 
-1. Đọc `../AI_CONTEXT.md`.
-2. Đọc `AI_WORKFLOW.md`, `handoff/README.md` và `memory/README.md`.
-3. Đọc `memory/SESSION_STATE.md`, `memory/APPROVED_DECISIONS.md`, `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
-4. Đọc `../ARCHITECTURE.md` và ADR liên quan.
-5. Xác nhận repository, branch và commit trước khi nhận việc.
+## Start a new AI session
 
-## Nguyên tắc an toàn
+1. Read repository-root AI_CONTEXT.md, README.md, PROJECTS.md and FACTORY_STATE.md.
+2. Read AI_WORKFLOW.md, handoff/README.md and memory/README.md.
+3. Read memory/SESSION_STATE.md and memory/APPROVED_DECISIONS.md.
+4. Identify the assigned Project ID in PROJECTS.md.
+5. For that project, read projects/<project-id>/README.md, AI_CONTEXT.md, PROJECT_STATE.md and ai-coordination/TASK_BOARD.md.
+6. Read relevant project architecture/ADR/test documents, then verify branch, base commit and task scope before editing.
 
-- Không đưa Bot Token, API Hash, session, mật khẩu, file database thật hay dữ liệu cá nhân vào GitHub hoặc báo cáo AI.
-- Không chạy upload Telegram thật nếu chưa có môi trường thử nghiệm và phê duyệt rõ.
-- Không tuyên bố kiểm thử thành công khi chưa có lệnh và bằng chứng thực tế.
-- Không cho hai AI cùng ghi lên một branch.
-- Không force-push, auto-merge hoặc ghi trực tiếp vào `main`.
-- Không chạy local model mặc định; ưu tiên API từ xa để giảm tải CPU/GPU/RAM.
+## Safety and authority
+
+- The Product Owner retains final authority over scope, architecture changes, paid use, external side effects, merge and release.
+- Do not write directly to main, force-push, auto-merge or deploy without approval.
+- Never store secrets, personal data, real backups or Telegram sessions in GitHub.
+- Do not run real Telegram operations without explicit approval.
+- Do not disable antivirus/security controls or weaken Windows security.
+- Do not run local models by default; prefer remote inference and bounded local resource use.
+- Do not claim tests passed without commands and evidence.

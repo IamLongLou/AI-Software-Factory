@@ -2,7 +2,7 @@
 
 ## Giai đoạn 0 (Bước 1, 2 & Hiệu chỉnh QA): Phân tích, Kiến trúc & Chuẩn bị Spike — **ĐÃ HOÀN THÀNH**
 - **Phạm vi:** Chốt kiến trúc 3 tầng, chuẩn hóa workspace, thiết kế SQLite + Crash Reconciliation, JSON-RPC stdin/stdout, phân biệt 3 cơ chế Telegram Bot, ADR, `.gitignore` + quy trình kiểm tra commit, cấu hình Maven tối thiểu `backend/java/pom.xml` và kế hoạch Technical Spike (`docs/development/technical-spike-plan.md`).
-- **Tiêu chí nghiệm thu:** Hoàn tất `QA_CORRECTIONS.md`, nhất quán toàn bộ tài liệu gốc và `docs/`.
+- **Tiêu chí nghiệm thu:** Hoàn tất `docs/reports/QA_CORRECTIONS.md`, nhất quán toàn bộ tài liệu gốc và `docs/`.
 
 ## Giai đoạn 1 (Bước 3): Technical Spike & Kiểm chứng nền tảng (Trên Windows x64)
 - **Phạm vi (chi tiết tại `docs/development/technical-spike-plan.md`):**
@@ -10,7 +10,7 @@
   - **B. TDLight Java:** POC Bot Auth (secrets nạp cục bộ, không gửi qua chat/source), upload/download file `> 50 MB`, đo giới hạn kích thước thực tế (bao gồm thử nghiệm tới ngưỡng lớn), verify SHA-256, kiểm thử `getChatHistory` cho Reconciliation.
   - **C. Electron ↔ Java IPC:** POC spawn Java, JSON-RPC 2.0 `stdin/stdout` (`system.ready`, `system.ping`, `system.shutdown`), timeout và graceful shutdown.
   - **D. Windows Security:** POC Windows Credential Manager / DPAPI qua JNA dưới quyền Standard User (không cần Admin).
-- **Tiêu chí nghiệm thu:** Hoàn thành SPK-01..SPK-06 trong `TEST_REPORT.md`, chốt `ADR-004` (hoặc chuyển phương án dự phòng nếu TDLight lỗi).
+- **Tiêu chí nghiệm thu:** Hoàn thành SPK-01..SPK-06 trong `docs/reports/TEST_REPORT.md`, chốt `ADR-004` (hoặc chuyển phương án dự phòng nếu TDLight lỗi).
 
 ## Giai đoạn 2 (Bước 4): Java Core Engine (Storage, Scanner, Versioning, Security)
 - **Phạm vi:** SQLite schema/migrations (WAL), `WatchRoot`, `ExclusionRule`, `FileScanner` (mọi ổ đĩa, long path), `Sha256Service` streaming, `VersioningService` (`LastWriteTime` + hậu tố cùng ngày), `CredentialService` (WinCred/DPAPI), `SecretRedactor`, JUnit 5 tests.
@@ -29,5 +29,5 @@
 - **Tiêu chí nghiệm thu:** 8 trang vận hành với dữ liệu thật qua Electron IPC; không có bộ UI trùng lặp ở `/src/` và không chứa dependency AI Studio.
 
 ## Giai đoạn 6 (Bước 8): Kiểm thử Tích hợp, Đóng gói Windows & Phát hành Nội bộ
-- **Phạm vi:** Test E2E trên Windows 10/11 sạch, `jlink` Custom JRE + Electron Builder (`apps/desktop/package.json` sạch dependency), hoàn tất `TEST_REPORT.md`.
+- **Phạm vi:** Test E2E trên Windows 10/11 sạch, `jlink` Custom JRE + Electron Builder (`apps/desktop/package.json` sạch dependency), hoàn tất `docs/reports/TEST_REPORT.md`.
 - **Tiêu chí nghiệm thu:** Cài đặt và chạy độc lập trên máy không cài sẵn Java/Node, pass toàn bộ suite kiểm thử.

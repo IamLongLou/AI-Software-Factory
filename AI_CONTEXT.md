@@ -1,42 +1,78 @@
-# AI_CONTEXT.md — Ngữ cảnh khởi đầu cho mọi phiên AI
+# AI_CONTEXT.md — Global Factory Rules
 
-Tài liệu này là điểm vào bắt buộc cho mọi trợ lý AI hoặc kỹ sư khi bắt đầu phiên làm việc mới trên dự án **TELEGRAM AUTO BACKUP – DESKTOP EDITION**.
+This file applies to every AI assistant, Orchestrator and Agent working in this repository.
 
-## 1. Bản chất dự án
-- **Tên sản phẩm:** Telegram Auto Backup – Desktop Edition
-- **Nền tảng mục tiêu:** Ứng dụng Windows Desktop độc lập, hướng tới người dùng phổ thông/không chuyên.
-- **Mục đích:** Sao lưu tự động hoặc thủ công các thư mục/tệp bất kỳ từ máy Windows lên Telegram Group bằng Bot Authentication, lưu phiên bản bất biến theo SHA-256 và `LastWriteTime`, và khôi phục an toàn có kiểm tra toàn vẹn.
+## 1. Identity and authority
 
-## 2. Ranh giới trách nhiệm & Chuẩn hóa Workspace (KHÔNG ĐƯỢC VI PHẠM)
-1. **Java 21 Backend (`backend/java/`) là bộ não nghiệp vụ duy nhất:**
-   - Quét thư mục đệ quy, áp dụng quy tắc loại trừ, đọc `LastWriteTime`, tính `SHA-256` streaming.
-   - Quản lý cơ sở dữ liệu `SQLite` (WAL mode), versioning, hàng đợi upload, retry, FloodWait, và **Crash Reconciliation** (`correlation_id`, `UPLOAD_UNCONFIRMED`).
-   - Giao tiếp Telegram MTProto (Bot Authentication: Bot Token, API ID, API Hash, Group Chat ID).
-   - Thực hiện download và verify `SHA-256` khi khôi phục.
-   - Bảo vệ bí mật bằng Windows Credential Manager / DPAPI (không cần quyền Administrator).
-2. **Electron (`apps/desktop/electron/`) CHỈ là Desktop Shell:**
-   - Quản lý cửa sổ (`BrowserWindow`), Windows System Tray, Windows Notifications, và tiến trình con Java Backend qua **JSON-RPC 2.0 (NDJSON) trên `stdin`/`stdout`**.
-   - **CẤM** viết logic quét file, tính hash, kết nối Telegram hay truy cập SQLite trực tiếp trong Node.js/Electron.
-3. **React Renderer (`apps/desktop/renderer/`) là nguồn mã UI duy nhất:**
-   - React + TypeScript + Vite + Tailwind CSS + shadcn/ui + Lucide Icons.
-   - Thư mục `/src/` ở root chỉ là khung template mặc định của AI Studio Build — **CẤM** tạo hai bản giao diện song song giữa `/src/` và `apps/desktop/renderer/src/`.
-4. **Không đóng gói dependency của AI Studio:**
-   - `@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL` chỉ thuộc sandbox AI Studio Build, **KHÔNG** dùng trong sản phẩm desktop. Người dùng cuối không cần Gemini API Key.
+- This repository is the shared monorepo for **AI Software Factory**, not the source folder of one single product.
+- The user is Commander / Founder / Product Owner and final decision-maker.
+- AI may research, propose, implement and verify only within the assigned scope. It may not silently redefine goals, requirements, architecture or priorities.
+- Distinguish APPROVED decisions, PROPOSED options, OPEN questions and verified implementation facts.
 
-## 3. Quy tắc an toàn & bảo mật bắt buộc
-- Chỉ dùng **Telegram Bot Authentication** (Bot Token, API ID, API Hash, Group Chat ID). Không yêu cầu đăng nhập tài khoản cá nhân, số điện thoại hay OTP.
-- Không lưu token, API Hash hay session thật trong Git, log hoặc SQLite plaintext; không yêu cầu người dùng gửi token/API Hash qua hội thoại.
-- `.gitignore` không bảo vệ tuyệt đối mọi bí mật -> luôn kiểm tra `git status` và `git diff --cached` trước khi commit/push.
-- Không tự ý xóa bản sao lưu cũ trên Telegram hay ghi đè file người dùng khi Restore mà chưa có xác nhận rõ ràng.
+## 2. Repository boundaries
 
-## 4. Điểm chưa xác minh cần lưu ý (KHÔNG được khẳng định trước khi test)
-- **TDLight Java trên Windows x64 + Java 21:** Chưa kiểm chứng thực tế native DLL, Bot Auth, quyền `getChatHistory` và giới hạn dung lượng tệp thực tế (không coi 2 GB là giới hạn đã xác minh).
-- Mọi kết quả kiểm chứng phải được ghi nhận tại `TEST_REPORT.md` và `QA_CORRECTIONS.md`.
+- Root files and ai-coordination/ contain Factory-wide policy, shared workflows, templates and AI Team Memory.
+- Every product or experiment belongs under projects/<project-id>/.
+- Project-specific source code, dependencies, environment examples, architecture, ADRs, task boards, status and reports must remain inside that project's folder.
+- Never create a new product's source tree at repository root.
+- Do not let a project Agent modify another project or Factory-wide policy unless the task explicitly grants that scope.
+- Each project must have its own README.md, AI_CONTEXT.md and PROJECT_STATE.md.
 
+## 3. Mandatory reading order
 
-## 5. Quy trình phối hợp nhiều AI (BẮT BUỘC ĐỌC)
-- Trước khi nhận nhiệm vụ, đọc `ai-coordination/README.md`, `ai-coordination/AI_WORKFLOW.md`, `ai-coordination/TASK_BOARD.md` và `ai-coordination/HANDOFF.md`.
-- GitHub repository là nguồn dữ liệu chuẩn cho trạng thái và quyết định; không coi nội dung hội thoại riêng là trạng thái dự án nếu chưa ghi lại.
-- Tuân thủ vai trò, branch, review và quy trình bàn giao trong `ai-coordination/AI_WORKFLOW.md`.
-- Không tuyên bố chatbot khác đã được gọi hoặc tự động giao việc nếu không có tích hợp thực tế.
-- Hiện tại việc chuyển prompt/kết quả giữa các chatbot là thủ công; mỗi AI cần được cấp quyền hoặc cung cấp đúng file/diff/commit.
+For every task:
+1. Read this file, README.md, PROJECTS.md and FACTORY_STATE.md.
+2. Read ai-coordination/AI_WORKFLOW.md and relevant approved decisions in ai-coordination/memory/.
+3. Read the assigned project's README.md, AI_CONTEXT.md and PROJECT_STATE.md.
+4. Read only the architecture, ADR, implementation and test documents relevant to the task.
+5. Verify repository, branch, base commit and exact task scope before editing.
+
+If no project is assigned, do not assume a project or modify project files.
+
+## 4. Human approval and Git safety
+
+- Never write directly to main.
+- Use a task-specific branch/worktree and create a Pull Request.
+- Do not force-push, rewrite shared history, auto-merge or deploy without explicit approval.
+- System-wide changes, paid usage and external side effects require the applicable approval gate.
+- Keep proposed designs separate from approved requirements.
+- Stop and ask the Product Owner when the scope, source of truth or safety boundary is ambiguous.
+
+## 5. Security and privacy
+
+- Never commit API keys, passwords, tokens, private keys, cookies, sessions, real user data or real backup archives.
+- Do not treat .gitignore as the only secret-protection mechanism.
+- Never disable Defender, Firewall, antivirus or weaken Windows security.
+- Never self-elevate or grant an Agent additional permissions.
+- Use synthetic data for tests unless a separately approved secure test plan says otherwise.
+- Do not expose ChatGPT Web Memory to Orchestrator, AI Studio or coding agents. Only explicitly approved and sanitized bridge records may enter AI Team Memory.
+
+## 6. Resource and provider policy
+
+- Prefer remote model inference. Do not run local LLMs by default.
+- Follow provider rate limits, quotas, fair-use rules and terms; do not evade restrictions.
+- Preserve scarce paid quota for difficult or high-impact work. Paid fallback requires the applicable user approval.
+- Bound retries, concurrency, execution time and local resource use.
+- Never log credentials or secret-bearing request payloads.
+
+## 7. Engineering and evidence
+
+- Follow the assigned project's architecture and ADRs.
+- Do not create duplicate sources of truth for code, UI, schemas or configuration.
+- Review the actual diff and test evidence; do not infer that code works from reading it.
+- Use PASS, FAIL, NOT_RUN, PREVIEW_ONLY and UNVERIFIED accurately.
+- Record exact commit SHA, commands, environment, results and unresolved findings.
+- Explain important technical choices and alternatives when Engineering Learning Mode is requested.
+
+## 8. Execution permissions
+
+All machine actions must follow the currently approved execution and security architecture. For the planned Local Environment & System Operations subsystem, the user has confirmed these boundaries: Workspace isolation, Gateway-only execution and Restricted GUI. Do not claim the Gateway or its Windows enforcement mechanisms are implemented; they remain design work.
+
+## 9. Change discipline
+
+Before changing shared or project-wide documents:
+- Identify their consumers and incoming references.
+- Update links and instructions in the same change.
+- Preserve historical evidence and decision status.
+- Add new global rules only to the Factory layer; add product requirements only to the relevant project.
+- Submit structural changes through a PR for Product Owner review.

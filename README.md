@@ -30,15 +30,15 @@ Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) để đọc sứ mệnh,
 |---|---|---|
 | [Telegram Auto Backup](projects/telegram-auto-backup/README.md) | Dự án thử nghiệm / case study đầu tiên | Đã hoàn tất chuẩn bị kiến trúc và tài liệu; Technical Spike đang chờ Product Owner phê duyệt |
 
-Project mới phải được tạo thành thư mục riêng dưới \`projects/\`, có README, AI_CONTEXT, PROJECT_STATE, tài liệu, mã nguồn và test riêng. Không đặt mã nguồn hoặc tài liệu sản phẩm trực tiếp ở root Factory.
+Project mới phải được tạo thành thư mục riêng dưới `projects/`, có README, AI_CONTEXT, PROJECT_STATE, tài liệu, mã nguồn và test riêng. Không đặt mã nguồn hoặc tài liệu sản phẩm trực tiếp ở root Factory.
 
 ## Cách bắt đầu
 
-1. Đọc \`AI_CONTEXT.md\`, \`PROJECTS.md\` và \`FACTORY_STATE.md\`.
-2. Đọc \`ai-coordination/AI_WORKFLOW.md\` và các quyết định chung trong \`ai-coordination/memory/\`.
+1. Đọc `AI_CONTEXT.md`, `PROJECTS.md` và `FACTORY_STATE.md`.
+2. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định chung trong `ai-coordination/memory/`.
 3. Khi được giao một project, đọc tiếp README, AI_CONTEXT và PROJECT_STATE của chính project đó.
 4. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
-5. Mọi thay đổi vào \`main\` phải qua Pull Request và được Product Owner phê duyệt.
+5. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
 
 ## Mô hình công khai và riêng tư
 
@@ -56,6 +56,6 @@ Không đưa vào đây:
 
 Bộ nhớ thảo luận với ChatGPT được lưu trong một repository **Private** riêng, không cấp quyền cho Orchestrator hoặc các Agent. Chỉ tài liệu kỹ thuật đã chọn lọc, được người dùng cho phép công khai và đã loại bỏ thông tin riêng tư mới được chuyển vào repository này.
 
-**Repository:** \`IamLongLou/AI-Software-Factory\`  
+**Repository:** `IamLongLou/AI-Software-Factory`  
 **Visibility:** Public  
 **Mô hình repository:** Factory monorepo — lớp dùng chung + các project độc lập

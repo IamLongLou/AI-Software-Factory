@@ -96,8 +96,8 @@ Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi q
 ## 8. Mô hình repository và quyền riêng tư
 
 - Root: điều lệ Factory, bối cảnh toàn cục, danh mục project và trạng thái Factory.
-- \`ai-coordination/\`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
-- \`projects/<project-id>/\`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
+- `ai-coordination/`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
+- `projects/<project-id>/`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
 - Bộ nhớ thảo luận ChatGPT: repository Private riêng để lưu hội thoại, prompt nội bộ, phân tích và quá trình hình thành quyết định. Không cấp quyền cho Orchestrator hoặc Agent dự án.
 - Chỉ tài liệu kỹ thuật/vận hành đã được người dùng chấp thuận công khai và đã loại bỏ thông tin riêng tư mới được đưa vào repository AI Software Factory Public.
 

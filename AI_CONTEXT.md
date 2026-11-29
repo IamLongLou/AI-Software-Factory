@@ -11,8 +11,8 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 
 ## 2. Ranh giới repository
 
-- Tệp ở root và \`ai-coordination/\` chứa chính sách cấp Factory, quy trình dùng chung, mẫu biểu và bộ nhớ vận hành AI Team.
-- Mỗi sản phẩm hoặc thử nghiệm nằm dưới \`projects/<project-id>/\`.
+- Tệp ở root và `ai-coordination/` chứa chính sách cấp Factory, quy trình dùng chung, mẫu biểu và bộ nhớ vận hành AI Team.
+- Mỗi sản phẩm hoặc thử nghiệm nằm dưới `projects/<project-id>/`.
 - Mã nguồn, dependency, ví dụ môi trường, kiến trúc, ADR, task board, trạng thái và báo cáo riêng của project phải nằm trong thư mục project tương ứng.
 - Không tạo cây mã nguồn sản phẩm mới tại root repository.
 - Agent của một project không được sửa project khác hoặc chính sách cấp Factory nếu task không cấp rõ phạm vi đó.
@@ -22,7 +22,7 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 
 Với mỗi task:
 1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.
-2. Đọc \`ai-coordination/AI_WORKFLOW.md\` và các quyết định đã duyệt có liên quan trong \`ai-coordination/memory/\`.
+2. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `ai-coordination/memory/`.
 3. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
 4. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
 5. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
@@ -31,7 +31,7 @@ Nếu chưa có project được giao, không tự giả định project và kh�
 
 ## 4. Phê duyệt của con người và an toàn Git
 
-- Không ghi trực tiếp lên \`main\`.
+- Không ghi trực tiếp lên `main`.
 - Dùng branch/worktree riêng cho task và tạo Pull Request.
 - Không force-push, viết lại lịch sử dùng chung, auto-merge hoặc deploy nếu chưa được cho phép rõ ràng.
 - Thay đổi toàn hệ thống, sử dụng dịch vụ trả phí và tác động ra bên ngoài cần cổng phê duyệt tương ứng.
@@ -45,7 +45,7 @@ Vì repository này là Public:
 - Không commit API key, mật khẩu, token, private key, cookie, session, dữ liệu người dùng thật, nội dung backup thật hoặc thông tin cá nhân.
 - Không commit transcript hội thoại ChatGPT, prompt nội bộ/thử nghiệm, ghi chú riêng hoặc bản nháp chưa được người dùng duyệt công khai.
 - Mẫu prompt hoặc chỉ dẫn dùng chung chỉ được công khai khi đã được Product Owner chấp thuận riêng và đã rà soát nội dung.
-- Không coi \`.gitignore\` là biện pháp bảo vệ secret duy nhất.
+- Không coi `.gitignore` là biện pháp bảo vệ secret duy nhất.
 - Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo mật Windows.
 - Không tự nâng quyền hoặc tự cấp thêm quyền cho Agent.
 - Dùng dữ liệu giả lập cho kiểm thử, trừ khi kế hoạch kiểm thử an toàn riêng đã được duyệt.

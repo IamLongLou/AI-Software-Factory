@@ -22,22 +22,22 @@
 
 ## Công nghệ mục tiêu
 
-- **Renderer:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui và Lucide Icons. Nguồn chuẩn của giao diện sản phẩm là \`apps/desktop/renderer/\`.
+- **Renderer:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui và Lucide Icons. Nguồn chuẩn của giao diện sản phẩm là `apps/desktop/renderer/`.
 - **Desktop shell:** Electron Main/Preload, Electron Builder, Windows System Tray và Notifications.
 - **Backend lõi:** Java 21, Maven, SQLite, JUnit 5, JNA và TDLight Java là ứng viên MTProto ưu tiên đang chờ xác minh trên Windows x64.
 
 ## Cấu trúc project
 
-- \`apps/desktop/renderer/\` — nguồn UI sản phẩm duy nhất.
-- \`apps/desktop/electron/\` — desktop shell và IPC.
-- \`backend/java/\` — nghiệp vụ, lưu trữ, Telegram client và bảo mật.
-- \`docs/\` — kiến trúc sản phẩm, cơ sở dữ liệu, ADR, kế hoạch phát triển và báo cáo.
-- \`src/\`, \`package.json\`, \`vite.config.ts\`, \`index.html\` và \`metadata.json\` — scaffold Google AI Studio Build được giữ riêng cho project này; không phát triển UI sản phẩm thứ hai song song tại root.
-- \`ai-coordination/TASK_BOARD.md\` — theo dõi công việc riêng của project.
+- `apps/desktop/renderer/` — nguồn UI sản phẩm duy nhất.
+- `apps/desktop/electron/` — desktop shell và IPC.
+- `backend/java/` — nghiệp vụ, lưu trữ, Telegram client và bảo mật.
+- `docs/` — kiến trúc sản phẩm, cơ sở dữ liệu, ADR, kế hoạch phát triển và báo cáo.
+- `src/`, `package.json`, `vite.config.ts`, `index.html` và `metadata.json` — scaffold Google AI Studio Build được giữ riêng cho project này; không phát triển UI sản phẩm thứ hai song song tại root.
+- `ai-coordination/TASK_BOARD.md` — theo dõi công việc riêng của project.
 
 ## Cổng hiện tại
 
-Theo hồ sơ project, phân tích và chuẩn bị ban đầu đã hoàn tất. Technical Spike chưa được thực hiện và vẫn ở trạng thái **WAITING_FOR_PRODUCT_OWNER_APPROVAL**. Xem \`PROJECT_STATE.md\`.
+Theo hồ sơ project, phân tích và chuẩn bị ban đầu đã hoàn tất. Technical Spike chưa được thực hiện và vẫn ở trạng thái **WAITING_FOR_PRODUCT_OWNER_APPROVAL**. Xem `PROJECT_STATE.md`.
 
 ## Ràng buộc an toàn
 

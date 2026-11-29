@@ -27,21 +27,21 @@ Người dùng xác nhận:
 ## Tổ chức repository
 
 - Việc chuyển sang Factory monorepo đã hoàn tất tại PR #4.
-- Merge commit: \`4353e18fd59646e8c43b4d0796c4382c94582601\`.
-- Các quy tắc và tài liệu dùng chung nằm ở root; các project nằm dưới \`projects/<project-id>/\`.
-- Dự án Telegram nằm tại \`projects/telegram-auto-backup/\`.
+- Merge commit: `4353e18fd59646e8c43b4d0796c4382c94582601`.
+- Các quy tắc và tài liệu dùng chung nằm ở root; các project nằm dưới `projects/<project-id>/`.
+- Dự án Telegram nằm tại `projects/telegram-auto-backup/`.
 
 ## Các project
 
-- **Telegram Auto Backup – Desktop Edition:** project thử nghiệm đầu tiên, tại \`projects/telegram-auto-backup/\`. Xem PROJECT_STATE.md của project.
-- Project và thử nghiệm mới phải nằm dưới \`projects/\` và đăng ký trong PROJECTS.md.
+- **Telegram Auto Backup – Desktop Edition:** project thử nghiệm đầu tiên, tại `projects/telegram-auto-backup/`. Xem PROJECT_STATE.md của project.
+- Project và thử nghiệm mới phải nằm dưới `projects/` và đăng ký trong PROJECTS.md.
 
 ## Công cụ và AI đã sử dụng / đã kiểm chứng
 
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu từ brief đã duyệt.
 - **Codex CLI:** công cụ AI hỗ trợ coding/review; việc xác thực trước đây đã được kiểm chứng trên một số profile, nhưng không công khai mã profile hoặc thông tin tài khoản.
-- **Gemini API:** tích hợp REST trực tiếp qua module PowerShell đã được thử nghiệm thành công; model phản hồi trong lần kiểm tra được ghi nhận là \`gemini-3.6-flash\`.
+- **Gemini API:** tích hợp REST trực tiếp qua module PowerShell đã được thử nghiệm thành công; model phản hồi trong lần kiểm tra được ghi nhận là `gemini-3.6-flash`.
 - **PowerShell Orchestrator:** đang được thiết kế, chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud là các ứng viên nghiên cứu, không được coi là tích hợp đang hoạt động nếu chưa kết nối và kiểm thử.
 

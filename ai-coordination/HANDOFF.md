@@ -7,6 +7,7 @@
 - **Kiến trúc mục tiêu:** React + TypeScript + Electron desktop shell + Java 21 backend nghiệp vụ + SQLite.
 - **Telegram:** TDLight Java là ứng viên MTProto; chưa được xác minh thực tế trên Windows x64 + Java 21.
 - **Giai đoạn:** Hoàn tất tài liệu/kiến trúc ban đầu và các hiệu chỉnh QA; đang chuẩn bị Technical Spike.
+- **AI Coordination System:** Đã thêm trên branch `chore/ai-coordination-system`; Draft PR #1 đang chờ Product Owner review, chưa merge.
 
 ## Việc đã có theo tài liệu trong repository
 - AI_CONTEXT.md, PROJECT_OVERVIEW.md, ARCHITECTURE.md, ROADMAP.md.
@@ -14,11 +15,12 @@
 - QA_CORRECTIONS.md.
 - Kế hoạch Technical Spike tại docs/development/technical-spike-plan.md.
 - Cấu hình Maven khởi đầu tại backend/java/pom.xml (chưa được xác nhận build thực tế trên Windows qua tài liệu này).
+- Bộ điều phối AI tại `ai-coordination/` (đang chờ merge PR #1).
 
 ## Việc tiếp theo
-1. Product Owner xem xét bộ quy tắc phối hợp AI trong thư mục này.
-2. Review/merge Pull Request thiết lập AI Coordination System nếu được chấp thuận.
-3. Duyệt bắt đầu SPIKE-001 và chuẩn bị môi trường Windows/JDK 21/Maven.
+1. Product Owner xem xét Draft PR #1: https://github.com/IamLongLou/SaoLuuTelegram/pull/1.
+2. Nếu nội dung đúng, merge PR #1; nếu chưa, yêu cầu chỉnh sửa trên branch riêng.
+3. Sau khi merge, duyệt bắt đầu SPIKE-001 và chuẩn bị môi trường Windows/JDK 21/Maven.
 4. Thực hiện từng spike, ghi bằng chứng vào TEST_REPORT.md và cập nhật ADR.
 5. Chưa xây đủ giao diện 8 trang hoặc upload Telegram thật trước khi các spike liên quan được xác minh.
 

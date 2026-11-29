@@ -28,7 +28,7 @@ Xem [handoff/README.md](handoff/README.md) để biết quy trình chi tiết.
 
 ## Bộ nhớ vận hành AI Team
 
-Thư mục \`memory/\` lưu các quyết định Factory đã duyệt, trạng thái vận hành, quy ước công bố thông tin và các hồ sơ kỹ thuật được phép chia sẻ. Đây là bộ nhớ vận hành của AI Team, không phải nơi lưu transcript hội thoại.
+Thư mục \`memory/\` lưu các quyết định Factory đã duyệt, trạng thái vận hành, quy ước công bố thông tin và các hồ sơ kỹ thuật được phép chia sẻ. Đây là bộ nhớ vận hành của AI Team, tập trung vào quyết định, trạng thái và kết quả kỹ thuật đã được duyệt.
 
 Các tệp chính:
 - [memory/README.md](memory/README.md) — cấu trúc và quy tắc bộ nhớ vận hành.

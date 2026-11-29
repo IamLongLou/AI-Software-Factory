@@ -2,15 +2,15 @@
 
 ## Thông tin chung
 
-- Handoff ID: \`<handoff-id>\`
-- Product ID: \`<product-id>\`
-- Phiên bản brief: \`<version>\`
-- Trạng thái dựng: \`COMPLETE | PARTIAL | BLOCKED\`
-- URL ứng dụng AI Studio: \`<url nếu có>\`
-- GitHub repository: \`<owner/repository>\`
-- GitHub branch: \`<branch>\`
-- Trạng thái/thời điểm đồng bộ gần nhất: \`<trạng thái và thời gian đã xác nhận>\`
-- Commit SHA: \`<sha nếu có; nếu không để trống>\`
+- Handoff ID: `<handoff-id>`
+- Product ID: `<product-id>`
+- Phiên bản brief: `<version>`
+- Trạng thái dựng: `COMPLETE | PARTIAL | BLOCKED`
+- URL ứng dụng AI Studio: `<url nếu có>`
+- GitHub repository: `<owner/repository>`
+- GitHub branch: `<branch>`
+- Trạng thái/thời điểm đồng bộ gần nhất: `<trạng thái và thời gian đã xác nhận>`
+- Commit SHA: `<sha nếu có; nếu không để trống>`
 
 ## 1. Tóm tắt
 
@@ -40,7 +40,7 @@ Liệt kê mọi sai lệch. Không che giấu phần không tương thích ho�
 |---|---|---|---|
 | ... | ... | PASS / FAIL / NOT_RUN / PREVIEW_ONLY / UNVERIFIED | ... |
 
-Ảnh chụp màn hình hoặc preview trực quan không thay thế runtime test. Lệnh chưa chạy phải được đánh dấu \`NOT_RUN\`.
+Ảnh chụp màn hình hoặc preview trực quan không thay thế runtime test. Lệnh chưa chạy phải được đánh dấu `NOT_RUN`.
 
 ## 6. Dependency và môi trường
 
@@ -55,7 +55,7 @@ Không bao giờ đưa giá trị secret vào báo cáo.
 - [ ] Chỉ dùng dữ liệu kiểm thử giả lập.
 - [ ] Không thực hiện thao tác Telegram thật hoặc deploy production.
 
-Nếu không thể xác nhận mục nào, ghi \`UNVERIFIED\` và giải thích.
+Nếu không thể xác nhận mục nào, ghi `UNVERIFIED` và giải thích.
 
 ## 8. Vấn đề đã biết và câu hỏi còn mở
 
@@ -69,7 +69,7 @@ Chỉ liệt kê task ứng viên. Orchestrator sẽ ưu tiên và phân công s
 
 ## 10. Xác nhận bàn giao
 
-- Đã tạo handoff manifest: \`YES | NO\`
-- Đã xác nhận GitHub sync: \`YES | NO\`
-- Đã xác định commit chính xác: \`YES | NO | PENDING_ORCHESTRATOR\`
-- Sẵn sàng cho Orchestrator intake: \`YES | NO\`
+- Đã tạo handoff manifest: `YES | NO`
+- Đã xác nhận GitHub sync: `YES | NO`
+- Đã xác định commit chính xác: `YES | NO | PENDING_ORCHESTRATOR`
+- Sẵn sàng cho Orchestrator intake: `YES | NO`

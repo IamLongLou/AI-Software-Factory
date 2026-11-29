@@ -1,0 +1,61 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Electron & Desktop packaging
+out/
+release/
+apps/desktop/dist/
+apps/desktop/release/
+*.exe
+*.msi
+*.nsis
+*.AppImage
+
+# Java & Maven
+target/
+*.jar
+*.war
+*.class
+*.hs_err_pid*
+.mvn/wrapper/maven-wrapper.jar
+
+# SQLite local databases & journals
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# Telegram / TDLib local sessions & caches (NEVER commit)
+tdlib-db/
+tdlib-files/
+*.tdlib
+session/
+sessions/
+*.session
+secrets.dat
+credentials.json
+
+# Logs & temporary files
+logs/
+tmp/
+temp/
+*.tmp
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.eclipse/
+.settings/
+Thumbs.db
+Desktop.ini

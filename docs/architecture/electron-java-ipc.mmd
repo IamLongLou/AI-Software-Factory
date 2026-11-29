@@ -1,0 +1,46 @@
+sequenceDiagram
+    autonumber
+    participant UI as React Renderer
+    participant Preload as Electron Preload
+    participant Main as Electron Main
+    participant Java as Java 21 Backend (stdio)
+
+    Note over Main,Java: 1. Khởi động & Handshake
+    Main->>Java: spawn("java", ["-jar", "backend.jar", "--ipc=stdio"])
+    Java->>Java: Khởi tạo SQLite (WAL), Crash Recovery check, WinCred
+    Java-->>Main: stdout: {"jsonrpc":"2.0","method":"system.ready","params":{"version":"1.0.0"}}
+
+    Note over UI,Java: 2. Request / Response đồng bộ ngắn (Timeout 30s)
+    UI->>Preload: window.backupApi.getDashboardSummary()
+    Preload->>Main: ipcRenderer.invoke("rpc:call", "dashboard.summary", {})
+    Main->>Java: stdin: {"jsonrpc":"2.0","id":"req-101","method":"dashboard.summary","params":{}}
+    Java-->>Main: stdout: {"jsonrpc":"2.0","id":"req-101","result":{...}}
+    Main-->>Preload: Resolve Promise
+    Preload-->>UI: Trả về dữ liệu Dashboard
+
+    Note over UI,Java: 3. Tác vụ dài (Backup) & Streaming Progress Events
+    UI->>Preload: window.backupApi.startBackup({rootIds: [...]})
+    Preload->>Main: ipcRenderer.invoke("rpc:call", "backup.start", {...})
+    Main->>Java: stdin: {"jsonrpc":"2.0","id":"req-102","method":"backup.start","params":{...}}
+    Java-->>Main: stdout: {"jsonrpc":"2.0","id":"req-102","result":{"jobId":42,"status":"RUNNING"}}
+    Main-->>Preload: Trả về jobId=42 ngay lập tức
+
+    loop Trong khi đang upload từng file
+        Java-->>Main: stdout Notification: {"jsonrpc":"2.0","method":"task.progress","params":{"jobId":42,"file":"report.pdf","percent":45}}
+        Main->>Preload: webContents.send("rpc:event", event)
+        Preload->>UI: Callback cập nhật Progress Bar
+    end
+
+    opt Khi gặp FloodWait từ Telegram
+        Java-->>Main: stdout Notification: {"jsonrpc":"2.0","method":"telegram.floodWait","params":{"waitSeconds":38}}
+        Main->>UI: Hiển thị trạng thái chờ FloodWait trên Task Manager
+    end
+
+    Java-->>Main: stdout Notification: {"jsonrpc":"2.0","method":"task.stateChanged","params":{"jobId":42,"status":"COMPLETED"}}
+    Main->>Main: Hiển thị Windows Notification hoàn tất
+
+    Note over Main,Java: 4. Tắt ứng dụng an toàn (Graceful Shutdown)
+    Main->>Java: stdin: {"jsonrpc":"2.0","id":"req-999","method":"system.shutdown","params":{"timeoutMs":4000}}
+    Java->>Java: Lưu trạng thái queue đang dở, đóng SQLite & MTProto client
+    Java-->>Main: stdout: {"jsonrpc":"2.0","id":"req-999","result":{"ok":true}}
+    Java->>Java: Process exit(0)

@@ -23,6 +23,11 @@ The user confirmed:
 
 These are architecture boundaries, not evidence that the Gateway has been implemented. Detailed Windows ACL, restricted-token, process-supervision and UI-automation mechanisms remain open.
 
+## Repository organization
+
+- The Factory monorepo migration is proposed on [Draft PR #4](https://github.com/IamLongLou/AI-Software-Factory/pull/4), branch refactor/factory-monorepo-layout.
+- The migration is not merged. main remains unchanged until the Product Owner reviews and merges it.
+
 ## Projects
 
 - Telegram Auto Backup – Desktop Edition: initial pilot project, located at projects/telegram-auto-backup/. See its PROJECT_STATE.md.

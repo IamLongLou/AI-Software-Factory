@@ -21,6 +21,7 @@ Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) để đọc đầy đủ
 - [projects/](projects/README.md) — mọi sản phẩm và thử nghiệm phần mềm được đặt trong thư mục riêng.
 - [AI_CONTEXT.md](AI_CONTEXT.md) — quy tắc chung bắt buộc cho AI khi làm việc trong repository.
 - [FACTORY_STATE.md](FACTORY_STATE.md) — trạng thái ở cấp Factory.
+- [MIGRATION_MAP.md](MIGRATION_MAP.md) — bản đồ chuyển đổi tài liệu và project.
 - [ai-coordination/](ai-coordination/README.md) — quy trình AI dùng chung, handoff templates và AI Team Memory.
 
 ## Các project hiện có

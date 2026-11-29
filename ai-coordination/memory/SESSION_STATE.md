@@ -1,7 +1,7 @@
 # Trạng thái phiên AI Team — AI Software Factory
 
 **Điểm lưu gần nhất:** 2026-11-30  
-**Repository chuẩn:** \`IamLongLou/AI-Software-Factory\` (Public)  
+**Repository chuẩn:** `IamLongLou/AI-Software-Factory` (Public)  
 **Mô hình repository:** Factory monorepo  
 **Product Owner:** Người dùng  
 **Trạng thái triển khai:** PowerShell Orchestrator và Execution Gateway chưa được triển khai.
@@ -19,12 +19,12 @@ Factory tồn tại để học hỏi thông qua nghiên cứu, khám phá và t
 ## 2. Cấu trúc Monorepo
 
 - Quy tắc và danh mục Factory dùng chung: README.md, AI_CONTEXT.md, PROJECTS.md và FACTORY_STATE.md tại root.
-- Quy trình điều phối, mẫu bàn giao và bộ nhớ vận hành AI Team: \`ai-coordination/\`.
-- Mã nguồn, trạng thái và artifact kỹ thuật của từng sản phẩm/thử nghiệm: \`projects/<project-id>/\`.
-- Sản phẩm thử nghiệm đầu tiên: \`projects/telegram-auto-backup/\`.
+- Quy trình điều phối, mẫu bàn giao và bộ nhớ vận hành AI Team: `ai-coordination/`.
+- Mã nguồn, trạng thái và artifact kỹ thuật của từng sản phẩm/thử nghiệm: `projects/<project-id>/`.
+- Sản phẩm thử nghiệm đầu tiên: `projects/telegram-auto-backup/`.
 - Bộ nhớ thảo luận ChatGPT là repository Private riêng; Orchestrator/Agent không được truy cập.
 
-Việc chuyển sang monorepo đã được merge trong PR #4. Merge commit: \`4353e18fd59646e8c43b4d0796c4382c94582601\`. Cấu trúc mới là cấu trúc chuẩn hiện tại.
+Việc chuyển sang monorepo đã được merge trong PR #4. Merge commit: `4353e18fd59646e8c43b4d0796c4382c94582601`. Cấu trúc mới là cấu trúc chuẩn hiện tại.
 
 ## 3. Quy tắc quản trị đã được chấp thuận
 
@@ -42,7 +42,7 @@ Việc chuyển sang monorepo đã được merge trong PR #4. Merge commit: \`4
 - ChatGPT Web: được sử dụng làm cố vấn nghiên cứu, phân tích và thiết kế.
 - Google AI Studio Build: được sử dụng cho việc dựng scaffold/prototype ban đầu.
 - Codex CLI: đã được dùng làm công cụ hỗ trợ coding/review. Không lưu mã profile, tên tài khoản hoặc thông tin xác thực vào repository Public.
-- Gemini API: tích hợp gọi REST trực tiếp đã được thử nghiệm thành công; một lần kiểm tra ghi nhận model \`gemini-3.6-flash\`.
+- Gemini API: tích hợp gọi REST trực tiếp đã được thử nghiệm thành công; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
 - PowerShell Orchestrator: đang thiết kế, chưa triển khai.
 - Execution Gateway: đang thiết kế, chưa triển khai.
 
@@ -52,10 +52,10 @@ Không đưa đường dẫn ổ đĩa cá nhân, vị trí secret, tên profile
 
 ## 5. Project hiện tại
 
-- **Telegram Auto Backup – Desktop Edition:** xem \`projects/telegram-auto-backup/PROJECT_STATE.md\`.
+- **Telegram Auto Backup – Desktop Edition:** xem `projects/telegram-auto-backup/PROJECT_STATE.md`.
 - Kế hoạch Technical Spike đã chuẩn bị nhưng đang chờ Product Owner phê duyệt rõ ràng.
 - Chưa có bằng chứng xác minh runtime Windows x64 trong TEST_REPORT.md.
-- Project và thử nghiệm tương lai phải đăng ký trong PROJECTS.md và được cô lập dưới \`projects/<project-id>/\`.
+- Project và thử nghiệm tương lai phải đăng ký trong PROJECTS.md và được cô lập dưới `projects/<project-id>/`.
 
 ## 6. Những thành phần chưa triển khai
 

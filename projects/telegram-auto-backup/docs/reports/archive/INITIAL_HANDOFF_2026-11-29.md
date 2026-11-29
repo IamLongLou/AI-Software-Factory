@@ -1,3 +1,5 @@
+> HISTORICAL RECORD — Do not use this file as current project status or instructions. The repository name, branch/PR status and paths below reflect the initial handoff on 2026-11-29. Current source of truth: projects/telegram-auto-backup/PROJECT_STATE.md.
+
 # Handoff — Bàn giao dự án
 
 ## Trạng thái hiện tại

@@ -7,3 +7,9 @@
 - Khởi tạo Task Board phản ánh Technical Spike đang chờ Product Owner phê duyệt.
 - Tạo Draft Pull Request #1 để người dùng review; chưa merge vào main.
 - Không thay đổi mã nguồn ứng dụng; không thực hiện build hoặc runtime test.
+
+
+## 2026-11-30
+- Added the Factory monorepo project boundary: shared governance at root, projects under projects/<project-id>/.
+- Telegram Auto Backup designated as projects/telegram-auto-backup/.
+- Documentation consolidation is being prepared on refactor/factory-monorepo-layout; main is unchanged until Product Owner review.

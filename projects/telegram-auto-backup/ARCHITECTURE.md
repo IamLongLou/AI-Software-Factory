@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Kiến trúc tổng thể hệ thống
 
-Tài liệu này mô tả kiến trúc chốt ở **Bước 1** (đã hiệu chỉnh theo `QA_CORRECTIONS.md`) cho **Telegram Auto Backup – Desktop Edition**. Các sơ đồ Mermaid và đặc tả chi tiết được lưu trong `docs/architecture/` và `docs/database/`.
+Tài liệu này mô tả kiến trúc chốt ở **Bước 1** (đã hiệu chỉnh theo `docs/reports/QA_CORRECTIONS.md`) cho **Telegram Auto Backup – Desktop Edition**. Các sơ đồ Mermaid và đặc tả chi tiết được lưu trong `docs/architecture/` và `docs/database/`.
 
 ## 1. Phân tách 3 tầng & Chuẩn hóa Workspace
 

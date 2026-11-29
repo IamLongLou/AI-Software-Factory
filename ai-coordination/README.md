@@ -1,10 +1,10 @@
-# AI Coordination System — SaoLuuTelegram
+# AI Coordination System — AI Software Factory
 
 ## Mục đích
 
-Thư mục này quản lý quy trình phối hợp giữa Product Owner, ChatGPT Web, Google AI Studio Build, PowerShell Orchestrator và các AI model/provider thực thi.
+Thư mục này quản lý các quy trình dùng chung giữa Product Owner, ChatGPT Web, Google AI Studio Build, PowerShell Orchestrator và các AI Agent/provider trong toàn bộ AI Software Factory.
 
-GitHub là **nguồn dữ liệu chuẩn** cho mã nguồn, quyết định, handoff package, nhiệm vụ, báo cáo review và lịch sử thay đổi. Khu vực staging/intake chỉ là nơi tiếp nhận; repository sản phẩm và `main` vẫn là nguồn chuẩn cuối cùng.
+GitHub là **nguồn dữ liệu chuẩn** cho toàn Factory. Root và ai-coordination/ chứa chính sách/tài nguyên dùng chung; mỗi project có mã nguồn, trạng thái, task và tài liệu riêng trong projects/<project-id>/. Staging/intake chỉ là nơi tiếp nhận, không phải nguồn chuẩn cuối cùng.
 
 ## Quy trình chính: chỉ ba hành động của Product Owner
 
@@ -42,19 +42,20 @@ Tài liệu:
 ## Tài liệu điều phối
 
 - `AI_WORKFLOW.md`: vai trò, quyền, vòng đời task, review, test và bảo mật.
-- `TASK_BOARD.md`: trạng thái nhiệm vụ.
-- `HANDOFF.md`: bàn giao trạng thái dự án.
+- Project task boards: `projects/<project-id>/ai-coordination/TASK_BOARD.md`.
+- Project state/handoff: `projects/<project-id>/PROJECT_STATE.md` và hồ sơ bàn giao theo project.
 - `handoff/README.md`: quy trình ba giai đoạn.
 - `handoff/templates/`: mẫu Product Brief, AI Studio prompt/report, manifest và Orchestrator intake receipt.
 - `memory/`: bộ nhớ vận hành của toàn đội AI.
-- `REVIEW_REPORT.md`, `GEMINI_REPORT.md`, `DEEPSEEK_REPORT.md`: báo cáo phản biện khi sử dụng.
+- `reports/AGENT_REVIEW_TEMPLATE.md`: mẫu review chung cho mọi provider/Agent.
 
 ## Bắt đầu một phiên AI mới
 
-1. Đọc `../AI_CONTEXT.md`.
+1. Đọc root `AI_CONTEXT.md`, `PROJECTS.md` và `FACTORY_STATE.md`.
 2. Đọc `AI_WORKFLOW.md`, `handoff/README.md` và `memory/README.md`.
-3. Đọc `memory/SESSION_STATE.md`, `memory/APPROVED_DECISIONS.md`, `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
-4. Đọc `../ARCHITECTURE.md` và ADR liên quan.
+3. Đọc `memory/SESSION_STATE.md` và `memory/APPROVED_DECISIONS.md`.
+4. Khi được giao project, đọc `projects/<project-id>/README.md`, `AI_CONTEXT.md`, `PROJECT_STATE.md` và `ai-coordination/TASK_BOARD.md` của project.
+5. Đọc kiến trúc và ADR trong thư mục project được giao.
 5. Xác nhận repository, branch và commit trước khi nhận việc.
 
 ## Nguyên tắc an toàn
@@ -65,3 +66,8 @@ Tài liệu:
 - Không cho hai AI cùng ghi lên một branch.
 - Không force-push, auto-merge hoặc ghi trực tiếp vào `main`.
 - Không chạy local model mặc định; ưu tiên API từ xa để giảm tải CPU/GPU/RAM.
+
+
+## Ranh giới monorepo
+
+Không đặt source code, package manifest hoặc tài liệu sản phẩm trực tiếp tại root. Mọi project mới phải nằm dưới projects/<project-id>/ và được đăng ký trong PROJECTS.md. Các AI Agent chỉ được sửa project được giao, trừ khi task ghi rõ phạm vi Factory-wide.

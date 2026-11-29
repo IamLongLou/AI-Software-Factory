@@ -1,6 +1,6 @@
-# Task Board — SaoLuuTelegram
+# Task Board — AI-Software-Factory
 
-> Cập nhật: 2026-11-29. Đây là bảng điều phối thủ công; trạng thái phải được cập nhật cùng repository.
+> Cập nhật: 2026-11-30. Đây là bảng điều phối thủ công; trạng thái phải được cập nhật cùng repository.
 
 ## Trạng thái
 - `BACKLOG`: chưa được giao.
@@ -14,14 +14,14 @@
 
 | ID | Nhiệm vụ | Phụ trách | Branch | Trạng thái | Điều kiện hoàn thành |
 |---|---|---|---|---|---|
-| DOC-001 | Thiết lập cơ chế phối hợp AI và bàn giao | ChatGPT/GitHub setup | chore/ai-coordination-system | REVIEW | PR #1 mở; người dùng xem xét và merge hoặc yêu cầu chỉnh |
+| DOC-001 | Thiết lập cơ chế phối hợp AI và bàn giao | ChatGPT/GitHub setup | main | DONE | Bộ tài liệu điều phối và handoff đã được tích hợp vào repository |
 | SPIKE-001 | Xác minh Java 21 + Maven + JUnit + SQLite + Jackson + JNA | Google AI Studio + kiểm thử Windows | Chưa tạo | READY_FOR_APPROVAL | Maven build/test thực tế trên Windows x64, lưu log và phiên bản môi trường |
 | SPIKE-002 | POC TDLight Java Bot Authentication và giới hạn upload | Google AI Studio + người dùng kiểm thử | Chưa tạo | BLOCKED | Có test credential cục bộ; xác minh Bot Auth, upload/download, hash và giới hạn thực tế |
 | SPIKE-003 | POC Electron ↔ Java JSON-RPC trên stdin/stdout | Google AI Studio | Chưa tạo | BACKLOG | ready/ping/shutdown, timeout, stdout sạch và graceful shutdown |
 | SPIKE-004 | POC Windows Credential Manager/DPAPI | Google AI Studio + kiểm thử Windows | Chưa tạo | BACKLOG | Chạy được dưới Standard User, không cần Administrator |
 
 ## Pull Request
-- DOC-001: https://github.com/IamLongLou/SaoLuuTelegram/pull/1
+- DOC-001: https://github.com/IamLongLou/AI-Software-Factory/pull/1
 - Branch: `chore/ai-coordination-system`
 - Base: `main`
 - Trạng thái: Draft — chưa merge.
@@ -44,3 +44,6 @@ Mỗi task khi chuyển sang IN_PROGRESS phải điền người phụ trách, b
 | Acceptance criteria | ... |
 | Test plan | ... |
 | Trạng thái | BACKLOG |
+
+
+> Task Board này chỉ quản lý Telegram Auto Backup. Công việc Factory-wide được quản lý tại cấp Factory; không đưa task của project khác vào đây.

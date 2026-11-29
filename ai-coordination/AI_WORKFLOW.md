@@ -2,7 +2,7 @@
 
 ## 1. Nguồn dữ liệu chuẩn
 
-Repository `IamLongLou/SaoLuuTelegram` là nguồn dữ liệu chuẩn cho mã nguồn, kiến trúc, quyết định, nhiệm vụ và báo cáo.
+Repository `IamLongLou/AI-Software-Factory` là monorepo chuẩn của toàn Factory. Quy tắc và tài liệu dùng chung nằm ở root và ai-coordination/; mỗi sản phẩm có ranh giới riêng tại projects/<project-id>/.
 
 Nếu Google AI Studio cần một intake repository riêng để tránh ghi vào `main`, repository đó chỉ là **khu vực tiếp nhận**. Orchestrator phải xác minh và nhập thay đổi vào repository chuẩn qua branch/PR; không xem staging repository là nguồn chuẩn cuối cùng.
 
@@ -14,7 +14,7 @@ Mỗi lần bàn giao phải xác định:
 - Lệnh kiểm thử đã chạy cùng kết quả thực tế.
 - Vấn đề còn thiếu, rủi ro và quyết định cần Product Owner.
 
-Quy trình ba giai đoạn và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
+Mỗi task phải xác định project_id và giới hạn đường dẫn trong projects/<project-id>/, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình ba giai đoạn và các mẫu bàn giao nằm tại ai-coordination/handoff/README.md.
 
 ## 2. Vai trò và quyền mặc định
 
@@ -36,7 +36,7 @@ Các vai trò là chính sách điều phối, không phải quyền kỹ thuậ
 
 1. **Define:** Product Owner trao đổi với ChatGPT Web. ChatGPT tạo Product Brief và một prompt hoàn chỉnh để dán vào Google AI Studio. Brief chỉ ở trạng thái được duyệt khi Product Owner xác nhận rõ.
 2. **Bootstrap:** Google AI Studio tạo cấu trúc nền tảng theo brief, tạo `AI_STUDIO_HANDOFF.md` và `manifest.json`, rồi đồng bộ vào intake destination cô lập.
-3. **Intake:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file.
+3. **Intake:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào projects/<project-id>/, không nhập ở root Factory.
 4. **Plan:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
 5. **Assign:** Orchestrator cấp worktree/branch riêng cho coding agent. Mặc định chỉ một coding agent chạy tại một thời điểm để hạn chế tài nguyên máy.
 6. **Implement:** Agent đọc context, thực hiện đúng phạm vi, cập nhật tài liệu và báo cáo commit/test thực tế.
@@ -108,7 +108,7 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 
 ## 9. Mẫu giao việc
 
-“Đọc `AI_CONTEXT.md`, `ai-coordination/AI_WORKFLOW.md`, Product Brief và handoff receipt liên quan. Làm TASK-XXX trên branch/worktree được cấp, dựa trên commit <sha>. Chỉ sửa các file trong phạm vi. Không thay đổi quyết định kiến trúc đã duyệt. Khi xong, ghi file thay đổi, lệnh test và kết quả thực tế; dừng chờ review, không tự merge vào main.”
+“Đọc root AI_CONTEXT.md, PROJECTS.md, FACTORY_STATE.md, ai-coordination/AI_WORKFLOW.md; sau đó đọc projects/<project-id>/AI_CONTEXT.md, PROJECT_STATE.md và Product Brief/handoff liên quan. Làm TASK-XXX cho project <project-id> trong projects/<project-id>/ trên branch/worktree được cấp, dựa trên commit <sha>. Chỉ sửa các file trong phạm vi. Không thay đổi quyết định kiến trúc đã duyệt. Khi xong, ghi file thay đổi, lệnh test và kết quả thực tế; dừng chờ review, không tự merge vào main.”
 
 ## 10. Bộ nhớ liên tục và phân tách phạm vi
 
@@ -121,3 +121,12 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 - Không tuyên bố có thể phát hiện thời điểm đóng tab hoặc đồng bộ nền từ ChatGPT Web. Nếu không có kết nối GitHub cho repository ChatGPT Web Memory, phải báo rõ và cung cấp bước thủ công thay thế.
 
 Xem `ai-coordination/memory/README.md` để biết cấu trúc và quy trình phục hồi.
+
+
+## 11. Monorepo project boundary
+
+- Shared Factory governance, reusable handoff templates and AI Team Memory stay at repository root / ai-coordination/.
+- Every product or experiment is contained in projects/<project-id>/.
+- Project-specific manifests, build files, source, tests, architecture, ADRs, reports, task board and state must not be placed at Factory root.
+- A project Agent's default write scope is only its assigned project folder plus its assigned branch/worktree. Changes to shared policy or another project need explicit scope.
+- AI Studio Build may not understand a nested project directory as its working root. Use a separate private intake repository or isolated handoff branch; the Orchestrator must validate and map accepted files into the correct project directory.

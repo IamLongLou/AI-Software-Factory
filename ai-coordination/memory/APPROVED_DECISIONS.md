@@ -8,7 +8,7 @@ Only decisions explicitly accepted by the Product Owner belong here. Proposed id
 **Decision:** Maintain two independent Private GitHub repositories/workspaces.
 
 1. `ChatGPT-Web-Memory-SaoLuuTelegram`: dedicated to long-form ChatGPT Web discussion continuity, ideas, alternatives, reasoning summaries, open topics, and checkpoints.
-2. `SaoLuuTelegram`: AI Team Memory and canonical product repository for approved requirements, implementation context, tasks, code, test evidence, handoffs, and operational reports.
+2. `AI-Software-Factory`: AI Team Memory and canonical product repository for approved requirements, implementation context, tasks, code, test evidence, handoffs, and operational reports.
 
 **Boundary:** General team agents and Orchestrator must not receive access to ChatGPT Web Memory. Only approved and sanitized decisions/requirements are transferred through the bridge.
 

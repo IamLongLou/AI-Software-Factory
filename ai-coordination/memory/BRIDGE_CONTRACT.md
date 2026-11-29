@@ -17,7 +17,7 @@ ChatGPT Web Memory (Private, ChatGPT-only)
 Approved Decision / Product Brief / Task Specification
         |
         v
-SaoLuuTelegram AI Team Memory (Private)
+AI Software Factory AI Team Memory (Private)
         |
         v
 PowerShell Orchestrator and scoped AI agents
@@ -71,3 +71,8 @@ If the ChatGPT memory notes and AI Team Memory disagree:
 1. Check the latest explicit Product Owner approval.
 2. Check the canonical project decision file and active task.
 3. If still ambiguous, stop and ask the Product Owner. Do not infer approval from recency alone.
+
+
+## Monorepo project routing
+
+Every approved bridge item that belongs to a product must identify its Project ID and target path under projects/<project-id>/. Factory-wide rules belong in ai-coordination/memory/. The full ChatGPT Web Memory discussion remains private and is never mirrored to the team repository.

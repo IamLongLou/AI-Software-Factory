@@ -3,7 +3,7 @@
 Tài liệu này theo dõi mọi kết quả kiểm thử (Technical Spike, JUnit 5, Integration, Security Audit và E2E) qua từng giai đoạn.
 
 ## 1. Tổng hợp trạng thái hiện tại
-- **Giai đoạn hiện tại:** Hoàn tất Bước 1, Bước 2, Hiệu chỉnh QA (`QA_CORRECTIONS.md`) và Chuẩn bị kế hoạch Spike (`docs/development/technical-spike-plan.md`).
+- **Giai đoạn hiện tại:** Hoàn tất Bước 1, Bước 2, Hiệu chỉnh QA (`docs/reports/QA_CORRECTIONS.md`) và Chuẩn bị kế hoạch Spike (`docs/development/technical-spike-plan.md`).
 - **Tổng số test tự động đã chạy trên Windows x64:** `0` (chưa thực thi Spike trên Windows thực tế; không tuyên bố TDLight chạy thành công trên Windows khi chưa test).
 
 ## 2. Ma trận kiểm chứng kỹ thuật bắt buộc (Chưa thực thi — Thực hiện ở Giai đoạn 1+)

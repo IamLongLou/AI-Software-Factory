@@ -6,8 +6,8 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 
 ## Ranh giới repository
 
-- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và \`ai-coordination/\`.
-- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái riêng: \`projects/<project-id>/\`.
+- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và `ai-coordination/`.
+- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái riêng: `projects/<project-id>/`.
 - Repository AI Software Factory là Public. Mọi nội dung được commit phải được xem là thông tin công khai.
 - Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
 - Mỗi task và handoff phải nêu Project ID. Agent dự án không được sửa project khác hoặc quy tắc Factory nếu task không cấp rõ phạm vi đó.
@@ -20,7 +20,7 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu theo brief đã duyệt.
 5. Gói bàn giao được đưa vào đích tiếp nhận đã cấu hình.
 6. Orchestrator xác minh repository, branch, commit SHA, manifest, dependency, bảo mật và xung đột.
-7. Artifact project được chấp nhận sẽ được nhập dưới \`projects/<project-id>/\` trên branch/worktree cô lập.
+7. Artifact project được chấp nhận sẽ được nhập dưới `projects/<project-id>/` trên branch/worktree cô lập.
 8. Agent triển khai, review và kiểm thử trong phạm vi được giao.
 9. Product Owner xem xét Pull Request và quyết định merge/release cuối cùng.
 
@@ -28,7 +28,7 @@ Xem [handoff/README.md](handoff/README.md) để biết quy trình chi tiết.
 
 ## Bộ nhớ vận hành AI Team
 
-Thư mục \`memory/\` lưu các quyết định Factory đã duyệt, trạng thái vận hành, quy ước công bố thông tin và các hồ sơ kỹ thuật được phép chia sẻ. Đây là bộ nhớ vận hành của AI Team, tập trung vào quyết định, trạng thái và kết quả kỹ thuật đã được duyệt.
+Thư mục `memory/` lưu các quyết định Factory đã duyệt, trạng thái vận hành, quy ước công bố thông tin và các hồ sơ kỹ thuật được phép chia sẻ. Đây là bộ nhớ vận hành của AI Team, tập trung vào quyết định, trạng thái và kết quả kỹ thuật đã được duyệt.
 
 Các tệp chính:
 - [memory/README.md](memory/README.md) — cấu trúc và quy tắc bộ nhớ vận hành.

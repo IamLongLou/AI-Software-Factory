@@ -12,7 +12,7 @@
 - Trạng thái: `DRAFT | APPROVED_FOR_BUILD`
 - Handoff trước đó: `None | <handoff-id>`
 - GitHub repository chuẩn: `<owner/repository>`
-- Đích intake AI Studio: `<branch riêng hoặc repository staging Private>`
+- Đích tiếp nhận AI Studio: `<branch bàn giao hoặc kho tiếp nhận đã được phê duyệt>`
 
 ## 1. Mục tiêu sản phẩm
 
@@ -72,7 +72,7 @@ Chỉ chấp nhận khi:
 - Mọi kết quả test được tuyên bố đều kèm lệnh chính xác và kết quả thực tế.
 - Kiểm tra chưa chạy được đánh dấu `NOT_RUN`.
 - Xác định được repository GitHub và revision đã đồng bộ chính xác.
-- Không có transcript hội thoại hoặc prompt nội bộ trong artifact được đưa lên repository Public.
+- Không có credential, dữ liệu cá nhân hoặc nội dung chưa được phép công bố trong artifact bàn giao.
 
 ## 10. Câu hỏi còn mở và giả định
 

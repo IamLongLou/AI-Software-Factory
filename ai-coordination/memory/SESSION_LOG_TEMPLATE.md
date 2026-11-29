@@ -1,47 +1,48 @@
-# AI Team Session Log
+# Mẫu nhật ký phiên AI Team
 
-- Date:
+- Ngày:
 - Session ID:
-- Product:
+- Sản phẩm:
 - Agent/provider/model:
 - Repository:
 - Branch:
-- Base commit:
-- Result commit / PR:
-- Task IDs:
+- Commit nền:
+- Commit kết quả / PR:
+- Task ID:
 
-## Objective
+## Mục tiêu
 
-## Context read
+## Bối cảnh đã đọc
 
-## Work performed
+## Công việc đã thực hiện
 
-## Files added/modified/deleted
+## Tệp được thêm/sửa/xóa
 
-## Commands and tests actually run
+## Lệnh và kiểm thử thực tế đã chạy
 
-| Command/action | Result | Evidence |
+| Lệnh/thao tác | Kết quả | Bằng chứng |
 |---|---|---|
 | ... | PASS / FAIL / NOT_RUN / PREVIEW_ONLY / UNVERIFIED | ... |
 
-## Decisions
+## Quyết định
 
-Separate:
-- Approved by Product Owner:
-- Proposed:
-- Open questions:
+Tách riêng:
+- Đã được Product Owner chấp thuận:
+- Đề xuất:
+- Câu hỏi còn mở:
 
-## Risks, blockers, and unresolved findings
+## Rủi ro, trở ngại và phát hiện chưa giải quyết
 
-## Security check
+## Kiểm tra bảo mật
 
-- No secrets written to GitHub: YES / NO / UNVERIFIED
-- Synthetic data only: YES / NO / UNVERIFIED
-- Real Telegram operation: NO / YES (approval reference)
-- Local model inference: NO / YES (approval reference)
+- Không ghi secret vào GitHub: YES / NO / UNVERIFIED
+- Chỉ dùng dữ liệu giả lập: YES / NO / UNVERIFIED
+- Có thao tác Telegram thật: NO / YES (tham chiếu phê duyệt)
+- Có suy luận model cục bộ: NO / YES (tham chiếu phê duyệt)
+- Không có transcript/prompt nội bộ trong artifact Public: YES / NO / UNVERIFIED
 
-## Next action
+## Hành động tiếp theo
 
-## Checkpoint summary
+## Tóm tắt điểm lưu
 
-Write a concise factual summary suitable for updating `SESSION_STATE.md`.
+Viết bản tóm tắt sự thật, ngắn gọn, phù hợp để cập nhật \`SESSION_STATE.md\`. Không đưa nội dung hội thoại riêng hoặc prompt nội bộ vào nhật ký công khai.

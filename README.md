@@ -1,6 +1,6 @@
 # AI Software Factory
 
-**AI Software Factory** là một môi trường nghiên cứu, khám phá và thử nghiệm phát triển phần mềm với sự hỗ trợ của nhiều AI Agent chuyên môn. Đây trước hết là một hành trình học tập và tích lũy năng lực kỹ thuật; việc tạo ra sản phẩm là kết quả có thể đạt được khi ý tưởng, điều kiện và nguồn lực cho phép, chứ không phải nghĩa vụ bắt buộc.
+**AI Software Factory** là một dự án cá nhân nhằm mục đích chính là nghiên cứu, khám phá và thử nghiệm phát triển phần mềm với sự hỗ trợ của nhiều AI Agent chuyên môn. Đây trước hết là một hành trình học tập và tích lũy năng lực kỹ thuật; việc tạo ra sản phẩm là kết quả có thể đạt được khi ý tưởng, điều kiện và nguồn lực cho phép, chứ không phải nghĩa vụ bắt buộc.
 
 - **Người dùng — Commander / Founder / Product Owner:** Người chỉ huy, đặt mục tiêu và định hướng; có quyền quyết định và phê duyệt cuối cùng đối với mọi lựa chọn quan trọng. AI không được tự ý quyết định thay người dùng.
 - **ChatGPT Web — Cố vấn chính:** Cùng người dùng nghiên cứu, phân tích, phản biện, giải thích kiến thức và làm rõ yêu cầu; sau đó chuẩn bị Product/Experiment Brief cùng prompt hoàn chỉnh để người dùng xem xét, phê duyệt và chuyển cho Google AI Studio.

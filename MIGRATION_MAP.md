@@ -1,8 +1,8 @@
 # Bản đồ hợp nhất Monorepo
 
-**Branch lịch sử:** \`refactor/factory-monorepo-layout\`  
-**Pull Request:** #4 — đã merge vào \`main\`  
-**Merge commit:** \`4353e18fd59646e8c43b4d0796c4382c94582601\`
+**Branch lịch sử:** `refactor/factory-monorepo-layout`  
+**Pull Request:** #4 — đã merge vào `main`  
+**Merge commit:** `4353e18fd59646e8c43b4d0796c4382c94582601`
 
 Tài liệu này ghi lại việc hợp nhất tài liệu và ranh giới project. Giữ lại để người dùng và Agent tìm được vị trí cũ/mới và kiểm tra lịch sử di chuyển.
 
@@ -37,16 +37,16 @@ Các tệp riêng của project được gom vào cùng một thư mục. Scaffo
 
 ## Tài nguyên Factory dùng chung được giữ ở root
 
-- \`ai-coordination/AI_WORKFLOW.md\` và \`ai-coordination/README.md\`
-- \`ai-coordination/handoff/\` và các mẫu bàn giao
-- \`ai-coordination/memory/\` gồm quyết định đã duyệt và bridge record đã làm sạch
-- \`ai-coordination/CHANGELOG.md\`
-- \`ai-coordination/reports/AGENT_REVIEW_TEMPLATE.md\` (hợp nhất các mẫu báo cáo theo provider trước đây)
+- `ai-coordination/AI_WORKFLOW.md` và `ai-coordination/README.md`
+- `ai-coordination/handoff/` và các mẫu bàn giao
+- `ai-coordination/memory/` gồm quyết định đã duyệt và bridge record đã làm sạch
+- `ai-coordination/CHANGELOG.md`
+- `ai-coordination/reports/AGENT_REVIEW_TEMPLATE.md` (hợp nhất các mẫu báo cáo theo provider trước đây)
 
 ## Ghi chú an toàn và tương thích
 
 - Mã nguồn project, manifest dependency, Maven configuration, tài liệu kiến trúc, ADR, sơ đồ, thiết kế cơ sở dữ liệu và tài liệu kiểm thử được di chuyển mà không chủ đích thay đổi nội dung kỹ thuật, trừ chỗ cần cập nhật đường dẫn tham chiếu.
 - Báo cáo bàn giao ban đầu trước đây được giữ làm tư liệu lịch sử; các trạng thái PR cũ trong báo cáo không phải chỉ thị hiện tại.
-- Không giả định Google AI Studio Build hỗ trợ ghi trực tiếp vào thư mục project lồng trong monorepo. Dùng đích intake cô lập; Orchestrator nhập gói bàn giao đã xác minh vào \`projects/<project-id>/\` trên branch/PR riêng.
+- Không giả định Google AI Studio Build hỗ trợ ghi trực tiếp vào thư mục project lồng trong monorepo. Dùng đích intake cô lập; Orchestrator nhập gói bàn giao đã xác minh vào `projects/<project-id>/` trên branch/PR riêng.
 - Không giữ các tệp build/package ở root như một ứng dụng độc lập. Scaffold AI Studio và manifest package của Telegram đã được chuyển theo project.
-- PR #4 đã merge. Cấu trúc monorepo trong \`main\` là cấu trúc chuẩn hiện tại.
+- PR #4 đã merge. Cấu trúc monorepo trong `main` là cấu trúc chuẩn hiện tại.

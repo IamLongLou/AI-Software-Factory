@@ -24,6 +24,7 @@ Mỗi task phải xác định `project_id` và giới hạn đường dẫn tro
 |---|---|---|---|
 | Product Owner / Tổng chỉ huy | Người dùng | Phê duyệt | Ra mục tiêu, duyệt phạm vi, quyết định sản phẩm, duyệt merge/deploy |
 | Cố vấn sản phẩm | ChatGPT Web | Tư vấn, tạo brief | Phân tích, thiết kế, kiến trúc và chuẩn bị Product Brief |
+| Cố vấn độc lập số 2 | YandexGPT qua Yandex Cloud AI Studio | Chỉ đọc đầu vào; xuất báo cáo | Đánh giá độc lập, tìm rủi ro, tranh biện với quan điểm ChatGPT |
 | Công cụ dựng nền tảng ban đầu | Google AI Studio Build | Ghi vào intake destination đã cô lập | Tạo nền tảng ban đầu, prototype, báo cáo và handoff package |
 | Orchestrator | PowerShell trên máy người dùng | Điều phối trong phạm vi cấu hình | Đọc GitHub, xác minh handoff, lập kế hoạch, chọn model, quản lý worktree/branch, log và PR |
 | AI Planner | Provider/model được cấu hình | Đề xuất kế hoạch có cấu trúc | Chia mục tiêu thành task; không có quyền tự merge hoặc đổi product scope |
@@ -40,6 +41,7 @@ Các vai trò là chính sách điều phối, không phải quyền kỹ thuậ
 - Google AI Studio Build đã được sử dụng cho việc dựng scaffold/prototype ban đầu.
 - Codex CLI đã được dùng làm công cụ hỗ trợ coding/review; không công khai mã profile hoặc thông tin tài khoản.
 - Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
+- YandexGPT đã được chấp thuận về vai trò và kiến trúc cố vấn số 2; chưa có API/account/workflow nào được xác minh hoặc triển khai.
 - PowerShell Orchestrator và Execution Gateway vẫn là thành phần đang thiết kế, chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud vẫn là ứng viên nghiên cứu cho đến khi được kết nối và kiểm chứng.
 
@@ -53,7 +55,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 4. **Lập kế hoạch:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
 5. **Phân công:** Orchestrator cấp worktree/branch riêng cho coding agent. Mặc định chỉ một coding agent chạy tại một thời điểm để hạn chế tài nguyên máy.
 6. **Triển khai:** Agent đọc context, thực hiện đúng phạm vi, cập nhật tài liệu và báo cáo commit/test thực tế.
-7. **Đánh giá:** Reviewer độc lập kiểm tra đúng diff/commit. Dành quota trả phí khan hiếm cho phần khó hoặc quan trọng, không dùng cho tác vụ lặp lại không cần thiết.
+7. **Đánh giá:** Reviewer độc lập kiểm tra đúng diff/commit. YandexGPT có thể thực hiện vòng review độc lập trước khi được cung cấp quan điểm ChatGPT; sau đó có thể tranh biện theo thiết kế YandexGPT Advisor. Dành quota trả phí khan hiếm cho phần khó hoặc quan trọng, không dùng cho tác vụ lặp lại không cần thiết.
 8. **Sửa và xác minh:** Agent xử lý finding; chạy lại test và ghi bằng chứng. Finding chưa giải quyết phải được giữ ở trạng thái mở.
 9. **Báo cáo:** Orchestrator cập nhật task board, handoff receipt, trạng thái hiện tại, log đã lọc bí mật và PR.
 10. **Duyệt và tích hợp:** Product Owner duyệt PR và quyết định merge vào `main`. Không auto-merge.
@@ -147,3 +149,16 @@ Mỗi task cần có một phiếu giao việc với các trường sau:
 - Manifest, build file, source, test, kiến trúc, ADR, báo cáo, task board và trạng thái riêng của project không được đặt tại root Factory.
 - Quyền ghi mặc định của Agent chỉ giới hạn trong thư mục project và branch/worktree được giao. Thay đổi policy chung hoặc project khác cần cấp phạm vi rõ ràng.
 - Google AI Studio Build có thể không hiểu thư mục project lồng nhau là working root. Dùng intake repository riêng hoặc branch bàn giao cô lập; Orchestrator xác minh rồi ánh xạ tệp vào đúng thư mục project.
+
+
+## 12. Thiết kế YandexGPT Advisor
+
+YandexGPT được chấp thuận làm Cố vấn AI số 2 với hai lượt: đánh giá độc lập trước (không xem quan điểm ChatGPT), sau đó tranh biện dựa trên quan điểm ChatGPT và báo cáo ban đầu. Kích hoạt thủ công và tự động qua GitHub được định hướng; chưa có workflow, secret, API key hoặc tài khoản nào được triển khai/xác minh.
+
+Giai đoạn đầu:
+- GitHub Actions gọi Yandex Cloud AI Studio cho independent review khi được kích hoạt thủ công hoặc theo sự kiện Pull Request đã cấu hình.
+- Báo cáo và Debate Packet được gắn với PR/head SHA.
+- ChatGPT Web đọc packet và đưa ra quan điểm qua GitHub; người dùng kích hoạt Yandex counter-review.
+- Chỉ tự động hóa cả hai chiều khi có OpenAI API/runtime riêng được duyệt.
+
+YandexGPT chỉ đọc context được cấp và xuất báo cáo. Không sửa source, không tạo commit, không merge, không deploy. Quyền GitHub, secrets, quota, context filtering, prompt-injection protection và giới hạn chi phí phải theo tài liệu [YANDEXGPT_ADVISOR_DESIGN.md](providers/YANDEXGPT_ADVISOR_DESIGN.md).

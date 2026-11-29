@@ -1,0 +1,56 @@
+# Approved Decisions — AI Memory and Orchestrator
+
+Only decisions explicitly accepted by the Product Owner belong here. Proposed ideas must remain outside this file until accepted.
+
+## MEM-001 — Two separate memory spaces
+
+**Status:** APPROVED  
+**Decision:** Maintain two independent Private GitHub repositories/workspaces.
+
+1. `ChatGPT-Web-Memory-SaoLuuTelegram`: dedicated to long-form ChatGPT Web discussion continuity, ideas, alternatives, reasoning summaries, open topics, and checkpoints.
+2. `SaoLuuTelegram`: AI Team Memory and canonical product repository for approved requirements, implementation context, tasks, code, test evidence, handoffs, and operational reports.
+
+**Boundary:** General team agents and Orchestrator must not receive access to ChatGPT Web Memory. Only approved and sanitized decisions/requirements are transferred through the bridge.
+
+## MEM-002 — Checkpoint approach for ChatGPT Web Memory
+
+**Status:** APPROVED  
+**Decision:** Prefer structured milestone checkpoints and session summaries over storing every chat message verbatim.
+
+Checkpoint triggers:
+- Important approved decision.
+- Meaningful design or research milestone.
+- Change in what is currently being worked on.
+- Important blocker or verified resolution.
+- User indicates the session is ending.
+
+**Constraint:** ChatGPT Web cannot reliably detect tab closure or run background synchronization after the conversation ends. Save through the GitHub integration while the session is active when available; otherwise clearly tell the user what manual step is required.
+
+## MEM-003 — AI Team Memory is the operational source of truth
+
+**Status:** APPROVED  
+**Decision:** The canonical product repository is the source of truth for implementation and team operations. Keep current state, approved decisions, handoffs, tasks, test reports, and commit/PR references there.
+
+## MEM-004 — Three-stage product workflow
+
+**Status:** APPROVED  
+**Decision:**
+1. User + ChatGPT Web define the product and approved requirements.
+2. Google AI Studio creates the initial foundation and hands it off through an isolated GitHub intake.
+3. User opens PowerShell Orchestrator and gives the next objective; Orchestrator validates, decomposes, routes, coordinates, and reports.
+
+## MEM-005 — Human control and resource protection
+
+**Status:** APPROVED  
+**Decision:**
+- User remains Product Owner and final approver.
+- No direct writes to canonical `main`, automatic merge/deploy, or unapproved real Telegram operations.
+- Prefer remote model inference; local model inference is disabled by default.
+- Default to one active coding agent at a time.
+- Preserve Codex quota for difficult or high-impact work.
+- Do not expose API keys or private data in GitHub logs.
+
+## MEM-006 — No automatic raw-chat mirroring
+
+**Status:** APPROVED  
+**Decision:** Do not attempt to synchronize every private chat message to GitHub. Keep a useful and structured discussion record, with clear separation between approved decisions, proposals, open questions, and historical context.

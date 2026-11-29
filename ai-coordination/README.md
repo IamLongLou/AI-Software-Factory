@@ -14,6 +14,19 @@ GitHub là **nguồn dữ liệu chuẩn** cho mã nguồn, quyết định, han
 
 Quy trình chi tiết và mẫu bàn giao: [handoff/README.md](handoff/README.md).
 
+## Hai bộ nhớ độc lập
+
+- **ChatGPT Web Memory:** repository Private riêng `IamLongLou/ChatGPT-Web-Memory-SaoLuuTelegram`, chỉ dành cho ChatGPT Web và người dùng. Lưu lịch sử thảo luận có cấu trúc, bối cảnh, phương án, câu hỏi mở và checkpoint. Không cấp quyền cho Orchestrator hay các AI thực thi.
+- **AI Team Memory:** thư mục [memory/](memory/README.md) trong repository Private này. Lưu quyết định đã duyệt, trạng thái sản phẩm, task, handoff, code/test evidence và nhật ký vận hành.
+
+Chỉ các quyết định và yêu cầu đã được người dùng phê duyệt, sau khi loại bỏ thông tin nhạy cảm, mới được chuyển qua [Bridge Contract](memory/BRIDGE_CONTRACT.md). Không mirror toàn bộ chat transcript.
+
+Tài liệu:
+- [Current team memory checkpoint](memory/SESSION_STATE.md)
+- [Approved decisions](memory/APPROVED_DECISIONS.md)
+- [Session log template](memory/SESSION_LOG_TEMPLATE.md)
+- [Memory policy](memory/README.md)
+
 ## Vai trò mặc định
 
 - **Product Owner:** tổng chỉ huy; duyệt phạm vi, quyết định sản phẩm, merge và deploy.
@@ -32,13 +45,14 @@ Quy trình chi tiết và mẫu bàn giao: [handoff/README.md](handoff/README.md
 - `HANDOFF.md`: bàn giao trạng thái dự án.
 - `handoff/README.md`: quy trình ba giai đoạn.
 - `handoff/templates/`: mẫu Product Brief, AI Studio prompt/report, manifest và Orchestrator intake receipt.
+- `memory/`: bộ nhớ vận hành của toàn đội AI.
 - `REVIEW_REPORT.md`, `GEMINI_REPORT.md`, `DEEPSEEK_REPORT.md`: báo cáo phản biện khi sử dụng.
 
 ## Bắt đầu một phiên AI mới
 
 1. Đọc `../AI_CONTEXT.md`.
-2. Đọc `AI_WORKFLOW.md` và `handoff/README.md`.
-3. Đọc `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
+2. Đọc `AI_WORKFLOW.md`, `handoff/README.md` và `memory/README.md`.
+3. Đọc `memory/SESSION_STATE.md`, `memory/APPROVED_DECISIONS.md`, `TASK_BOARD.md`, `../CURRENT_STATUS.md` và `HANDOFF.md`.
 4. Đọc `../ARCHITECTURE.md` và ADR liên quan.
 5. Xác nhận repository, branch và commit trước khi nhận việc.
 

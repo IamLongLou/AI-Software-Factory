@@ -109,3 +109,15 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 ## 9. Mẫu giao việc
 
 “Đọc `AI_CONTEXT.md`, `ai-coordination/AI_WORKFLOW.md`, Product Brief và handoff receipt liên quan. Làm TASK-XXX trên branch/worktree được cấp, dựa trên commit <sha>. Chỉ sửa các file trong phạm vi. Không thay đổi quyết định kiến trúc đã duyệt. Khi xong, ghi file thay đổi, lệnh test và kết quả thực tế; dừng chờ review, không tự merge vào main.”
+
+## 10. Bộ nhớ liên tục và phân tách phạm vi
+
+- `ai-coordination/memory/` là **AI Team Memory**: chỉ lưu bối cảnh vận hành đã duyệt, quyết định chính thức, công việc, kết quả code/test, handoff và trạng thái cần các AI thực thi.
+- **ChatGPT Web Memory** là một repository Private riêng: chỉ lưu thảo luận dài hạn với ChatGPT Web, ý tưởng, phương án, bối cảnh, câu hỏi mở và checkpoint hội thoại. Repository này không được cấp cho Orchestrator, AI Studio hoặc coding agents.
+- Chỉ chuyển các yêu cầu/decision đã được Product Owner chấp thuận, sau khi loại bỏ bí mật và dữ liệu riêng tư, từ ChatGPT Web Memory sang AI Team Memory qua bridge contract.
+- Không đồng bộ toàn bộ transcript chat vào repository đội AI.
+- Tạo checkpoint sau quyết định quan trọng, milestone, thay đổi trạng thái, blocker được xử lý và khi người dùng yêu cầu tổng kết phiên.
+- Orchestrator khi khởi động phải đọc `ai-coordination/memory/SESSION_STATE.md`, `APPROVED_DECISIONS.md`, `BRIDGE_CONTRACT.md`, sau đó đối chiếu với trạng thái code/task hiện tại.
+- Không tuyên bố có thể phát hiện thời điểm đóng tab hoặc đồng bộ nền từ ChatGPT Web. Nếu không có kết nối GitHub cho repository ChatGPT Web Memory, phải báo rõ và cung cấp bước thủ công thay thế.
+
+Xem `ai-coordination/memory/README.md` để biết cấu trúc và quy trình phục hồi.

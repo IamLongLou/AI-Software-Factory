@@ -66,5 +66,5 @@ Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8** (đã hiệu chỉnh
 | **R-04** | Bot không đọc được lịch sử Group (Privacy Mode) làm giảm hiệu quả Reconciliation | **Trung bình** | Kiểm tra quyền Group khi cấu hình Telegram (`telegram.testConnection`) và kiểm chứng trong Spike; fallback an toàn về re-queue. |
 | **R-05** | File đang bị khóa bởi ứng dụng Windows khác (`Word`, `Outlook`, `DB`) | **Trung bình** | Retry ngắn hoặc đánh dấu `FAILED_FILE_LOCKED`, không chặn cả job. |
 | **R-06** | File bị thay đổi giữa lúc đang hash và lúc upload (TOCTOU) | **Trung bình** | Kiểm tra lại `size` & `LastWriteTime` trước/sau upload; nếu đổi -> tính lại version mới. |
-| **R-07** | Đường dẫn Windows `> 260` ký tự (`MAX_PATH`) | **Trung bình** | Dùng Java NIO `Path` và chuẩn hóa đường dẫn dài `\\?\`. |
+| **R-07** | Đường dẫn Windows `> 260` ký tự (`MAX_PATH`) | **Trung bình** | Dùng Java NIO `Path` và chuẩn hóa đường dẫn dài `\\?`. |
 | **R-08** | Lộ bí mật do lỗi thao tác Git (dù đã có `.gitignore`) | **Cao** | Bắt buộc tuân thủ quy trình kiểm tra `git diff --cached` trước commit/push + Log Redaction. |

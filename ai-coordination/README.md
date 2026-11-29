@@ -6,8 +6,8 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 
 ## Ranh giới repository
 
-- Quy tắc Factory, mẫu dùng chung và bộ nhớ AI Team: root repository và \`ai-coordination/\`.
-- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái: \`projects/<project-id>/\`.
+- Quy tắc Factory, mẫu dùng chung và bộ nhớ AI Team: root repository và `ai-coordination/`.
+- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái: `projects/<project-id>/`.
 - Bộ nhớ thảo luận ChatGPT: repository Private riêng, không cấp quyền cho Orchestrator hoặc Agent dự án.
 - Repository hiện tại là Public; mọi tài liệu trong đó phải được rà soát như nội dung công khai.
 - Mỗi task và handoff phải nêu Project ID. Agent dự án không được sửa project khác hoặc quy tắc Factory nếu task không cấp rõ quyền đó.
@@ -19,7 +19,7 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 3. Google AI Studio Build có thể dựng scaffold/prototype ban đầu theo brief đã duyệt.
 4. Gói bàn giao đi vào đích intake cô lập. Không giả định AI Studio có thể nhắm trực tiếp tới thư mục project lồng trong monorepo.
 5. Orchestrator xác minh repository nguồn, branch, commit SHA, manifest, sai lệch kiến trúc, secret và xung đột.
-6. Artifact project được chấp nhận sẽ được nhập dưới \`projects/<project-id>/\` trên branch/worktree cô lập.
+6. Artifact project được chấp nhận sẽ được nhập dưới `projects/<project-id>/` trên branch/worktree cô lập.
 7. Agent triển khai, review và kiểm thử trong phạm vi được giao.
 8. Product Owner xem xét Pull Request và quyết định merge/release cuối cùng.
 
@@ -28,7 +28,7 @@ Xem [handoff/README.md](handoff/README.md) để biết quy trình chi tiết.
 ## Hai hệ thống bộ nhớ
 
 - **Bộ nhớ thảo luận ChatGPT:** repository Private riêng. Lưu hội thoại theo phiên, phân tích riêng, phương án, ý tưởng, prompt nội bộ/thử nghiệm và câu hỏi còn mở. Chỉ người dùng và ChatGPT Web được truy cập.
-- **Bộ nhớ vận hành AI Team:** thư mục \`memory/\` trong repository Public này. Chỉ lưu quyết định đã duyệt, trạng thái vận hành, artifact kỹ thuật và bridge record đã được làm sạch để chia sẻ.
+- **Bộ nhớ vận hành AI Team:** thư mục `memory/` trong repository Public này. Chỉ lưu quyết định đã duyệt, trạng thái vận hành, artifact kỹ thuật và bridge record đã được làm sạch để chia sẻ.
 
 Chỉ nội dung được người dùng chấp thuận rõ ràng và đã làm sạch mới được đưa vào bộ nhớ AI Team theo [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md). Không sao chép transcript chat thô hoặc prompt nội bộ.
 

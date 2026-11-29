@@ -8,9 +8,9 @@
 ## 1. Trạng thái hiện tại
 
 - Phân tích sản phẩm ban đầu và tài liệu kiến trúc (Bước 1 và 2) được ghi nhận là đã hoàn thành.
-- Sáu phát hiện QA độc lập đã được xử lý; xem \`docs/reports/QA_CORRECTIONS.md\`.
-- Cấu hình Maven ban đầu tồn tại tại \`backend/java/pom.xml\`, nhưng chưa có bằng chứng build thực tế trên Windows x64.
-- Kế hoạch Technical Spike gồm bốn phần tồn tại tại \`docs/development/technical-spike-plan.md\`.
+- Sáu phát hiện QA độc lập đã được xử lý; xem `docs/reports/QA_CORRECTIONS.md`.
+- Cấu hình Maven ban đầu tồn tại tại `backend/java/pom.xml`, nhưng chưa có bằng chứng build thực tế trên Windows x64.
+- Kế hoạch Technical Spike gồm bốn phần tồn tại tại `docs/development/technical-spike-plan.md`.
 - Chưa hoàn thành triển khai ứng dụng production và giao diện đủ tám màn hình.
 - Chưa có thao tác upload Telegram thật nào được cho phép hoặc xác minh.
 - Số automated test thực tế đã chạy trên Windows x64: 0, theo TEST_REPORT.md gần nhất.
@@ -45,7 +45,7 @@ C. **Electron ↔ Java IPC POC:** khởi chạy Java với --ipc=stdio; kiểm t
 
 D. **Windows Security POC:** kiểm tra Windows Credential Manager và DPAPI qua JNA dưới tài khoản Standard User.
 
-Bằng chứng bắt buộc: cập nhật \`docs/reports/TEST_REPORT.md\`, ADR-004, ADR-005 và tệp PROJECT_STATE.md này bằng lệnh, môi trường và kết quả chính xác.
+Bằng chứng bắt buộc: cập nhật `docs/reports/TEST_REPORT.md`, ADR-004, ADR-005 và tệp PROJECT_STATE.md này bằng lệnh, môi trường và kết quả chính xác.
 
 ## 5. Quy tắc phê duyệt và thực thi
 
@@ -53,5 +53,5 @@ Bằng chứng bắt buộc: cập nhật \`docs/reports/TEST_REPORT.md\`, ADR-0
 - Không đặt Bot Token, API Hash, session hoặc credential khác trong chat hay Git.
 - Không tuyên bố test PASS nếu chưa có bằng chứng thực thi thực tế.
 - Không upload tệp người dùng thật hoặc thực hiện thao tác Telegram thật nếu chưa được duyệt riêng.
-- Theo dõi task của project tại \`ai-coordination/TASK_BOARD.md\`.
-- Bản ghi bàn giao ban đầu được giữ tại \`docs/reports/archive/INITIAL_HANDOFF_2026-11-29.md\` chỉ để tra cứu lịch sử; không phải nguồn trạng thái hiện tại.
+- Theo dõi task của project tại `ai-coordination/TASK_BOARD.md`.
+- Bản ghi bàn giao ban đầu được giữ tại `docs/reports/archive/INITIAL_HANDOFF_2026-11-29.md` chỉ để tra cứu lịch sử; không phải nguồn trạng thái hiện tại.

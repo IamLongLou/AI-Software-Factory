@@ -14,3 +14,5 @@
 - Hoàn tất chuyển tài liệu và ranh giới project trong PR #4.
 - PR #4 đã merge vào `main`, merge commit `4353e18fd59646e8c43b4d0796c4382c94582601`.
 - Repository AI Software Factory được người dùng cho phép để Public; chỉ công bố tài liệu kỹ thuật, trạng thái, kết quả và thông tin đã được duyệt; loại bỏ credential và dữ liệu cá nhân.
+- PR #9 đã merge vào `main`, bổ sung thiết kế YandexGPT làm Cố vấn AI số 2: đánh giá độc lập, tranh biện, kích hoạt thủ công/tự động, tích hợp GitHub và các ranh giới bảo mật. Merge commit: `02079e585cf3b33715227c65cb05c96371f92928`.
+- Đồng bộ `memory/SESSION_STATE.md` để ghi nhận MEM-009, trạng thái chưa triển khai của YandexGPT và các bước tiếp theo cần xác minh trước khi tích hợp.

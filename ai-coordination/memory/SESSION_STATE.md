@@ -4,7 +4,7 @@
 **Repository chuẩn:** `IamLongLou/AI-Software-Factory` (Public)  
 **Mô hình repository:** Factory monorepo  
 **Product Owner:** Người dùng  
-**Trạng thái triển khai:** PowerShell Orchestrator và Execution Gateway chưa được triển khai.
+**Trạng thái triển khai:** PowerShell Orchestrator, Execution Gateway và tích hợp YandexGPT chưa được triển khai.
 
 ## 1. Mô hình Factory
 
@@ -12,6 +12,7 @@ Factory tồn tại để học hỏi thông qua nghiên cứu, khám phá và t
 
 - **Người dùng:** Commander / Founder / Product Owner và người quyết định cuối cùng.
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
+- **YandexGPT:** Cố vấn AI số 2 đã được chấp thuận về định hướng; thực hiện đánh giá độc lập trước, sau đó tranh biện với quan điểm ChatGPT. Chưa kết nối API.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
 - **PowerShell Orchestrator:** lớp điều khiển Factory đang được lên kế hoạch.
 - **AI Agent:** nhân sự chuyên môn hóa, chịu ràng buộc về phạm vi và quyền thực thi.
@@ -35,6 +36,7 @@ Việc chuyển sang monorepo đã được merge trong PR #4. Merge commit: `43
 - Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái và kết quả đã được duyệt; không công khai credential hoặc dữ liệu cá nhân.
 - MEM-007: người dùng đã chọn ba ranh giới Execution Gateway — Workspace isolation, Gateway-only execution và Restricted GUI. Cơ chế Windows chi tiết vẫn còn mở; chưa có Gateway được triển khai.
 - MEM-008: đã chấp thuận ranh giới monorepo và thư mục riêng cho từng project.
+- MEM-009: đã chấp thuận YandexGPT làm Cố vấn AI số 2, với independent review trước và debate/counter-review sau; hỗ trợ kích hoạt thủ công và tự động qua GitHub. Đây là phê duyệt định hướng/kiến trúc, chưa phải phê duyệt phát sinh chi phí hoặc triển khai workflow.
 
 ## 4. Công cụ AI đã sử dụng và trạng thái kiểm chứng
 
@@ -42,6 +44,7 @@ Việc chuyển sang monorepo đã được merge trong PR #4. Merge commit: `43
 - Google AI Studio Build: được sử dụng cho việc dựng scaffold/prototype ban đầu.
 - Codex CLI: đã được dùng làm công cụ hỗ trợ coding/review. Không lưu mã profile, tên tài khoản hoặc thông tin xác thực vào repository Public.
 - Gemini API: tích hợp gọi REST trực tiếp đã được thử nghiệm thành công; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
+- YandexGPT: vai trò và thiết kế đã được chấp thuận, tài liệu nằm tại `ai-coordination/providers/YANDEXGPT_ADVISOR_DESIGN.md`; chưa xác minh tài khoản, billing, model, quota, API key hoặc kết nối GitHub.
 - PowerShell Orchestrator: đang thiết kế, chưa triển khai.
 - Execution Gateway: đang thiết kế, chưa triển khai.
 
@@ -62,11 +65,13 @@ Không đưa đường dẫn ổ đĩa cá nhân, vị trí secret, tên profile
 - Kết nối/danh mục AI Provider Pool và tự động định tuyến.
 - AI Employee Registry và hoạt động điều phối lực lượng nhân sự.
 - Execution Gateway, thực thi ranh giới Workspace trên Windows, restricted process token, process supervisor và GUI adapter bị giới hạn.
+- YandexGPT GitHub Actions adapter/workflows và quy trình tự động review/debate.
 - Cơ chế đồng bộ trạng thái vận hành giữa các công cụ AI.
 
 ## 7. Bước tiếp theo
 
-1. Tiếp tục nghiên cứu cơ chế thực thi ranh giới Workspace trên Windows cho Execution Gateway.
-2. Tiếp tục thiết kế Company Structure, AI Employee Registry và quy trình SDLC.
-3. Xác định chính sách định tuyến provider, quota và kiến trúc Orchestrator.
-4. Chỉ bắt đầu Technical Spike của project hoặc triển khai hệ thống khi có phê duyệt rõ ràng từ Product Owner.
+1. Kiểm tra Yandex Cloud account, billing, model khả dụng, API, quota và giá; chưa tạo secret hoặc bật workflow trong bước xác minh này.
+2. Sau khi xác minh chi phí/quota và được Product Owner cho phép triển khai, thử gọi API YandexGPT tối thiểu từ môi trường an toàn.
+3. Tiếp tục nghiên cứu cơ chế thực thi ranh giới Workspace trên Windows cho Execution Gateway.
+4. Tiếp tục thiết kế Company Structure, AI Employee Registry, quy trình SDLC và chính sách định tuyến provider/quota cho Orchestrator.
+5. Chỉ bắt đầu Technical Spike của project hoặc triển khai hệ thống khi có phê duyệt rõ ràng từ Product Owner.

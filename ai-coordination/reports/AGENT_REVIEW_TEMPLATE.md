@@ -35,7 +35,7 @@ Dùng mẫu này cho đánh giá kỹ thuật độc lập, gỡ lỗi, phản b
 - [ ] Không có lệnh phá hoại hoặc thao tác tệp ngoài phạm vi.
 - [ ] Không làm yếu cơ chế bảo mật hoặc đề xuất nâng quyền.
 - [ ] Việc dùng mạng, dependency và dịch vụ trả phí nằm trong phạm vi đã duyệt.
-- [ ] Không có transcript hội thoại hoặc prompt nội bộ trong artifact Public.
+- [ ] Không có nội dung chưa được phép công bố hoặc dữ liệu nhạy cảm trong artifact.
 
 ## Quyết định đánh giá
 

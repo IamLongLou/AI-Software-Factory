@@ -1,7 +1,7 @@
 # Hồ sơ cầu nối — BRG-2026-11-30-execution-gateway-boundaries
 
 - **Bridge ID:** BRG-2026-11-30-execution-gateway-boundaries
-- **Nguồn:** Phiên thảo luận riêng của ChatGPT, ngày 2026-11-30.
+- **Nguồn:** Xác nhận thiết kế của Product Owner, ngày 2026-11-30.
 - **Project:** AI Software Factory
 - **Tiêu đề:** Execution Gateway — ba ranh giới kiểm soát đã xác nhận
 - **Trạng thái:** ĐÃ CHẤP THUẬN (phạm vi giới hạn)
@@ -25,4 +25,4 @@ Người dùng đã chọn:
 
 Hồ sơ này **không** chấp thuận toàn bộ bản thiết kế Execution Gateway v0.2, cơ chế triển khai kỹ thuật, ngôn ngữ/framework, cấu hình Windows ACL hoặc restricted token, Job Objects, chi tiết UI Automation, chính sách mạng, cài package hoặc bất kỳ thay đổi hệ thống Windows nào.
 
-Thảo luận đầy đủ và đề xuất chưa được chấp thuận vẫn nằm trong Bộ nhớ thảo luận ChatGPT Private. Không chuyển transcript thô, prompt nội bộ, secret, dữ liệu cá nhân hoặc credential.
+Hồ sơ này chỉ ghi nhận ba ranh giới đã được Product Owner chấp thuận. Các phương án kỹ thuật khác chưa được chấp thuận không được xem là quyết định triển khai. Không đưa secret, dữ liệu cá nhân hoặc credential vào hồ sơ.

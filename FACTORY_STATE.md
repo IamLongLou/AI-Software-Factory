@@ -8,7 +8,7 @@
 
 - Đã xác lập định danh AI Software Factory và sứ mệnh ưu tiên học hỏi.
 - Đã thống nhất các nguyên tắc ưu tiên miễn phí, chống phụ thuộc quota, tiết kiệm token và ưu tiên cloud.
-- Đã thiết lập hai không gian bộ nhớ có ranh giới riêng: Bộ nhớ thảo luận ChatGPT Private và bộ nhớ vận hành AI Team trong repository Factory Public, chỉ nhận nội dung đã được duyệt và làm sạch.
+- Đã thiết lập bộ nhớ vận hành AI Team để lưu các quyết định, trạng thái, tài liệu kỹ thuật và kết quả đã được xác minh của Factory.
 - Đã tài liệu hóa quy trình bàn giao ba giai đoạn ChatGPT Web → Google AI Studio Build → Orchestrator.
 - Đã thống nhất cấu trúc khái niệm AI Provider Pool / AI Employee Registry / Factory Operations.
 - Mô hình tổ chức kết hợp và lực lượng chuyên gia vẫn đang được thiết kế.

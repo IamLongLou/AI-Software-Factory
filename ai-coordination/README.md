@@ -2,54 +2,58 @@
 
 ## Mục đích
 
-Thư mục này chứa hệ thống điều phối có thể tái sử dụng cho toàn Factory: quy tắc quy trình, giao thức/mẫu bàn giao, bộ nhớ vận hành AI Team và mẫu đánh giá dùng chung. Đây không phải nơi chứa mã nguồn hoặc task board riêng của một sản phẩm.
+Thư mục này chứa hệ thống điều phối có thể tái sử dụng cho toàn Factory: quy tắc quy trình, giao thức và mẫu bàn giao, bộ nhớ vận hành AI Team, cùng mẫu đánh giá dùng chung. Đây không phải nơi chứa mã nguồn hoặc task board riêng của một sản phẩm.
 
 ## Ranh giới repository
 
-- Quy tắc Factory, mẫu dùng chung và bộ nhớ AI Team: root repository và `ai-coordination/`.
-- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái: `projects/<project-id>/`.
-- Bộ nhớ thảo luận ChatGPT: repository Private riêng, không cấp quyền cho Orchestrator hoặc Agent dự án.
-- Repository hiện tại là Public; mọi tài liệu trong đó phải được rà soát như nội dung công khai.
-- Mỗi task và handoff phải nêu Project ID. Agent dự án không được sửa project khác hoặc quy tắc Factory nếu task không cấp rõ quyền đó.
+- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và \`ai-coordination/\`.
+- Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái riêng: \`projects/<project-id>/\`.
+- Repository AI Software Factory là Public. Mọi nội dung được commit phải được xem là thông tin công khai.
+- Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
+- Mỗi task và handoff phải nêu Project ID. Agent dự án không được sửa project khác hoặc quy tắc Factory nếu task không cấp rõ phạm vi đó.
 
 ## Quy trình tiêu chuẩn
 
-1. ChatGPT Web hỗ trợ người dùng nghiên cứu, phân tích và chuẩn bị Product/Experiment Brief; thảo luận riêng và prompt nội bộ được lưu trong bộ nhớ Private.
-2. Người dùng duyệt phạm vi và các quyết định chính.
-3. Google AI Studio Build có thể dựng scaffold/prototype ban đầu theo brief đã duyệt.
-4. Gói bàn giao đi vào đích intake cô lập. Không giả định AI Studio có thể nhắm trực tiếp tới thư mục project lồng trong monorepo.
-5. Orchestrator xác minh repository nguồn, branch, commit SHA, manifest, sai lệch kiến trúc, secret và xung đột.
-6. Artifact project được chấp nhận sẽ được nhập dưới `projects/<project-id>/` trên branch/worktree cô lập.
-7. Agent triển khai, review và kiểm thử trong phạm vi được giao.
-8. Product Owner xem xét Pull Request và quyết định merge/release cuối cùng.
+1. Product Owner xác định mục tiêu nghiên cứu, thí nghiệm hoặc sản phẩm.
+2. ChatGPT Web hỗ trợ nghiên cứu, phân tích, phản biện và chuẩn bị Product/Experiment Brief.
+3. Product Owner chấp thuận phạm vi và các quyết định chính.
+4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu theo brief đã duyệt.
+5. Gói bàn giao được đưa vào đích tiếp nhận đã cấu hình.
+6. Orchestrator xác minh repository, branch, commit SHA, manifest, dependency, bảo mật và xung đột.
+7. Artifact project được chấp nhận sẽ được nhập dưới \`projects/<project-id>/\` trên branch/worktree cô lập.
+8. Agent triển khai, review và kiểm thử trong phạm vi được giao.
+9. Product Owner xem xét Pull Request và quyết định merge/release cuối cùng.
 
 Xem [handoff/README.md](handoff/README.md) để biết quy trình chi tiết.
 
-## Hai hệ thống bộ nhớ
+## Bộ nhớ vận hành AI Team
 
-- **Bộ nhớ thảo luận ChatGPT:** repository Private riêng. Lưu hội thoại theo phiên, phân tích riêng, phương án, ý tưởng, prompt nội bộ/thử nghiệm và câu hỏi còn mở. Chỉ người dùng và ChatGPT Web được truy cập.
-- **Bộ nhớ vận hành AI Team:** thư mục `memory/` trong repository Public này. Chỉ lưu quyết định đã duyệt, trạng thái vận hành, artifact kỹ thuật và bridge record đã được làm sạch để chia sẻ.
+Thư mục \`memory/\` lưu các quyết định Factory đã duyệt, trạng thái vận hành, quy ước công bố thông tin và các hồ sơ kỹ thuật được phép chia sẻ. Đây là bộ nhớ vận hành của AI Team, tập trung vào quyết định, trạng thái và kết quả kỹ thuật đã được duyệt.
 
-Chỉ nội dung được người dùng chấp thuận rõ ràng và đã làm sạch mới được đưa vào bộ nhớ AI Team theo [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md). Không sao chép transcript chat thô hoặc prompt nội bộ.
+Các tệp chính:
+- [memory/README.md](memory/README.md) — cấu trúc và quy tắc bộ nhớ vận hành.
+- [memory/SESSION_STATE.md](memory/SESSION_STATE.md) — trạng thái vận hành hiện tại.
+- [memory/APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) — quyết định đã được Product Owner chấp thuận.
+- [memory/BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) — quy trình xem xét và công bố thông tin đã được duyệt.
 
 ## Vai trò
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
-- **ChatGPT Web:** cố vấn chính về nghiên cứu, phân tích và thiết kế.
+- **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
 - **PowerShell Orchestrator:** lớp điều phối và kiểm soát thực thi được lên kế hoạch; chưa triển khai.
-- **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota. OpenCode và các provider bổ sung vẫn là ứng viên, chưa phải tích hợp đang hoạt động.
-- **GitHub:** nơi lưu artifact công khai đã duyệt, lịch sử thay đổi và review.
+- **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.
+- **GitHub:** nơi lưu artifact đã duyệt, lịch sử thay đổi và dấu vết review.
 
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
 - [handoff/README.md](handoff/README.md) — quy trình bàn giao ba giai đoạn.
-- [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận; prompt nội bộ không được lưu ở đây.
-- [memory/README.md](memory/README.md) — chính sách bộ nhớ AI Team.
+- [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.
+- [memory/README.md](memory/README.md) — chính sách bộ nhớ vận hành AI Team.
 - [memory/SESSION_STATE.md](memory/SESSION_STATE.md) — trạng thái vận hành toàn Factory.
 - [memory/APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) — quyết định đã được Product Owner chấp thuận.
-- [memory/BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) — quy tắc chuyển nội dung đã duyệt từ bộ nhớ riêng.
+- [memory/BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) — quy trình xem xét và công bố thông tin.
 - [reports/AGENT_REVIEW_TEMPLATE.md](reports/AGENT_REVIEW_TEMPLATE.md) — mẫu đánh giá độc lập/ý kiến thứ hai.
 
 Task board và trạng thái từng project nằm trong thư mục project tương ứng, không nằm ở cấp dùng chung.
@@ -67,7 +71,7 @@ Task board và trạng thái từng project nằm trong thư mục project tươ
 
 - Product Owner giữ quyền cuối cùng đối với phạm vi, thay đổi kiến trúc, chi phí, tác động bên ngoài, merge và release.
 - Không ghi trực tiếp vào main, force-push, auto-merge hoặc deploy nếu chưa được duyệt.
-- Không lưu secret, dữ liệu cá nhân, bản sao lưu thật hoặc Telegram session trên GitHub.
+- Không lưu secret, dữ liệu cá nhân, bản sao lưu thật hoặc nội dung chưa được phép công bố trên GitHub.
 - Không thực hiện thao tác Telegram thật nếu chưa được cho phép rõ ràng.
 - Không tắt antivirus/cơ chế bảo mật hoặc làm yếu Windows Security.
 - Không chạy model cục bộ theo mặc định; ưu tiên suy luận từ xa và giới hạn tài nguyên máy.

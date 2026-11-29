@@ -8,7 +8,7 @@ Chỉ chuyển những nội dung cần thiết để AI Team thực thi định
 
 ## Hướng chuyển và quyền quyết định
 
-\`\`\`text
+```text
 Thảo luận ChatGPT riêng
         |
         v
@@ -23,7 +23,7 @@ AI Software Factory — Bộ nhớ vận hành AI Team (Public)
         |
         v
 PowerShell Orchestrator và AI Agent có phạm vi
-\`\`\`
+```
 
 Product Owner là người quyết định một nội dung đã được duyệt hay chưa. Gợi ý, brainstorm, so sánh hoặc giả định chưa xác nhận không phải chỉ thị đã duyệt.
 
@@ -55,14 +55,14 @@ Mỗi lần chuyển nên tạo một record gồm:
 - Ngày và phiên nguồn (không cần công khai nội dung transcript hay tên file riêng nếu không cần thiết).
 - Product/project ID.
 - Tiêu đề quyết định hoặc brief.
-- Trạng thái: \`APPROVED\`, \`PROPOSED\` hoặc \`OPEN_QUESTION\`.
+- Trạng thái: `APPROVED`, `PROPOSED` hoặc `OPEN_QUESTION`.
 - Ghi chú chấp thuận chính xác của Product Owner đối với nội dung đã duyệt.
 - Tài liệu/task đích trong AI Software Factory.
 - Ngày chuyển.
 - Các nội dung đã loại bỏ vì lý do riêng tư/bảo mật.
 - Xác nhận nội dung được phép công khai.
 
-Chỉ mục \`APPROVED\` mới được thay đổi baseline triển khai. \`PROPOSED\` và \`OPEN_QUESTION\` chỉ được đưa vào làm bối cảnh khi có ích; phải gắn nhãn rõ và không được triển khai như yêu cầu.
+Chỉ mục `APPROVED` mới được thay đổi baseline triển khai. `PROPOSED` và `OPEN_QUESTION` chỉ được đưa vào làm bối cảnh khi có ích; phải gắn nhãn rõ và không được triển khai như yêu cầu.
 
 ## Hành vi đồng bộ
 
@@ -81,4 +81,4 @@ Nếu ghi chú trong bộ nhớ ChatGPT và Bộ nhớ AI Team không thống nh
 
 ## Định tuyến trong Monorepo
 
-Mỗi bridge item đã được duyệt thuộc một sản phẩm phải nêu Project ID và đường dẫn đích dưới \`projects/<project-id>/\`. Quy tắc toàn Factory nằm trong \`ai-coordination/memory/\`. Toàn bộ thảo luận ChatGPT và prompt nội bộ vẫn ở repository Private, không sao chép sang repository Public.
+Mỗi bridge item đã được duyệt thuộc một sản phẩm phải nêu Project ID và đường dẫn đích dưới `projects/<project-id>/`. Quy tắc toàn Factory nằm trong `ai-coordination/memory/`. Toàn bộ thảo luận ChatGPT và prompt nội bộ vẫn ở repository Private, không sao chép sang repository Public.

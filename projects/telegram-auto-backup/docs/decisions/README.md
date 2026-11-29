@@ -13,7 +13,7 @@ Tệp này là mục lục các quyết định kiến trúc của project. Mỗ
 
 ## Ràng buộc bổ sung của project
 
-- Nguồn UI production chuẩn là \`apps/desktop/renderer/src/\`. \`src/\` ở root project chỉ là scaffold AI Studio Build.
-- Dependency và biến môi trường mặc định của AI Studio (\`@google/genai\`, \`express\`, \`dotenv\`, \`GEMINI_API_KEY\`, \`APP_URL\`) không được đưa vào ứng dụng desktop đã đóng gói.
+- Nguồn UI production chuẩn là `apps/desktop/renderer/src/`. `src/` ở root project chỉ là scaffold AI Studio Build.
+- Dependency và biến môi trường mặc định của AI Studio (`@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL`) không được đưa vào ứng dụng desktop đã đóng gói.
 - Lựa chọn kỹ thuật và giả định phụ thuộc kiểm thử phải được gắn nhãn rõ là đề xuất, chờ phê duyệt hoặc chưa xác minh.
-- Kế hoạch Technical Spike nằm tại \`../development/technical-spike-plan.md\`.
+- Kế hoạch Technical Spike nằm tại `../development/technical-spike-plan.md`.

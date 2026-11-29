@@ -1,19 +1,19 @@
-# Technical Decisions — ADR Index
+# Mục lục quyết định kỹ thuật — ADR
 
-This file is the index for project architecture decisions. Each ADR remains a separate historical decision record. Do not merge the detailed ADRs into one large file.
+Tệp này là mục lục các quyết định kiến trúc của project. Mỗi ADR vẫn được giữ thành một hồ sơ lịch sử riêng; không gộp toàn bộ nội dung chi tiết vào một tệp lớn.
 
-| ADR | Decision | Current status | Detailed record |
+| ADR | Quyết định | Trạng thái hiện tại | Hồ sơ chi tiết |
 |---|---|---|---|
-| ADR-001 | Three-tier architecture: React Renderer, Electron Shell, Java 21 Core | Proposed / awaiting Product Owner approval | ADR-001-three-tier-architecture.md |
-| ADR-002 | JSON-RPC 2.0 NDJSON over stdin/stdout between Electron and Java | Proposed / awaiting approval | ADR-002-json-rpc-stdin-stdout.md |
-| ADR-003 | SQLite WAL with correlation_id and UPLOAD_UNCONFIRMED reconciliation | Proposed, corrected after QA | ADR-003-sqlite-wal-persistence.md |
-| ADR-004 | TDLight Java as preferred MTProto candidate; exact native artifact and size limit unverified | Pending verification | ADR-004-tdlight-java-mtproto.md |
-| ADR-005 | Windows Credential Manager / DPAPI via JNA without routine Administrator rights | Proposed, requires Spike | ADR-005-windows-credential-protection.md |
-| ADR-006 | Immutable SHA-256 versioning with LastWriteTime | Proposed / awaiting approval | ADR-006-sha256-immutable-versioning.md |
+| ADR-001 | Kiến trúc ba tầng: React Renderer, Electron Shell, Java 21 Core | Đề xuất / chờ Product Owner phê duyệt | ADR-001-three-tier-architecture.md |
+| ADR-002 | JSON-RPC 2.0 NDJSON qua stdin/stdout giữa Electron và Java | Đề xuất / chờ phê duyệt | ADR-002-json-rpc-stdin-stdout.md |
+| ADR-003 | SQLite WAL với correlation_id và UPLOAD_UNCONFIRMED reconciliation | Đề xuất, đã hiệu chỉnh sau QA | ADR-003-sqlite-wal-persistence.md |
+| ADR-004 | TDLight Java là ứng viên MTProto ưu tiên; artifact native và giới hạn tệp chưa xác minh | Chờ xác minh | ADR-004-tdlight-java-mtproto.md |
+| ADR-005 | Windows Credential Manager / DPAPI qua JNA, không cần quyền Administrator trong vận hành thông thường | Đề xuất, cần Spike | ADR-005-windows-credential-protection.md |
+| ADR-006 | Quản lý phiên bản bất biến bằng SHA-256 và LastWriteTime | Đề xuất / chờ phê duyệt | ADR-006-sha256-immutable-versioning.md |
 
-## Additional project constraints
+## Ràng buộc bổ sung của project
 
-- The production UI source of truth is apps/desktop/renderer/src/. The project-root src/ is only the AI Studio Build scaffold.
-- AI Studio default dependencies and environment variables (@google/genai, express, dotenv, GEMINI_API_KEY, APP_URL) must not enter the packaged desktop application.
-- Technical choices and test-dependent assumptions must remain clearly labeled as proposed, pending approval or unverified.
-- The Technical Spike plan is at ../development/technical-spike-plan.md.
+- Nguồn UI production chuẩn là \`apps/desktop/renderer/src/\`. \`src/\` ở root project chỉ là scaffold AI Studio Build.
+- Dependency và biến môi trường mặc định của AI Studio (\`@google/genai\`, \`express\`, \`dotenv\`, \`GEMINI_API_KEY\`, \`APP_URL\`) không được đưa vào ứng dụng desktop đã đóng gói.
+- Lựa chọn kỹ thuật và giả định phụ thuộc kiểm thử phải được gắn nhãn rõ là đề xuất, chờ phê duyệt hoặc chưa xác minh.
+- Kế hoạch Technical Spike nằm tại \`../development/technical-spike-plan.md\`.

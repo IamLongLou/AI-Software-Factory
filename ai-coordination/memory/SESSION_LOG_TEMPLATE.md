@@ -45,4 +45,4 @@ Tách riêng:
 
 ## Tóm tắt điểm lưu
 
-Viết bản tóm tắt sự thật, ngắn gọn, phù hợp để cập nhật \`SESSION_STATE.md\`. Không đưa nội dung hội thoại riêng hoặc prompt nội bộ vào nhật ký công khai.
+Viết bản tóm tắt sự thật, ngắn gọn, phù hợp để cập nhật `SESSION_STATE.md`. Không đưa nội dung hội thoại riêng hoặc prompt nội bộ vào nhật ký công khai.

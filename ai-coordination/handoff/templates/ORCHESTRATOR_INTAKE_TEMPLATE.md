@@ -1,66 +1,67 @@
-# Orchestrator Intake Receipt
+# Biên nhận tiếp nhận của Orchestrator
 
-## Metadata
+## Thông tin chung
 
-- Handoff ID: `<handoff-id>`
-- Product ID: `<product-id>`
-- Intake time: `<ISO-8601>`
-- Canonical repository: `<owner/repo>`
-- Intake repository: `<owner/repo>`
-- Source branch: `<branch>`
-- Observed source commit SHA: `<full-sha>`
-- Canonical base commit SHA: `<full-sha>`
-- Intake status: `READY_FOR_ORCHESTRATION | BLOCKED | NEEDS_OWNER_REVIEW`
+- Handoff ID: \`<handoff-id>\`
+- Product ID: \`<product-id>\`
+- Thời điểm tiếp nhận: \`<ISO-8601>\`
+- Repository chuẩn: \`<owner/repo>\`
+- Repository intake: \`<owner/repo>\`
+- Branch nguồn: \`<branch>\`
+- Commit SHA nguồn đã quan sát: \`<full-sha>\`
+- Commit SHA nền của repository chuẩn: \`<full-sha>\`
+- Trạng thái tiếp nhận: \`READY_FOR_ORCHESTRATION | BLOCKED | NEEDS_OWNER_REVIEW\`
 
-## 1. Package validation
+## 1. Xác minh gói bàn giao
 
-| Check | Result | Evidence |
+| Kiểm tra | Kết quả | Bằng chứng |
 |---|---|---|
-| Product Brief exists and approved | PASS / FAIL | ... |
-| AI Studio report exists | PASS / FAIL | ... |
-| Manifest valid | PASS / FAIL | ... |
-| Source repository/branch/SHA resolved | PASS / FAIL | ... |
-| Architecture deviations reviewed | PASS / FAIL | ... |
-| Secret scan | PASS / FAIL / UNVERIFIED | ... |
-| File changes and collisions reviewed | PASS / FAIL | ... |
-| Test claims backed by evidence | PASS / FAIL | ... |
+| Product Brief tồn tại và đã được duyệt | PASS / FAIL | ... |
+| Báo cáo AI Studio tồn tại | PASS / FAIL | ... |
+| Manifest hợp lệ | PASS / FAIL | ... |
+| Đã xác định repository/branch/SHA nguồn | PASS / FAIL | ... |
+| Đã rà soát sai lệch kiến trúc | PASS / FAIL | ... |
+| Quét secret | PASS / FAIL / UNVERIFIED | ... |
+| Đã rà soát thay đổi tệp và xung đột | PASS / FAIL | ... |
+| Các tuyên bố test có bằng chứng | PASS / FAIL | ... |
+| Không có transcript/prompt nội bộ hoặc dữ liệu riêng tư trong artifact Public | PASS / FAIL | ... |
 
-## 2. Import decision
+## 2. Quyết định nhập
 
-- Import required: `YES | NO`
-- Import branch: `<branch>`
-- Worktree: `<path>`
-- Files accepted:
+- Có cần nhập không: \`YES | NO\`
+- Branch nhập: \`<branch>\`
+- Worktree: \`<path>\`
+- Tệp được chấp nhận:
   - ...
-- Files excluded:
+- Tệp bị loại:
   - ...
-- Overwrite/conflict list:
+- Danh sách ghi đè/xung đột:
   - ...
-- Pull Request: `<url or pending>`
+- Pull Request: \`<url hoặc pending>\`
 
-Never auto-overwrite a conflicting canonical file. Stop and request a Product Owner decision when an overwrite is ambiguous.
+Không tự động ghi đè tệp chuẩn đang xung đột. Dừng và yêu cầu Product Owner quyết định khi việc ghi đè còn mơ hồ.
 
-## 3. AI Planner result
+## 3. Kết quả AI Planner
 
-Record the next objective provided by the Product Owner, task breakdown, selected provider/model, reason for selection, and fallback options.
+Ghi mục tiêu tiếp theo do Product Owner giao, phân rã task, provider/model được chọn, lý do lựa chọn và phương án dự phòng.
 
-| Task ID | Task | Assigned provider/model | Worktree/branch | Status |
+| Task ID | Task | Provider/model được giao | Worktree/branch | Trạng thái |
 |---|---|---|---|---|
 | ... | ... | ... | ... | READY / IN_PROGRESS / BLOCKED |
 
-## 4. Resource and cost controls
+## 4. Kiểm soát tài nguyên và chi phí
 
-- Local model inference used: `NO` by default.
-- Concurrent coding agents: `1` by default.
-- Provider/model calls: ...
-- Token/cost metadata: ...
-- Quota or cost limit reached: ...
-- Fallback used: ...
+- Có dùng suy luận model cục bộ: \`NO\` theo mặc định.
+- Số coding agent chạy đồng thời: \`1\` theo mặc định.
+- Lời gọi provider/model: ...
+- Metadata token/chi phí: ...
+- Có chạm giới hạn quota/chi phí: ...
+- Có dùng phương án dự phòng: ...
 
-## 5. Blockers and Product Owner decisions
+## 5. Trở ngại và quyết định cần Product Owner
 
-List only decisions that truly require the Product Owner. Do not ask for approval for routine, reversible, low-risk planning steps.
+Chỉ liệt kê quyết định thực sự cần Product Owner. Không xin duyệt cho các bước lập kế hoạch thường ngày, có thể đảo ngược và rủi ro thấp.
 
-## 6. Next checkpoint
+## 6. Điểm lưu tiếp theo
 
-State the next verifiable deliverable and the evidence expected before review.
+Nêu sản phẩm bàn giao có thể xác minh tiếp theo và bằng chứng cần có trước khi review.

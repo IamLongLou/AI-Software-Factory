@@ -26,6 +26,7 @@ Tài liệu:
 - [Approved decisions](memory/APPROVED_DECISIONS.md)
 - [Session log template](memory/SESSION_LOG_TEMPLATE.md)
 - [Memory policy](memory/README.md)
+- [Latest approved bridge: Execution Gateway boundaries (MEM-007)](memory/bridge-records/BRG-2026-11-30-execution-gateway-boundaries.md)
 
 ## Vai trò mặc định
 

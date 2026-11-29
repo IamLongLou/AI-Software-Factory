@@ -4,8 +4,6 @@
 
 Repository `IamLongLou/AI-Software-Factory` là monorepo chuẩn của toàn Factory và đang ở chế độ Public. Quy tắc, tài liệu dùng chung nằm ở root và `ai-coordination/`; mỗi sản phẩm có ranh giới riêng tại `projects/<project-id>/`.
 
-Repository này là hồ sơ công khai, không phải nhật ký chat riêng. Chỉ đưa vào đây tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact được phép công khai. Transcript, prompt trao đổi/thử nghiệm nội bộ và bản nháp riêng thuộc bộ nhớ Private, không tự động chuyển sang đây.
-
 Nếu Google AI Studio cần một intake repository riêng để tránh ghi vào `main`, repository đó chỉ là **khu vực tiếp nhận**. Orchestrator phải xác minh và nhập thay đổi vào repository chuẩn qua branch/PR; không xem staging repository là nguồn chuẩn cuối cùng.
 
 Mỗi lần bàn giao phải xác định:

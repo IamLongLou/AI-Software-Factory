@@ -40,22 +40,7 @@ Project mới phải được tạo thành thư mục riêng dưới `projects/`
 4. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
 5. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
 
-## Mô hình công khai và riêng tư
-
-**Repository này là Public.** Đây là hồ sơ công khai về:
-- Kiến trúc, thiết kế, công nghệ, quy trình kỹ thuật và mô hình làm việc.
-- AI Agent, provider, model và runtime thực sự được sử dụng hoặc đang được đánh giá, kèm trạng thái rõ ràng.
-- Mục tiêu, tiến độ, kết quả đã hoàn thành, bằng chứng kiểm thử, bài học và các quyết định được phép chia sẻ.
-- Tài liệu hướng dẫn, mẫu biểu và quy trình dùng chung đã được rà soát để công khai.
-
-Không đưa vào đây:
-- Hội thoại riêng với ChatGPT, transcript từng phiên hoặc ghi chú suy nghĩ nội bộ.
-- Prompt trao đổi/thử nghiệm nội bộ hoặc bản nháp chưa được duyệt công khai.
-- API key, mật khẩu, token, session, dữ liệu người dùng, bản sao lưu thật hoặc thông tin cá nhân.
-- Thông tin nhận diện máy/tài khoản không cần thiết cho tài liệu kỹ thuật.
-
-Bộ nhớ thảo luận với ChatGPT được lưu trong một repository **Private** riêng, không cấp quyền cho Orchestrator hoặc các Agent. Chỉ tài liệu kỹ thuật đã chọn lọc, được người dùng cho phép công khai và đã loại bỏ thông tin riêng tư mới được chuyển vào repository này.
-
+   
 **Repository:** `IamLongLou/AI-Software-Factory`  
 **Visibility:** Public  
 **Mô hình repository:** Factory monorepo — lớp dùng chung + các project độc lập

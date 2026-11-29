@@ -39,10 +39,10 @@ Tách riêng:
 - Chỉ dùng dữ liệu giả lập: YES / NO / UNVERIFIED
 - Có thao tác Telegram thật: NO / YES (tham chiếu phê duyệt)
 - Có suy luận model cục bộ: NO / YES (tham chiếu phê duyệt)
-- Không có transcript/prompt nội bộ trong artifact Public: YES / NO / UNVERIFIED
+- Không có dữ liệu nhạy cảm hoặc nội dung chưa được duyệt công khai: YES / NO / UNVERIFIED
 
 ## Hành động tiếp theo
 
 ## Tóm tắt điểm lưu
 
-Viết bản tóm tắt sự thật, ngắn gọn, phù hợp để cập nhật `SESSION_STATE.md`. Không đưa nội dung hội thoại riêng hoặc prompt nội bộ vào nhật ký công khai.
+Viết bản tóm tắt sự thật, ngắn gọn, phù hợp để cập nhật `SESSION_STATE.md`. Chỉ ghi thông tin kỹ thuật/vận hành cần thiết và đã được phép công bố.

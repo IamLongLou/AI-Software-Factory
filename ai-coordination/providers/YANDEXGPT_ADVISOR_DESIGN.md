@@ -145,6 +145,13 @@ Các giá trị dự kiến:
 
 Không hard-code credential hoặc model URI vào source. Không mặc định model cụ thể, giá, quota hoặc gói miễn phí trước khi kiểm tra console/tài liệu tại thời điểm triển khai.
 
+Thông số tham khảo từ tài liệu Yandex Cloud hiện tại (phải xác minh lại khi triển khai):
+- Base URL trong ví dụ tích hợp OpenAI Agents SDK: https://ai.api.cloud.yandex.net/v1.
+- Model URI minh họa: gpt://<folder_ID>/yandexgpt/latest; đây là mẫu URI, không phải xác nhận model đã được bật trong tài khoản.
+- API key gửi qua header Authorization: Api-Key <API_KEY>.
+- Với Text Generation API, tài liệu IAM liệt kê scope yc.ai.languageModels.execute; quyền IAM cần kiểm tra theo API, trong đó tài liệu bảo mật nêu ai.languageModels.user cho text generation.
+- Không coi quota công bố chung là quota tài khoản thực tế; kiểm tra hạn mức và billing trong đúng cloud/folder.
+
 ### 7.2. Xác thực và quyền tối thiểu
 
 - Dùng service account riêng cho tác vụ review.
@@ -155,9 +162,11 @@ Không hard-code credential hoặc model URI vào source. Không mặc định m
 - Luân chuyển/thu hồi key khi nghi ngờ lộ lọt.
 
 Tài liệu chính thức cần đối chiếu khi triển khai:
-- Yandex Cloud API key: https://yandex.cloud/en/docs/iam/concepts/authorization/api-key
+- Yandex Cloud API key và scope: https://yandex.cloud/en/docs/iam/concepts/authorization/api-key
+- Yandex Cloud quotas and limits: https://yandex.cloud/en/docs/overview/concepts/quotas-limits
 - Yandex Cloud AI Studio API: https://yandex.cloud/en/docs/ai-studio/
 - Ví dụ OpenAI Agents SDK kết nối AI Studio: https://yandex.cloud/en/docs/tutorials/serverless/streaming-openai-agent
+- Yandex Cloud AI security standard, IAM roles: https://yandex.cloud/en/docs/security/standard-ai/all
 
 Endpoint, API version, model URI, IAM role và scope phải được kiểm chứng lại trong tài khoản trước khi tạo workflow.
 

@@ -41,7 +41,7 @@ Engineering Learning Mode cần giải thích vì sao lựa chọn được đư
 
 ## 4. Triết lý vận hành
 
-**Free-first · Quota-resilient · Token-efficient · Cloud-first**
+**Ưu tiên miễn phí · Chống phụ thuộc hạn mức · Tiết kiệm token · Ưu tiên dịch vụ đám mây**
 
 - Ưu tiên dịch vụ miễn phí có năng lực phù hợp, free tier hữu ích và quota hợp lệ rộng rãi cho công việc thường ngày.
 - Duy trì nhiều provider độc lập và tuyến dự phòng tuân thủ điều khoản.

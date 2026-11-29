@@ -27,7 +27,6 @@ Người dùng xác nhận:
 ## Tổ chức repository
 
 - Việc chuyển sang Factory monorepo đã hoàn tất tại PR #4.
-- Merge commit: `4353e18fd59646e8c43b4d0796c4382c94582601`.
 - Các quy tắc và tài liệu dùng chung nằm ở root; các project nằm dưới `projects/<project-id>/`.
 - Dự án Telegram nằm tại `projects/telegram-auto-backup/`.
 

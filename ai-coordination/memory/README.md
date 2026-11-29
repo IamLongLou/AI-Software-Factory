@@ -1,7 +1,7 @@
 # Bộ nhớ vận hành AI Team
 
 **Không gian:** Bộ nhớ vận hành AI Team  
-**Repository:** \`IamLongLou/AI-Software-Factory\` (Public)  
+**Repository:** `IamLongLou/AI-Software-Factory` (Public)  
 **Đối tượng sử dụng:** Product Owner, PowerShell Orchestrator và AI Agent được giao quyền phù hợp.
 
 ## Mục đích
@@ -12,13 +12,13 @@ Vì repository là Public, mọi nội dung trong thư mục này đều có th�
 
 ## Các tệp
 
-- \`SESSION_STATE.md\` — trạng thái vận hành hiện tại của toàn Factory.
-- \`APPROVED_DECISIONS.md\` — quyết định Factory đã được Product Owner chấp thuận.
-- \`BRIDGE_CONTRACT.md\` — quy trình xem xét, làm sạch và công bố thông tin đã được duyệt.
-- \`SESSION_LOG_TEMPLATE.md\` — mẫu nhật ký phiên vận hành của AI Team.
-- \`bridge-records/\` — hồ sơ các quyết định/cập nhật quan trọng đã được phép ghi nhận công khai.
+- `SESSION_STATE.md` — trạng thái vận hành hiện tại của toàn Factory.
+- `APPROVED_DECISIONS.md` — quyết định Factory đã được Product Owner chấp thuận.
+- `BRIDGE_CONTRACT.md` — quy trình xem xét, làm sạch và công bố thông tin đã được duyệt.
+- `SESSION_LOG_TEMPLATE.md` — mẫu nhật ký phiên vận hành của AI Team.
+- `bridge-records/` — hồ sơ các quyết định/cập nhật quan trọng đã được phép ghi nhận công khai.
 
-Trạng thái, task board, ADR, bằng chứng kiểm thử và handoff riêng của project nằm trong \`projects/<project-id>/\`.
+Trạng thái, task board, ADR, bằng chứng kiểm thử và handoff riêng của project nằm trong `projects/<project-id>/`.
 
 ## Chính sách điểm lưu
 
@@ -32,7 +32,7 @@ Trạng thái, task board, ADR, bằng chứng kiểm thử và handoff riêng c
 ## Thứ tự khôi phục bối cảnh
 
 1. Đọc AI_CONTEXT.md, PROJECTS.md và FACTORY_STATE.md ở root.
-2. Đọc \`ai-coordination/AI_WORKFLOW.md\` và thư mục bộ nhớ này.
+2. Đọc `ai-coordination/AI_WORKFLOW.md` và thư mục bộ nhớ này.
 3. Xác định project được giao trong PROJECTS.md.
 4. Đọc README.md, AI_CONTEXT.md, PROJECT_STATE.md và task board của project đó.
 5. Xác minh branch, commit nền và phạm vi task chính xác.

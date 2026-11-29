@@ -2,15 +2,15 @@
 
 ## Thông tin chung
 
-- Handoff ID: \`<handoff-id>\`
-- Product ID: \`<product-id>\`
-- Thời điểm tiếp nhận: \`<ISO-8601>\`
-- Repository chuẩn: \`<owner/repo>\`
-- Repository intake: \`<owner/repo>\`
-- Branch nguồn: \`<branch>\`
-- Commit SHA nguồn đã quan sát: \`<full-sha>\`
-- Commit SHA nền của repository chuẩn: \`<full-sha>\`
-- Trạng thái tiếp nhận: \`READY_FOR_ORCHESTRATION | BLOCKED | NEEDS_OWNER_REVIEW\`
+- Handoff ID: `<handoff-id>`
+- Product ID: `<product-id>`
+- Thời điểm tiếp nhận: `<ISO-8601>`
+- Repository chuẩn: `<owner/repo>`
+- Repository intake: `<owner/repo>`
+- Branch nguồn: `<branch>`
+- Commit SHA nguồn đã quan sát: `<full-sha>`
+- Commit SHA nền của repository chuẩn: `<full-sha>`
+- Trạng thái tiếp nhận: `READY_FOR_ORCHESTRATION | BLOCKED | NEEDS_OWNER_REVIEW`
 
 ## 1. Xác minh gói bàn giao
 
@@ -28,16 +28,16 @@
 
 ## 2. Quyết định nhập
 
-- Có cần nhập không: \`YES | NO\`
-- Branch nhập: \`<branch>\`
-- Worktree: \`<path>\`
+- Có cần nhập không: `YES | NO`
+- Branch nhập: `<branch>`
+- Worktree: `<path>`
 - Tệp được chấp nhận:
   - ...
 - Tệp bị loại:
   - ...
 - Danh sách ghi đè/xung đột:
   - ...
-- Pull Request: \`<url hoặc pending>\`
+- Pull Request: `<url hoặc pending>`
 
 Không tự động ghi đè tệp chuẩn đang xung đột. Dừng và yêu cầu Product Owner quyết định khi việc ghi đè còn mơ hồ.
 
@@ -51,8 +51,8 @@ Ghi mục tiêu tiếp theo do Product Owner giao, phân rã task, provider/mode
 
 ## 4. Kiểm soát tài nguyên và chi phí
 
-- Có dùng suy luận model cục bộ: \`NO\` theo mặc định.
-- Số coding agent chạy đồng thời: \`1\` theo mặc định.
+- Có dùng suy luận model cục bộ: `NO` theo mặc định.
+- Số coding agent chạy đồng thời: `1` theo mặc định.
 - Lời gọi provider/model: ...
 - Metadata token/chi phí: ...
 - Có chạm giới hạn quota/chi phí: ...

@@ -1,94 +1,100 @@
-# Three-stage product handoff
+# Quy trình bàn giao sản phẩm ba giai đoạn
 
-**Version:** 1.0  
-**Purpose:** Let the Product Owner work through only three visible actions: define the product with ChatGPT, bootstrap it with Google AI Studio, then continue development through the local Orchestrator.
+**Phiên bản:** 1.1  
+**Mục đích:** Giúp Product Owner chỉ cần thực hiện ba thao tác chính: xác định sản phẩm cùng ChatGPT, dựng nền tảng với Google AI Studio, sau đó tiếp tục phát triển qua Orchestrator cục bộ.
 
-This protocol supplements `AI_WORKFLOW.md`. Existing QA, Git, security, and review rules remain in force.
+Quy trình này bổ sung cho \`AI_WORKFLOW.md\`. Các quy tắc QA, Git, bảo mật và review hiện có vẫn có hiệu lực.
 
-## 1. The three actions
+**Lưu ý về quyền riêng tư:** Repository AI Software Factory là Public. Prompt trao đổi/thử nghiệm nội bộ và lịch sử chat không được lưu tại đây. Nội dung hướng dẫn cụ thể để điều khiển AI Studio được chuẩn bị trong Bộ nhớ thảo luận ChatGPT Private; repository Public chỉ lưu brief và artifact bàn giao đã được duyệt, làm sạch.
 
-### Action 1 — Define the product with ChatGPT Web
+## 1. Ba thao tác
 
-The Product Owner discusses the product, requirements, user experience, constraints, and architecture with ChatGPT.
+### Thao tác 1 — Xác định sản phẩm với ChatGPT Web
 
-At the end of the design discussion, ChatGPT must produce one **ready-to-paste AI Studio Build Prompt**. That prompt contains the approved Product Brief and explicit instructions for the initial build.
+Product Owner thảo luận mục tiêu sản phẩm, yêu cầu, trải nghiệm người dùng, ràng buộc và kiến trúc với ChatGPT.
 
-ChatGPT must distinguish:
-- **Approved decisions:** explicitly accepted by the Product Owner.
-- **Proposals:** ideas that still need approval.
-- **Open questions:** unknowns that must not be silently decided by the builder.
+Sau khi thiết kế xong:
+- Chuẩn bị Product Brief để Product Owner xem xét.
+- Tách quyết định đã duyệt, đề xuất và câu hỏi còn mở.
+- Nếu cần chỉ dẫn riêng cho AI Studio, lưu prompt đó trong bộ nhớ Private; không tự động commit prompt vào repository Public.
+- Chỉ đưa Product Brief vào gói bàn giao khi Product Owner đã chấp thuận phạm vi và các quyết định chính.
 
-The Product Owner only marks a brief as approved when they have explicitly accepted the scope and key decisions.
+ChatGPT phải phân biệt:
+- **Quyết định đã duyệt:** Product Owner đã chấp thuận rõ ràng.
+- **Đề xuất:** ý tưởng vẫn cần được duyệt.
+- **Câu hỏi còn mở:** thông tin chưa biết, không được tự quyết thay người dùng.
 
-### Action 2 — Bootstrap and hand off with Google AI Studio
+### Thao tác 2 — Dựng nền tảng và bàn giao bằng Google AI Studio
 
-The Product Owner opens Google AI Studio Build, pastes the ready-to-paste prompt, and lets AI Studio create the initial project foundation.
+Product Owner mở Google AI Studio Build và sử dụng chỉ dẫn đã chuẩn bị riêng, cùng Product Brief đã được duyệt, để tạo nền tảng ban đầu.
 
-AI Studio must:
-1. Read and follow the Product Brief.
-2. Create the initial project structure and only the approved foundation.
-3. Preserve the approved stack and existing architecture. Do not replace a Java/Electron desktop product with a web-only Node.js app merely because that is the default Build environment.
-4. Create the AI Studio handoff report and machine-readable manifest using the templates in this folder.
-5. Report only tests and previews that were actually run.
-6. Sync/push the project and handoff package to the configured GitHub intake location.
-7. Stop after handoff. Do not merge into the canonical `main` branch or deploy a production service.
+AI Studio cần:
+1. Đọc và tuân theo Product Brief.
+2. Tạo cấu trúc dự án ban đầu và chỉ triển khai phần nền tảng đã được duyệt.
+3. Giữ nguyên stack và kiến trúc đã duyệt. Không thay sản phẩm desktop Java/Electron thành ứng dụng web-only Node.js chỉ vì đó là môi trường mặc định của Build.
+4. Tạo báo cáo bàn giao và manifest có thể đọc bằng máy theo mẫu trong thư mục này.
+5. Chỉ báo cáo những test/preview thực sự đã chạy.
+6. Đồng bộ/push dự án và gói bàn giao vào vị trí GitHub intake đã cấu hình.
+7. Dừng sau khi bàn giao. Không merge vào nhánh \`main\` chuẩn và không deploy dịch vụ production.
 
-The handoff package must be stored at:
+Gói bàn giao được lưu theo cấu trúc:
 
-```text
+\`\`\`text
 ai-coordination/handoffs/<HANDOFF_ID>/
   PRODUCT_BRIEF.md
   AI_STUDIO_HANDOFF.md
   manifest.json
-```
+\`\`\`
 
-### Action 3 — Continue through PowerShell Orchestrator
+Các artifact trong repository Public phải được rà soát để không chứa prompt nội bộ, credential hoặc dữ liệu riêng tư.
 
-The Product Owner opens the Orchestrator and enters the next development objective.
+### Thao tác 3 — Tiếp tục bằng PowerShell Orchestrator
 
-The Orchestrator must then:
-1. Fetch the latest handoff metadata from GitHub.
-2. Locate the newest package whose status is `AI_STUDIO_READY`.
-3. Record the exact source repository, branch, and commit SHA it inspected.
-4. Validate the manifest, required files, architecture deviations, test evidence, and secret-safety checks.
-5. Compare the AI Studio output with the canonical product repository.
-6. Import accepted changes into an isolated worktree/branch; never overwrite `main` directly.
-7. Use the Product Owner's new objective to ask the AI Planner to split work into tasks.
-8. Route tasks to available models according to capability, quota, cost, and availability.
-9. Record assignments, outputs, test evidence, and unresolved issues in GitHub.
-10. Create a Pull Request for review. Do not merge without the Product Owner's approval.
+Product Owner mở Orchestrator và nhập mục tiêu phát triển tiếp theo.
 
-If validation finds a secret, an unexpected architecture replacement, an ambiguous overwrite, missing handoff evidence, or a conflict that cannot be resolved safely, stop and explain the blocker. Do not silently guess.
+Orchestrator phải:
+1. Lấy metadata bàn giao mới nhất từ GitHub.
+2. Tìm gói mới nhất có trạng thái \`AI_STUDIO_READY\`.
+3. Ghi chính xác source repository, branch và commit SHA đã kiểm tra.
+4. Xác minh manifest, tệp bắt buộc, sai lệch kiến trúc, bằng chứng test và bảo mật secret.
+5. So sánh đầu ra AI Studio với repository sản phẩm chuẩn.
+6. Nhập các thay đổi được chấp nhận vào worktree/branch cô lập; không ghi đè trực tiếp lên \`main\`.
+7. Dùng mục tiêu mới của Product Owner để yêu cầu AI Planner chia công việc thành task.
+8. Định tuyến task tới model phù hợp theo năng lực, quota, chi phí và mức sẵn sàng.
+9. Ghi phân công, đầu ra, bằng chứng test và vấn đề chưa giải quyết vào GitHub, sau khi làm sạch thông tin riêng tư.
+10. Tạo Pull Request để review. Không merge nếu chưa được Product Owner chấp thuận.
 
-## 2. Responsibility boundaries
+Nếu xác minh phát hiện secret, thay thế kiến trúc ngoài dự kiến, ghi đè mơ hồ, thiếu bằng chứng bàn giao hoặc xung đột không thể giải quyết an toàn, hãy dừng và giải thích trở ngại. Không tự phỏng đoán.
 
-| Participant | Owns | Does not own |
+## 2. Ranh giới trách nhiệm
+
+| Thành phần | Chịu trách nhiệm | Không chịu trách nhiệm |
 |---|---|---|
-| Product Owner | Goals, scope approval, priorities, final merge/deploy decisions | Manual routing of every model |
-| ChatGPT Web | Product discovery, architecture discussion, approved brief, AI Studio prompt | Direct access to browser tabs or automatic reading of other chats |
-| Google AI Studio Build | Initial scaffold/prototype, implementation report, GitHub handoff | Changing approved architecture without approval; merging to canonical main |
-| GitHub | Version history, handoff package, task records, reports, review trail | Automatically forwarding chat history between AI tools |
-| PowerShell Orchestrator | Intake validation, task planning, model routing, worktree isolation, status and usage tracking | Product decisions, secret disclosure, unapproved production actions |
-| Coding/review models | Bounded implementation, analysis, or review tasks | Changing project scope or merging their own work |
+| Product Owner | Mục tiêu, duyệt phạm vi, ưu tiên, quyết định merge/deploy cuối cùng | Tự định tuyến model cho từng task |
+| ChatGPT Web | Khám phá sản phẩm, thảo luận kiến trúc, brief đã duyệt, chỉ dẫn AI Studio được lưu riêng | Truy cập trực tiếp tab trình duyệt hoặc tự đọc chat khác |
+| Google AI Studio Build | Scaffold/prototype ban đầu, báo cáo triển khai và bàn giao GitHub | Tự thay kiến trúc đã duyệt; merge vào main chuẩn |
+| GitHub | Lịch sử phiên bản, gói bàn giao, task, báo cáo và dấu vết review | Tự chuyển lịch sử chat giữa các công cụ AI |
+| PowerShell Orchestrator | Xác minh intake, lập kế hoạch task, định tuyến model, cô lập worktree, theo dõi trạng thái/mức sử dụng | Quyết định sản phẩm, tiết lộ secret hoặc hành động production chưa duyệt |
+| Coding/review model | Triển khai, phân tích hoặc review trong phạm vi giới hạn | Thay đổi phạm vi dự án hoặc tự merge công việc của mình |
 
-**Important:** ChatGPT Web and Google AI Studio Web are human-operated interfaces. The Orchestrator cannot read their private chat histories. It reads only artifacts committed or synced to GitHub. The API/CLI models connected to the Orchestrator are separate integrations.
+**Quan trọng:** ChatGPT Web và Google AI Studio Web là giao diện do con người thao tác. Orchestrator không thể đọc lịch sử chat riêng của chúng. Orchestrator chỉ đọc artifact đã được commit/sync lên GitHub. Model API/CLI kết nối với Orchestrator là các tích hợp riêng.
 
-## 3. GitHub intake and canonical repository safety
+## 3. Intake GitHub và an toàn repository chuẩn
 
-The canonical product repository and its `main` branch remain the source of truth.
+Repository sản phẩm chuẩn cùng nhánh \`main\` là nguồn dữ liệu chuẩn.
 
-Google AI Studio's GitHub sync behavior must be checked in the actual account before use. Do not assume that Build can target an arbitrary branch:
-- If the current AI Studio UI allows selecting and confirming a dedicated handoff branch, use `handoff/aistudio/<HANDOFF_ID>`.
-- If AI Studio writes only to the repository's default branch, connect it to a separate **private staging/intake repository**, not the canonical product repository's `main`.
-- The Orchestrator must be configured with both `canonical_repo` and `ai_studio_intake_repo` when staging is used.
+Hành vi GitHub sync của Google AI Studio phải được kiểm tra trong tài khoản thực tế. Không giả định Build có thể chọn bất kỳ branch nào:
+- Nếu giao diện AI Studio hiện tại cho phép chọn và xác nhận branch bàn giao riêng, dùng \`handoff/aistudio/<HANDOFF_ID>\`.
+- Nếu AI Studio chỉ ghi vào default branch, kết nối nó với một **repository staging/intake riêng ở chế độ Private**, không dùng repository sản phẩm chuẩn.
+- Orchestrator phải được cấu hình cả \`canonical_repo\` và \`ai_studio_intake_repo\` khi dùng staging.
 
-The staging repository is a landing zone, not the canonical source of truth. The Orchestrator imports reviewed changes into a new branch of the canonical repository and opens a PR.
+Repository staging chỉ là vùng tiếp nhận, không phải nguồn dữ liệu chuẩn cuối cùng. Orchestrator nhập thay đổi đã review vào branch mới của repository chuẩn và mở PR.
 
-Before any AI Studio sync, verify the destination repository and branch shown in the UI. Never rely on an assumed target.
+Trước mỗi lần AI Studio sync, phải xác minh repository và branch đích hiển thị trên giao diện. Không dựa vào giả định.
 
-## 4. Handoff state machine
+## 4. Máy trạng thái bàn giao
 
-```text
+\`\`\`text
 DRAFT
   -> APPROVED_FOR_BUILD
   -> AI_STUDIO_BUILDING
@@ -99,69 +105,68 @@ DRAFT
   -> REVIEW
   -> WAITING_FOR_PRODUCT_OWNER
   -> ACCEPTED
-```
+\`\`\`
 
-Any stage may move to `BLOCKED` when a required decision, dependency, validation, or permission is missing.
+Bất kỳ giai đoạn nào cũng có thể chuyển sang \`BLOCKED\` khi thiếu quyết định, dependency, xác minh hoặc quyền cần thiết.
 
-Only the Product Owner may approve the Product Brief, scope changes, production deployment, and merge to the canonical `main`. The Orchestrator may update operational states after it has gathered evidence.
+Chỉ Product Owner được duyệt Product Brief, thay đổi phạm vi, triển khai production và merge vào \`main\` chuẩn. Orchestrator chỉ cập nhật trạng thái vận hành sau khi thu thập được bằng chứng.
 
-## 5. Standard handoff contract
+## 5. Hợp đồng bàn giao tiêu chuẩn
 
-Every handoff uses one immutable ID, for example `SLA-20261129-001`.
+Mỗi lần bàn giao sử dụng một ID bất biến, ví dụ \`SLA-20261129-001\`.
 
-Required artifacts:
+Artifact bắt buộc:
 
-| File | Producer | Purpose |
+| Tệp | Người tạo | Mục đích |
 |---|---|---|
-| `PRODUCT_BRIEF.md` | ChatGPT, approved by Product Owner | Product scope and architecture contract |
-| `AI_STUDIO_HANDOFF.md` | Google AI Studio | Human-readable build and verification report |
-| `manifest.json` | Google AI Studio, verified by Orchestrator | Machine-readable routing and intake metadata |
-| `ORCHESTRATOR_INTAKE.md` | Orchestrator | Intake decision, source SHA, validation, conflicts, and next tasks |
+| \`PRODUCT_BRIEF.md\` | ChatGPT chuẩn bị, Product Owner duyệt | Hợp đồng về phạm vi và kiến trúc sản phẩm |
+| \`AI_STUDIO_HANDOFF.md\` | Google AI Studio | Báo cáo dễ đọc về phần dựng và xác minh |
+| \`manifest.json\` | Google AI Studio, Orchestrator xác minh | Metadata để định tuyến và tiếp nhận bằng máy |
+| \`ORCHESTRATOR_INTAKE.md\` | Orchestrator | Quyết định tiếp nhận, SHA nguồn, xác minh, xung đột và task tiếp theo |
 
-The first three files are created before Orchestrator intake. The fourth is created by the Orchestrator after it has fetched and validated the exact source commit.
+Ba tệp đầu được tạo trước khi Orchestrator tiếp nhận. Tệp thứ tư được Orchestrator tạo sau khi đã lấy và xác minh đúng commit nguồn.
 
-Do not edit a completed handoff package in place to rewrite history. For a material change, create a new handoff ID and link it to the previous one.
+Không chỉnh sửa gói bàn giao đã hoàn tất để viết lại lịch sử. Nếu có thay đổi quan trọng, tạo handoff ID mới và liên kết tới lần trước.
 
-## 6. AI Studio limitations and verification
+## 6. Giới hạn và xác minh AI Studio
 
-Google AI Studio Build is useful for scaffolding and prototyping, but its default web-app environment uses React and a Node.js runtime. If the approved product is Electron + React + Java 21, AI Studio must not replace the Java backend or claim that Java/Maven/Electron were tested unless it actually ran those tools in a suitable environment.
+Google AI Studio Build hữu ích cho scaffold/prototype, nhưng môi trường web mặc định dùng React và Node.js. Nếu sản phẩm đã duyệt là Electron + React + Java 21, AI Studio không được thay backend Java hoặc tuyên bố đã test Java/Maven/Electron nếu thực tế không chạy các công cụ đó trong môi trường phù hợp.
 
-Use these labels:
-- `PASS`: command was run and succeeded; include the command and relevant result.
-- `FAIL`: command was run and failed; include the error.
-- `NOT_RUN`: not executed.
-- `PREVIEW_ONLY`: visual preview checked, not a production/runtime test.
-- `UNVERIFIED`: no reliable evidence.
+Dùng các nhãn:
+- \`PASS\`: đã chạy lệnh và thành công; phải kèm lệnh và kết quả liên quan.
+- \`FAIL\`: đã chạy lệnh nhưng thất bại; kèm lỗi.
+- \`NOT_RUN\`: chưa thực thi.
+- \`PREVIEW_ONLY\`: chỉ xem preview trực quan, không phải runtime test.
+- \`UNVERIFIED\`: không có bằng chứng đáng tin cậy.
 
-## 7. Security and resource rules
+## 7. Quy tắc bảo mật và tài nguyên
 
-- Never commit API keys, `.env` values, Telegram Bot Tokens, API Hashes, user sessions, real backup files, or private user data.
-- Use synthetic test data only.
-- Do not run real Telegram uploads/downloads unless separately approved by the Product Owner.
-- Do not push directly to canonical `main`, force-push, or auto-merge.
-- Keep model inference remote by default; do not download or run local models unless the Product Owner explicitly changes this policy.
-- Default to one coding agent at a time to reduce local CPU/RAM usage. Parallelize only independent tasks and only when explicitly enabled.
-- Record provider/model, task, approximate token/cost usage when available, and fallback reason. Never log API keys.
+- Không commit API key, giá trị \`.env\`, Telegram Bot Token, API Hash, user session, file backup thật hoặc dữ liệu riêng tư.
+- Chỉ dùng dữ liệu kiểm thử giả lập.
+- Không upload/download Telegram thật nếu chưa được Product Owner duyệt riêng.
+- Không push trực tiếp vào \`main\` chuẩn, không force-push hoặc auto-merge.
+- Ưu tiên suy luận model từ xa; không tải hoặc chạy model cục bộ nếu Product Owner chưa thay đổi chính sách.
+- Mặc định một coding agent tại một thời điểm để giảm CPU/RAM cục bộ. Chỉ chạy song song các task độc lập khi được bật rõ ràng.
+- Có thể ghi provider/model, task, usage token/chi phí ước tính khi có dữ liệu và lý do fallback. Không bao giờ ghi API key.
 
-## 8. What "three actions" means
+## 8. Ý nghĩa của “ba thao tác”
 
-The Product Owner should not need to manually copy task lists between multiple AI agents, select a model for each coding task, or maintain separate AI memory notes.
+Product Owner không cần tự chép task list giữa nhiều AI Agent, tự chọn model cho từng task lập trình hoặc duy trì các bản ghi bộ nhớ AI riêng rẽ.
 
-The only recurring human workflow is:
-1. Discuss and approve the product with ChatGPT.
-2. Build the starting foundation in Google AI Studio and sync the handoff.
-3. Open the Orchestrator and state the next objective.
+Quy trình con người lặp lại chỉ gồm:
+1. Thảo luận và duyệt sản phẩm với ChatGPT.
+2. Dựng nền tảng ban đầu trong Google AI Studio và đồng bộ gói bàn giao.
+3. Mở Orchestrator và nêu mục tiêu tiếp theo.
 
-The Orchestrator performs the intermediate intake, routing, task tracking, and reporting. It stops for human approval only at the defined safety and product-decision gates.
+Orchestrator thực hiện các bước intake, định tuyến, theo dõi task và báo cáo ở giữa. Orchestrator chỉ dừng để xin phê duyệt tại các cổng an toàn và quyết định sản phẩm đã định nghĩa.
 
+## 9. Hợp đồng đích trong Monorepo
 
-## 9. Monorepo destination contract
+Repository này là Factory monorepo. Mọi handoff phải nêu Project ID rõ ràng.
 
-This repository is a Factory monorepo. Every handoff must identify an explicit Project ID.
-
-- AI Studio intake/staging is not the canonical project folder.
-- The Orchestrator must validate the source repository, branch, commit SHA, manifest, secrets, architecture and file conflicts before import.
-- Accepted product files must be imported under projects/<project-id>/; never place a project's package.json, src/, backend/, apps/, docs/ or other product files at Factory root.
-- Shared Factory policy, AI coordination rules and templates stay at root / ai-coordination/.
-- If AI Studio cannot target a nested folder safely, use a dedicated private intake repository or isolated branch and let the Orchestrator perform the controlled path mapping.
-- The Product Owner reviews the resulting PR. Do not write directly to canonical main.
+- Intake/staging của AI Studio không phải thư mục project chuẩn.
+- Orchestrator phải xác minh repository nguồn, branch, commit SHA, manifest, secret, kiến trúc và xung đột tệp trước khi nhập.
+- Tệp sản phẩm được chấp nhận phải nằm dưới \`projects/<project-id>/\`; không đặt \`package.json\`, \`src/\`, \`backend/\`, \`apps/\`, \`docs/\` hoặc tệp sản phẩm khác ở root Factory.
+- Quy định Factory, quy tắc điều phối AI và mẫu dùng chung nằm ở root / \`ai-coordination/\`.
+- Nếu AI Studio không thể nhắm an toàn tới thư mục lồng nhau, dùng repository intake riêng ở chế độ Private hoặc branch cô lập; Orchestrator thực hiện ánh xạ đường dẫn có kiểm soát.
+- Product Owner xem xét PR kết quả. Không ghi trực tiếp lên main chuẩn.

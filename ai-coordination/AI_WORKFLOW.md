@@ -119,9 +119,20 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 - Không tuyên bố chatbot đã gọi hoặc giao việc cho chatbot khác nếu chưa có integration thực tế.
 - Khi API lỗi, hết quota hoặc model không phù hợp, Orchestrator dùng fallback đã cấu hình; nếu không có fallback an toàn thì báo Product Owner.
 
-## 9. Mẫu giao việc
+## 9. Thành phần bắt buộc của phiếu giao việc
 
-“Đọc root AI_CONTEXT.md, PROJECTS.md, FACTORY_STATE.md, ai-coordination/AI_WORKFLOW.md; sau đó đọc projects/<project-id>/AI_CONTEXT.md, PROJECT_STATE.md và Product Brief/handoff đã được duyệt liên quan. Làm TASK-XXX cho project <project-id> trong projects/<project-id>/ trên branch/worktree được cấp, dựa trên commit <sha>. Chỉ sửa các file trong phạm vi. Không thay đổi quyết định kiến trúc đã duyệt. Khi xong, ghi file thay đổi, lệnh test và kết quả thực tế; dừng chờ review, không tự merge vào main.”
+Mỗi task cần có một phiếu giao việc với các trường sau. Đây là cấu trúc thông tin vận hành, không phải prompt hội thoại nội bộ:
+
+- Project ID và Task ID.
+- Mục tiêu, kết quả cần bàn giao và tiêu chí chấp nhận.
+- Repository, branch/worktree và commit nền.
+- Phạm vi tệp được phép sửa và phần nằm ngoài phạm vi.
+- Tài liệu bối cảnh và quyết định kiến trúc đã duyệt cần tuân theo.
+- Kế hoạch kiểm thử và bằng chứng phải nộp.
+- Quyền được cấp, giới hạn tài nguyên và điều kiện phải dừng.
+- Người đánh giá và cổng phê duyệt tiếp theo.
+
+Prompt cụ thể dùng để giao việc cho từng model/Agent được soạn và lưu trong Bộ nhớ thảo luận ChatGPT Private; không đưa prompt nội bộ vào repository Public.
 
 ## 10. Bộ nhớ liên tục và phân tách phạm vi
 

@@ -32,3 +32,11 @@ Tài liệu này là điểm vào bắt buộc cho mọi trợ lý AI hoặc k�
 ## 4. Điểm chưa xác minh cần lưu ý (KHÔNG được khẳng định trước khi test)
 - **TDLight Java trên Windows x64 + Java 21:** Chưa kiểm chứng thực tế native DLL, Bot Auth, quyền `getChatHistory` và giới hạn dung lượng tệp thực tế (không coi 2 GB là giới hạn đã xác minh).
 - Mọi kết quả kiểm chứng phải được ghi nhận tại `TEST_REPORT.md` và `QA_CORRECTIONS.md`.
+
+
+## 5. Quy trình phối hợp nhiều AI (BẮT BUỘC ĐỌC)
+- Trước khi nhận nhiệm vụ, đọc `ai-coordination/README.md`, `ai-coordination/AI_WORKFLOW.md`, `ai-coordination/TASK_BOARD.md` và `ai-coordination/HANDOFF.md`.
+- GitHub repository là nguồn dữ liệu chuẩn cho trạng thái và quyết định; không coi nội dung hội thoại riêng là trạng thái dự án nếu chưa ghi lại.
+- Tuân thủ vai trò, branch, review và quy trình bàn giao trong `ai-coordination/AI_WORKFLOW.md`.
+- Không tuyên bố chatbot khác đã được gọi hoặc tự động giao việc nếu không có tích hợp thực tế.
+- Hiện tại việc chuyển prompt/kết quả giữa các chatbot là thủ công; mỗi AI cần được cấp quyền hoặc cung cấp đúng file/diff/commit.

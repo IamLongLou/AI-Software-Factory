@@ -58,3 +58,26 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 **Giới hạn phạm vi:** Quyết định này chấp thuận ranh giới tổ chức monorepo. Không đồng nghĩa với việc thay đổi kiến trúc sản phẩm, bắt đầu Telegram Technical Spike, triển khai Orchestrator/Gateway hoặc tự động phê duyệt các thao tác merge khác.
 
 **Triển khai di chuyển:** PR #4 đã merge vào `main`; merge commit `4353e18fd59646e8c43b4d0796c4382c94582601`.
+
+
+## MEM-009 — YandexGPT là Cố vấn AI số 2
+
+**Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG / CHƯA TRIỂN KHAI  
+**Ngày:** 2026-11-30  
+**Chấp thuận của Product Owner:** Người dùng chọn kết hợp đánh giá độc lập và tranh biện; kích hoạt cả thủ công và tự động; GitHub là điểm kết nối và lưu dấu vết.
+
+**Quyết định:**
+- YandexGPT được bổ sung vào mô hình vai trò AI Software Factory với tư cách Cố vấn AI số 2.
+- Một lượt review gồm hai giai đoạn logic: independent review trước (không được xem quan điểm ChatGPT), sau đó debate/counter-review khi có quan điểm ChatGPT.
+- Hỗ trợ kích hoạt thủ công và tự động qua GitHub; triển khai ban đầu ưu tiên GitHub Actions.
+- YandexGPT chỉ đọc context được cấp và xuất báo cáo. Không sửa source, không tạo commit, không merge và không deploy.
+- GitHub lưu báo cáo, Debate Packet và tham chiếu PR/commit SHA để ChatGPT Web và Product Owner xem xét.
+- Product Owner giữ quyền quyết định cuối cùng; ý kiến AI không phải biểu quyết hoặc phê duyệt.
+
+**Giới hạn phạm vi:**
+- Quyết định này chỉ duyệt vai trò và kiến trúc mục tiêu, không xác nhận đã có tài khoản Yandex Cloud, billing, model, API key, quota, GitHub Secrets hoặc workflow hoạt động.
+- ChatGPT Web không tự động trở thành API endpoint. Giai đoạn đầu dùng human-in-the-loop qua GitHub để chuyển quan điểm ChatGPT sang vòng phản biện của YandexGPT.
+- Tự động hóa tranh biện hai chiều cần OpenAI API/runtime riêng, được đánh giá và phê duyệt riêng.
+- Việc tạo tài khoản, phát sinh chi phí, cấp credential và bật workflow thực tế cần yêu cầu triển khai tiếp theo.
+
+**Tài liệu thiết kế:** ai-coordination/providers/YANDEXGPT_ADVISOR_DESIGN.md

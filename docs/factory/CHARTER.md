@@ -72,7 +72,7 @@ Người dùng là Commander / Founder / Product Owner và người ra quyết �
 
 Quy trình hỗ trợ mặc định:
 1. Người dùng nêu mục tiêu nghiên cứu, thí nghiệm hoặc sản phẩm.
-2. ChatGPT Web nghiên cứu, phân tích, phản biện giả định và chuẩn bị Product/Experiment Brief. Chỉ dẫn hoặc prompt nội bộ cần thiết cho công cụ được lưu riêng, không tự động công khai.
+2. ChatGPT Web nghiên cứu, phân tích, phản biện giả định và chuẩn bị Product/Experiment Brief.
 3. Người dùng chấp thuận rõ ràng phạm vi và quyết định chính.
 4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu trong phạm vi brief đã duyệt.
 5. Artifact bàn giao đi vào đích GitHub intake cô lập.
@@ -84,7 +84,7 @@ Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi q
 ## 7. Chất lượng và quản trị
 
 - Tách quyết định đã duyệt khỏi đề xuất và câu hỏi còn mở.
-- Dùng artifact GitHub làm hồ sơ vận hành công khai; không giả định lịch sử chat trên trình duyệt tự động đồng bộ.
+- Dùng artifact GitHub làm hồ sơ kỹ thuật/vận hành; ghi nhận trạng thái và bằng chứng bằng phiên bản rõ ràng.
 - Dùng branch/worktree cô lập và Pull Request; không ghi trực tiếp vào main.
 - Không tự động merge/deploy hoặc tạo tác động ra bên ngoài nếu chưa được duyệt.
 - Đánh giá diff và bằng chứng kiểm thử cụ thể.
@@ -93,12 +93,11 @@ Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi q
 - Duy trì least privilege, vệ sinh secret, checkpoint, giới hạn thực thi và cơ chế pause/stop/revoke do con người kiểm soát.
 - Quy tắc và artifact riêng của project phải nằm trong thư mục project tương ứng dưới projects/.
 
-## 8. Mô hình repository và quyền riêng tư
+## 8. Mô hình repository và quyền công bố
 
 - Root: điều lệ Factory, bối cảnh toàn cục, danh mục project và trạng thái Factory.
-- `ai-coordination/`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
-- `projects/<project-id>/`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
-- Bộ nhớ thảo luận ChatGPT: repository Private riêng để lưu hội thoại, prompt nội bộ, phân tích và quá trình hình thành quyết định. Không cấp quyền cho Orchestrator hoặc Agent dự án.
-- Chỉ tài liệu kỹ thuật/vận hành đã được người dùng chấp thuận công khai và đã loại bỏ thông tin riêng tư mới được đưa vào repository AI Software Factory Public.
+- \`ai-coordination/\`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
+- \`projects/<project-id>/\`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
+- Repository AI Software Factory là Public; chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
+- Không công khai credential, dữ liệu cá nhân, dữ liệu người dùng thật hoặc nội dung chưa được phép công bố.
 
-Repository Public không chứa transcript hội thoại, prompt nội bộ/thử nghiệm, secret, dữ liệu cá nhân hoặc bản nháp riêng chưa được duyệt.

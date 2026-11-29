@@ -1,13 +1,22 @@
-# Thông báo về prompt nội bộ của Google AI Studio Build
+# Phạm vi và tiêu chí bàn giao Google AI Studio Build
 
-**Lưu ý quyền riêng tư:** Repository AI Software Factory là Public. Theo quy định của Product Owner, nội dung prompt trao đổi/thử nghiệm nội bộ không được lưu hoặc công khai tại đây.
+Tệp này ghi nhận phạm vi công việc và các tiêu chí kiểm tra khi Google AI Studio Build tạo scaffold/prototype cho một project. Tệp không thay thế Product Brief đã được Product Owner phê duyệt.
 
-Tệp này được giữ nguyên đường dẫn để không làm hỏng liên kết từ tài liệu cũ. Nội dung prompt thực tế đã được rút khỏi repository công khai.
+## Nguyên tắc thực hiện
 
-## Cách sử dụng
+- Chỉ triển khai nội dung nằm trong Product Brief đã được duyệt.
+- Giữ nguyên stack, kiến trúc và ranh giới module đã được chấp thuận.
+- Không tự mở rộng phạm vi hoặc thay đổi công nghệ nền tảng.
+- Không đưa credential, dữ liệu cá nhân hoặc dữ liệu người dùng thật vào mã nguồn.
+- Không thực hiện thao tác production hoặc thao tác Telegram thật nếu chưa được cho phép.
+- Mọi thay đổi phải được ghi nhận trong báo cáo bàn giao và manifest.
 
-- Prompt cụ thể để điều khiển Google AI Studio Build được soạn và lưu trong Bộ nhớ thảo luận ChatGPT Private.
-- Product Brief trong repository Public chỉ được đưa vào gói bàn giao sau khi Product Owner chấp thuận và đã rà soát thông tin riêng tư.
-- Không sao chép transcript chat, prompt nội bộ, API key, token, session hoặc dữ liệu người dùng vào repository này.
-- Mẫu báo cáo bàn giao, manifest và intake vẫn có thể được dùng như artifact kỹ thuật công khai sau khi kiểm tra nội dung.
-- Nếu cần một prompt dùng chung để phát hành công khai, phải tạo thành tài liệu riêng, chỉ sau khi Product Owner phê duyệt rõ ràng.
+## Tiêu chí bàn giao
+
+- Cấu trúc project phù hợp với Product Brief.
+- Sai lệch so với kiến trúc đã duyệt được liệt kê đầy đủ.
+- Dependency và biến môi trường được ghi rõ; không ghi giá trị secret.
+- Mọi kiểm thử được báo cáo bằng lệnh và kết quả thực tế.
+- Kiểm tra chưa chạy phải ghi \`NOT_RUN\`; preview trực quan phải ghi \`PREVIEW_ONLY\`.
+- Xác định đúng repository, branch và commit đã đồng bộ.
+- Gói bàn giao không chứa credential, dữ liệu cá nhân hoặc nội dung chưa được phép công bố.

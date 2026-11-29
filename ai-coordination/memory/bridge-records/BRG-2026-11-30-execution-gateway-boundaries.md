@@ -6,7 +6,7 @@
 - **Tiêu đề:** Execution Gateway — ba ranh giới kiểm soát đã xác nhận
 - **Trạng thái:** ĐÃ CHẤP THUẬN (phạm vi giới hạn)
 - **Ngày chuyển:** 2026-11-30
-- **Đích:** \`ai-coordination/memory/APPROVED_DECISIONS.md\`, MEM-007
+- **Đích:** `ai-coordination/memory/APPROVED_DECISIONS.md`, MEM-007
 
 ## Ghi chú chấp thuận của Product Owner
 

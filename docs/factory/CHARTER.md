@@ -96,8 +96,8 @@ Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi q
 ## 8. Mô hình repository và quyền công bố
 
 - Root: điều lệ Factory, bối cảnh toàn cục, danh mục project và trạng thái Factory.
-- \`ai-coordination/\`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
-- \`projects/<project-id>/\`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
+- `ai-coordination/`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
+- `projects/<project-id>/`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
 - Repository AI Software Factory là Public; chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
 - Không công khai credential, dữ liệu cá nhân, dữ liệu người dùng thật hoặc nội dung chưa được phép công bố.
 

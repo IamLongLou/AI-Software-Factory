@@ -40,6 +40,7 @@ Các tệp chính:
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
+- **YandexGPT:** Cố vấn AI số 2 đã được chấp thuận về định hướng; thực hiện review độc lập và tranh biện qua GitHub khi được triển khai.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
 - **PowerShell Orchestrator:** lớp điều phối và kiểm soát thực thi được lên kế hoạch; chưa triển khai.
 - **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.
@@ -55,6 +56,7 @@ Các tệp chính:
 - [memory/APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) — quyết định đã được Product Owner chấp thuận.
 - [memory/BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) — quy trình xem xét và công bố thông tin.
 - [reports/AGENT_REVIEW_TEMPLATE.md](reports/AGENT_REVIEW_TEMPLATE.md) — mẫu đánh giá độc lập/ý kiến thứ hai.
+- [providers/YANDEXGPT_ADVISOR_DESIGN.md](providers/YANDEXGPT_ADVISOR_DESIGN.md) — kiến trúc cố vấn YandexGPT và tích hợp GitHub.
 
 Task board và trạng thái từng project nằm trong thư mục project tương ứng, không nằm ở cấp dùng chung.
 

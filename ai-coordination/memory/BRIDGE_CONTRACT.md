@@ -37,14 +37,14 @@ Mỗi cập nhật quan trọng nên có:
 - Ngày ghi nhận.
 - Product/project ID.
 - Tiêu đề quyết định hoặc cập nhật.
-- Trạng thái: \`APPROVED\`, \`PROPOSED\`, \`OPEN_QUESTION\` hoặc \`VERIFIED_RESULT\`.
+- Trạng thái: `APPROVED`, `PROPOSED`, `OPEN_QUESTION` hoặc `VERIFIED_RESULT`.
 - Người có thẩm quyền chấp thuận.
 - Tài liệu/task đích trong AI Software Factory.
 - Bằng chứng hoặc commit liên quan.
 - Các nội dung đã loại bỏ vì lý do bảo mật/quyền riêng tư.
 - Xác nhận nội dung được phép công bố.
 
-Chỉ mục \`APPROVED\` mới được thay đổi baseline triển khai. \`PROPOSED\` và \`OPEN_QUESTION\` chỉ được đưa vào làm bối cảnh khi có ích; phải gắn nhãn rõ và không được triển khai như yêu cầu đã duyệt.
+Chỉ mục `APPROVED` mới được thay đổi baseline triển khai. `PROPOSED` và `OPEN_QUESTION` chỉ được đưa vào làm bối cảnh khi có ích; phải gắn nhãn rõ và không được triển khai như yêu cầu đã duyệt.
 
 ## Trình tự xem xét
 
@@ -64,4 +64,4 @@ Nếu các tài liệu trong Factory không thống nhất:
 
 ## Định tuyến trong Monorepo
 
-Mỗi cập nhật thuộc một sản phẩm phải nêu Project ID và đường dẫn đích dưới \`projects/<project-id>/\`. Quy tắc toàn Factory nằm trong \`ai-coordination/\`. Tài liệu phải được đặt đúng phạm vi, có liên kết rõ ràng và không chứa dữ liệu chưa được phép công bố.
+Mỗi cập nhật thuộc một sản phẩm phải nêu Project ID và đường dẫn đích dưới `projects/<project-id>/`. Quy tắc toàn Factory nằm trong `ai-coordination/`. Tài liệu phải được đặt đúng phạm vi, có liên kết rõ ràng và không chứa dữ liệu chưa được phép công bố.

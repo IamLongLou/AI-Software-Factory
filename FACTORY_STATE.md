@@ -14,6 +14,7 @@
 - Mô hình tổ chức kết hợp và lực lượng chuyên gia vẫn đang được thiết kế.
 - PowerShell Orchestrator chưa được triển khai.
 - Execution Gateway vẫn đang được thiết kế; chưa có cơ chế thực thi trên Windows hoặc điều khiển máy tính nào được triển khai.
+- **YandexGPT:** đã chấp thuận lưu kế hoạch nghiên cứu/tích hợp với vai trò Cố vấn AI thứ hai; hiện mới là đề xuất, chưa có kết nối API, workflow hoặc kiểm thử. Xem [kế hoạch YandexGPT](ai-coordination/providers/YANDEXGPT_ADVISOR_PLAN.md).
 
 ## Các ranh giới Execution Gateway đã được duyệt
 
@@ -43,6 +44,7 @@ Người dùng xác nhận:
 - **Gemini API:** tích hợp REST trực tiếp qua module PowerShell đã được thử nghiệm thành công; model phản hồi trong lần kiểm tra được ghi nhận là `gemini-3.6-flash`.
 - **PowerShell Orchestrator:** đang được thiết kế, chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud là các ứng viên nghiên cứu, không được coi là tích hợp đang hoạt động nếu chưa kết nối và kiểm thử.
+- **YandexGPT:** ứng viên cố vấn thứ hai, đang ở giai đoạn lập kế hoạch; không được coi là đã tích hợp.
 
 Không công khai đường dẫn ổ đĩa cá nhân, tên profile tài khoản, vị trí secret hoặc thông tin máy cụ thể không cần thiết. Danh sách trên phân biệt công cụ đã dùng với provider mới chỉ là ứng viên.
 
@@ -51,4 +53,5 @@ Không công khai đường dẫn ổ đĩa cá nhân, tên profile tài khoản
 1. Tiếp tục thiết kế cơ chế thực thi ranh giới Workspace trên Windows cho Execution Gateway.
 2. Xác định cơ cấu công ty, AI Employee Registry và quy trình SDLC/đảm bảo chất lượng.
 3. Thiết kế định tuyến provider, kiểm soát quota và kiến trúc Orchestrator.
-4. Chỉ triển khai sau khi người dùng chấp thuận rõ ràng phạm vi tương ứng.
+4. Nghiên cứu và thực hiện PoC YandexGPT theo kế hoạch riêng sau khi xác minh model, API, quota, giá và quyền truy cập.
+5. Chỉ triển khai sau khi người dùng chấp thuận rõ ràng phạm vi tương ứng.

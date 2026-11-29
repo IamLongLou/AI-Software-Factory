@@ -24,7 +24,7 @@
 | Quét secret | PASS / FAIL / UNVERIFIED | ... |
 | Đã rà soát thay đổi tệp và xung đột | PASS / FAIL | ... |
 | Các tuyên bố test có bằng chứng | PASS / FAIL | ... |
-| Không có transcript/prompt nội bộ hoặc dữ liệu riêng tư trong artifact Public | PASS / FAIL | ... |
+| Nội dung bàn giao đã được rà soát quyền công bố và loại bỏ dữ liệu nhạy cảm | PASS / FAIL | ... |
 
 ## 2. Quyết định nhập
 

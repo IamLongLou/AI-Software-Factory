@@ -2,9 +2,11 @@
 
 **AI Software Factory** là một môi trường nghiên cứu, khám phá và thử nghiệm phát triển phần mềm với sự hỗ trợ của nhiều AI Agent chuyên môn. Đây trước hết là một hành trình học tập và tích lũy năng lực kỹ thuật; việc tạo ra sản phẩm là kết quả có thể đạt được khi ý tưởng, điều kiện và nguồn lực cho phép, chứ không phải nghĩa vụ bắt buộc.
 
-- **Người khởi xướng / Research Lead / Product Owner:** Người dùng — đặt câu hỏi, xác định hướng nghiên cứu, lựa chọn thử nghiệm, đánh giá kết quả và quyết định có phát triển thành sản phẩm hay không.
-- **AI Agents:** Các trợ lý nghiên cứu và nhân sự chuyên môn — hỗ trợ tìm hiểu, phân tích, thiết kế, lập trình, kiểm thử, phản biện và tài liệu hóa.
-- **Orchestrator:** Bộ điều phối dự kiến — tổ chức nhiều Agent, phân công nhiệm vụ, quản lý ngữ cảnh, theo dõi thử nghiệm và tổng hợp kết quả.
+- **Người dùng — Commander / Founder / Product Owner:** Người chỉ huy, đặt mục tiêu và định hướng; có quyền quyết định và phê duyệt cuối cùng đối với mọi lựa chọn quan trọng. AI không được tự ý quyết định thay người dùng.
+- **ChatGPT Web — Cố vấn chính:** Cùng người dùng nghiên cứu, phân tích, phản biện, giải thích kiến thức và làm rõ yêu cầu; sau đó chuẩn bị Product/Experiment Brief cùng prompt hoàn chỉnh để người dùng xem xét, phê duyệt và chuyển cho Google AI Studio.
+- **Google AI Studio Build — Đơn vị dựng khung ban đầu:** Nhận brief/prompt đã được người dùng phê duyệt để dựng bộ khung dự án, cấu trúc nền tảng hoặc prototype ban đầu; bàn giao qua GitHub để tiếp tục phát triển. Không tự ý thay đổi mục tiêu hay kiến trúc đã được duyệt.
+- **PowerShell Orchestrator — Bộ điều phối dự kiến:** Sau khi có nền tảng/handoff, tiếp nhận mục tiêu tiếp theo, tổ chức và điều phối các AI Agent chuyên môn, theo dõi kiểm thử và tổng hợp kết quả.
+- **AI Agents:** Các trợ lý nghiên cứu và nhân sự chuyên môn — hỗ trợ tìm hiểu, phân tích, thiết kế, lập trình, kiểm thử, phản biện và tài liệu hóa theo nhiệm vụ được giao.
 - **Case study ban đầu:** Telegram Auto Backup – Desktop Edition, dùng để thực hành và kiểm chứng các phương pháp phát triển phần mềm.
 
 > AI Software Factory không đặt mục tiêu chạy theo số lượng sản phẩm hay doanh thu. Giá trị cốt lõi là hiểu sâu hơn, học được kỹ năng mới, kiểm chứng giả thuyết và tích lũy kinh nghiệm thông qua thực hành.
@@ -79,10 +81,15 @@ Có thể chạy song song các task độc lập sau khi đã thống nhất in
 
 ## 4. Quy trình phối hợp và học tập dự kiến
 
-1. **ChatGPT Web:** cùng người dùng xác định câu hỏi, khám phá ý tưởng, phân tích lựa chọn, thiết kế thử nghiệm, phản biện và giải thích kiến thức.
-2. **Google AI Studio Build:** có thể được dùng để nghiên cứu, thử nghiệm, tạo prototype hoặc kiểm tra một hướng tiếp cận theo brief đã thống nhất; không mặc định phải tạo ứng dụng hoàn chỉnh.
-3. **PowerShell Orchestrator:** khi được xây dựng, sẽ tiếp nhận mục tiêu, đọc ngữ cảnh, chia nhiệm vụ nghiên cứu/lập trình/kiểm thử, chọn provider/Agent, điều phối thực thi, lưu bằng chứng và tổng hợp bài học/kết quả.
-4. **GitHub:** lưu các artifact có giá trị như research notes, giả thuyết, quyết định, benchmark, prototype, code, test evidence và retrospective để có thể xem lại và tái sử dụng.
+1. **Người dùng ra lệnh và xác định mục tiêu:** Người dùng là người chỉ huy, chọn vấn đề cần nghiên cứu/thử nghiệm hoặc sản phẩm muốn xây dựng; quyền quyết định cuối cùng luôn thuộc về người dùng.
+2. **ChatGPT Web tư vấn và chuẩn bị hồ sơ:** ChatGPT cùng người dùng nghiên cứu, phân tích yêu cầu, phản biện lựa chọn, giải thích trade-offs và thiết kế hướng thực hiện. Khi đã đủ rõ, ChatGPT chuẩn bị Product/Experiment Brief và prompt Build hoàn chỉnh.
+3. **Người dùng xem xét và phê duyệt:** Không chuyển sang bước dựng khung cho đến khi người dùng chấp thuận mục tiêu, phạm vi và phương án cần thiết.
+4. **Google AI Studio Build dựng khung:** Người dùng chuyển brief/prompt đã duyệt cho Google AI Studio Build để tạo bộ khung dự án, cấu trúc nền tảng hoặc prototype ban đầu theo định hướng đã chốt. AI Studio có thể nêu phản biện, nhưng không được tự ý đổi mục tiêu/phạm vi/kiến trúc đã duyệt.
+5. **GitHub tiếp nhận bàn giao:** Lưu code, báo cáo, manifest và commit SHA trong nhánh hoặc khu vực intake cô lập; không ghi trực tiếp vào canonical `main`.
+6. **PowerShell Orchestrator điều phối giai đoạn tiếp theo:** Khi được xây dựng và bật, Orchestrator xác minh handoff, phân rã công việc, chọn Agent/provider, quản lý thực thi, kiểm tra chất lượng và tổng hợp kết quả.
+7. **Người dùng tiếp tục phê duyệt các cổng quyết định:** AI tư vấn và thực thi trong phạm vi được giao; người dùng giữ quyền chấp thuận thay đổi quan trọng, merge/release và quyết định có tiếp tục thành sản phẩm hay dừng ở kết quả nghiên cứu.
+
+Đây là luồng chuẩn cho những nhiệm vụ cần dựng nền tảng phần mềm. Với câu hỏi nghiên cứu nhỏ hoặc thử nghiệm không cần tạo project scaffold, có thể chỉ thực hiện các bước tư vấn/nghiên cứu phù hợp mà không ép buộc phải dùng AI Studio.
 
 GitHub là nơi lưu trữ các artifact và trạng thái được chủ động ghi nhận; GitHub không tự đồng bộ nội dung chat riêng giữa các nền tảng AI.
 

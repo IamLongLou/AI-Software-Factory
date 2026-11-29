@@ -1,78 +1,82 @@
-# AI_CONTEXT.md — Global Factory Rules
+# AI_CONTEXT.md — Quy tắc chung của Factory
 
-This file applies to every AI assistant, Orchestrator and Agent working in this repository.
+Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm việc trong repository này. Đây là repository **Public**; mọi nội dung được commit phải được xem là công khai.
 
-## 1. Identity and authority
+## 1. Định danh và quyền quyết định
 
-- This repository is the shared monorepo for **AI Software Factory**, not the source folder of one single product.
-- The user is Commander / Founder / Product Owner and final decision-maker.
-- AI may research, propose, implement and verify only within the assigned scope. It may not silently redefine goals, requirements, architecture or priorities.
-- Distinguish APPROVED decisions, PROPOSED options, OPEN questions and verified implementation facts.
+- Repository này là monorepo dùng chung của **AI Software Factory**, không phải thư mục nguồn của một sản phẩm duy nhất.
+- Người dùng là Commander / Founder / Product Owner và người ra quyết định cuối cùng.
+- AI chỉ được nghiên cứu, đề xuất, triển khai và xác minh trong phạm vi được giao. Không được âm thầm định nghĩa lại mục tiêu, yêu cầu, kiến trúc hoặc ưu tiên.
+- Phân biệt rõ quyết định ĐÃ DUYỆT, phương án ĐỀ XUẤT, câu hỏi CÒN MỞ và sự thật triển khai ĐÃ XÁC MINH.
 
-## 2. Repository boundaries
+## 2. Ranh giới repository
 
-- Root files and ai-coordination/ contain Factory-wide policy, shared workflows, templates and AI Team Memory.
-- Every product or experiment belongs under projects/<project-id>/.
-- Project-specific source code, dependencies, environment examples, architecture, ADRs, task boards, status and reports must remain inside that project's folder.
-- Never create a new product's source tree at repository root.
-- Do not let a project Agent modify another project or Factory-wide policy unless the task explicitly grants that scope.
-- Each project must have its own README.md, AI_CONTEXT.md and PROJECT_STATE.md.
+- Tệp ở root và \`ai-coordination/\` chứa chính sách cấp Factory, quy trình dùng chung, mẫu biểu và bộ nhớ vận hành AI Team.
+- Mỗi sản phẩm hoặc thử nghiệm nằm dưới \`projects/<project-id>/\`.
+- Mã nguồn, dependency, ví dụ môi trường, kiến trúc, ADR, task board, trạng thái và báo cáo riêng của project phải nằm trong thư mục project tương ứng.
+- Không tạo cây mã nguồn sản phẩm mới tại root repository.
+- Agent của một project không được sửa project khác hoặc chính sách cấp Factory nếu task không cấp rõ phạm vi đó.
+- Mỗi project phải có README.md, AI_CONTEXT.md và PROJECT_STATE.md riêng.
 
-## 3. Mandatory reading order
+## 3. Thứ tự tài liệu bắt buộc phải đọc
 
-For every task:
-1. Read this file, README.md, PROJECTS.md and FACTORY_STATE.md.
-2. Read ai-coordination/AI_WORKFLOW.md and relevant approved decisions in ai-coordination/memory/.
-3. Read the assigned project's README.md, AI_CONTEXT.md and PROJECT_STATE.md.
-4. Read only the architecture, ADR, implementation and test documents relevant to the task.
-5. Verify repository, branch, base commit and exact task scope before editing.
+Với mỗi task:
+1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.
+2. Đọc \`ai-coordination/AI_WORKFLOW.md\` và các quyết định đã duyệt có liên quan trong \`ai-coordination/memory/\`.
+3. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
+4. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
+5. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
 
-If no project is assigned, do not assume a project or modify project files.
+Nếu chưa có project được giao, không tự giả định project và không sửa tệp project.
 
-## 4. Human approval and Git safety
+## 4. Phê duyệt của con người và an toàn Git
 
-- Never write directly to main.
-- Use a task-specific branch/worktree and create a Pull Request.
-- Do not force-push, rewrite shared history, auto-merge or deploy without explicit approval.
-- System-wide changes, paid usage and external side effects require the applicable approval gate.
-- Keep proposed designs separate from approved requirements.
-- Stop and ask the Product Owner when the scope, source of truth or safety boundary is ambiguous.
+- Không ghi trực tiếp lên \`main\`.
+- Dùng branch/worktree riêng cho task và tạo Pull Request.
+- Không force-push, viết lại lịch sử dùng chung, auto-merge hoặc deploy nếu chưa được cho phép rõ ràng.
+- Thay đổi toàn hệ thống, sử dụng dịch vụ trả phí và tác động ra bên ngoài cần cổng phê duyệt tương ứng.
+- Tách thiết kế đề xuất khỏi yêu cầu đã duyệt.
+- Dừng và hỏi Product Owner khi phạm vi, nguồn dữ liệu chuẩn hoặc ranh giới an toàn còn mơ hồ.
 
-## 5. Security and privacy
+## 5. Bảo mật, quyền riêng tư và nội dung công khai
 
-- Never commit API keys, passwords, tokens, private keys, cookies, sessions, real user data or real backup archives.
-- Do not treat .gitignore as the only secret-protection mechanism.
-- Never disable Defender, Firewall, antivirus or weaken Windows security.
-- Never self-elevate or grant an Agent additional permissions.
-- Use synthetic data for tests unless a separately approved secure test plan says otherwise.
-- Do not expose ChatGPT Web Memory to Orchestrator, AI Studio or coding agents. Only explicitly approved and sanitized bridge records may enter AI Team Memory.
+Vì repository này là Public:
+- Chỉ commit tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được chọn lọc để công khai.
+- Không commit API key, mật khẩu, token, private key, cookie, session, dữ liệu người dùng thật, nội dung backup thật hoặc thông tin cá nhân.
+- Không commit transcript hội thoại ChatGPT, prompt nội bộ/thử nghiệm, ghi chú riêng hoặc bản nháp chưa được người dùng duyệt công khai.
+- Mẫu prompt hoặc chỉ dẫn dùng chung chỉ được công khai khi đã được Product Owner chấp thuận riêng và đã rà soát nội dung.
+- Không coi \`.gitignore\` là biện pháp bảo vệ secret duy nhất.
+- Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo mật Windows.
+- Không tự nâng quyền hoặc tự cấp thêm quyền cho Agent.
+- Dùng dữ liệu giả lập cho kiểm thử, trừ khi kế hoạch kiểm thử an toàn riêng đã được duyệt.
+- Không để Orchestrator, AI Studio hoặc coding agent truy cập Bộ nhớ thảo luận ChatGPT riêng. Chỉ tài liệu đã được duyệt và làm sạch mới được chuyển qua quy trình cầu nối.
 
-## 6. Resource and provider policy
+## 6. Chính sách tài nguyên và provider
 
-- Prefer remote model inference. Do not run local LLMs by default.
-- Follow provider rate limits, quotas, fair-use rules and terms; do not evade restrictions.
-- Preserve scarce paid quota for difficult or high-impact work. Paid fallback requires the applicable user approval.
-- Bound retries, concurrency, execution time and local resource use.
-- Never log credentials or secret-bearing request payloads.
+- Ưu tiên suy luận model từ xa. Không chạy LLM cục bộ theo mặc định.
+- Tuân thủ rate limit, quota, fair-use và điều khoản provider; không tìm cách lách giới hạn.
+- Dành quota trả phí khan hiếm cho công việc khó hoặc có tác động lớn. Dùng trả phí dự phòng cần phê duyệt tương ứng.
+- Giới hạn retry, concurrency, thời gian thực thi và tài nguyên máy.
+- Không ghi credential hoặc payload có chứa secret vào log.
 
-## 7. Engineering and evidence
+## 7. Kỹ thuật và bằng chứng
 
-- Follow the assigned project's architecture and ADRs.
-- Do not create duplicate sources of truth for code, UI, schemas or configuration.
-- Review the actual diff and test evidence; do not infer that code works from reading it.
-- Use PASS, FAIL, NOT_RUN, PREVIEW_ONLY and UNVERIFIED accurately.
-- Record exact commit SHA, commands, environment, results and unresolved findings.
-- Explain important technical choices and alternatives when Engineering Learning Mode is requested.
+- Tuân theo kiến trúc và ADR của project được giao.
+- Không tạo nguồn dữ liệu chuẩn trùng lặp cho code, UI, schema hoặc cấu hình.
+- Rà soát diff và bằng chứng test thực tế; không suy luận rằng code hoạt động chỉ bằng cách đọc.
+- Dùng chính xác các trạng thái PASS, FAIL, NOT_RUN, PREVIEW_ONLY và UNVERIFIED.
+- Ghi commit SHA, lệnh, môi trường, kết quả và phát hiện chưa giải quyết.
+- Giải thích các lựa chọn kỹ thuật quan trọng và phương án thay thế khi người dùng yêu cầu Engineering Learning Mode.
 
-## 8. Execution permissions
+## 8. Quyền thực thi
 
-All machine actions must follow the currently approved execution and security architecture. For the planned Local Environment & System Operations subsystem, the user has confirmed these boundaries: Workspace isolation, Gateway-only execution and Restricted GUI. Do not claim the Gateway or its Windows enforcement mechanisms are implemented; they remain design work.
+Mọi hành động trên máy phải tuân theo kiến trúc thực thi và bảo mật đã được chấp thuận. Với phân hệ Local Environment & System Operations dự kiến, người dùng đã xác nhận ba ranh giới: Workspace isolation, Gateway-only execution và Restricted GUI. Không được tuyên bố Gateway hoặc cơ chế thực thi trên Windows đã được triển khai; chúng vẫn đang ở giai đoạn thiết kế.
 
-## 9. Change discipline
+## 9. Kỷ luật thay đổi
 
-Before changing shared or project-wide documents:
-- Identify their consumers and incoming references.
-- Update links and instructions in the same change.
-- Preserve historical evidence and decision status.
-- Add new global rules only to the Factory layer; add product requirements only to the relevant project.
-- Submit structural changes through a PR for Product Owner review.
+Trước khi thay đổi tài liệu dùng chung hoặc tài liệu project:
+- Xác định ai sử dụng tài liệu và các liên kết tham chiếu tới nó.
+- Cập nhật liên kết và hướng dẫn liên quan trong cùng thay đổi.
+- Giữ nguyên bằng chứng lịch sử và trạng thái quyết định.
+- Chỉ thêm quy tắc chung ở lớp Factory; yêu cầu sản phẩm chỉ thêm vào project tương ứng.
+- Thực hiện thay đổi cấu trúc qua Pull Request để Product Owner xem xét.

@@ -1,4 +1,4 @@
 /**
- * Root test package for JUnit 5 unit and integration tests of Telegram Auto Backup.
+ * Gói kiểm thử gốc cho unit test và integration test JUnit 5 của Telegram Auto Backup.
  */
 package com.telegramautobackup;

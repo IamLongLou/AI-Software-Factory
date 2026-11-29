@@ -2,7 +2,7 @@
 
 Tài liệu chi tiết cho **Bước 1 — Mục 3**. Xem sơ đồ tuần tự tại `electron-java-ipc.mmd`.
 
-## 1. Quy ước truyền tải (Framing & Encoding)
+## 1. Quy ước truyền tải (Đóng khung và mã hóa)
 - **Giao thức:** JSON-RPC 2.0.
 - **Định dạng đường truyền:** **NDJSON** (Newline-Delimited JSON) — mỗi thông điệp là đúng **1 dòng JSON** kết thúc bằng `\n`, mã hóa **UTF-8**.
 - **Tách luồng bắt buộc:**
@@ -12,7 +12,7 @@ Tài liệu chi tiết cho **Bước 1 — Mục 3**. Xem sơ đồ tuần tự 
 
 ## 2. Cấu trúc thông điệp
 
-### 2.1. Request (Electron → Java)
+### 2.1. Yêu cầu (Electron → Java)
 ```json
 {
   "jsonrpc": "2.0",
@@ -26,7 +26,7 @@ Tài liệu chi tiết cho **Bước 1 — Mục 3**. Xem sơ đồ tuần tự 
 ```
 - **Request ID:** Chuỗi UUID v4 (hoặc monotonic string dạng `req-0001`). Electron lưu bảng `Map<id, { resolve, reject, timer }>` để khớp Response bất đồng bộ không phụ thuộc thứ tự trả về.
 
-### 2.2. Success Response (Java → Electron)
+### 2.2. Phản hồi thành công (Java → Electron)
 ```json
 {
   "jsonrpc": "2.0",
@@ -38,14 +38,14 @@ Tài liệu chi tiết cho **Bước 1 — Mục 3**. Xem sơ đồ tuần tự 
 }
 ```
 
-### 2.3. Error Response (Java → Electron)
+### 2.3. Phản hồi lỗi (Java → Electron)
 ```json
 {
   "jsonrpc": "2.0",
   "id": "550e8400-e29b-41d4-a716-446655440000",
   "error": {
     "code": -32002,
-    "message": "Telegram Bot authentication failed",
+    "message": "Xác thực Telegram Bot thất bại",
     "data": {
       "domainCode": "TELEGRAM_AUTH_INVALID",
       "retryable": false
@@ -54,7 +54,7 @@ Tài liệu chi tiết cho **Bước 1 — Mục 3**. Xem sơ đồ tuần tự 
 }
 ```
 
-### 2.4. Event / Notification (Java → Electron, KHÔNG có `id`)
+### 2.4. Sự kiện / Thông báo (Java → Electron, KHÔNG có `id`)
 Dùng để đẩy trạng thái thời gian thực mà không cần polling:
 - `system.ready`: Java đã khởi tạo DB, khôi phục trạng thái crash và sẵn sàng nhận lệnh.
 - `task.stateChanged`: thay đổi trạng thái `BackupJob` hoặc `RestoreJob` (`RUNNING`, `PAUSED`, `COMPLETED`, `FAILED`, `INTERRUPTED`).
@@ -63,7 +63,7 @@ Dùng để đẩy trạng thái thời gian thực mà không cần polling:
 - `restore.conflictPrompt`: thông báo có file trùng tại thư mục đích cần xác nhận từ người dùng (`overwrite`, `rename`, `skip`).
 - `log.entry`: đẩy bản ghi log mới nhất lên trang Logs.
 
-### 2.5. Mẫu Progress Event
+### 2.5. Ví dụ sự kiện tiến độ
 ```json
 {
   "jsonrpc": "2.0",
@@ -87,7 +87,7 @@ Dùng để đẩy trạng thái thời gian thực mà không cần polling:
 ```
 *Lưu ý hiệu năng:* Java Backend throttle Progress Event tối đa `4–5 lần/giây` (mỗi 200–250ms) hoặc khi chuyển file mới để tránh làm nghẽn Electron IPC và React render.
 
-## 3. Bảng mã lỗi (Error Handling)
+## 3. Bảng mã lỗi và cách xử lý
 
 | Code | Tên | Ý nghĩa & Cách xử lý |
 |---|---|---|
@@ -104,18 +104,18 @@ Dùng để đẩy trạng thái thời gian thực mà không cần polling:
 | `-32006` | `FILE_TOO_LARGE` | File vượt giới hạn kích thước cho phép của Telegram Bot MTProto |
 | `-32007` | `CREDENTIAL_STORE_ERROR` | Lỗi đọc/ghi Windows Credential Manager / DPAPI |
 
-## 4. Chính sách Timeout
-- **Startup Handshake Timeout:** Electron đợi `system.ready` tối đa `15,000 ms`. Nếu quá hạn, đóng process và báo lỗi khởi động backend lên UI.
-- **RPC Lệnh ngắn (CRUD, query DB, test config):** Timeout `30,000 ms`.
-- **RPC Tác vụ dài (`backup.start`, `restore.start`):** Không chờ đến khi upload xong mới trả Response! RPC trả về `{ jobId, status: "RUNNING" }` trong `< 500 ms`; toàn bộ tiến trình sau đó truyền qua Notification.
-- **Heartbeat (`system.ping`):** Electron gửi mỗi `30,000 ms` (timeout `5,000 ms`). Nếu mất phản hồi 2 lần liên tiếp (không phải do máy ngủ/hibernation), đánh dấu backend treo và khởi động lại an toàn.
+## 4. Chính sách thời gian chờ (Timeout)
+- **Thời gian chờ bắt tay lúc khởi động:** Electron đợi `system.ready` tối đa `15,000 ms`. Nếu quá hạn, đóng process và báo lỗi khởi động backend lên UI.
+- **RPC cho lệnh ngắn (CRUD, truy vấn DB, kiểm tra cấu hình):** Timeout `30,000 ms`.
+- **RPC cho tác vụ dài (`backup.start`, `restore.start`):** Không chờ đến khi upload xong mới trả Response! RPC trả về `{ jobId, status: "RUNNING" }` trong `< 500 ms`; toàn bộ tiến trình sau đó truyền qua Notification.
+- **Tín hiệu kiểm tra còn hoạt động (`system.ping`):** Electron gửi mỗi `30,000 ms` (timeout `5,000 ms`). Nếu mất phản hồi 2 lần liên tiếp (không phải do máy ngủ/hibernation), đánh dấu backend treo và khởi động lại an toàn.
 
-## 5. Khởi động và Đóng tiến trình Java
-1. **Khởi động (Startup):**
+## 5. Khởi động và đóng tiến trình Java
+1. **Khởi động:**
    - Electron Main xác định đường dẫn JRE đóng gói (`resources/jre/bin/java.exe` ở production hoặc `JAVA_HOME` khi dev) và `backend.jar`.
    - Spawn với tham số `--ipc=stdio --data-dir="<LOCALAPPDATA>\TelegramAutoBackup"`.
    - Nghe sự kiện `system.ready` trên stdout trước khi cho phép Renderer gửi lệnh nghiệp vụ.
-2. **Đóng an toàn (Graceful Shutdown):**
+2. **Đóng tiến trình an toàn:**
    - Khi người dùng chọn **Thoát** từ System Tray (hoặc OS shutdown):
      1. Electron gửi `{"jsonrpc":"2.0","id":"shutdown-1","method":"system.shutdown","params":{"timeoutMs":5000}}`.
      2. Java dừng nhận job mới, thông báo worker kết thúc an toàn chunk/transaction hiện tại, đóng SQLite (WAL checkpoint) và TDLib client, trả về `{"ok":true}` rồi `System.exit(0)`.

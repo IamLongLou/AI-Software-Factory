@@ -1,12 +1,12 @@
-> Historical QA record. File paths below describe the repository layout at the time of the review (2026-11-29); see the root MIGRATION_MAP.md for current locations.
+> Hồ sơ QA lịch sử. Các đường dẫn bên dưới phản ánh cấu trúc repository tại thời điểm đánh giá (2026-11-29); xem `MIGRATION_MAP.md` ở root để biết vị trí hiện tại.
 
-# QA_CORRECTIONS.md — Báo cáo Tiếp nhận & Khắc phục Phát hiện Đánh giá Độc lập
+# Báo cáo tiếp nhận và khắc phục phát hiện từ đánh giá độc lập
 
 Tài liệu này ghi nhận đầy đủ các phát hiện từ đánh giá độc lập đối với repository **Telegram Auto Backup – Desktop Edition**, phương án chỉnh sửa kiến trúc/tài liệu đã thực hiện và trạng thái hiện tại.
 
 ---
 
-## Tổng hợp 6 Phát hiện & Khắc phục (Phần 1)
+## Tổng hợp sáu phát hiện và biện pháp khắc phục (Phần 1)
 
 | Mã | Phát hiện đánh giá độc lập | Cách khắc phục đã thực hiện | Tài liệu đã cập nhật | Trạng thái |
 |---|---|---|---|---|

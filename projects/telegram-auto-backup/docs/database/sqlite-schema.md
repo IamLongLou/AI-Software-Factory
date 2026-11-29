@@ -1,4 +1,4 @@
-# Thiết kế Cơ sở Dữ liệu SQLite
+# Thiết kế cơ sở dữ liệu SQLite
 
 Tài liệu chi tiết cho **Bước 1 — Mục 4** (đã cập nhật theo QA-01 bổ sung `correlation_id` và trạng thái `UPLOAD_UNCONFIRMED` phục vụ Reconciliation). Xem sơ đồ ERD tại `database-erd.mmd`.
 
@@ -132,7 +132,7 @@ PRAGMA temp_store = MEMORY;
 - `details_json` `TEXT NULL`
 - `created_at` `TEXT NOT NULL`
 
-## 3. Chỉ mục (Indexes) quan trọng
+## 3. Các chỉ mục quan trọng
 ```sql
 CREATE INDEX idx_files_watch_root ON files(watch_root_id);
 CREATE INDEX idx_file_versions_file_id ON file_versions(file_id, version_number DESC);

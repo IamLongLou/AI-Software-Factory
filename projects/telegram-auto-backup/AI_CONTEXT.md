@@ -1,39 +1,39 @@
-# Telegram Auto Backup — Project AI Context
+# AI_CONTEXT.md — Bối cảnh AI của project
 
-This file contains only project-specific constraints. All Factory-wide governance and safety rules remain in the repository-root AI_CONTEXT.md and ai-coordination/AI_WORKFLOW.md.
+Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc quản trị và an toàn cấp Factory vẫn nằm trong AI_CONTEXT.md ở root và \`ai-coordination/AI_WORKFLOW.md\`.
 
-## 1. Product identity
+## 1. Định danh sản phẩm
 
-- Product: Telegram Auto Backup – Desktop Edition.
-- Target: standalone Windows desktop application for non-technical users.
-- Purpose: back up folders/files to a Telegram Group using Bot Authentication, maintain immutable SHA-256 versions and restore safely.
+- Sản phẩm: Telegram Auto Backup – Desktop Edition.
+- Đối tượng: ứng dụng desktop Windows độc lập cho người dùng không chuyên.
+- Mục đích: sao lưu thư mục/tệp lên Telegram Group bằng Bot Authentication, duy trì phiên bản SHA-256 bất biến và khôi phục an toàn.
 
-## 2. Architecture boundaries — mandatory
+## 2. Ranh giới kiến trúc — bắt buộc
 
-1. **Java 21 Backend (backend/java/):** the only business-logic core. Owns scanning, exclusion rules, LastWriteTime, streaming SHA-256, SQLite WAL, versioning, upload queue, retry, FloodWait, Crash Reconciliation, Telegram MTProto, restore verification and credential protection.
-2. **Electron (apps/desktop/electron/):** desktop shell only. Owns BrowserWindow, Tray, notifications, native folder dialog and Java process lifecycle. Communicates by JSON-RPC 2.0 NDJSON over stdin/stdout. It must not implement scanning, hashing, Telegram business logic or direct SQLite access.
-3. **React Renderer (apps/desktop/renderer/):** the only production UI source. React/TypeScript/Vite/Tailwind/shadcn/ui/Lucide. It must not access Node fs/child_process, store secrets or connect directly to Telegram/SQLite.
-4. **Google AI Studio scaffold:** project-root src/, package.json, vite.config.ts and .env.example are retained for the Build sandbox only. They are not a second production UI. Do not package @google/genai, express, dotenv, GEMINI_API_KEY or APP_URL into the desktop product.
+1. **Java 21 Backend (\`backend/java/\`):** lõi nghiệp vụ duy nhất. Chịu trách nhiệm quét, quy tắc loại trừ, LastWriteTime, SHA-256 streaming, SQLite WAL, versioning, upload queue, retry, FloodWait, Crash Reconciliation, Telegram MTProto, xác minh khôi phục và bảo vệ credential.
+2. **Electron (\`apps/desktop/electron/\`):** chỉ là desktop shell. Chịu trách nhiệm BrowserWindow, Tray, notifications, native folder dialog và vòng đời tiến trình Java. Giao tiếp bằng JSON-RPC 2.0 NDJSON qua stdin/stdout. Không được triển khai quét, hashing, nghiệp vụ Telegram hoặc truy cập SQLite trực tiếp.
+3. **React Renderer (\`apps/desktop/renderer/\`):** nguồn UI sản phẩm duy nhất. Dùng React/TypeScript/Vite/Tailwind/shadcn/ui/Lucide. Không được truy cập Node fs/child_process, lưu secret hoặc kết nối trực tiếp tới Telegram/SQLite.
+4. **Scaffold Google AI Studio:** \`src/\`, \`package.json\`, \`vite.config.ts\` và \`.env.example\` ở root project chỉ được giữ cho Build sandbox. Đây không phải UI production thứ hai. Không đóng gói @google/genai, express, dotenv, GEMINI_API_KEY hoặc APP_URL vào sản phẩm desktop.
 
-## 3. Security and product rules
+## 3. Quy tắc sản phẩm và bảo mật
 
-- Use Telegram Bot Authentication only: Bot Token, API ID, API Hash and Group Chat ID. Never request personal login, phone number or OTP.
-- Never store tokens, API Hashes or sessions in Git, logs or plaintext SQLite.
-- Never send credentials through chat. Use local test configuration outside Git.
-- Never automatically delete old Telegram backups or overwrite a user's restore target without explicit confirmation.
-- .gitignore is not a complete secret-protection solution; inspect git status and staged diff before commit/push.
-- Do not claim TDLight compatibility, getChatHistory permissions or 2 GB file support before real tests on Windows x64 + Java 21.
+- Chỉ dùng Telegram Bot Authentication: Bot Token, API ID, API Hash và Group Chat ID. Không yêu cầu personal login, số điện thoại hoặc OTP.
+- Không lưu token, API Hash hoặc session trong Git, log hoặc SQLite plaintext.
+- Không gửi credential qua chat. Dùng cấu hình test cục bộ bên ngoài Git.
+- Không tự động xóa backup cũ trên Telegram hoặc ghi đè đích khôi phục của người dùng nếu chưa xác nhận rõ.
+- .gitignore không phải biện pháp bảo vệ secret hoàn chỉnh; kiểm tra git status và staged diff trước commit/push.
+- Không tuyên bố TDLight tương thích, getChatHistory có quyền đọc hoặc hỗ trợ file 2 GB trước khi test thực tế trên Windows x64 + Java 21.
 
-## 4. Mandatory reading for this project
+## 4. Tài liệu bắt buộc phải đọc cho project
 
-1. Repository-root AI_CONTEXT.md.
-2. Repository-root ai-coordination/AI_WORKFLOW.md.
-3. Repository-root ai-coordination/memory/APPROVED_DECISIONS.md.
-4. This project's README.md and PROJECT_STATE.md.
-5. The relevant architecture, ADR, development and test files under this project.
+1. AI_CONTEXT.md tại root repository.
+2. \`ai-coordination/AI_WORKFLOW.md\` tại root repository.
+3. \`ai-coordination/memory/APPROVED_DECISIONS.md\` tại root repository.
+4. README.md và PROJECT_STATE.md của project này.
+5. Các tệp kiến trúc, ADR, phát triển và kiểm thử liên quan trong project.
 
-Project-specific task board: ai-coordination/TASK_BOARD.md. Paths in project documents are relative to this project directory unless explicitly prefixed with projects/telegram-auto-backup/.
+Task board riêng của project: \`ai-coordination/TASK_BOARD.md\`. Đường dẫn trong tài liệu project được tính tương đối từ thư mục project, trừ khi có tiền tố \`projects/telegram-auto-backup/\`.
 
-## 5. Workspace rule
+## 5. Quy tắc Workspace
 
-Do not create a duplicate UI source. Production UI remains solely in apps/desktop/renderer/. Project scaffold src/ remains a separate AI Studio template and must not become a parallel app implementation.
+Không tạo nguồn UI trùng lặp. UI production chỉ nằm ở \`apps/desktop/renderer/\`. Thư mục scaffold \`src/\` của project vẫn riêng cho mẫu AI Studio và không được trở thành một bản triển khai ứng dụng song song.

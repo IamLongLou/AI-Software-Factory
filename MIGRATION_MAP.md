@@ -1,21 +1,24 @@
-# Monorepo Migration Map
+# Bản đồ hợp nhất Monorepo
 
-**Branch:** refactor/factory-monorepo-layout  
-**Purpose:** document the documentation and project-boundary consolidation. This map is retained so users and Agents can find moved files and review the migration.
+**Branch lịch sử:** \`refactor/factory-monorepo-layout\`  
+**Pull Request:** #4 — đã merge vào \`main\`  
+**Merge commit:** \`4353e18fd59646e8c43b4d0796c4382c94582601\`
 
-## Root-level factory files
+Tài liệu này ghi lại việc hợp nhất tài liệu và ranh giới project. Giữ lại để người dùng và Agent tìm được vị trí cũ/mới và kiểm tra lịch sử di chuyển.
 
-| Previous path | New path | Action |
+## Các tệp Factory ở cấp root
+
+| Đường dẫn trước đây | Đường dẫn mới | Thao tác |
 |---|---|---|
-| README.md | README.md | Rewritten as Factory overview and navigation |
-| AI_CONTEXT.md | AI_CONTEXT.md | Rewritten as global Factory rules |
-| — | PROJECTS.md | New project registry |
-| — | FACTORY_STATE.md | New Factory-level status |
-| — | projects/README.md | New rules for project folders |
+| README.md | README.md | Viết lại thành phần giới thiệu và điều hướng Factory |
+| AI_CONTEXT.md | AI_CONTEXT.md | Viết lại thành quy tắc chung cấp Factory |
+| — | PROJECTS.md | Tạo danh mục project |
+| — | FACTORY_STATE.md | Tạo trạng thái cấp Factory |
+| — | projects/README.md | Tạo quy tắc cho thư mục project |
 
-## Telegram project
+## Project Telegram
 
-| Previous path | New path |
+| Đường dẫn trước đây | Đường dẫn mới |
 |---|---|
 | AI_CONTEXT.md | projects/telegram-auto-backup/AI_CONTEXT.md |
 | PROJECT_OVERVIEW.md | projects/telegram-auto-backup/README.md |
@@ -30,20 +33,20 @@
 | apps/, backend/, docs/, scripts/, tests/ | projects/telegram-auto-backup/<same path> |
 | src/, package.json, vite.config.ts, index.html, metadata.json, tsconfig.json, .env.example | projects/telegram-auto-backup/<same path> |
 
-Project-specific files are intentionally grouped under one folder. The Google AI Studio scaffold is retained with Telegram, not treated as a Factory-level runtime.
+Các tệp riêng của project được gom vào cùng một thư mục. Scaffold Google AI Studio được giữ cùng dự án Telegram, không được coi là runtime cấp Factory.
 
-## Shared Factory resources retained at root
+## Tài nguyên Factory dùng chung được giữ ở root
 
-- ai-coordination/AI_WORKFLOW.md and ai-coordination/README.md
-- ai-coordination/handoff/ and its templates
-- ai-coordination/memory/ including approved decisions and bridge records
-- ai-coordination/CHANGELOG.md
-- ai-coordination/reports/AGENT_REVIEW_TEMPLATE.md (consolidates the empty provider-specific report templates)
+- \`ai-coordination/AI_WORKFLOW.md\` và \`ai-coordination/README.md\`
+- \`ai-coordination/handoff/\` và các mẫu bàn giao
+- \`ai-coordination/memory/\` gồm quyết định đã duyệt và bridge record đã làm sạch
+- \`ai-coordination/CHANGELOG.md\`
+- \`ai-coordination/reports/AGENT_REVIEW_TEMPLATE.md\` (hợp nhất các mẫu báo cáo theo provider trước đây)
 
-## Safety and compatibility notes
+## Ghi chú an toàn và tương thích
 
-- The project source, dependency manifests, Maven configuration, architecture documents, ADRs, diagrams, database design and test documentation are relocated without changing their technical contents, except where path references must be updated.
-- The previous initial handoff report is preserved as historical material; its stale PR/status statements are not current instructions.
-- Google AI Studio Build is not assumed to support writing directly into a nested monorepo project directory. Use an isolated intake destination and have Orchestrator import the validated handoff into projects/<project-id>/ on a dedicated branch/PR.
-- Root package/build files are not retained as an independent application. Telegram's AI Studio scaffold and package manifest are moved with that project.
-- This branch is a review candidate. main remains unchanged until the Product Owner reviews and merges a PR.
+- Mã nguồn project, manifest dependency, Maven configuration, tài liệu kiến trúc, ADR, sơ đồ, thiết kế cơ sở dữ liệu và tài liệu kiểm thử được di chuyển mà không chủ đích thay đổi nội dung kỹ thuật, trừ chỗ cần cập nhật đường dẫn tham chiếu.
+- Báo cáo bàn giao ban đầu trước đây được giữ làm tư liệu lịch sử; các trạng thái PR cũ trong báo cáo không phải chỉ thị hiện tại.
+- Không giả định Google AI Studio Build hỗ trợ ghi trực tiếp vào thư mục project lồng trong monorepo. Dùng đích intake cô lập; Orchestrator nhập gói bàn giao đã xác minh vào \`projects/<project-id>/\` trên branch/PR riêng.
+- Không giữ các tệp build/package ở root như một ứng dụng độc lập. Scaffold AI Studio và manifest package của Telegram đã được chuyển theo project.
+- PR #4 đã merge. Cấu trúc monorepo trong \`main\` là cấu trúc chuẩn hiện tại.

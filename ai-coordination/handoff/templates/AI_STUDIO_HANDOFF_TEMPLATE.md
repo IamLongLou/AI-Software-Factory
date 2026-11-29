@@ -1,75 +1,75 @@
-# AI Studio Handoff Report
+# Mẫu báo cáo bàn giao AI Studio
 
-## Metadata
+## Thông tin chung
 
-- Handoff ID: `<handoff-id>`
-- Product ID: `<product-id>`
-- Brief version: `<version>`
-- Build status: `COMPLETE | PARTIAL | BLOCKED`
-- AI Studio app URL: `<url if available>`
-- GitHub repository: `<owner/repository>`
-- GitHub branch: `<branch>`
-- Last sync status/time: `<confirmed state and timestamp>`
-- Commit SHA: `<sha if available; otherwise leave blank>`
+- Handoff ID: \`<handoff-id>\`
+- Product ID: \`<product-id>\`
+- Phiên bản brief: \`<version>\`
+- Trạng thái dựng: \`COMPLETE | PARTIAL | BLOCKED\`
+- URL ứng dụng AI Studio: \`<url nếu có>\`
+- GitHub repository: \`<owner/repository>\`
+- GitHub branch: \`<branch>\`
+- Trạng thái/thời điểm đồng bộ gần nhất: \`<trạng thái và thời gian đã xác nhận>\`
+- Commit SHA: \`<sha nếu có; nếu không để trống>\`
 
-## 1. Summary
+## 1. Tóm tắt
 
-Describe what was actually created and what remains a prototype.
+Mô tả phần nào thực sự đã được tạo và phần nào vẫn chỉ là prototype.
 
-## 2. Project structure
+## 2. Cấu trúc project
 
-List the important directories and entry points. Attach a tree where useful.
+Liệt kê thư mục và entry point quan trọng. Đính kèm cây thư mục khi hữu ích.
 
-## 3. File changes
+## 3. Thay đổi tệp
 
-| Path | Change | Purpose |
+| Đường dẫn | Thay đổi | Mục đích |
 |---|---|---|
-| ... | Added / Modified / Deleted | ... |
+| ... | Thêm / Sửa / Xóa | ... |
 
-## 4. Architecture compliance
+## 4. Tuân thủ kiến trúc
 
-| Approved decision | Implemented result | Status | Explanation |
+| Quyết định đã duyệt | Kết quả triển khai | Trạng thái | Giải thích |
 |---|---|---|---|
 | ... | ... | MATCH / DEVIATION / NOT_IMPLEMENTED | ... |
 
-List every deviation. Do not hide incompatible or incomplete parts.
+Liệt kê mọi sai lệch. Không che giấu phần không tương thích hoặc chưa hoàn chỉnh.
 
-## 5. Build, preview, and tests
+## 5. Build, preview và kiểm thử
 
-| Check | Exact command/action | Result | Evidence |
+| Kiểm tra | Lệnh/thao tác chính xác | Kết quả | Bằng chứng |
 |---|---|---|---|
 | ... | ... | PASS / FAIL / NOT_RUN / PREVIEW_ONLY / UNVERIFIED | ... |
 
-A screenshot or visual preview is not a substitute for a runtime test. A command that was not run must be marked `NOT_RUN`.
+Ảnh chụp màn hình hoặc preview trực quan không thay thế runtime test. Lệnh chưa chạy phải được đánh dấu \`NOT_RUN\`.
 
-## 6. Dependencies and environment
+## 6. Dependency và môi trường
 
-List added/changed dependencies, versions where known, required environment variables by **name only**, runtime requirements, and any platform limitation.
+Liệt kê dependency được thêm/thay đổi, phiên bản nếu biết, tên biến môi trường cần thiết (chỉ tên, không có giá trị), yêu cầu runtime và giới hạn nền tảng.
 
-Never include secret values.
+Không bao giờ đưa giá trị secret vào báo cáo.
 
-## 7. Security review
+## 7. Đánh giá bảo mật
 
-- [ ] No API keys, passwords, tokens, API hashes, sessions, private keys, or personal data committed.
-- [ ] Local secrets and generated data are excluded by ignore rules.
-- [ ] Only mock/synthetic test data used.
-- [ ] No real Telegram operation or production deployment performed.
+- [ ] Không commit API key, mật khẩu, token, API hash, session, private key hoặc dữ liệu cá nhân.
+- [ ] Secret cục bộ và dữ liệu sinh ra đã được loại trừ khỏi Git.
+- [ ] Chỉ dùng dữ liệu kiểm thử giả lập.
+- [ ] Không thực hiện thao tác Telegram thật hoặc deploy production.
 
-If any item cannot be confirmed, state `UNVERIFIED` and explain.
+Nếu không thể xác nhận mục nào, ghi \`UNVERIFIED\` và giải thích.
 
-## 8. Known issues and open questions
+## 8. Vấn đề đã biết và câu hỏi còn mở
 
-| ID | Issue | Severity | Evidence | Suggested next action |
+| ID | Vấn đề | Mức độ | Bằng chứng | Hành động tiếp theo đề xuất |
 |---|---|---|---|---|
 | ... | ... | ... | ... | ... |
 
-## 9. Recommended next tasks
+## 9. Task tiếp theo được đề xuất
 
-List candidate tasks only. The Orchestrator will prioritize and route them after the Product Owner gives the next objective.
+Chỉ liệt kê task ứng viên. Orchestrator sẽ ưu tiên và phân công sau khi Product Owner nêu mục tiêu tiếp theo.
 
-## 10. Handoff declaration
+## 10. Xác nhận bàn giao
 
-- Handoff manifest created: `YES | NO`
-- GitHub sync confirmed: `YES | NO`
-- Exact commit resolved: `YES | NO | PENDING_ORCHESTRATOR`
-- Ready for Orchestrator intake: `YES | NO`
+- Đã tạo handoff manifest: \`YES | NO\`
+- Đã xác nhận GitHub sync: \`YES | NO\`
+- Đã xác định commit chính xác: \`YES | NO | PENDING_ORCHESTRATOR\`
+- Sẵn sàng cho Orchestrator intake: \`YES | NO\`

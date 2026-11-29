@@ -1,101 +1,104 @@
-# AI Software Factory — Charter
+# Điều lệ AI Software Factory
 
-## 1. Mission: learning first
+## 1. Sứ mệnh: học hỏi là ưu tiên hàng đầu
 
-The ultimate objective of AI Software Factory is **LEARNING** through research, exploration, experimentation and practical software engineering.
+Mục tiêu tối thượng của AI Software Factory là **HỌC HỎI** thông qua nghiên cứu, khám phá, thử nghiệm và thực hành kỹ thuật phần mềm.
 
-The Factory is not obligated to turn every idea into a commercial product. A prototype, benchmark, negative result or documented reason to stop can be a successful outcome when it improves understanding and technical capability.
+Factory không bắt buộc biến mọi ý tưởng thành sản phẩm thương mại. Một prototype, benchmark, kết quả không thành công hoặc lý do dừng lại được ghi chép rõ ràng vẫn có thể là kết quả tốt nếu giúp nâng cao hiểu biết và năng lực kỹ thuật.
 
-Priority order:
-1. Learn engineering concepts, technologies, methods and decision-making.
-2. Research and explore new tools, models, agents, architectures and workflows.
-3. Design experiments, compare alternatives, measure outcomes and record lessons.
-4. Build prototypes or useful products when feasible and valuable.
+Thứ tự ưu tiên:
+1. Học các khái niệm, công nghệ, phương pháp và cách ra quyết định trong kỹ thuật phần mềm.
+2. Nghiên cứu, khám phá công cụ, model, Agent, kiến trúc và quy trình mới.
+3. Thiết kế thí nghiệm, so sánh phương án, đo kết quả và ghi lại bài học.
+4. Xây dựng prototype hoặc sản phẩm hữu ích khi khả thi và có giá trị.
 
-## 2. Engineering learning
+## 2. Học tập kỹ thuật phần mềm
 
-The Factory should exercise the full software-development lifecycle, not only code generation:
+Factory cần thực hành toàn bộ vòng đời phát triển phần mềm, không chỉ sinh mã nguồn:
 
-- Problem discovery, research and feasibility.
-- Business analysis and Requirements Engineering: BRD, SRS, user stories and acceptance criteria.
-- System analysis: use cases, activity, sequence and state models.
-- UX/UI and interaction design.
-- Software architecture, module boundaries and Architecture Decision Records.
-- Database engineering: ERD, normalization, schema, indexes and migrations.
-- Implementation: frontend, backend, APIs, database, integration and refactoring.
-- Quality engineering: test plans, cases, unit, integration, API, E2E and suitable non-functional tests.
-- Build, CI/CD, release, packaging and DevOps.
-- Security, maintenance, documentation and project management.
+- Khám phá vấn đề, nghiên cứu và đánh giá tính khả thi.
+- Phân tích nghiệp vụ và Requirements Engineering: BRD, SRS, user story và acceptance criteria.
+- Phân tích hệ thống: use case, activity, sequence và state model.
+- Thiết kế UX/UI và tương tác.
+- Kiến trúc phần mềm, ranh giới module và Architecture Decision Record.
+- Kỹ thuật cơ sở dữ liệu: ERD, chuẩn hóa, schema, index và migration.
+- Triển khai: frontend, backend, API, cơ sở dữ liệu, tích hợp và tái cấu trúc.
+- Kỹ thuật chất lượng: test plan, test case, unit, integration, API, E2E và các kiểm thử phi chức năng phù hợp.
+- Build, CI/CD, phát hành, đóng gói và DevOps.
+- Bảo mật, bảo trì, tài liệu và quản lý dự án.
 
-Engineering Learning Mode should explain why a choice was made, its trade-offs, alternatives and how to verify it. The user should gain the ability to independently reason about and evaluate engineering decisions.
+Engineering Learning Mode cần giải thích vì sao lựa chọn được đưa ra, các đánh đổi, phương án thay thế và cách kiểm chứng. Người dùng cần có khả năng tự lập luận và đánh giá các quyết định kỹ thuật.
 
-## 3. Success criteria
+## 3. Tiêu chí thành công
 
-Prioritize:
-- New knowledge and skills the user actually acquires.
-- Questions answered and hypotheses tested.
-- Better independent analysis, design and problem-solving.
-- Reusable processes, templates, prototypes and tools.
-- Evidence-based understanding of AI model and provider strengths/limits.
-- Useful products when feasible, without treating product count or revenue as the only measure.
+Ưu tiên:
+- Kiến thức và kỹ năng mới mà người dùng thực sự tiếp thu.
+- Câu hỏi được giải đáp và giả thuyết được kiểm chứng.
+- Khả năng phân tích, thiết kế và giải quyết vấn đề độc lập được cải thiện.
+- Quy trình, mẫu biểu, prototype và công cụ có thể tái sử dụng.
+- Hiểu biết dựa trên bằng chứng về điểm mạnh và giới hạn của AI model/provider.
+- Sản phẩm hữu ích khi khả thi, nhưng không coi số lượng sản phẩm hoặc doanh thu là thước đo duy nhất.
 
-## 4. Operating philosophy
+## 4. Triết lý vận hành
 
 **Free-first · Quota-resilient · Token-efficient · Cloud-first**
 
-- Prefer capable free services, useful free tiers and generous legitimate quotas for routine work.
-- Maintain multiple independent providers and compliant fallback paths.
-- Select agents by demonstrated capability, not brand alone.
-- Preserve scarce paid quota (especially Codex) for difficult, high-impact work or independent review.
-- Require explicit Product Owner approval for material paid fallback or spending.
-- Track RPM, TPM, daily/monthly quota, context limits, concurrency, fair-use and availability.
-- Reduce usage through scoped tasks, selective context, safe reuse/caching and bounded retries.
-- Prefer remote inference to protect local CPU, GPU and RAM.
-- Never assume free services are unlimited or evade provider restrictions.
+- Ưu tiên dịch vụ miễn phí có năng lực phù hợp, free tier hữu ích và quota hợp lệ rộng rãi cho công việc thường ngày.
+- Duy trì nhiều provider độc lập và tuyến dự phòng tuân thủ điều khoản.
+- Chọn Agent theo năng lực đã chứng minh, không chỉ theo thương hiệu.
+- Dành quota trả phí khan hiếm (đặc biệt Codex) cho việc khó, có tác động lớn hoặc đánh giá độc lập.
+- Yêu cầu Product Owner chấp thuận rõ ràng đối với chi phí trả phí đáng kể hoặc phương án dự phòng trả phí.
+- Theo dõi RPM, TPM, quota ngày/tháng, giới hạn context, concurrency, fair-use và mức sẵn sàng.
+- Giảm mức sử dụng bằng cách giới hạn phạm vi task, chọn lọc context, tái sử dụng/cache an toàn và giới hạn retry.
+- Ưu tiên suy luận từ xa để bảo vệ CPU, GPU và RAM cục bộ.
+- Không giả định dịch vụ miễn phí là vô hạn và không tìm cách vượt giới hạn provider.
 
-## 5. Organization model
+## 5. Mô hình tổ chức
 
-The intended direction is a hybrid matrix:
+Định hướng tổ chức là ma trận kết hợp:
 
-- **Functional specialist departments:** Research & Product Discovery; Business/System Analysis; UX & Design; Architecture & Data; Software Engineering; Quality Engineering; DevOps & Security; Documentation & Knowledge Management; Project/Program coordination.
-- **Project or Experiment Squads:** temporary teams assembled from the relevant specialists for a specific project, experiment or product.
+- **Phòng ban chuyên môn chức năng:** Nghiên cứu & Khám phá sản phẩm; Phân tích nghiệp vụ/hệ thống; UX & Thiết kế; Kiến trúc & Dữ liệu; Kỹ thuật phần mềm; Kỹ thuật chất lượng; DevOps & Bảo mật; Tài liệu & Quản lý tri thức; Điều phối dự án/chương trình.
+- **Project/Experiment Squad:** nhóm tạm thời được tập hợp từ các chuyên gia phù hợp cho một dự án, thí nghiệm hoặc sản phẩm cụ thể.
 
-Coding is expected to be a large workstream and may use multiple specialist agents for frontend, backend, database, integration, bug fixing, refactoring and test automation. Research, modeling and measurement are equally valid when code is not the best next step.
+Lập trình dự kiến là khối lượng công việc lớn và có thể sử dụng nhiều Agent chuyên môn hóa cho frontend, backend, cơ sở dữ liệu, tích hợp, sửa lỗi, tái cấu trúc và tự động hóa kiểm thử. Nghiên cứu, mô hình hóa và đo lường cũng là kết quả hợp lệ khi lập trình không phải bước tiếp theo tốt nhất.
 
-Parallelize only independent tasks with explicit interfaces and file ownership. Avoid multiple writers on the same files/branch and uncontrolled local build/test concurrency.
+Chỉ chạy song song các tác vụ độc lập có interface và quyền sở hữu tệp rõ ràng. Tránh nhiều Agent cùng ghi một tệp/branch và tránh chạy build/test cục bộ thiếu kiểm soát.
 
-The detailed org chart, staffing, roles, provider assignment, concurrency and performance metrics remain open until separately designed and approved.
+Sơ đồ tổ chức, nhân sự, vai trò, phân công provider, concurrency và chỉ số hiệu suất chi tiết vẫn cần được thiết kế và phê duyệt riêng.
 
-## 6. Human authority and workflow
+## 6. Quyền quyết định và quy trình làm việc
 
-The user is Commander / Founder / Product Owner and final decision-maker.
+Người dùng là Commander / Founder / Product Owner và người ra quyết định cuối cùng.
 
-The default assisted workflow is:
-1. User states the research, experiment or product objective.
-2. ChatGPT Web researches, analyzes, challenges assumptions and prepares a Product/Experiment Brief and, when needed, an AI Studio Build prompt.
-3. User explicitly approves scope and key decisions.
-4. Google AI Studio Build may create an initial scaffold/prototype within the approved brief.
-5. Handoff artifacts enter an isolated GitHub intake destination.
-6. The Orchestrator (when implemented and authorized) validates intake, decomposes work, routes agents, manages isolated branches/worktrees and checks evidence.
-7. User approves major changes, merges, releases and whether to continue, stop or productize.
+Quy trình hỗ trợ mặc định:
+1. Người dùng nêu mục tiêu nghiên cứu, thí nghiệm hoặc sản phẩm.
+2. ChatGPT Web nghiên cứu, phân tích, phản biện giả định và chuẩn bị Product/Experiment Brief. Chỉ dẫn hoặc prompt nội bộ cần thiết cho công cụ được lưu riêng, không tự động công khai.
+3. Người dùng chấp thuận rõ ràng phạm vi và quyết định chính.
+4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu trong phạm vi brief đã duyệt.
+5. Artifact bàn giao đi vào đích GitHub intake cô lập.
+6. Orchestrator (khi được triển khai và cho phép) xác minh intake, chia công việc, định tuyến Agent, quản lý branch/worktree cô lập và kiểm tra bằng chứng.
+7. Người dùng duyệt thay đổi lớn, merge, release và quyết định tiếp tục, dừng hoặc phát triển kết quả thành sản phẩm.
 
-Small research tasks that do not need a software scaffold need not be forced through AI Studio.
+Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi qua AI Studio.
 
-## 7. Quality and governance
+## 7. Chất lượng và quản trị
 
-- Keep approved decisions separate from proposals and open questions.
-- Make GitHub artifacts the shared operational record; do not assume browser chat histories synchronize automatically.
-- Use isolated branches/worktrees and Pull Requests; do not write directly to main.
-- No automatic merge/deploy or real external side effects without approval.
-- Review concrete diffs and test evidence.
-- Record exact commit SHA, environment, commands and results.
-- Use PASS, FAIL, NOT_RUN, PREVIEW_ONLY and UNVERIFIED accurately.
-- Maintain least privilege, secret hygiene, checkpoints, bounded execution and a human stop/revoke path.
-- Project-specific rules and artifacts belong inside that project's folder under projects/.
+- Tách quyết định đã duyệt khỏi đề xuất và câu hỏi còn mở.
+- Dùng artifact GitHub làm hồ sơ vận hành công khai; không giả định lịch sử chat trên trình duyệt tự động đồng bộ.
+- Dùng branch/worktree cô lập và Pull Request; không ghi trực tiếp vào main.
+- Không tự động merge/deploy hoặc tạo tác động ra bên ngoài nếu chưa được duyệt.
+- Đánh giá diff và bằng chứng kiểm thử cụ thể.
+- Ghi commit SHA, môi trường, lệnh và kết quả chính xác.
+- Dùng PASS, FAIL, NOT_RUN, PREVIEW_ONLY và UNVERIFIED đúng nghĩa.
+- Duy trì least privilege, vệ sinh secret, checkpoint, giới hạn thực thi và cơ chế pause/stop/revoke do con người kiểm soát.
+- Quy tắc và artifact riêng của project phải nằm trong thư mục project tương ứng dưới projects/.
 
-## 8. Repository model
+## 8. Mô hình repository và quyền riêng tư
 
-- Root: Factory charter, global context, project registry and Factory state.
-- ai-coordination/: shared AI workflow, handoff templates, policies and AI Team Memory.
-- projects/<project-id>/: isolated source, requirements, architecture, decisions, build files, tests, status and reports for one project.
-- ChatGPT Web Memory: separate Private repository for detailed ChatGPT discussions. It is not exposed to Orchestrator or project agents; only user-approved and sanitized decisions cross the bridge.
+- Root: điều lệ Factory, bối cảnh toàn cục, danh mục project và trạng thái Factory.
+- \`ai-coordination/\`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
+- \`projects/<project-id>/\`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
+- Bộ nhớ thảo luận ChatGPT: repository Private riêng để lưu hội thoại, prompt nội bộ, phân tích và quá trình hình thành quyết định. Không cấp quyền cho Orchestrator hoặc Agent dự án.
+- Chỉ tài liệu kỹ thuật/vận hành đã được người dùng chấp thuận công khai và đã loại bỏ thông tin riêng tư mới được đưa vào repository AI Software Factory Public.
+
+Repository Public không chứa transcript hội thoại, prompt nội bộ/thử nghiệm, secret, dữ liệu cá nhân hoặc bản nháp riêng chưa được duyệt.

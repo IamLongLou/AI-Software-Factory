@@ -1,8 +1,8 @@
-# Phân chia Domain, Chuẩn hóa Workspace & Danh sách Công nghệ
+# Phân chia Domain, chuẩn hóa Workspace và danh sách công nghệ
 
 Tài liệu chi tiết cho **Bước 1 — Mục 1** (đã cập nhật theo QA-03 & QA-04).
 
-## 1. Quy tắc Chuẩn hóa Workspace (Single Source of Truth)
+## 1. Quy tắc chuẩn hóa Workspace (Single Source of Truth)
 - **Frontend duy nhất (`apps/desktop/renderer/`):** Toàn bộ mã nguồn UI sản phẩm (8 trang, `components/`, `ipc/`, `App.tsx`) đặt **duy nhất** tại `apps/desktop/renderer/src/`.
 - **Xử lý thư mục `/src/` ở root (Google AI Studio Build template):**
   - `/src/`, root `package.json`, `vite.config.ts`, `.env.example` hiện tại là khung mặc định do Google AI Studio Build tạo ra để vận hành sandbox.
@@ -35,7 +35,7 @@ Tài liệu chi tiết cho **Bước 1 — Mục 1** (đã cập nhật theo QA-
 - `restore/` — `RestoreOrchestrator`, `ConflictResolutionCoordinator`, `IntegrityVerifier`.
 - `logging/` — `OperationLogService`, SLF4J/Logback redacting appender.
 
-## 5. Danh sách Công nghệ của Sản phẩm Desktop (Không gồm template AI Studio)
+## 5. Danh sách công nghệ của sản phẩm desktop (không gồm template AI Studio)
 
 | Tầng | Công nghệ | Lý do lựa chọn |
 |---|---|---|

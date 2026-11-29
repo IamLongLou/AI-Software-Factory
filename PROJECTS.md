@@ -1,30 +1,30 @@
-# Projects Registry
+# Danh mục Project
 
-All products, prototypes and project-specific experiments in AI Software Factory live under projects/. This is the index; each project owns its own source, requirements, architecture, status, tests and reports.
+Mọi sản phẩm, prototype và thử nghiệm riêng trong AI Software Factory phải nằm dưới \`projects/\`. Đây là danh mục; mỗi project tự quản lý mã nguồn, yêu cầu, kiến trúc, trạng thái, kiểm thử và báo cáo của mình.
 
-## Project registry
+## Danh mục hiện tại
 
-| Project ID | Display name | Path | Role | Current status |
+| Project ID | Tên hiển thị | Đường dẫn | Vai trò | Trạng thái hiện tại |
 |---|---|---|---|---|
-| telegram-auto-backup | Telegram Auto Backup – Desktop Edition | projects/telegram-auto-backup/ | Initial pilot / case study | Technical Spike plan prepared; waiting for Product Owner approval |
+| telegram-auto-backup | Telegram Auto Backup – Desktop Edition | projects/telegram-auto-backup/ | Project thử nghiệm / case study đầu tiên | Đã chuẩn bị Technical Spike; đang chờ Product Owner phê duyệt |
 
-## Project folder contract
+## Quy ước thư mục project
 
-Every project should contain, as applicable:
+Mỗi project nên có, tùy mức độ phù hợp:
 
-- README.md — project purpose, scope and technology summary.
-- AI_CONTEXT.md — project-specific constraints and mandatory instructions.
-- PROJECT_STATE.md — authoritative current status, blockers, next task and approval gate.
-- ai-coordination/ — project task board and project-specific coordination artifacts.
-- docs/ — requirements, architecture, database, ADRs, development plans and reports.
-- Source code, tests, scripts and build configuration for that project.
+- README.md — mục đích, phạm vi và tóm tắt công nghệ.
+- AI_CONTEXT.md — ràng buộc và chỉ dẫn bắt buộc riêng của project.
+- PROJECT_STATE.md — trạng thái chuẩn hiện tại, trở ngại, công việc tiếp theo và cổng phê duyệt.
+- ai-coordination/ — task board và artifact điều phối riêng của project.
+- docs/ — yêu cầu, kiến trúc, cơ sở dữ liệu, ADR, kế hoạch phát triển và báo cáo.
+- Mã nguồn, kiểm thử, script và cấu hình build của project.
 
-Use a stable lowercase kebab-case project ID. Keep shared Factory workflows and templates in root ai-coordination/. Do not copy the entire Factory rulebook into every project; project context should reference global rules and contain only project-specific constraints.
+Dùng Project ID ổn định theo dạng chữ thường, ngăn cách bằng dấu gạch ngang. Giữ quy trình Factory dùng chung và mẫu biểu trong \`ai-coordination/\` ở root. Không sao chép toàn bộ quy tắc Factory vào từng project; tài liệu ngữ cảnh project chỉ cần tham chiếu quy tắc chung và nêu ràng buộc riêng.
 
-## Adding a future project
+## Thêm project mới
 
-1. Create projects/<project-id>/ on a dedicated branch.
-2. Add README.md, AI_CONTEXT.md and PROJECT_STATE.md.
-3. Create project-specific docs, source and test folders as needed.
-4. Register it in this file.
-5. Review path boundaries, build commands, secrets and handoff destination before accepting AI Studio or Orchestrator changes.
+1. Tạo \`projects/<project-id>/\` trên branch riêng.
+2. Thêm README.md, AI_CONTEXT.md và PROJECT_STATE.md.
+3. Tạo thư mục docs, source và test riêng khi cần.
+4. Đăng ký project trong tệp này.
+5. Rà soát ranh giới đường dẫn, lệnh build, secret và đích bàn giao trước khi chấp nhận thay đổi từ AI Studio hoặc Orchestrator.

@@ -1,57 +1,57 @@
-# Telegram Auto Backup — Project State
+# Trạng thái project — Telegram Auto Backup
 
 **Project ID:** telegram-auto-backup  
-**Last source status:** 2026-11-29 (carried forward from the prior project records)  
-**Migration checkpoint:** 2026-11-30  
-**Current gate:** WAITING_FOR_PRODUCT_OWNER_APPROVAL
+**Trạng thái nguồn gần nhất:** 2026-11-29 (kế thừa từ hồ sơ project trước đó)  
+**Mốc hợp nhất repository:** 2026-11-30  
+**Cổng hiện tại:** WAITING_FOR_PRODUCT_OWNER_APPROVAL
 
-## 1. Current status
+## 1. Trạng thái hiện tại
 
-- Initial product analysis and architecture documentation (Steps 1 and 2) are recorded as complete.
-- Six independent QA findings were addressed; see docs/reports/QA_CORRECTIONS.md.
-- Initial Maven configuration exists at backend/java/pom.xml, but has not been verified by an actual Windows x64 build in the recorded evidence.
-- A four-part Technical Spike plan exists at docs/development/technical-spike-plan.md.
-- Full application implementation and eight-screen UI have not been completed.
-- No real Telegram upload has been authorized or verified.
-- Automated tests actually run on Windows x64: 0, according to the last recorded TEST_REPORT.md.
+- Phân tích sản phẩm ban đầu và tài liệu kiến trúc (Bước 1 và 2) được ghi nhận là đã hoàn thành.
+- Sáu phát hiện QA độc lập đã được xử lý; xem \`docs/reports/QA_CORRECTIONS.md\`.
+- Cấu hình Maven ban đầu tồn tại tại \`backend/java/pom.xml\`, nhưng chưa có bằng chứng build thực tế trên Windows x64.
+- Kế hoạch Technical Spike gồm bốn phần tồn tại tại \`docs/development/technical-spike-plan.md\`.
+- Chưa hoàn thành triển khai ứng dụng production và giao diện đủ tám màn hình.
+- Chưa có thao tác upload Telegram thật nào được cho phép hoặc xác minh.
+- Số automated test thực tế đã chạy trên Windows x64: 0, theo TEST_REPORT.md gần nhất.
 
-## 2. Completed preparation
+## 2. Công tác chuẩn bị đã hoàn thành
 
-- Three-layer desktop architecture: React Renderer, Electron Shell and Java 21 Core.
-- SQLite WAL model, file versioning and Crash Reconciliation concept.
-- JSON-RPC 2.0 NDJSON IPC design over stdin/stdout.
-- Telegram HTTP Bot API, Bot API Local Server and MTProto/TDLight options distinguished.
-- Windows Credential Manager / DPAPI approach documented.
-- SHA-256 immutable versioning, restore integrity and secret-handling constraints documented.
-- QA corrections and Technical Spike execution plan prepared.
+- Kiến trúc desktop ba tầng: React Renderer, Electron Shell và Java 21 Core.
+- Mô hình SQLite WAL, quản lý phiên bản tệp và khái niệm Crash Reconciliation.
+- Thiết kế JSON-RPC 2.0 NDJSON IPC qua stdin/stdout.
+- Phân biệt Telegram HTTP Bot API, Bot API Local Server và MTProto/TDLight.
+- Phương án Windows Credential Manager / DPAPI đã được tài liệu hóa.
+- SHA-256 immutable versioning, xác minh khôi phục và ràng buộc xử lý secret đã được tài liệu hóa.
+- Chuẩn bị QA corrections và kế hoạch thực hiện Technical Spike.
 
-## 3. Not yet implemented or verified
+## 3. Chưa triển khai hoặc chưa xác minh
 
-- No complete production application or eight-screen UI.
-- No actual Windows x64 Maven/TDLight/JNA integration test.
-- TDLight native Windows artifact, Bot Authentication, getChatHistory permissions, file-size limits and shutdown behavior remain unverified.
-- No real Telegram upload/download.
-- jlink packaging and Electron Builder behavior on a clean Windows machine remain unverified.
+- Chưa có ứng dụng production hoàn chỉnh hoặc UI đủ tám màn hình.
+- Chưa có kiểm thử tích hợp Maven/TDLight/JNA thực tế trên Windows x64.
+- Native artifact TDLight cho Windows, Bot Authentication, quyền getChatHistory, giới hạn kích thước tệp và hành vi shutdown vẫn chưa được xác minh.
+- Chưa upload/download Telegram thật.
+- Đóng gói jlink và hành vi Electron Builder trên máy Windows sạch vẫn chưa được xác minh.
 
-## 4. Next task after approval
+## 4. Task tiếp theo sau khi được duyệt
 
-The next task is the four-part Technical Spike on Windows x64, only after explicit Product Owner approval:
+Task tiếp theo là Technical Spike bốn phần trên Windows x64, chỉ bắt đầu sau khi Product Owner chấp thuận rõ ràng:
 
-A. Java 21 + Maven: run mvn test with JUnit 5, SQLite JDBC, Jackson and JNA; determine the exact TDLight Maven/native Windows x64 artifacts.
+A. **Java 21 + Maven:** chạy mvn test với JUnit 5, SQLite JDBC, Jackson và JNA; xác định chính xác artifact Maven/native Windows x64 của TDLight.
 
-B. TDLight Java POC: use local test credentials only; test Bot Authentication, upload/download above 50 MB, measure practical limits, verify SHA-256 and test getChatHistory for Crash Reconciliation.
+B. **TDLight Java POC:** chỉ dùng credential test cục bộ; kiểm tra Bot Authentication, upload/download trên 50 MB, đo giới hạn thực tế, xác minh SHA-256 và kiểm tra getChatHistory phục vụ Crash Reconciliation.
 
-C. Electron ↔ Java IPC POC: spawn Java with --ipc=stdio; test system.ready, system.ping, timeout, system.shutdown and stdin EOF cleanup.
+C. **Electron ↔ Java IPC POC:** khởi chạy Java với --ipc=stdio; kiểm tra system.ready, system.ping, timeout, system.shutdown và dọn dẹp khi stdin EOF.
 
-D. Windows Security POC: test Windows Credential Manager and DPAPI through JNA under a Standard User account.
+D. **Windows Security POC:** kiểm tra Windows Credential Manager và DPAPI qua JNA dưới tài khoản Standard User.
 
-Required evidence: update docs/reports/TEST_REPORT.md, ADR-004, ADR-005 and this PROJECT_STATE.md with exact commands, environment and results.
+Bằng chứng bắt buộc: cập nhật \`docs/reports/TEST_REPORT.md\`, ADR-004, ADR-005 và tệp PROJECT_STATE.md này bằng lệnh, môi trường và kết quả chính xác.
 
-## 5. Approval and execution rules
+## 5. Quy tắc phê duyệt và thực thi
 
-- Do not start the Technical Spike until the Product Owner explicitly approves it.
-- Do not place Bot Tokens, API Hashes, sessions or other credentials in chat or Git.
-- Do not claim any test as PASS without actual execution evidence.
-- Do not upload real user files or perform real Telegram operations without separate approval.
-- Project task tracking is maintained in ai-coordination/TASK_BOARD.md.
-- The older initial handoff record is retained at docs/reports/archive/INITIAL_HANDOFF_2026-11-29.md for history only; it is not the current status source.
+- Không bắt đầu Technical Spike trước khi Product Owner phê duyệt rõ ràng.
+- Không đặt Bot Token, API Hash, session hoặc credential khác trong chat hay Git.
+- Không tuyên bố test PASS nếu chưa có bằng chứng thực thi thực tế.
+- Không upload tệp người dùng thật hoặc thực hiện thao tác Telegram thật nếu chưa được duyệt riêng.
+- Theo dõi task của project tại \`ai-coordination/TASK_BOARD.md\`.
+- Bản ghi bàn giao ban đầu được giữ tại \`docs/reports/archive/INITIAL_HANDOFF_2026-11-29.md\` chỉ để tra cứu lịch sử; không phải nguồn trạng thái hiện tại.

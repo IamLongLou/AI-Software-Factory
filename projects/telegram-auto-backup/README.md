@@ -1,47 +1,47 @@
 # Telegram Auto Backup – Desktop Edition
 
-## Product objective
+## Mục tiêu sản phẩm
 
-A standalone Windows desktop application for non-technical users to safely back up selected folders and files to Telegram, maintain immutable file versions and restore data with integrity verification.
+Ứng dụng desktop Windows độc lập dành cho người dùng không chuyên, giúp sao lưu an toàn các thư mục/tệp được chọn lên Telegram, duy trì các phiên bản tệp bất biến và khôi phục dữ liệu kèm xác minh tính toàn vẹn.
 
-## Target users and experience
+## Người dùng mục tiêu và trải nghiệm
 
-- Windows users who should not need CLI or complex server configuration for normal use.
-- Compact desktop window, Windows System Tray, Windows notifications and Dark/Light mode.
-- Eight planned screens: Dashboard, Backup, Task Manager, History, Restore, Telegram Configuration, Settings and Logs.
+- Người dùng Windows không cần thao tác CLI hoặc cấu hình server phức tạp trong quá trình sử dụng thông thường.
+- Cửa sổ desktop gọn, Windows System Tray, thông báo Windows và chế độ Sáng/Tối.
+- Tám màn hình dự kiến: Dashboard, Backup, Task Manager, History, Restore, Telegram Configuration, Settings và Logs.
 
-## Core capabilities
+## Chức năng cốt lõi
 
-- Monitor one or more folders on multiple drives, scan recursively and apply exclusion rules.
-- Perform a full initial backup, then back up new or content-changed files using SHA-256.
-- Preserve original files and immutable versions based on LastWriteTime, including multiple versions per day.
-- Restore individual files or folders, verify SHA-256 and never overwrite existing files without explicit user confirmation.
-- Use SQLite WAL for history, queue, versions and logs; support Crash Reconciliation using correlation_id and UPLOAD_UNCONFIRMED.
-- Apply rate limiting, controlled retry and Telegram FloodWait handling; never automatically delete old Telegram backups.
-- Use Telegram Bot Authentication only; protect credentials with Windows Credential Manager / DPAPI. The desktop product must not require a Gemini API key or external AI service.
+- Theo dõi một hoặc nhiều thư mục trên nhiều ổ đĩa, quét đệ quy và áp dụng quy tắc loại trừ.
+- Thực hiện sao lưu đầy đủ lần đầu, sau đó chỉ sao lưu tệp mới hoặc có nội dung thay đổi bằng SHA-256.
+- Giữ nguyên tệp gốc và các phiên bản bất biến dựa trên LastWriteTime, bao gồm nhiều phiên bản trong cùng ngày.
+- Khôi phục từng tệp hoặc thư mục, xác minh SHA-256 và không ghi đè tệp hiện có nếu chưa có xác nhận rõ ràng của người dùng.
+- Dùng SQLite WAL cho lịch sử, hàng đợi, phiên bản và log; hỗ trợ Crash Reconciliation bằng correlation_id và UPLOAD_UNCONFIRMED.
+- Áp dụng rate limiting, retry có kiểm soát và xử lý Telegram FloodWait; tuyệt đối không tự động xóa bản sao lưu cũ trên Telegram.
+- Chỉ dùng Telegram Bot Authentication; bảo vệ credential bằng Windows Credential Manager / DPAPI. Sản phẩm desktop không yêu cầu Gemini API key hoặc dịch vụ AI bên ngoài.
 
-## Technology target
+## Công nghệ mục tiêu
 
-- **Renderer:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui and Lucide Icons. The product UI source of truth is apps/desktop/renderer/.
-- **Desktop shell:** Electron Main/Preload, Electron Builder, Windows System Tray and Notifications.
-- **Core backend:** Java 21, Maven, SQLite, JUnit 5, JNA and TDLight Java as the preferred MTProto candidate pending Windows x64 verification.
+- **Renderer:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui và Lucide Icons. Nguồn chuẩn của giao diện sản phẩm là \`apps/desktop/renderer/\`.
+- **Desktop shell:** Electron Main/Preload, Electron Builder, Windows System Tray và Notifications.
+- **Backend lõi:** Java 21, Maven, SQLite, JUnit 5, JNA và TDLight Java là ứng viên MTProto ưu tiên đang chờ xác minh trên Windows x64.
 
-## Project structure
+## Cấu trúc project
 
-- apps/desktop/renderer/ — only production UI source.
-- apps/desktop/electron/ — desktop shell and IPC.
-- backend/java/ — business logic, persistence, Telegram client and security.
-- docs/ — product architecture, database, ADRs, development plan and reports.
-- src/, package.json, vite.config.ts, index.html and metadata.json — retained Google AI Studio Build scaffold for this project only; do not develop a parallel production UI in root src/.
-- ai-coordination/TASK_BOARD.md — project-specific task tracking.
+- \`apps/desktop/renderer/\` — nguồn UI sản phẩm duy nhất.
+- \`apps/desktop/electron/\` — desktop shell và IPC.
+- \`backend/java/\` — nghiệp vụ, lưu trữ, Telegram client và bảo mật.
+- \`docs/\` — kiến trúc sản phẩm, cơ sở dữ liệu, ADR, kế hoạch phát triển và báo cáo.
+- \`src/\`, \`package.json\`, \`vite.config.ts\`, \`index.html\` và \`metadata.json\` — scaffold Google AI Studio Build được giữ riêng cho project này; không phát triển UI sản phẩm thứ hai song song tại root.
+- \`ai-coordination/TASK_BOARD.md\` — theo dõi công việc riêng của project.
 
-## Current gate
+## Cổng hiện tại
 
-Design and initial preparation are complete according to the project records. The Technical Spike is not yet executed and remains **WAITING_FOR_PRODUCT_OWNER_APPROVAL**. See PROJECT_STATE.md.
+Theo hồ sơ project, phân tích và chuẩn bị ban đầu đã hoàn tất. Technical Spike chưa được thực hiện và vẫn ở trạng thái **WAITING_FOR_PRODUCT_OWNER_APPROVAL**. Xem \`PROJECT_STATE.md\`.
 
-## Safety constraints
+## Ràng buộc an toàn
 
-- No personal Telegram login, phone number or OTP; use Bot Authentication.
-- Never commit Bot Token, API ID/API Hash, credentials, sessions, real database or backup data.
-- Do not claim TDLight Java file-size limits or Windows compatibility until measured on Windows x64 + Java 21.
-- Do not perform real Telegram uploads/downloads without explicit approval.
+- Không dùng Telegram personal login, số điện thoại hoặc OTP; chỉ dùng Bot Authentication.
+- Không commit Bot Token, API ID/API Hash, credential, session, database thật hoặc dữ liệu backup thật.
+- Không tuyên bố giới hạn kích thước tệp TDLight Java hoặc tương thích Windows khi chưa đo kiểm trên Windows x64 + Java 21.
+- Không upload/download Telegram thật nếu chưa được Product Owner phê duyệt rõ ràng.

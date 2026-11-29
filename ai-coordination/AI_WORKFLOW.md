@@ -2,11 +2,11 @@
 
 ## 1. Nguồn dữ liệu chuẩn
 
-Repository \`IamLongLou/AI-Software-Factory\` là monorepo chuẩn của toàn Factory và đang ở chế độ Public. Quy tắc, tài liệu dùng chung nằm ở root và \`ai-coordination/\`; mỗi sản phẩm có ranh giới riêng tại \`projects/<project-id>/\`.
+Repository `IamLongLou/AI-Software-Factory` là monorepo chuẩn của toàn Factory và đang ở chế độ Public. Quy tắc, tài liệu dùng chung nằm ở root và `ai-coordination/`; mỗi sản phẩm có ranh giới riêng tại `projects/<project-id>/`.
 
 Repository này là hồ sơ công khai về kỹ thuật và vận hành. Chỉ đưa vào đây tài liệu, trạng thái, kết quả và artifact đã được Product Owner chấp thuận. Mọi nội dung được commit phải được xem là thông tin công khai.
 
-Nếu Google AI Studio cần một intake repository riêng để tránh ghi vào \`main\`, repository đó chỉ là **khu vực tiếp nhận**. Orchestrator phải xác minh và nhập thay đổi vào repository chuẩn qua branch/PR; không xem staging repository là nguồn chuẩn cuối cùng.
+Nếu Google AI Studio cần một intake repository riêng để tránh ghi vào `main`, repository đó chỉ là **khu vực tiếp nhận**. Orchestrator phải xác minh và nhập thay đổi vào repository chuẩn qua branch/PR; không xem staging repository là nguồn chuẩn cuối cùng.
 
 Mỗi lần bàn giao phải xác định:
 - Repository, branch và commit SHA.
@@ -16,7 +16,7 @@ Mỗi lần bàn giao phải xác định:
 - Lệnh kiểm thử đã chạy cùng kết quả thực tế.
 - Vấn đề còn thiếu, rủi ro và quyết định cần Product Owner.
 
-Mỗi task phải xác định \`project_id\` và giới hạn đường dẫn trong \`projects/<project-id>/\`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình ba giai đoạn và các mẫu bàn giao nằm tại \`ai-coordination/handoff/README.md\`.
+Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình ba giai đoạn và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
 
 ## 2. Vai trò và quyền mặc định
 
@@ -39,7 +39,7 @@ Các vai trò là chính sách điều phối, không phải quyền kỹ thuậ
 - ChatGPT Web đã được sử dụng làm cố vấn chính.
 - Google AI Studio Build đã được sử dụng cho việc dựng scaffold/prototype ban đầu.
 - Codex CLI đã được dùng làm công cụ hỗ trợ coding/review; không công khai mã profile hoặc thông tin tài khoản.
-- Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model \`gemini-3.6-flash\`.
+- Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
 - PowerShell Orchestrator và Execution Gateway vẫn là thành phần đang thiết kế, chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud vẫn là ứng viên nghiên cứu cho đến khi được kết nối và kiểm chứng.
 
@@ -49,20 +49,20 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 
 1. **Xác định:** Product Owner nêu mục tiêu. ChatGPT Web hỗ trợ phân tích và chuẩn bị Product Brief. Brief chỉ ở trạng thái đã duyệt khi Product Owner xác nhận rõ.
 2. **Dựng nền tảng:** Google AI Studio tạo cấu trúc ban đầu theo brief đã duyệt, tạo báo cáo và manifest bàn giao, rồi đồng bộ vào intake destination cô lập.
-3. **Tiếp nhận:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào \`projects/<project-id>/\`, không nhập ở root Factory.
+3. **Tiếp nhận:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào `projects/<project-id>/`, không nhập ở root Factory.
 4. **Lập kế hoạch:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
 5. **Phân công:** Orchestrator cấp worktree/branch riêng cho coding agent. Mặc định chỉ một coding agent chạy tại một thời điểm để hạn chế tài nguyên máy.
 6. **Triển khai:** Agent đọc context, thực hiện đúng phạm vi, cập nhật tài liệu và báo cáo commit/test thực tế.
 7. **Đánh giá:** Reviewer độc lập kiểm tra đúng diff/commit. Dành quota trả phí khan hiếm cho phần khó hoặc quan trọng, không dùng cho tác vụ lặp lại không cần thiết.
 8. **Sửa và xác minh:** Agent xử lý finding; chạy lại test và ghi bằng chứng. Finding chưa giải quyết phải được giữ ở trạng thái mở.
 9. **Báo cáo:** Orchestrator cập nhật task board, handoff receipt, trạng thái hiện tại, log đã lọc bí mật và PR.
-10. **Duyệt và tích hợp:** Product Owner duyệt PR và quyết định merge vào \`main\`. Không auto-merge.
+10. **Duyệt và tích hợp:** Product Owner duyệt PR và quyết định merge vào `main`. Không auto-merge.
 
 ## 4. Quy tắc Git và cô lập AI Studio
 
-- \`main\` là nhánh ổn định; không dùng để thử nghiệm trực tiếp.
-- Branch có thể dùng quy ước: \`feat/<task-id>-<short-name>\`, \`fix/<task-id>-<short-name>\`, \`docs/<short-name>\`, \`handoff/<handoff-id>\`.
-- AI Studio chỉ được ghi vào intake branch riêng khi giao diện xác nhận đúng branch. Nếu không thể xác nhận branch đích, dùng kho tiếp nhận tách biệt; không kết nối AI Studio vào canonical \`main\`.
+- `main` là nhánh ổn định; không dùng để thử nghiệm trực tiếp.
+- Branch có thể dùng quy ước: `feat/<task-id>-<short-name>`, `fix/<task-id>-<short-name>`, `docs/<short-name>`, `handoff/<handoff-id>`.
+- AI Studio chỉ được ghi vào intake branch riêng khi giao diện xác nhận đúng branch. Nếu không thể xác nhận branch đích, dùng kho tiếp nhận tách biệt; không kết nối AI Studio vào canonical `main`.
 - Orchestrator phải lưu source repository/branch/SHA và canonical base SHA trước khi nhập.
 - Mọi thay đổi được nhập vào branch/worktree mới. Không ghi đè file trùng nếu chưa so sánh và có quyết định rõ.
 - Ưu tiên Pull Request để review trước khi merge.
@@ -94,7 +94,7 @@ Mỗi báo cáo phải ghi:
 - Commit SHA được kiểm thử.
 - Hệ điều hành và phiên bản runtime/toolchain.
 - Lệnh hoặc thao tác đã chạy.
-- \`PASS\` / \`FAIL\` / \`NOT_RUN\` / \`PREVIEW_ONLY\` / \`UNVERIFIED\`.
+- `PASS` / `FAIL` / `NOT_RUN` / `PREVIEW_ONLY` / `UNVERIFIED`.
 - Output hoặc đường dẫn log đã loại bỏ bí mật.
 
 Không dùng các câu “đã chạy thành công”, “đã hoạt động” nếu chỉ mới đọc code hoặc xem preview. Không gộp preview với runtime test.
@@ -103,7 +103,7 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 
 - Không commit token, API Hash, Telegram session, credential, private key, dữ liệu người dùng hoặc file DB thực.
 - Dùng dữ liệu giả lập trong test.
-- Kiểm tra \`git status\`, staged diff và secret scan trước push.
+- Kiểm tra `git status`, staged diff và secret scan trước push.
 - Nếu phát hiện credential đã lộ, dừng push, thu hồi/rotate credential và làm sạch lịch sử theo kế hoạch được Product Owner duyệt.
 - Không tắt antivirus, không tạo exclusion để né bảo vệ hệ thống.
 - Không thực hiện upload/download Telegram thật nếu chưa được Product Owner duyệt rõ.
@@ -134,16 +134,16 @@ Mỗi task cần có một phiếu giao việc với các trường sau:
 
 ## 10. Cập nhật và phục hồi trạng thái vận hành
 
-- \`ai-coordination/memory/\` lưu trạng thái vận hành toàn Factory, quyết định đã duyệt, kết quả đã xác minh và các cập nhật có ý nghĩa.
-- \`projects/<project-id>/PROJECT_STATE.md\` là trạng thái chuẩn của từng project.
-- Task board của project nằm trong \`projects/<project-id>/ai-coordination/\`.
+- `ai-coordination/memory/` lưu trạng thái vận hành toàn Factory, quyết định đã duyệt, kết quả đã xác minh và các cập nhật có ý nghĩa.
+- `projects/<project-id>/PROJECT_STATE.md` là trạng thái chuẩn của từng project.
+- Task board của project nằm trong `projects/<project-id>/ai-coordination/`.
 - Tạo checkpoint sau quyết định quan trọng, milestone, thay đổi trạng thái, blocker được xử lý và khi Product Owner yêu cầu tổng kết.
 - Khi bắt đầu task mới, đối chiếu trạng thái, task board, branch và commit hiện tại trước khi tiếp tục.
 
 ## 11. Ranh giới project trong Monorepo
 
-- Quy định Factory, quy trình dùng chung, mẫu handoff và bộ nhớ AI Team nằm ở root / \`ai-coordination/\`.
-- Mỗi sản phẩm hoặc thử nghiệm nằm trong \`projects/<project-id>/\`.
+- Quy định Factory, quy trình dùng chung, mẫu handoff và bộ nhớ AI Team nằm ở root / `ai-coordination/`.
+- Mỗi sản phẩm hoặc thử nghiệm nằm trong `projects/<project-id>/`.
 - Manifest, build file, source, test, kiến trúc, ADR, báo cáo, task board và trạng thái riêng của project không được đặt tại root Factory.
 - Quyền ghi mặc định của Agent chỉ giới hạn trong thư mục project và branch/worktree được giao. Thay đổi policy chung hoặc project khác cần cấp phạm vi rõ ràng.
 - Google AI Studio Build có thể không hiểu thư mục project lồng nhau là working root. Dùng intake repository riêng hoặc branch bàn giao cô lập; Orchestrator xác minh rồi ánh xạ tệp vào đúng thư mục project.

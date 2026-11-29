@@ -4,15 +4,15 @@
 
 ## Thông tin bàn giao
 
-- Handoff ID: \`<PROJECT-YYYYMMDD-###>\`
-- Product ID: \`<stable-product-id>\`
-- Tên sản phẩm: \`<name>\`
-- Product Owner: \`User\`
-- Phiên bản brief: \`1.0\`
-- Trạng thái: \`DRAFT | APPROVED_FOR_BUILD\`
-- Handoff trước đó: \`None | <handoff-id>\`
-- GitHub repository chuẩn: \`<owner/repository>\`
-- Đích intake AI Studio: \`<branch riêng hoặc repository staging Private>\`
+- Handoff ID: `<PROJECT-YYYYMMDD-###>`
+- Product ID: `<stable-product-id>`
+- Tên sản phẩm: `<name>`
+- Product Owner: `User`
+- Phiên bản brief: `1.0`
+- Trạng thái: `DRAFT | APPROVED_FOR_BUILD`
+- Handoff trước đó: `None | <handoff-id>`
+- GitHub repository chuẩn: `<owner/repository>`
+- Đích intake AI Studio: `<branch riêng hoặc repository staging Private>`
 
 ## 1. Mục tiêu sản phẩm
 
@@ -20,7 +20,7 @@ Mô tả vấn đề, người dùng mục tiêu và kết quả mong muốn b�
 
 ## 2. Hành trình người dùng và yêu cầu cốt lõi
 
-Liệt kê tập hợp nhỏ nhất nhưng đầy đủ các hành trình cần có cho nền tảng ban đầu. Mỗi yêu cầu cần mã ID ổn định, ví dụ \`REQ-001\`.
+Liệt kê tập hợp nhỏ nhất nhưng đầy đủ các hành trình cần có cho nền tảng ban đầu. Mỗi yêu cầu cần mã ID ổn định, ví dụ `REQ-001`.
 
 | ID | Yêu cầu | Ưu tiên | Tiêu chí chấp nhận |
 |---|---|---|---|
@@ -68,9 +68,9 @@ Chỉ chấp nhận khi:
 - Cấu trúc project bắt buộc tồn tại.
 - Kiến trúc đã duyệt được tuân theo hoặc sai lệch được liệt kê rõ.
 - Không có secret hoặc dữ liệu người dùng thật.
-- Có \`AI_STUDIO_HANDOFF.md\` và \`manifest.json\`.
+- Có `AI_STUDIO_HANDOFF.md` và `manifest.json`.
 - Mọi kết quả test được tuyên bố đều kèm lệnh chính xác và kết quả thực tế.
-- Kiểm tra chưa chạy được đánh dấu \`NOT_RUN\`.
+- Kiểm tra chưa chạy được đánh dấu `NOT_RUN`.
 - Xác định được repository GitHub và revision đã đồng bộ chính xác.
 - Không có transcript hội thoại hoặc prompt nội bộ trong artifact được đưa lên repository Public.
 
@@ -82,9 +82,9 @@ Chỉ chấp nhận khi:
 
 ## 11. Product Owner phê duyệt
 
-- Phạm vi đã duyệt: \`YES | NO\`
-- Kiến trúc đã duyệt: \`YES | NO\`
-- Cho phép dựng scaffold ban đầu: \`YES | NO\`
-- Ghi chú/ngày chấp thuận: \`<explicit approval>\`
+- Phạm vi đã duyệt: `YES | NO`
+- Kiến trúc đã duyệt: `YES | NO`
+- Cho phép dựng scaffold ban đầu: `YES | NO`
+- Ghi chú/ngày chấp thuận: `<explicit approval>`
 
-Nếu bất kỳ mục phê duyệt nào là \`NO\` hoặc để trống, AI Studio không được coi brief là quyền triển khai quyết định đó.
+Nếu bất kỳ mục phê duyệt nào là `NO` hoặc để trống, AI Studio không được coi brief là quyền triển khai quyết định đó.

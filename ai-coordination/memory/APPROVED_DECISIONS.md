@@ -54,3 +54,19 @@ Checkpoint triggers:
 
 **Status:** APPROVED  
 **Decision:** Do not attempt to synchronize every private chat message to GitHub. Keep a useful and structured discussion record, with clear separation between approved decisions, proposals, open questions, and historical context.
+
+
+## MEM-007 — Execution Gateway control boundaries
+
+**Status:** APPROVED — limited to the three boundaries below  
+**Date:** 2026-11-30  
+**Product Owner approval:** The user explicitly selected Workspace isolation, Gateway-only execution and Restricted GUI in the design discussion.
+
+**Decision:**
+1. **Workspace isolation:** AI Agents may work only inside an explicitly authorized project/run Workspace; they must not receive unrestricted access to the user's entire disk.
+2. **Gateway-only execution:** all computer actions (CLI, filesystem, Git, package management and GUI) must be mediated by Execution Gateway. Agents must not have an independent execution path that bypasses it.
+3. **Restricted GUI:** GUI automation is limited to explicitly allowlisted applications/windows; unrestricted whole-Desktop control is not the default.
+
+**Scope limitation:** This approval does not approve the complete Execution Gateway v0.2 proposal, code implementation, Windows security mechanism, implementation language/framework, package installation or any Windows system change. Technical mechanisms and detailed policies remain proposals until separately reviewed and approved.
+
+**Bridge record:** ai-coordination/memory/bridge-records/BRG-2026-11-30-execution-gateway-boundaries.md

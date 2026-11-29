@@ -55,7 +55,7 @@ GitHub is the canonical shared workspace for the AI team. ChatGPT Web and Google
 - Merge commit: `68a50e154b9d749a8043bdbcb70ad792cf717565`.
 - The user ran `git pull origin main` successfully on the local machine.
 - The user ran `git status --short --branch`; output was `## main...origin/main`, confirming a clean, synchronized local working tree at that point.
-- A new documentation branch for this memory implementation is being prepared separately; it must be reviewed and merged before treating these files as part of canonical `main`.
+- The two-memory policy and initial AI Team Memory files are maintained under `ai-coordination/memory/`; their canonical status follows the merge state of the associated documentation PR.
 
 ## 5. Current Orchestrator machine setup
 

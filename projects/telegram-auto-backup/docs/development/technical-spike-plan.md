@@ -1,4 +1,4 @@
-# Kế hoạch Triển khai Technical Spike (Giai đoạn 1)
+# Kế hoạch thực hiện Technical Spike (Giai đoạn 1)
 
 Tài liệu này là kế hoạch thực thi chi tiết cho **Giai đoạn 1 (Technical Spike)** ngay sau khi người dùng phê duyệt Bước 1 & Bước 2 và các điều chỉnh trong `docs/reports/QA_CORRECTIONS.md`.
 
@@ -6,12 +6,12 @@ Tài liệu này là kế hoạch thực thi chi tiết cho **Giai đoạn 1 (Te
 
 ---
 
-## Phần A — Java 21 + Maven & Nghiên cứu TDLight Java Windows x64
+## Phần A — Java 21 + Maven và nghiên cứu TDLight Java trên Windows x64
 
 ### Mục tiêu
 Xác minh khả năng biên dịch, đóng gói và chạy Java 21 với các dependency lõi và xác định tọa độ Maven + native DLL chính xác của TDLight Java trên Windows x64.
 
-### Việc cần làm
+### Việc cần thực hiện
 1. Kiểm tra `backend/java/pom.xml` tối thiểu trên môi trường Windows x64 có JDK 21 & Maven:
    - Xác minh `mvn test` chạy thông suốt với **JUnit 5**, **SQLite JDBC**, **Jackson** và **JNA**.
 2. Nghiên cứu dependency **TDLight Java** từ nguồn chính thức (Maven Central / repository chính thức của TDLight):
@@ -26,12 +26,12 @@ Xác minh khả năng biên dịch, đóng gói và chạy Java 21 với các de
 
 ---
 
-## Phần B — TDLight Java POC (Bot Auth, Upload/Download, SHA-256 & Đo giới hạn)
+## Phần B — POC TDLight Java (Bot Auth, upload/download, SHA-256 và đo giới hạn)
 
 ### Mục tiêu
 Kiểm chứng thực tế TDLight Java với **Bot Authentication** trên Windows x64 + Java 21 (không sử dụng SĐT/OTP) và đo giới hạn kích thước tệp thực tế.
 
-### Kịch bản kiểm thử
+### Các bước kiểm thử
 1. **Nạp cấu hình test an toàn:** Đọc `TEST_BOT_TOKEN`, `TEST_API_ID`, `TEST_API_HASH`, `TEST_GROUP_CHAT_ID` từ biến môi trường cục bộ hoặc Windows Credential Manager test trên máy người dùng (tuyệt đối không hardcode vào mã nguồn, không in ra console/log).
 2. **POC Bot Authentication:**
    - Khởi tạo `SimpleTelegramClient` với thư mục session tạm (`tmp/tdlib-spike/`, nằm trong `.gitignore`).
@@ -50,12 +50,12 @@ Kiểm chứng thực tế TDLight Java với **Bot Authentication** trên Windo
 
 ---
 
-## Phần C — Electron ↔ Java IPC POC (JSON-RPC 2.0 trên stdin/stdout)
+## Phần C — POC Electron ↔ Java IPC (JSON-RPC 2.0 trên stdin/stdout)
 
 ### Mục tiêu
 Chứng minh cầu nối Electron Main (TypeScript) điều khiển tiến trình Java 21 ổn định trên Windows, không vỡ framing và không rò rỉ tiến trình con.
 
-### Kịch bản kiểm thử
+### Các bước kiểm thử
 1. Java console runner nhận `--ipc=stdio`, redirect `System.out` mặc định sang `System.err` để bảo vệ kênh JSON-RPC `stdout`.
 2. Khi khởi động xong, Java xuất thông điệp NDJSON: `{"jsonrpc":"2.0","method":"system.ready","params":{"protocolVersion":"1.0"}}`.
 3. Electron Main spawn tiến trình Java, chờ `system.ready` (timeout 15s), sau đó gửi:
@@ -69,12 +69,12 @@ Chứng minh cầu nối Electron Main (TypeScript) điều khiển tiến trìn
 
 ---
 
-## Phần D — Windows Security POC (Credential Manager & DPAPI)
+## Phần D — POC bảo mật Windows (Credential Manager và DPAPI)
 
 ### Mục tiêu
 Xác minh lưu/đọc/xóa thông tin xác thực trên Windows 10/11 **không cần quyền Administrator** và **không làm lộ plaintext**.
 
-### Kịch bản kiểm thử
+### Các bước kiểm thử
 1. Dùng Java JNA (`jna-platform`) chạy dưới tài khoản Windows Standard User (không elevate Admin):
    - Test **Windows Credential Manager** (`Advapi32.CredWrite` / `CredRead` / `CredDelete`) với target `TelegramAutoBackup/spike-test`.
    - Test **Windows DPAPI** (`Crypt32Util.cryptProtectData` / `cryptUnprotectData`, scope `CurrentUser`) mã hóa blob JSON và lưu ra file tạm.

@@ -4,7 +4,7 @@
 
 ## Trạng thái hiện tại
 - **Sản phẩm:** Telegram Auto Backup – Desktop Edition.
-- **Repository:** IamLongLou/SaoLuuTelegram (Private).
+- **Repository tại thời điểm bàn giao:** IamLongLou/SaoLuuTelegram (tên repository cũ trước khi chuyển sang Factory monorepo).
 - **Nhánh ổn định:** main.
 - **Kiến trúc mục tiêu:** React + TypeScript + Electron desktop shell + Java 21 backend nghiệp vụ + SQLite.
 - **Telegram:** TDLight Java là ứng viên MTProto; chưa được xác minh thực tế trên Windows x64 + Java 21.

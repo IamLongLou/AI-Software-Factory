@@ -1,55 +1,70 @@
 # Bảo vệ thông tin xác thực, An toàn & Quản trị Rủi ro
 
-Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8**.
+Tài liệu chi tiết cho **Bước 1 — Mục 5, 7 & 8** (đã hiệu chỉnh theo QA-01, QA-02, QA-05).
 
 ## 1. Bảo vệ thông tin xác thực trên Windows
 
 ### 1.1. Danh sách bí mật cần bảo vệ
-- `Bot Token` (ví dụ `123456:ABC-DEF...`)
+- `Bot Token`
 - `API ID`
 - `API Hash`
-- `Group Chat ID` (nhạy cảm ở mức riêng tư cấu hình kênh lưu trữ)
+- `Group Chat ID`
 
-### 1.2. Kiến trúc lưu trữ an toàn
-- **Nguyên tắc:** Không lưu plaintext trong SQLite, file `.json`, `.env` phân phối, biến môi trường toàn cục, log, hay Git.
+### 1.2. Kiến trúc lưu trữ an toàn (Không yêu cầu quyền Administrator)
+- **Nguyên tắc:** Không lưu plaintext trong SQLite, file `.json`, `.env` phân phối, biến môi trường toàn cục, log hay source code.
 - **Phương án chính — Windows Credential Manager (`WinCred`):**
-  - Java Backend sử dụng **JNA (`net.java.dev.jna:jna-platform`)** gọi `Advapi32` (`CredWriteW`, `CredReadW`, `CredDeleteW`) để lưu dưới scope `CRED_PERSIST_LOCAL_MACHINE` / `CRED_TYPE_GENERIC` với prefix `TelegramAutoBackup/*`.
-  - Dữ liệu được Windows bảo vệ gắn liền với tài khoản Windows hiện tại.
+  - Java Backend dùng **JNA (`net.java.dev.jna:jna-platform`)** gọi `Advapi32` (`CredWriteW`, `CredReadW`, `CredDeleteW`) dưới quyền tài khoản Windows thông thường (Standard User, không cần UAC/Administrator), lưu từng khóa với prefix `TelegramAutoBackup/*`.
 - **Phương án bổ trợ/Fallback — Windows DPAPI (`CryptProtectData`):**
-  - Nếu hệ thống bị policy doanh nghiệp khóa Credential Manager, Java sử dụng `Crypt32Util.cryptProtectData()` (DPAPI scope `CurrentUser`) mã hóa JSON secrets thành `%LOCALAPPDATA%\TelegramAutoBackup\secrets.dat`. Chỉ user Windows hiện tại trên chính máy đó mới giải mã được.
-- **Che giấu trên giao diện (UI Masking):**
-  - Trang `Telegram Configuration` chỉ nhận giá trị mới từ người dùng để lưu xuống backend; khi tải lại cấu hình để hiển thị, backend chỉ trả về trạng thái `isConfigured: true` và chuỗi che (ví dụ `1234***89AB`), không truyền lại toàn bộ `Bot Token` / `API Hash` lên Renderer nếu không thực sự cần.
-- **Log Redaction Filter:**
-  - Bộ lọc trung tâm trong Java (Logback converter) và Electron quét regex (`\d{8,12}:[A-Za-z0-9_-]{30,}`, `api_hash`, `bot_token`) và thay thế bằng `[REDACTED]` trước khi ghi xuống `operation_logs`, file log hay `stderr`.
+  - Nếu máy người dùng có Group Policy hạn chế Credential Manager hoặc dữ liệu vượt giới hạn blob, dùng `Crypt32Util.cryptProtectData()` (scope `CurrentUser`, không cần Admin) mã hóa lưu vào `%LOCALAPPDATA%\TelegramAutoBackup\secrets.dat`.
+- **UI Masking & Log Redaction:**
+  - Giao diện chỉ nhận input mới hoặc hiển thị trạng thái đã cấu hình dạng che giấu (`****89AB`).
+  - Bộ lọc Log Redaction trong Java và Electron che mọi chuỗi khớp token (`\d{8,12}:[A-Za-z0-9_-]{30,}`), `api_hash`, `bot_token` bằng `[REDACTED]` trước khi ghi xuống `operation_logs`, file log hoặc `stderr`.
 
-### 1.3. Tôn trọng Antivirus & Windows Security
-- Tuyệt đối không chèn mã tắt/ngoại lệ Windows Defender, không dùng packer/obfuscator gây nhận diện nhầm malware.
-- Khuyến nghị ký số (Code Signing certificate) khi phát hành bản cài đặt chính thức để tránh cảnh báo Windows SmartScreen.
+### 1.3. Giới hạn của `.gitignore` & Quy trình kiểm tra trước khi Commit / Push
+> **Lưu ý quan trọng:** `.gitignore` **KHÔNG** bảo vệ tuyệt đối mọi bí mật. `.gitignore` không chặn được tệp đã từng `git add` trước đó, không ngăn được bí mật viết nhầm trực tiếp vào source code/test, và không xóa được bí mật đã lọt vào lịch sử Git.
 
-## 2. Xử lý File lớn, Upload Queue, Retry, FloodWait & Crash Recovery
-1. **Streaming SHA-256:** Đọc từng khối `1 MB` qua `FileChannel` / `InputStream`, không nạp toàn bộ file vào heap JVM (`-Xmx` an toàn ở mức 512 MB – 1 GB).
-2. **Hàng đợi SQLite & Rate Limiter:**
-   - Mọi file cần upload đều được ghi thành `backup_items` trong SQLite trước khi gửi.
-   - Worker pool mặc định **1–2 luồng upload đồng thời** + Token Bucket rate limiter để giảm xác suất bị Telegram phạt `FloodWait`.
-3. **Retry có kiểm soát:**
-   - Lỗi mạng tạm thời (`Timeout`, `IOException`, `5xx`): retry tối đa `N` lần (mặc định 5) với Exponential Backoff + Jitter (`5s -> 15s -> 45s -> 120s -> 300s`).
-   - Lỗi vĩnh viễn (`FileNotFound`, `AccessDenied`, `InvalidChatId`): không retry vô ích, chuyển item sang `FAILED` và ghi rõ nguyên nhân cho người dùng.
-4. **FloodWait:**
-   - Khi nhận mã `420 FLOOD_WAIT_X`, tạm dừng toàn bộ queue worker ít nhất `X + 2` giây, lưu mốc `flood_wait_until` và phát notification `telegram.floodWait` lên UI để người dùng thấy đồng hồ đếm ngược.
-5. **Crash Recovery (An toàn dữ liệu sau tắt đột ngột):**
-   - Upload xong -> nhận `message_id` + `file_id` -> **1 Transaction SQLite duy nhất** ghi `telegram_message_references`, `file_versions` và `backup_items.status = UPLOADED`.
-   - Không có chuyện đã cập nhật `UPLOADED` mà chưa có `message_id`.
-   - Khi ứng dụng khởi động lại, mọi job `RUNNING` và item `HASHING`/`UPLOADING` còn kẹt từ phiên trước được tự động chuẩn hóa về trạng thái có thể tiếp tục (`INTERRUPTED` / `PENDING`) và đề xuất Resume trên Task Manager.
+**Quy trình bắt buộc trước mỗi lần `git commit` và `git push`:**
+1. Chạy `git status` kiểm tra không có tệp `.db`, `tdlib-db/`, `secrets.dat`, `*.session`, `.env`, `logs/` xuất hiện trong danh sách untracked/staged.
+2. Chạy `git diff --cached` rà soát từng dòng thay đổi để bảo đảm không có token, `api_id`, `api_hash`, `chat_id` hay đường dẫn dữ liệu cá nhân thật trong mã nguồn, cấu hình test hoặc tài liệu.
+3. Khuyến nghị cài đặt secret scanner cục bộ (`gitleaks` / pre-commit hook) chặn chuỗi dạng Bot Token và high-entropy secret trước khi commit.
+4. **Quy trình ứng phó nếu lỡ lộ bí mật:** Thu hồi (`Revoke`) Bot Token ngay lập tức qua `@BotFather` và đổi API/Group test; xóa dữ liệu nhạy cảm khỏi lịch sử Git bằng `git filter-repo` trước khi tiếp tục dùng repository.
 
-## 3. Danh sách Rủi ro kỹ thuật & Biện pháp giảm thiểu
+### 1.4. Tôn trọng Antivirus & Windows Security
+- Tuyệt đối không thêm mã vô hiệu hóa hay loại trừ Windows Defender, không dùng kỹ thuật đóng gói/obfuscation đáng ngờ. Khuyến nghị Code Signing khi phát hành.
+
+## 2. Xử lý File lớn, Queue, Retry, FloodWait & Crash Reconciliation
+
+### 2.1. Tính nguyên tử giới hạn & Kịch bản Crash Window
+- **Sự thật kiến trúc:** Không tồn tại giao dịch phân tán (2-Phase Commit) xuyên qua Telegram Cloud và SQLite cục bộ. Một `SQLite Transaction` chỉ bảo đảm tính nguyên tử bên trong file DB cục bộ.
+- **Kịch bản crash có thể xảy ra:**
+  1. Java đang upload file lên Telegram Group và quá trình truyền tải hoàn tất phía Telegram (tin nhắn + file đã tồn tại trên Group).
+  2. Máy tính mất điện hoặc tiến trình Java bị ngắt đột ngột **trước khi** Java nhận xong phản hồi `message_id` hoặc **trước khi** SQLite `COMMIT`.
+  3. **Hệ quả:** File đã nằm trên Telegram Group nhưng SQLite vẫn ghi nhận item ở trạng thái `UPLOADING` / `UPLOAD_UNCONFIRMED` và chưa có bản ghi trong `telegram_message_references`.
+- **Cơ chế Reconciliation & Tránh upload trùng:**
+  1. Trước khi upload, item được gán cố định một `correlation_id` (UUID) trong `backup_items` và chuyển trạng thái `UPLOADING`.
+  2. Khi gửi lên Telegram Group, Java đính kèm dấu vết đối soát an toàn trong caption (chỉ gồm `correlation_id` và tiền tố SHA-256, không chứa bí mật).
+  3. Ngay khi bắt đầu đẩy hoặc nhận tín hiệu đã gửi đi nhưng chưa commit xong, trạng thái là `UPLOAD_UNCONFIRMED`.
+  4. Khi khởi động lại sau crash (`CrashRecoveryService`), Java tìm các item kẹt ở `UPLOADING` / `UPLOAD_UNCONFIRMED`:
+     - Truy vấn lịch sử tin nhắn gần đây trên Group (`getChatHistory`) trong khoảng thời gian quanh `started_at` của job để tìm `correlation_id`.
+     - **Nếu tìm thấy trên Telegram:** Đọc `message_id` / `file_id`, cập nhật `file_versions` + `telegram_message_references` và đánh dấu `UPLOADED` -> **tránh upload trùng lặp**.
+     - **Nếu không tìm thấy trên Telegram:** Chuyển lại `QUEUED` để upload lại từ đầu.
+     - **Lưu ý phụ thuộc:** Cơ chế đối soát `getChatHistory` phụ thuộc vào việc Bot có quyền đọc lịch sử tin nhắn trong Group (Privacy Mode / quyền Group Admin). Trường hợp Bot bị chặn đọc lịch sử, hệ thống ghi cảnh báo và fallback về `QUEUED` để ưu tiên không mất bản sao lưu.
+
+### 2.2. Streaming SHA-256, Rate Limiter, Retry & FloodWait
+- **Streaming SHA-256:** Đọc từng chunk `1 MB`, không nạp toàn bộ file vào heap.
+- **Queue & Rate Limiter:** Hàng đợi SQLite + Token Bucket + mặc định 1–2 worker đồng thời.
+- **Retry:** Exponential Backoff + Jitter cho lỗi mạng tạm thời; dừng retry với lỗi vĩnh viễn (`FileNotFound`, `AccessDenied`).
+- **FloodWait:** Bắt `FLOOD_WAIT_X` -> tạm dừng toàn bộ queue ít nhất `X + 2` giây -> phát `telegram.floodWait` lên UI.
+
+## 3. Ma trận Rủi ro kỹ thuật & Biện pháp giảm thiểu
 
 | ID | Rủi ro | Mức độ | Biện pháp giảm thiểu |
 |---|---|---|---|
-| **R-01** | TDLight Java JNI lỗi trên Java 21 / Windows x64 hoặc thiếu VC++ Redist | **Cao** | Bắt buộc chạy Technical Spike ở Giai đoạn 1; chuẩn bị phương án dự phòng `telegram-bot-api` local server. |
-| **R-02** | File > 2,000 MB (2 GB) vượt giới hạn Telegram Bot MTProto | **Cao** | Kiểm tra size trước khi hash/upload; đề xuất user chốt chính sách v1 (`SKIPPED_TOO_LARGE` + cảnh báo) vs v2 (chunking manifest). |
-| **R-03** | File đang mở/bị khóa bởi ứng dụng khác trên Windows (Word, Outlook, DB) | **Trung bình** | Bắt `AccessDeniedException`/`IOException` khi đọc, retry nhẹ hoặc đánh dấu `FAILED_FILE_LOCKED` để không chặn cả job. |
-| **R-04** | File bị người dùng sửa giữa lúc đang hash và lúc upload xong (TOCTOU) | **Trung bình** | Kiểm tra lại `size` và `LastWriteTime` ngay trước/sau upload; nếu đổi -> tính lại version mới thay vì gắn sai SHA-256. |
-| **R-05** | Đường dẫn Windows vượt quá 260 ký tự (`MAX_PATH`) | **Trung bình** | Sử dụng Java NIO `Path`, hỗ trợ tiền tố `\\?\` khi cần và lưu đường dẫn chuẩn hóa UTF-8 trong SQLite. |
-| **R-06** | Tiến trình Java trở thành zombie khi Electron crash | **Trung bình** | Java theo dõi luồng `stdin` EOF; nếu `stdin` đóng bất ngờ -> Java tự thực hiện graceful shutdown và thoát. |
-| **R-07** | Telegram đổi/mất quyền Bot trong Group Chat hoặc user xóa nhầm tin nhắn trong Group | **Trung bình** | Kiểm tra quyền Bot trước mỗi job (`getChat` / `getChatMember`); báo lỗi rõ khi file bị mất trên Group lúc Restore. |
-| **R-08** | Dung lượng gói cài đặt quá lớn khi đóng gói full JDK | **Thấp** | Dùng `jlink` tạo Custom JRE tối giản chỉ gồm các module Java thực sự dùng (~45–65 MB). |
+| **R-01** | TDLight Java JNI lỗi trên Java 21 / Windows x64 hoặc thiếu VC++ Redist | **Cao** | Bắt buộc kiểm chứng ở Spike Giai đoạn 1; dự phòng `telegram-bot-api` local server. |
+| **R-02** | Giới hạn kích thước file thực tế của TDLight Bot MTProto chưa được xác minh (kỳ vọng ~2 GB nhưng có thể khác) | **Cao** | Đo kiểm thực tế các ngưỡng `> 50 MB`, `500 MB`, gần `2 GB` ở Spike Giai đoạn 1; áp dụng ngưỡng đã xác minh vào Validator trước khi chạy Backup. |
+| **R-03** | Crash giữa lúc Telegram đã nhận file nhưng SQLite chưa commit | **Cao** | Dùng `correlation_id`, trạng thái `UPLOAD_UNCONFIRMED` và `CrashRecoveryService` đối soát `getChatHistory` tránh upload trùng. |
+| **R-04** | Bot không đọc được lịch sử Group (Privacy Mode) làm giảm hiệu quả Reconciliation | **Trung bình** | Kiểm tra quyền Group khi cấu hình Telegram (`telegram.testConnection`) và kiểm chứng trong Spike; fallback an toàn về re-queue. |
+| **R-05** | File đang bị khóa bởi ứng dụng Windows khác (`Word`, `Outlook`, `DB`) | **Trung bình** | Retry ngắn hoặc đánh dấu `FAILED_FILE_LOCKED`, không chặn cả job. |
+| **R-06** | File bị thay đổi giữa lúc đang hash và lúc upload (TOCTOU) | **Trung bình** | Kiểm tra lại `size` & `LastWriteTime` trước/sau upload; nếu đổi -> tính lại version mới. |
+| **R-07** | Đường dẫn Windows `> 260` ký tự (`MAX_PATH`) | **Trung bình** | Dùng Java NIO `Path` và chuẩn hóa đường dẫn dài `\\?\`. |
+| **R-08** | Lộ bí mật do lỗi thao tác Git (dù đã có `.gitignore`) | **Cao** | Bắt buộc tuân thủ quy trình kiểm tra `git diff --cached` trước commit/push + Log Redaction. |

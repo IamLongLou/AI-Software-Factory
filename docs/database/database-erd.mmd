@@ -52,6 +52,7 @@ erDiagram
         string chat_id
         int message_id
         string remote_file_id
+        string correlation_id UK
         int part_index
     }
 
@@ -69,6 +70,7 @@ erDiagram
         int backup_job_id FK
         int file_id FK
         string computed_sha256
+        string correlation_id UK
         string action
         string status
         int retry_count

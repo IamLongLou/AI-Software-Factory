@@ -1,30 +1,29 @@
 flowchart TD
-    Start(["Kích hoạt Backup<br/>(Manual hoặc Scheduler)"]) --> CreateJob["Tạo bản ghi backup_jobs<br/>status = RUNNING"]
-    CreateJob --> LoadRoots["Đọc danh sách watch_roots<br/>và exclusion_rules từ SQLite"]
-    LoadRoots --> Scan["Quét đệ quy thư mục con<br/>(Mọi ổ đĩa, bỏ qua exclusions)"]
-    Scan --> ReadMeta["Đọc kích thước file & LastWriteTime<br/>(Giữ nguyên file nguồn)"]
-    ReadMeta --> CheckSize{"File <= 2,000 MB?"}
-    CheckSize -- "Không (> 2GB)" --> MarkTooLarge["Ghi backup_items:<br/>SKIPPED_TOO_LARGE + Cảnh báo"]
-    CheckSize -- "Có" --> HashStream["Tính SHA-256 dạng streaming<br/>(Buffer 1 MB)"]
+    Start(["Kích hoạt Backup<br/>(Manual hoặc Scheduler)"]) --> Reconcile["Khởi động Crash Reconciliation<br/>Kiểm tra item UPLOADING / UPLOAD_UNCONFIRMED"]
+    Reconcile --> CreateJob["Tạo bản ghi backup_jobs<br/>status = RUNNING"]
+    CreateJob --> LoadRoots["Đọc watch_roots & exclusion_rules"]
+    LoadRoots --> Scan["Quét đệ quy thư mục con<br/>(Đọc LastWriteTime, giữ nguyên file gốc)"]
+    Scan --> CheckLimit{"Kiểm tra ngưỡng kích thước<br/>đã xác minh ở Spike?"}
+    CheckLimit -- "Vượt ngưỡng cho phép" --> MarkTooLarge["backup_items = SKIPPED_TOO_LARGE<br/>+ Cảnh báo UI"]
+    CheckLimit -- "Hợp lệ" --> HashStream["Tính SHA-256 streaming<br/>(Buffer 1 MB)"]
     HashStream --> CheckLatest{"So sánh SHA-256 với<br/>file_versions gần nhất?"}
-    CheckLatest -- "Trùng hash (Không đổi)" --> MarkSkipped["Ghi backup_items:<br/>SKIPPED_UNCHANGED<br/>(Không upload lại)"]
-    CheckLatest -- "File mới hoặc Hash khác" --> CalcLabel["Xác định version_date từ LastWriteTime<br/>+ tăng daily_sequence nếu trùng ngày"]
-    CalcLabel --> Enqueue["Đưa vào hàng đợi SQLite<br/>status = QUEUED"]
-    Enqueue --> RateLimit["Worker lấy item theo hàng đợi<br/>Áp dụng Rate Limiter"]
-    RateLimit --> Upload["Upload lên Telegram Group<br/>qua MTProto Bot Auth"]
-    Upload --> EmitProg["Phát event task.progress<br/>(bytes, %, speed, ETA)"]
-    EmitProg --> UploadRes{"Kết quả Upload?"}
-    UploadRes -- "Thành công (nhận message_id, file_id)" --> AtomicTx["SQLite Transaction duy nhất:<br/>1. Insert file_versions<br/>2. Insert telegram_message_references<br/>3. Update backup_items = UPLOADED"]
-    UploadRes -- "FLOOD_WAIT_X" --> HandleFlood["Tạm dừng toàn bộ Queue X+2s<br/>Phát event telegram.floodWait"]
+    CheckLatest -- "Trùng hash" --> MarkSkipped["backup_items = SKIPPED_UNCHANGED<br/>(Không upload lại)"]
+    CheckLatest -- "File mới hoặc Hash khác" --> GenCorr["Sinh correlation_id (UUID)<br/>Đưa vào hàng đợi SQLite (QUEUED)"]
+    GenCorr --> RateLimit["Worker lấy item + Rate Limiter"]
+    RateLimit --> MarkUploading["SQLite: status = UPLOADING<br/>(lưu correlation_id trước khi gửi)"]
+    MarkUploading --> Upload["Upload qua Telegram MTProto<br/>(đính kèm correlation_id trong caption)"]
+    Upload --> MarkUnconfirmed["Gửi xong payload -> UPLOAD_UNCONFIRMED<br/>(Crash window có thể xảy ra ở đây)"]
+    MarkUnconfirmed --> UploadRes{"Kết quả từ Telegram?"}
+    UploadRes -- "Nhận đủ message_id & file_id" --> CommitDB["SQLite Transaction nội bộ:<br/>Insert file_versions + tg_refs<br/>Update backup_items = UPLOADED"]
+    UploadRes -- "FLOOD_WAIT_X" --> HandleFlood["Tạm dừng toàn bộ Queue X+2s<br/>Phát telegram.floodWait"]
     HandleFlood --> RateLimit
+    UploadRes -- "Crash / Mất điện trước commit" --> CrashNote["Khi mở lại app: Reconciliation quét<br/>getChatHistory theo correlation_id.<br/>Thấy -> Commit DB; Không thấy -> Re-queue"]
     UploadRes -- "Lỗi mạng tạm thời" --> CheckRetry{"retry_count < maxRetries?"}
-    CheckRetry -- "Có" --> Backoff["Tăng retry_count<br/>Đặt next_retry_at (Exp Backoff)"]
-    Backoff --> RateLimit
-    CheckRetry -- "Hết lượt" --> MarkFail["Update backup_items = FAILED<br/>Ghi operation_logs (đã redact)"]
-    AtomicTx --> NextItem{"Còn item trong job?"}
+    CheckRetry -- "Có" --> Backoff["Tăng retry_count + Exp Backoff"] --> RateLimit
+    CheckRetry -- "Hết lượt" --> MarkFail["backup_items = FAILED<br/>Ghi operation_logs"]
+    CommitDB --> NextItem{"Còn item?"}
     MarkSkipped --> NextItem
     MarkTooLarge --> NextItem
     MarkFail --> NextItem
     NextItem -- "Có" --> RateLimit
-    NextItem -- "Hết" --> FinishJob["Cập nhật backup_jobs:<br/>COMPLETED / COMPLETED_WITH_ERRORS"]
-    FinishJob --> Notify(["Phát task.stateChanged &<br/>Windows Notification"])
+    NextItem -- "Hết" --> FinishJob["Cập nhật backup_jobs hoàn tất &<br/>Windows Notification"]

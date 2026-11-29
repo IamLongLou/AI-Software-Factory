@@ -1,17 +1,17 @@
 # NEXT_TASK.md — Nhiệm vụ tiếp theo
 
 ## Trạng thái cổng chuyển bước (Gate)
-**ĐANG CHỜ PHÊ DUYỆT CỦA NGƯỜI DÙNG** đối với kết quả **Bước 1 (Kiến trúc)** và **Bước 2 (Cấu trúc & Bộ nhớ Dự án)**.
+**ĐANG CHỜ NGƯỜI DÙNG DUYỆT** báo cáo `QA_CORRECTIONS.md`, kiến trúc đã hiệu chỉnh và kế hoạch Technical Spike (`docs/development/technical-spike-plan.md`).
 
-## Nhiệm vụ tiếp theo ngay sau khi được duyệt: Giai đoạn 1 (Technical Spike)
-1. **Khởi tạo Maven project tối thiểu** tại `backend/java/pom.xml` (Java 21, JUnit 5, SQLite JDBC, Jackson, JNA, TDLight Java BOM/artifacts).
-2. **Thực hiện Spike 1 — TDLight Java Verification trên Windows x64 + Java 21:**
-   - Kiểm tra nạp native libraries trên Windows.
-   - Thử nghiệm Bot Authentication (`Bot Token`, `API ID`, `API Hash`) và gửi tin nhắn/tệp mẫu (> 50 MB) vào `Group Chat ID` test.
-   - Thử nghiệm tải lại tệp đó và đối chiếu `SHA-256`.
-   - Ghi nhận kết quả vào `TEST_REPORT.md` và cập nhật trạng thái `ADR-004`.
-3. **Thực hiện Spike 2 — Windows Credential Protection POC:**
-   - Kiểm chứng lưu/đọc/xóa secrets qua Windows Credential Manager và/hoặc DPAPI bằng Java JNA.
-4. **Thực hiện Spike 3 — Electron ↔ Java JSON-RPC Bridge POC:**
-   - Tạo tối thiểu `Electron Main` spawn `java -jar` với `--ipc=stdio`, nhận sự kiện `system.ready`, gửi `system.ping` và `system.shutdown`.
-5. **Cập nhật bộ nhớ dự án:** Cập nhật `CURRENT_STATUS.md`, `TECHNICAL_DECISIONS.md`, `TEST_REPORT.md` và `NEXT_TASK.md` sau khi Spike kết thúc.
+## Nhiệm vụ tiếp theo ngay sau khi được duyệt: Thực thi Giai đoạn 1 (Technical Spike trên Windows x64)
+1. **Phần A — Java 21 + Maven & TDLight Research:**
+   - Xác minh `backend/java/pom.xml` chạy `mvn test` với Java 21, JUnit 5, SQLite JDBC, Jackson, JNA.
+   - Xác định tọa độ Maven chính thức và artifact native Windows x64 của TDLight Java (không khóa trước khi xác minh).
+2. **Phần B — TDLight Java POC (Không đưa token thật vào chat hay source code):**
+   - Nạp cấu hình test cục bộ trên máy Windows (env var / credential test).
+   - Chạy POC Bot Authentication, upload/download file `> 50 MB`, **đo đạc giới hạn kích thước thực tế**, kiểm tra `SHA-256`, kiểm tra `getChatHistory` cho Reconciliation.
+3. **Phần C — Electron ↔ Java JSON-RPC POC:**
+   - Spawn Java với `--ipc=stdio`, test `system.ready`, `system.ping`, request timeout, `system.shutdown` và `stdin` EOF cleanup.
+4. **Phần D — Windows Security POC:**
+   - Test `WinCred` (`Advapi32`) và `DPAPI` (`Crypt32Util`) bằng JNA dưới tài khoản Standard User (không cần Administrator).
+5. **Cập nhật kết quả vào `TEST_REPORT.md`, `ADR-004`, `ADR-005` và `CURRENT_STATUS.md`.**

@@ -1,7 +1,7 @@
 # ADR-003: Dùng SQLite (WAL Mode) làm Cơ sở Dữ liệu Cục bộ
 
 - **Trạng thái:** Proposed (Chờ người dùng phê duyệt)
-- **Ngày:** 2026-11-29
+- **Ngày:** 2026-11-29 (Cập nhật hiệu chỉnh QA-01)
 
 ## Bối cảnh
 Ứng dụng desktop chạy cục bộ trên Windows, cần lưu danh mục file, lịch sử phiên bản SHA-256, tham chiếu message Telegram, hàng đợi upload bền vững và nhật ký hoạt động, đồng thời chịu được tình huống tắt đột ngột.
@@ -13,6 +13,10 @@ Sử dụng **SQLite** kết nối từ Java 21 (qua `sqlite-jdbc`) với cấu 
 - `PRAGMA foreign_keys = ON;`
 - `PRAGMA busy_timeout = 5000;`
 
+## Giới hạn nguyên tử & Cơ chế Reconciliation
+- **Khẳng định chính xác:** Giao dịch SQLite **chỉ bảo đảm tính nguyên tử nội bộ bên trong SQLite** (đảm bảo `file_versions`, `telegram_message_references` và `backup_items` được ghi nhất quán cùng lúc sau khi đã nhận phản hồi từ Telegram). SQLite **không** cung cấp giao dịch phân tán xuyên qua Telegram Cloud.
+- Nếu ứng dụng bị ngắt giữa lúc Telegram đã nhận file thành công và trước khi SQLite `COMMIT`, hệ thống dựa vào `correlation_id` và trạng thái `UPLOAD_UNCONFIRMED` để chạy pha **Crash Reconciliation** (`getChatHistory` khi khởi động lại) nhằm khôi phục bản ghi DB và tránh upload trùng.
+
 ## Hệ quả
-- **Tích cực:** Không cần cài đặt DBMS ngoài, sao lưu DB dễ dàng, giao dịch ACID đảm bảo `telegram_message_references` + `file_versions` + `backup_items` được commit nguyên tử sau khi upload thành công, và hỗ trợ đọc đồng thời trong khi đang upload.
-- **Đánh đổi:** Chỉ tiến trình Java Backend được quyền mở ghi file SQLite; Electron/React không đọc trực tiếp file `.db`.
+- **Tích cực:** Không cần cài đặt DBMS ngoài, giao dịch ACID cục bộ chắc chắn, hỗ trợ đọc đồng thời trong khi đang upload.
+- **Đánh đổi:** Chỉ tiến trình Java Backend được quyền mở ghi file SQLite; cần có module `CrashRecoveryService` đối soát trạng thái chưa xác nhận sau khi tắt đột ngột.

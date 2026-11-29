@@ -1,22 +1,22 @@
 flowchart TB
-    subgraph WindowsDesktop["Windows Desktop Shell (Electron)"]
-        UI["React Renderer<br/>(TypeScript, Vite, Tailwind, shadcn/ui, 8 Pages)"]
+    subgraph WindowsDesktop["Windows Desktop Shell (apps/desktop/)"]
+        UI["React Renderer (Single Source: renderer/)<br/>(TypeScript, Vite, Tailwind, shadcn/ui, 8 Pages)"]
         Preload["Electron Preload<br/>(contextBridge, Typed API)"]
         Main["Electron Main<br/>(BrowserWindow, Tray, Notifications, Java Lifecycle)"]
         UI <-->|"Typed IPC"| Preload
         Preload <-->|"ipcRenderer / ipcMain"| Main
     end
 
-    subgraph JavaBackend["Java 21 Core Backend (Maven)"]
+    subgraph JavaBackend["Java 21 Core Backend (backend/java/ - Maven)"]
         RPC["JSON-RPC 2.0 Server<br/>(stdin/stdout NDJSON)"]
         Scanner["File Scanner<br/>(Multi-drive, Exclusions, LastWriteTime)"]
         Hasher["SHA-256 Streaming<br/>(1 MB Buffer)"]
         Versioning["Immutable Versioning<br/>(Deduplication & Daily Suffix)"]
-        Queue["Upload Queue, Rate Limiter,<br/>Retry & FloodWait Manager"]
+        Queue["Upload Queue, Rate Limiter,<br/>Retry, FloodWait & Reconciliation"]
         Restore["Restore Orchestrator<br/>(.tmp Download & SHA-256 Verify)"]
-        Security["Windows Credential Store<br/>(WinCred / DPAPI via JNA)"]
-        DB["SQLite Persistence<br/>(WAL Mode, Atomic Transactions)"]
-        MTProto["Telegram MTProto Client<br/>(TDLight Java - Candidate #1)"]
+        Security["Windows Credential Store<br/>(WinCred / DPAPI via JNA - No Admin)"]
+        DB["SQLite Persistence<br/>(WAL Mode, Local ACID Only)"]
+        MTProto["Telegram MTProto Client<br/>(TDLight Java - Pending Spike)"]
         Logs["Structured Logger<br/>(Secret Redaction)"]
 
         RPC --> Scanner

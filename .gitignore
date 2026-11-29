@@ -37,12 +37,20 @@ target/
 # Telegram / TDLib local sessions & caches (NEVER commit)
 tdlib-db/
 tdlib-files/
+tdlib-logs/
 *.tdlib
 session/
 sessions/
 *.session
 secrets.dat
 credentials.json
+*secret*
+
+# Certificates & Private Keys
+*.pfx
+*.p12
+*.pem
+*.key
 
 # Logs & temporary files
 logs/

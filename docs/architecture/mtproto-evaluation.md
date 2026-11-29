@@ -1,39 +1,40 @@
 # Phân tích và Đánh giá Thư viện Telegram MTProto Java
 
-Tài liệu chi tiết cho **Bước 1 — Mục 6**.
+Tài liệu chi tiết cho **Bước 1 — Mục 6** (đã hiệu chỉnh theo phát hiện QA-02).
 
-## 1. Tại sao bắt buộc phải dùng MTProto thay vì Telegram HTTP Bot API chuẩn?
-- Telegram HTTP Bot API mặc định (`api.telegram.org`) giới hạn tải lên tối đa **50 MB** và tải xuống tối đa **20 MB**.
-- Yêu cầu sản phẩm bắt buộc hỗ trợ **sao lưu và khôi phục tệp kích thước lớn**.
-- Giao thức **MTProto** cho phép Bot Authentication gửi và nhận tài liệu lên đến **2,000 MB (2 GB)** trực tiếp qua mạng Telegram mà không cần thuê server trung gian hay tự dựng thêm dịch vụ bên ngoài.
+## 1. Phân biệt rõ 3 cơ chế Telegram Bot và giới hạn kích thước tệp
 
-## 2. Đánh giá các ứng viên Java
+| Cơ chế | Giao thức & Kiến trúc | Giới hạn upload / download | Trạng thái xác minh |
+|---|---|---|---|
+| **1. Telegram HTTP Bot API mặc định** (`api.telegram.org`) | REST/Multipart HTTPS tới server chuẩn của Telegram | Upload tối đa **50 MB**, download tối đa **20 MB** (giới hạn chính thức) | Đã biết rõ theo tài liệu Telegram — **Không đủ** cho nhu cầu sao lưu tệp lớn |
+| **2. Telegram Bot API Local Server** (`telegram-bot-api` C++ binary) | Chạy daemon C++ cục bộ nối MTProto thay mặt Bot, Java gọi HTTP `127.0.0.1` | Theo tài liệu Bot API của Telegram: hỗ trợ upload lên tới **2,000 MB (2 GB)** qua local server | Phương án dự phòng — phức tạp vì Electron phải quản lý 2 tiến trình con (Java + C++ daemon) |
+| **3. Telegram MTProto Bot qua TDLight Java** (`it.tdlight:tdlight-java`) | Java wrapper (JNI) bao bọc thư viện C++ **TDLib**, chạy trực tiếp trong tiến trình Java Backend | Theo kiến trúc TDLib/MTProto kỳ vọng hỗ trợ tệp lớn tới ~2 GB cho Bot, **NHƯNG giới hạn thực tế đối với Bot Authentication qua TDLight Java trên Windows x64 CHƯA ĐƯỢC XÁC MINH** | **Ứng viên ưu tiên #1 — Bắt buộc đo kiểm thực tế ở Spike Giai đoạn 1** |
 
-### Ứng viên #1 (Ưu tiên): **TDLight Java** (`it.tdlight:tdlight-java`)
-- **Kiến trúc:** Java wrapper (JNI) bao bọc thư viện **TDLib (Telegram Database Library)** chính chủ bằng C++.
-- **Điểm mạnh:**
-  - Hỗ trợ **Bot Authentication** chính thống (`checkAuthenticationBotToken`) kết hợp `api_id` và `api_hash` — không cần số điện thoại hay OTP.
-  - Hỗ trợ đầy đủ layer MTProto mới nhất của Telegram, tự động xử lý mã hóa, kết nối lại, phân mảnh upload/download file lớn (lên tới 2 GB) ở tầng native C++ với hiệu năng cao và ít tốn RAM JVM.
-  - Quản lý local file cache/session trong thư mục riêng, có cơ chế báo tiến độ upload/download (`UpdateFile`) rất phù hợp để đẩy `task.progress` về Electron.
-  - Tích hợp sẵn trên Maven Central (kèm native artifacts cho Windows `amd64`).
-- **Rủi ro & Điểm CHƯA được xác minh (Cần Spike ở Giai đoạn 1):**
-  1. **Tương thích Java 21 + Windows x64:** Cần kiểm thử thực tế việc tải `tdjni.dll` và các DLL phụ thuộc (OpenSSL, zlib) trên Windows 10/11 với JDK 21.
-  2. **Phụ thuộc runtime Windows:** Cần xác định máy người dùng cuối có cần cài sẵn *Microsoft Visual C++ Redistributable (x64)* hay không, hoặc có thể bundle DLL cần thiết cùng `electron-builder`.
-  3. **Hành vi `FloodWait` và giới hạn Group Bot:** Cần đo thực tế tốc độ upload file > 50 MB và kiểm tra format lỗi trả về khi chạm rate limit.
-  4. **Trạng thái kết luận:** **Ưu tiên số 1, NHƯNG chưa được khẳng định tương thích hoàn toàn trước khi hoàn thành Spike SPK-01 và SPK-02.**
+> **Quy tắc nghiêm ngặt:** Không được coi "2 GB" là giới hạn đã xác minh của TDLight Java với Bot Authentication cho đến khi chạy thực tế trên Windows x64 + Java 21 và ghi nhận kết quả vào `TEST_REPORT.md`.
+
+## 2. Đánh giá chi tiết các ứng viên
+
+### Ứng viên #1 (Ưu tiên): **TDLight Java**
+- **Điểm mạnh kỳ vọng:**
+  - Hỗ trợ **Bot Authentication** (`Bot Token` + `API ID` + `API Hash`) không cần SĐT/OTP.
+  - Tái sử dụng engine TDLib C++ xử lý kết nối MTProto, DC migration, upload/download đa phần và event tiến độ byte-level (`UpdateFile`).
+  - Cho phép gọi lịch sử chat (`getChatHistory` — nếu Bot có quyền đọc lịch sử Group) phục vụ **Crash Reconciliation**.
+- **Rủi ro & Điểm CHƯA xác minh (Phải kiểm thử ở Giai đoạn 1):**
+  1. Tọa độ Maven + native classifier chính xác cho **Windows x64** (`amd64`) và tương thích JNI với **Java 21**.
+  2. Phụ thuộc DLL hệ thống Windows (như Microsoft Visual C++ Redistributable x64, OpenSSL, zlib).
+  3. Ngưỡng kích thước tệp tối đa thực tế khi upload/download qua Bot Auth (`> 50 MB`, `500 MB`, gần `2,000 MB`).
+  4. Khả năng Bot đọc lịch sử tin nhắn trong Group để đối soát `correlation_id` sau crash.
+  5. Tính ổn định khi đóng client (không crash native `EXCEPTION_ACCESS_VIOLATION`).
 
 ### Ứng viên #2 (Loại bỏ): **Pure-Java MTProto cũ (Kotlogram / TelegramApi)**
-- **Lý do loại:** Dự án mã nguồn mở đã ngừng duy trì lâu năm, không theo kịp các thay đổi MTProto schema mới của Telegram, dễ lỗi xác thực DC migration hoặc gãy upload file lớn, tốn chi phí tự bảo trì rất cao.
+- Đã ngừng duy trì, lạc hậu về MTProto layer, rủi ro gãy kết nối và lỗi upload file lớn rất cao.
 
-### Ứng viên #3 (Phương án dự phòng): **Telegram Bot API Local Server (C++ binary) + Java HTTP Client**
-- **Cơ chế:** Chạy binary `telegram-bot-api` chính thức của Telegram tại `127.0.0.1` với `--api-id` và `--api-hash`, khi đó giới hạn upload tăng lên 2 GB qua HTTP local.
-- **Ưu điểm:** Java chỉ cần gọi HTTP/Multipart chuẩn, không phụ thuộc JNI trong JVM.
-- **Nhược điểm (Vì sao chỉ là dự phòng):** Electron phải quản lý **2 tiến trình con native** (Java + `telegram-bot-api.exe`), tăng độ phức tạp build/packaging và phòng vệ Windows Firewall/SmartScreen, đồng thời khó theo dõi tiến độ tải từng part tốt bằng TDLib `UpdateFile`.
-- **Khi nào kích hoạt:** Chỉ sử dụng nếu Spike Giai đoạn 1 chứng minh TDLight Java gặp lỗi JNI không thể khắc phục trên Windows x64 + Java 21.
+### Ứng viên #3 (Dự phòng): **Telegram Bot API Local Server + Java HTTP Client**
+- Chỉ kích hoạt nếu TDLight Java thất bại ở Spike Giai đoạn 1 trên Windows x64 + Java 21.
 
 ## 3. Tiêu chí kiểm chứng bắt buộc ở Giai đoạn 1 (Technical Spike)
-1. Biên dịch và khởi chạy thành công `TDLight Java` trên **Java 21 + Windows x64** thông qua Maven.
-2. Xác thực Bot thành công bằng `Bot Token`, `API ID`, `API Hash` (không yêu cầu SĐT/OTP).
-3. Upload thành công một tệp `>= 100 MB` vào `Group Chat ID` test và nhận được `message_id` + `file_id`.
-4. Download lại tệp đó về đĩa và kiểm tra **SHA-256 khớp 100%**.
-5. Đóng ứng dụng gọn gàng không bị `EXCEPTION_ACCESS_VIOLATION` từ JNI khi shutdown.
+1. Xác định chính xác dependency TDLight Java và native Windows x64 từ nguồn chính thức (chưa khóa version/classifier trước khi xác minh).
+2. Xác thực Bot thành công bằng `Bot Token`, `API ID`, `API Hash` đọc từ môi trường test cục bộ (không hardcode, không gửi qua chat).
+3. Kiểm thử upload và download các mức kích thước tăng dần (`> 50 MB`, `500 MB`, và kiểm tra ngưỡng gần `2 GB`) để **xác lập giới hạn thực tế đã kiểm chứng** và đối chiếu `SHA-256` khớp 100%.
+4. Kiểm thử hành vi `getChatHistory` của Bot trong Group cho cơ chế Reconciliation.
+5. Xác nhận tắt TDLight client sạch sẽ khi shutdown Java.

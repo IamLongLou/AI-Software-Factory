@@ -1,52 +1,49 @@
-# Phân chia Domain & Cấu trúc Module Dự án
+# Phân chia Domain, Chuẩn hóa Workspace & Danh sách Công nghệ
 
-Tài liệu chi tiết cho **Bước 1 — Mục 1**.
+Tài liệu chi tiết cho **Bước 1 — Mục 1** (đã cập nhật theo QA-03 & QA-04).
 
-## 1. Module Frontend (`apps/desktop/renderer/src/`)
+## 1. Quy tắc Chuẩn hóa Workspace (Single Source of Truth)
+- **Frontend duy nhất (`apps/desktop/renderer/`):** Toàn bộ mã nguồn UI sản phẩm (8 trang, `components/`, `ipc/`, `App.tsx`) đặt **duy nhất** tại `apps/desktop/renderer/src/`.
+- **Xử lý thư mục `/src/` ở root (Google AI Studio Build template):**
+  - `/src/`, root `package.json`, `vite.config.ts`, `.env.example` hiện tại là khung mặc định do Google AI Studio Build tạo ra để vận hành sandbox.
+  - **Không** nhân đôi mã nguồn React ở cả `/src/` và `apps/desktop/renderer/src/`.
+  - Khi bước vào Giai đoạn 5 (xây dựng giao diện), toàn bộ code thật được viết trong `apps/desktop/renderer/src/`; nếu giữ preview trên AI Studio thì `/src/` hoặc `vite.config.ts` ở root chỉ đóng vai trò alias/re-export trỏ tới `apps/desktop/renderer/src/`, tuyệt đối không duy trì 2 bản UI song song.
+- **Tách biệt Dependency mặc định của AI Studio:**
+  - `@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL` **KHÔNG** thuộc sản phẩm **Telegram Auto Backup – Desktop Edition**.
+  - Các thư viện và biến môi trường này **bị cấm đưa vào `apps/desktop/package.json`** và bộ cài Windows Electron Builder. Người dùng cuối không cần Gemini API Key.
+
+## 2. Module Frontend (`apps/desktop/renderer/src/`)
 - `app/` — Router/Navigation shell, ThemeProvider (Light/Dark Mode), ErrorBoundary.
-- `ipc/` — Typed wrapper quanh `window.backupApi`, subscription quản lý real-time events (`task.progress`, `telegram.floodWait`, `restore.conflictPrompt`).
+- `ipc/` — Typed wrapper quanh `window.backupApi`, subscription cho real-time events (`task.progress`, `telegram.floodWait`, `restore.conflictPrompt`).
 - `components/` — UI primitives (`shadcn/ui`), Layout (Sidebar gọn gàng, Header trạng thái kết nối), Progress cards, Data tables.
-- `pages/` — 8 màn hình nghiệp vụ:
-  1. `DashboardPage`
-  2. `BackupPage`
-  3. `TaskManagerPage`
-  4. `HistoryPage`
-  5. `RestorePage`
-  6. `TelegramConfigPage`
-  7. `SettingsPage`
-  8. `LogsPage`
+- `pages/` — 8 màn hình: `DashboardPage`, `BackupPage`, `TaskManagerPage`, `HistoryPage`, `RestorePage`, `TelegramConfigPage`, `SettingsPage`, `LogsPage`.
 
-## 2. Module Electron Shell (`apps/desktop/electron/`)
-- `main/app-lifecycle.ts` — Single-instance lock, cửa sổ gọn (`BrowserWindow`), đóng về System Tray.
-- `main/tray-manager.ts` — Windows System Tray icon & context menu.
-- `main/notification-service.ts` — Windows Notifications.
-- `main/java-process-manager.ts` — Spawn, healthcheck, restart và graceful shutdown tiến trình Java.
-- `main/json-rpc-bridge.ts` — NDJSON parser/serializer trên `stdin`/`stdout`, request correlation, timeouts.
-- `main/ipc-handlers.ts` — Kết nối Preload IPC với `json-rpc-bridge` và native folder dialogs.
-- `preload/index.ts` — `contextBridge.exposeInMainWorld('backupApi', ...)` với TypeScript declarations dùng chung.
+## 3. Module Electron Shell (`apps/desktop/electron/`)
+- `main/app-lifecycle.ts`, `main/tray-manager.ts`, `main/notification-service.ts`, `main/java-process-manager.ts`, `main/json-rpc-bridge.ts`, `main/ipc-handlers.ts`
+- `preload/index.ts` — `contextBridge.exposeInMainWorld('backupApi', ...)`
 
-## 3. Module Java 21 Backend (`backend/java/src/main/java/com/telegramautobackup/`)
-- `bootstrap/` — Entry point (`Main.java`), parse CLI args (`--ipc=stdio`, `--data-dir`), wiring dependencies, shutdown hook.
-- `ipc/` — `JsonRpcServer`, `RpcDispatcher`, DTOs Request/Response/Notification, ErrorCode mapper.
-- `persistence/` — `SqliteConnectionFactory` (WAL), `MigrationRunner`, DAOs cho `watch_roots`, `exclusion_rules`, `files`, `file_versions`, `backup_jobs`, `backup_items`, `telegram_message_references`, `restore_jobs`, `restore_items`, `settings`, `operation_logs`.
-- `security/` — `CredentialStore` interface, `WindowsCredentialManagerStore`, `WindowsDpapiFallbackStore`, `SecretRedactor`.
+## 4. Module Java 21 Backend (`backend/java/src/main/java/com/telegramautobackup/`)
+- `bootstrap/` — Entry point (`Main.java`), CLI flags (`--ipc=stdio`, `--data-dir`), shutdown hook.
+- `ipc/` — `JsonRpcServer`, `RpcDispatcher`, DTOs, ErrorCode mapper.
+- `persistence/` — `SqliteConnectionFactory` (WAL), `MigrationRunner`, DAOs.
+- `security/` — `CredentialStore`, `WindowsCredentialManagerStore`, `WindowsDpapiFallbackStore`, `SecretRedactor`.
 - `scanner/` — `FileScannerService`, `ExclusionMatcher`, `WindowsLongPathSupport`, `StreamingSha256Calculator`.
-- `versioning/` — `VersioningService` (tính `version_date` từ `LastWriteTime`, `daily_sequence`, deduplication check).
-- `backup/` — `BackupOrchestrator`, `CrashRecoveryService`, `SchedulerService`.
+- `versioning/` — `VersioningService` (`LastWriteTime` + `daily_sequence`, deduplication).
+- `backup/` — `BackupOrchestrator`, `CrashRecoveryService` (bao gồm `Reconciliation` cho `UPLOADING` / `UPLOAD_UNCONFIRMED`), `SchedulerService`.
 - `queue/` — `UploadQueueWorker`, `TokenBucketRateLimiter`, `RetryPolicy`, `FloodWaitController`.
-- `telegram/` — `TelegramGateway` interface, `TdLightTelegramGateway` (ứng viên #1), `TelegramConfigValidator`.
+- `telegram/` — `TelegramGateway`, `TdLightTelegramGateway` (Pending Spike), `TelegramConfigValidator`.
 - `restore/` — `RestoreOrchestrator`, `ConflictResolutionCoordinator`, `IntegrityVerifier`.
-- `logging/` — `OperationLogService`, SLF4J/Logback custom redacting appender.
+- `logging/` — `OperationLogService`, SLF4J/Logback redacting appender.
 
-## 4. Danh sách Công nghệ & Lý do lựa chọn
+## 5. Danh sách Công nghệ của Sản phẩm Desktop (Không gồm template AI Studio)
 
 | Tầng | Công nghệ | Lý do lựa chọn |
 |---|---|---|
-| UI | React + TypeScript + Vite | Hệ sinh thái mạnh, type-safe, build nhanh, mượt trên Electron Chromium |
-| Styling | Tailwind CSS + shadcn/ui + Lucide | Giao diện desktop hiện đại, dễ hỗ trợ Dark/Light mode, component đồng bộ |
+| UI | React + TypeScript + Vite | Type-safe, build nhanh, mượt trên Electron Chromium |
+| Styling | Tailwind CSS + shadcn/ui + Lucide | Giao diện desktop hiện đại, Light/Dark mode đồng bộ |
 | Shell | Electron + TypeScript + Electron Builder | Đóng gói Windows `.exe`/`.msi`, System Tray, Notifications chuẩn Windows |
-| Core | Java 21 + Maven | Hiệu năng I/O ổn định, đa luồng tốt, Virtual Threads / Executors cho queue, thư viện mature |
-| Database | SQLite (WAL) | Nhẹ, nhúng trực tiếp không cần cài server, giao dịch ACID hỗ trợ crash recovery |
-| Testing | JUnit 5 | Chuẩn unit/integration test Java, dễ kiểm chứng logic hash, versioning, queue |
-| MTProto | TDLight Java (chờ Spike) | Dựa trên TDLib C++ chính chủ, hỗ trợ Bot Auth & upload file lớn tới 2 GB |
-| Security | Windows Credential Manager / DPAPI (JNA) | Bảo vệ secret gắn với tài khoản Windows bản địa |
+| Core | Java 21 + Maven | Hiệu năng I/O và đa luồng ổn định cho quét file, băm SHA-256 và hàng đợi |
+| Database | SQLite (WAL) | Nhẹ, nhúng cục bộ, ACID cho metadata & crash recovery state |
+| Testing | JUnit 5 | Chuẩn unit/integration test cho logic lõi Java |
+| MTProto | TDLight Java (Pending Spike) | Ứng viên ưu tiên dựa trên TDLib cho Bot Auth & tệp lớn |
+| Security | Windows Credential Manager / DPAPI (JNA) | Bảo vệ bí mật gắn với user Windows, không cần quyền Admin |

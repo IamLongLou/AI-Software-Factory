@@ -1,90 +1,90 @@
 # Product Brief
 
-> Created through ChatGPT Web. This document is the approved product and architecture contract for the initial Google AI Studio build.
+> Tài liệu được chuẩn bị qua ChatGPT Web. Đây là hợp đồng về phạm vi sản phẩm và kiến trúc đã được duyệt cho lần dựng nền tảng ban đầu bằng Google AI Studio.
 
-## Handoff metadata
+## Thông tin bàn giao
 
-- Handoff ID: `<PROJECT-YYYYMMDD-###>`
-- Product ID: `<stable-product-id>`
-- Product name: `<name>`
-- Product Owner: `User`
-- Brief version: `1.0`
-- Status: `DRAFT | APPROVED_FOR_BUILD`
-- Previous handoff: `None | <handoff-id>`
-- Canonical GitHub repository: `<owner/repository>`
-- AI Studio intake destination: `<dedicated branch or private staging repository>`
+- Handoff ID: \`<PROJECT-YYYYMMDD-###>\`
+- Product ID: \`<stable-product-id>\`
+- Tên sản phẩm: \`<name>\`
+- Product Owner: \`User\`
+- Phiên bản brief: \`1.0\`
+- Trạng thái: \`DRAFT | APPROVED_FOR_BUILD\`
+- Handoff trước đó: \`None | <handoff-id>\`
+- GitHub repository chuẩn: \`<owner/repository>\`
+- Đích intake AI Studio: \`<branch riêng hoặc repository staging Private>\`
 
-## 1. Product objective
+## 1. Mục tiêu sản phẩm
 
-Describe the problem, intended users, and outcome in plain language.
+Mô tả vấn đề, người dùng mục tiêu và kết quả mong muốn bằng ngôn ngữ dễ hiểu.
 
-## 2. User journeys and core requirements
+## 2. Hành trình người dùng và yêu cầu cốt lõi
 
-List the smallest complete set of user journeys required for the initial foundation. Each requirement must have a stable ID such as `REQ-001`.
+Liệt kê tập hợp nhỏ nhất nhưng đầy đủ các hành trình cần có cho nền tảng ban đầu. Mỗi yêu cầu cần mã ID ổn định, ví dụ \`REQ-001\`.
 
-| ID | Requirement | Priority | Acceptance criteria |
+| ID | Yêu cầu | Ưu tiên | Tiêu chí chấp nhận |
 |---|---|---|---|
 | REQ-001 | ... | Must | ... |
 
-## 3. Explicit non-goals
+## 3. Những nội dung rõ ràng không thuộc phạm vi
 
-List features, integrations, migrations, deployments, and real-world operations that must not be implemented in this handoff.
+Liệt kê tính năng, tích hợp, migration, deployment và thao tác thực tế không được triển khai trong lần bàn giao này.
 
-## 4. Approved architecture and technology
+## 4. Kiến trúc và công nghệ đã được duyệt
 
-| Area | Approved choice | Notes / constraints |
+| Khu vực | Lựa chọn đã duyệt | Ghi chú/ràng buộc |
 |---|---|---|
 | Desktop shell | ... | ... |
 | Frontend | ... | ... |
 | Backend | ... | ... |
-| Database | ... | ... |
-| External services | ... | ... |
-| Build/test tools | ... | ... |
+| Cơ sở dữ liệu | ... | ... |
+| Dịch vụ bên ngoài | ... | ... |
+| Công cụ build/test | ... | ... |
 
-Only mark a decision **approved** if the Product Owner explicitly accepted it. Keep alternatives under Open Questions.
+Chỉ đánh dấu **đã duyệt** nếu Product Owner đã chấp thuận rõ. Các phương án thay thế phải nằm trong Câu hỏi còn mở.
 
-## 5. Required initial project structure
+## 5. Cấu trúc project ban đầu bắt buộc
 
-Describe required directories, entry points, modules, interfaces, and naming conventions. Include a proposed tree where useful.
+Mô tả thư mục, entry point, module, interface và quy ước đặt tên cần có. Có thể kèm cây thư mục đề xuất.
 
-## 6. Integration contracts
+## 6. Hợp đồng tích hợp
 
-Describe module boundaries, API/IPC contracts, data flow, error handling, and ownership. Do not invent credentials or undocumented service limits.
+Mô tả ranh giới module, API/IPC contract, luồng dữ liệu, xử lý lỗi và quyền sở hữu. Không tự tạo credential hoặc giới hạn dịch vụ chưa được tài liệu hóa.
 
-## 7. Security and privacy constraints
+## 7. Ràng buộc bảo mật và quyền riêng tư
 
-- Secrets must be read from environment variables or a secure credential store; never hardcode them.
-- Add appropriate ignore rules for secrets, local databases, sessions, logs, and build outputs.
-- Use mock/synthetic data in the initial build.
-- Do not upload, download, or process real user data.
-- Do not deploy or publish without explicit approval.
+- Không đưa API key, mật khẩu, token, session hoặc dữ liệu cá nhân vào Git.
+- Dùng dữ liệu giả lập/đã ẩn danh.
+- Không thực hiện thao tác thực với tài khoản/dữ liệu người dùng.
+- Không deploy hoặc công khai sản phẩm nếu chưa được duyệt rõ.
 
-## 8. Quality requirements
+## 8. Yêu cầu chất lượng
 
-Specify required unit/integration tests, accessibility, usability, performance, resilience, logging, and packaging expectations. Distinguish requirements for the initial scaffold from later phases.
+Nêu unit/integration test, accessibility, usability, performance, resilience, logging và yêu cầu đóng gói. Phân biệt yêu cầu của scaffold ban đầu với các giai đoạn sau.
 
-## 9. Acceptance criteria for AI Studio handoff
+## 9. Tiêu chí chấp nhận bàn giao AI Studio
 
-The handoff is acceptable only when:
-- Required project structure exists.
-- Approved architecture has been followed or deviations are explicitly listed.
-- No secrets or real user data are included.
-- `AI_STUDIO_HANDOFF.md` and `manifest.json` are present.
-- All claimed test results include exact commands and actual outcomes.
-- Unrun checks are explicitly marked `NOT_RUN`.
-- The exact GitHub repository and synced revision can be identified.
+Chỉ chấp nhận khi:
+- Cấu trúc project bắt buộc tồn tại.
+- Kiến trúc đã duyệt được tuân theo hoặc sai lệch được liệt kê rõ.
+- Không có secret hoặc dữ liệu người dùng thật.
+- Có \`AI_STUDIO_HANDOFF.md\` và \`manifest.json\`.
+- Mọi kết quả test được tuyên bố đều kèm lệnh chính xác và kết quả thực tế.
+- Kiểm tra chưa chạy được đánh dấu \`NOT_RUN\`.
+- Xác định được repository GitHub và revision đã đồng bộ chính xác.
+- Không có transcript hội thoại hoặc prompt nội bộ trong artifact được đưa lên repository Public.
 
-## 10. Open questions and assumptions
+## 10. Câu hỏi còn mở và giả định
 
-| ID | Question / assumption | Impact | Owner | Must resolve before coding? |
+| ID | Câu hỏi/giả định | Tác động | Người phụ trách | Cần giải quyết trước khi lập trình? |
 |---|---|---|---|---|
 | Q-001 | ... | ... | Product Owner / AI | Yes / No |
 
-## 11. Product Owner approval
+## 11. Product Owner phê duyệt
 
-- Approved scope: `YES | NO`
-- Approved architecture: `YES | NO`
-- Approved for initial scaffold: `YES | NO`
-- Approval note/date: `<explicit approval>`
+- Phạm vi đã duyệt: \`YES | NO\`
+- Kiến trúc đã duyệt: \`YES | NO\`
+- Cho phép dựng scaffold ban đầu: \`YES | NO\`
+- Ghi chú/ngày chấp thuận: \`<explicit approval>\`
 
-If any approval is `NO` or blank, AI Studio must not treat the brief as authorization to implement that decision.
+Nếu bất kỳ mục phê duyệt nào là \`NO\` hoặc để trống, AI Studio không được coi brief là quyền triển khai quyết định đó.

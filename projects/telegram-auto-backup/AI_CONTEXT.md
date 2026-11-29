@@ -1,6 +1,6 @@
 # AI_CONTEXT.md — Bối cảnh AI của project
 
-Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc quản trị và an toàn cấp Factory vẫn nằm trong AI_CONTEXT.md ở root và \`ai-coordination/AI_WORKFLOW.md\`.
+Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc quản trị và an toàn cấp Factory vẫn nằm trong AI_CONTEXT.md ở root và `ai-coordination/AI_WORKFLOW.md`.
 
 ## 1. Định danh sản phẩm
 
@@ -10,10 +10,10 @@ Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc
 
 ## 2. Ranh giới kiến trúc — bắt buộc
 
-1. **Java 21 Backend (\`backend/java/\`):** lõi nghiệp vụ duy nhất. Chịu trách nhiệm quét, quy tắc loại trừ, LastWriteTime, SHA-256 streaming, SQLite WAL, versioning, upload queue, retry, FloodWait, Crash Reconciliation, Telegram MTProto, xác minh khôi phục và bảo vệ credential.
-2. **Electron (\`apps/desktop/electron/\`):** chỉ là desktop shell. Chịu trách nhiệm BrowserWindow, Tray, notifications, native folder dialog và vòng đời tiến trình Java. Giao tiếp bằng JSON-RPC 2.0 NDJSON qua stdin/stdout. Không được triển khai quét, hashing, nghiệp vụ Telegram hoặc truy cập SQLite trực tiếp.
-3. **React Renderer (\`apps/desktop/renderer/\`):** nguồn UI sản phẩm duy nhất. Dùng React/TypeScript/Vite/Tailwind/shadcn/ui/Lucide. Không được truy cập Node fs/child_process, lưu secret hoặc kết nối trực tiếp tới Telegram/SQLite.
-4. **Scaffold Google AI Studio:** \`src/\`, \`package.json\`, \`vite.config.ts\` và \`.env.example\` ở root project chỉ được giữ cho Build sandbox. Đây không phải UI production thứ hai. Không đóng gói @google/genai, express, dotenv, GEMINI_API_KEY hoặc APP_URL vào sản phẩm desktop.
+1. **Java 21 Backend (`backend/java/`):** lõi nghiệp vụ duy nhất. Chịu trách nhiệm quét, quy tắc loại trừ, LastWriteTime, SHA-256 streaming, SQLite WAL, versioning, upload queue, retry, FloodWait, Crash Reconciliation, Telegram MTProto, xác minh khôi phục và bảo vệ credential.
+2. **Electron (`apps/desktop/electron/`):** chỉ là desktop shell. Chịu trách nhiệm BrowserWindow, Tray, notifications, native folder dialog và vòng đời tiến trình Java. Giao tiếp bằng JSON-RPC 2.0 NDJSON qua stdin/stdout. Không được triển khai quét, hashing, nghiệp vụ Telegram hoặc truy cập SQLite trực tiếp.
+3. **React Renderer (`apps/desktop/renderer/`):** nguồn UI sản phẩm duy nhất. Dùng React/TypeScript/Vite/Tailwind/shadcn/ui/Lucide. Không được truy cập Node fs/child_process, lưu secret hoặc kết nối trực tiếp tới Telegram/SQLite.
+4. **Scaffold Google AI Studio:** `src/`, `package.json`, `vite.config.ts` và `.env.example` ở root project chỉ được giữ cho Build sandbox. Đây không phải UI production thứ hai. Không đóng gói @google/genai, express, dotenv, GEMINI_API_KEY hoặc APP_URL vào sản phẩm desktop.
 
 ## 3. Quy tắc sản phẩm và bảo mật
 
@@ -27,13 +27,13 @@ Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc
 ## 4. Tài liệu bắt buộc phải đọc cho project
 
 1. AI_CONTEXT.md tại root repository.
-2. \`ai-coordination/AI_WORKFLOW.md\` tại root repository.
-3. \`ai-coordination/memory/APPROVED_DECISIONS.md\` tại root repository.
+2. `ai-coordination/AI_WORKFLOW.md` tại root repository.
+3. `ai-coordination/memory/APPROVED_DECISIONS.md` tại root repository.
 4. README.md và PROJECT_STATE.md của project này.
 5. Các tệp kiến trúc, ADR, phát triển và kiểm thử liên quan trong project.
 
-Task board riêng của project: \`ai-coordination/TASK_BOARD.md\`. Đường dẫn trong tài liệu project được tính tương đối từ thư mục project, trừ khi có tiền tố \`projects/telegram-auto-backup/\`.
+Task board riêng của project: `ai-coordination/TASK_BOARD.md`. Đường dẫn trong tài liệu project được tính tương đối từ thư mục project, trừ khi có tiền tố `projects/telegram-auto-backup/`.
 
 ## 5. Quy tắc Workspace
 
-Không tạo nguồn UI trùng lặp. UI production chỉ nằm ở \`apps/desktop/renderer/\`. Thư mục scaffold \`src/\` của project vẫn riêng cho mẫu AI Studio và không được trở thành một bản triển khai ứng dụng song song.
+Không tạo nguồn UI trùng lặp. UI production chỉ nằm ở `apps/desktop/renderer/`. Thư mục scaffold `src/` của project vẫn riêng cho mẫu AI Studio và không được trở thành một bản triển khai ứng dụng song song.

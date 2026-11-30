@@ -41,7 +41,7 @@
 | Tài nguyên | Vai trò dự kiến | Trạng thái cần hiểu đúng |
 |---|---|---|
 | ChatGPT Web / Advisor 01 | Cố vấn chính | Đã sử dụng thủ công; không phải API endpoint. |
-| YandexGPT / Advisor 02 | Blind independent review rồi debate/counter-review | Vai trò được duyệt ở cấp thiết kế; account, model, API, billing, quota và workflow chưa xác minh. |
+| YandexGPT Independent API Reviewer | Blind independent review rồi debate/counter-review qua GitHub | Thiết kế MEM-009 được duyệt; account, model, API, billing, quota và workflow chưa xác minh. Đây không phải Web chat peer AI 02. |
 | Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới cho PoC hiện tại đã có. |
 | Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
 | Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
@@ -49,8 +49,22 @@
 | GitHub Copilot | Coding agent dự phòng | Giữ làm fallback; entitlement/quota/quyền cần xác minh. |
 | Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
 | Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn. |
+| Gemini Web | Ứng viên ưu tiên thử thực tế cho AI Advisor 02 dạng Web peer | Người dùng đánh giá trải nghiệm chat văn bản rộng; cần xác minh usage policy thực tế. GitHub repository import là snapshot tại thời điểm import, không tự đồng bộ và không cung cấp commit history/PR/write; chưa đáp ứng một mình toàn bộ tiêu chí. |
+| Claude Web | Ứng viên so sánh cho AI Advisor 02 dạng Web peer | Cần kiểm tra quota, GitHub integration, context sharing và khả năng đồng thời trên tài khoản thực tế; không giả định gói Free không giới hạn. |
 
 Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định miễn phí là vô hạn. Không gửi code private/sensitive tới Gemini Free trước khi xác minh điều khoản dữ liệu và có approval phù hợp.
+
+## 2A. AI Advisor 02 — tiêu chí chọn Web peer
+
+Đây là vai trò hội thoại riêng, không đồng nhất với Provider API hay coding agent. Theo transcript ChatGPT (17), yêu cầu gồm:
+- Chất lượng suy luận và trải nghiệm chat tương đương hoặc tốt hơn ChatGPT Web.
+- Usage limit không thường xuyên chặn cuộc trao đổi; chấp nhận chuyển chat khi đầy context nhưng không xem việc bị khóa quota là điều mong muốn.
+- GitHub integration chính thức; mục tiêu cuối cùng là đọc project và có thể thực hiện thao tác GitHub sau approval.
+- Ba lớp context: Project Context, Live Discussion và Work State.
+- Hai luồng AI có thể hoạt động độc lập/song song; người dùng chủ động chọn AI trả lời, không phải chờ agent khác hoàn tất.
+- Ưu tiên miễn phí/hạn mức rộng hợp lệ; không tuyên bố dịch vụ nào vô hạn và không tìm cách né quota.
+
+**Trạng thái:** chưa có provider được xác nhận đáp ứng đầy đủ. Gemini Web là ứng viên ưu tiên thử thực tế; import repository là snapshot, không thay thế GitHub connector/coding-agent có quyền và không tự đồng bộ PR/commit/write. Claude Web là ứng viên so sánh. YandexGPT API reviewer là một capability riêng.
 
 ## 3. Provider/service candidates cần benchmark
 

@@ -22,7 +22,7 @@ Nguyên tắc xuyên suốt:
 
 ```mermaid
 flowchart TB
-  L1["TẦNG 1 — HUMAN COMMAND & AI ADVISORY<br/>Commander / Product Owner · ChatGPT Advisor 01 · YandexGPT Advisor 02"]
+  L1["TẦNG 1 — HUMAN COMMAND & AI ADVISORY<br/>Commander / Product Owner · ChatGPT Advisor 01 · AI Advisor 02 Web peer (selection open)<br/>YandexGPT Independent API Reviewer (MEM-009) is separate"]
   L2["TẦNG 2 — BUILDER (OPTIONAL)<br/>Google AI Studio Build hoặc công cụ tương đương"]
   L3["TẦNG 3 — LOCAL ENGINEERING EXECUTION<br/>IntelliJ IDEA · Cline · Roo Code · Gemini Free · Copilot fallback"]
   L4["TẦNG 4 — WORK MANAGEMENT, CI & QUALITY<br/>GitHub Issues · Projects · Pull Requests · Actions"]
@@ -41,11 +41,13 @@ Orchestrator là lớp điều phối ngang, không phải Tầng 5 hay một si
 
 ## 3. Tầng 1 — Human Command & AI Advisory
 
-**Thành phần:** Người dùng / Commander / Product Owner; Advisor 01 là ChatGPT; Advisor 02 là YandexGPT theo thiết kế đã thống nhất.
+**Thành phần:** Người dùng / Commander / Product Owner; Advisor 01 là ChatGPT Web. **AI Advisor 02 dạng Web peer vẫn đang được lựa chọn** theo yêu cầu ba bên cùng context và hoạt động song song; Gemini Web là ứng viên ưu tiên thử thực tế nhưng chưa được chọn. **YandexGPT theo MEM-009 là Independent API Reviewer** riêng, không được đồng nhất với Web peer.
 
 **Trách nhiệm:** xác định vấn đề/mục tiêu; thảo luận phương án; làm rõ yêu cầu; đánh giá rủi ro, trade-off và chi phí; duyệt brief, phạm vi, acceptance criteria và quyền thực thi.
 
-**Đầu ra:** quyết định được duyệt; Product/Task Brief; scope in/out; acceptance criteria; ràng buộc kỹ thuật, dữ liệu, bảo mật, quota/chi phí và mức quyền. Advisor 02 có thể review độc lập rồi debate/counter-review. AI advisors tư vấn, không biểu quyết hoặc thay Product Owner quyết định.
+**Bối cảnh chung cho các cố vấn:** (1) Project Context — mục tiêu, kiến trúc, repository, quyết định; (2) Live Discussion — trao đổi gần nhất, lập luận và câu hỏi chưa giải quyết; (3) Work State — task, trạng thái thực thi, GitHub branch/PR và việc còn dang dở. Hai luồng AI cần có thể hoạt động độc lập/song song; người dùng chủ động chọn bên trả lời, không buộc chờ một AI dài hạn kết thúc. Context phải được cấp có kiểm soát; không giả định tự động đồng bộ toàn bộ lịch sử ChatGPT Web.
+
+**Đầu ra:** quyết định được duyệt; Product/Task Brief; scope in/out; acceptance criteria; ràng buộc kỹ thuật, dữ liệu, bảo mật, quota/chi phí và mức quyền. Independent API Reviewer (YandexGPT theo thiết kế) có thể review độc lập rồi debate/counter-review. AI advisors tư vấn, không biểu quyết hoặc thay Product Owner quyết định.
 
 ## 4. Tầng 2 — Builder (optional)
 

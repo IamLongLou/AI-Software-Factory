@@ -84,6 +84,11 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 
 **Tài liệu thiết kế:** ai-coordination/providers/YANDEXGPT_ADVISOR_DESIGN.md
 
+**Làm rõ theo context hội thoại mới hơn (không sửa hoặc xóa quyết định lịch sử MEM-009):**
+- Transcript ChatGPT riêng tư, đặc biệt phần (17), làm rõ yêu cầu rộng hơn cho **AI Advisor 02 dạng Web chat peer**: chất lượng/trải nghiệm ít nhất tương đương ChatGPT Web, dùng chung Project Context + Live Discussion + Work State, hoạt động độc lập/song song và có GitHub integration đủ sâu.
+- Gemini Web được nêu là ứng viên ưu tiên để thử thực tế; Claude Web là ứng viên so sánh. Chưa có nhà cung cấp nào được Product Owner chốt thay cho yêu cầu Web peer này.
+- Vì vậy, MEM-009 tiếp tục có hiệu lực cho **YandexGPT Independent API Reviewer** (blind review/debate qua GitHub), nhưng không được diễn giải rằng YandexGPT đã đáp ứng hoặc thay thế vai trò Web chat peer. Đây là hai capability khác nhau.
+
 
 ## MEM-010 — Định hướng Human-led Multi-Agent và Reuse-first
 

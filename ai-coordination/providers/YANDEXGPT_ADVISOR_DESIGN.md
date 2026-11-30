@@ -1,4 +1,4 @@
-# Thiết kế tích hợp YandexGPT — Cố vấn AI số 2
+# Thiết kế YandexGPT — Independent API Reviewer qua GitHub
 
 **Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG / CHƯA TRIỂN KHAI  
 **Phạm vi:** AI Software Factory dùng chung và GitHub Pull Request  
@@ -6,9 +6,13 @@
 **Kích hoạt:** Thủ công và tự động  
 **Quyền quyết định cuối cùng:** Product Owner
 
-## 1. Mục tiêu
+## 1. Mục tiêu và ranh giới vai trò
 
-Bổ sung YandexGPT từ Yandex Cloud AI Studio làm Cố vấn AI số 2 của Factory. YandexGPT không thay thế ChatGPT và không phải coding agent mặc định. Nhiệm vụ chính:
+**Phạm vi của tài liệu này:** thiết kế YandexGPT từ Yandex Cloud AI Studio như một **Independent API Reviewer / Debate Reviewer** tích hợp qua GitHub. YandexGPT không thay thế ChatGPT và không phải coding agent mặc định.
+
+**Không đồng nhất với AI Advisor 02 dạng Web chat peer:** transcript ChatGPT mới hơn mô tả một vai trò hội thoại thứ hai có website riêng, dùng chung Project Context + Live Discussion + Work State, hoạt động độc lập/song song và có GitHub integration đủ sâu. Việc lựa chọn provider cho vai trò Web peer vẫn đang mở; Gemini Web là ứng viên ưu tiên thử thực tế nhưng chưa được chốt. Thiết kế Yandex API trong tài liệu này không tự động đáp ứng yêu cầu Web peer đó.
+
+Nhiệm vụ của YandexGPT Independent API Reviewer:
 
 1. Đánh giá độc lập yêu cầu, kiến trúc, tài liệu hoặc thay đổi mã nguồn.
 2. Tìm lỗi, giả định chưa được chứng minh, rủi ro bảo mật, chi phí, phụ thuộc và phương án thay thế.
@@ -20,7 +24,7 @@ Mục tiêu là tạo thêm góc nhìn độc lập, không phải tạo biểu 
 ## 2. Trạng thái và ranh giới phê duyệt
 
 Đã được Product Owner chấp thuận:
-- YandexGPT là Cố vấn số 2.
+- YandexGPT được chấp thuận cho vai trò Independent API Reviewer: blind review trước, sau đó debate/counter-review qua GitHub.
 - Kết hợp đánh giá độc lập và tranh biện.
 - Có chế độ kích hoạt thủ công và tự động.
 - GitHub là điểm phối hợp và lưu dấu vết công việc.
@@ -42,7 +46,7 @@ Tài liệu này chỉ phê duyệt hướng thiết kế. Không tạo tài kho
 |---|---|---|
 | Product Owner | Chỉ huy, quyết định phạm vi và kết quả cuối | Phê duyệt |
 | ChatGPT Web | Cố vấn chính; nghiên cứu, thiết kế, tổng hợp và tranh biện | Tư vấn; không tự động thực thi |
-| YandexGPT | Cố vấn độc lập số 2; review và phản biện | Chỉ đọc đầu vào; xuất báo cáo |
+| YandexGPT | Independent API Reviewer; review và phản biện qua API/GitHub | Chỉ đọc đầu vào; xuất báo cáo |
 | GitHub | Nguồn dữ liệu phiên bản hóa và điểm phối hợp | Lưu branch, PR, comment, artifact |
 | GitHub Actions | Bộ kích hoạt và adapter gọi Yandex API | Quyền tối thiểu, không sửa source |
 | Lớp orchestration (chỉ xem xét nếu Level 2–3 được chứng minh cần thiết) | Điều phối/provider adapter theo nhu cầu đã đo được | Chưa triển khai; không mặc định dùng PowerShell hoặc tự xây; phải tuân theo Execution Gateway |
@@ -288,4 +292,4 @@ Thứ tự ưu tiên: bắt đầu bằng manual review trước để đo chấ
 
 ---
 
-**Kết luận:** YandexGPT được thiết kế như Cố vấn AI độc lập và đối tác tranh biện, kết nối GitHub qua một adapter có quyền tối thiểu. Bản đầu tiên chỉ review và báo cáo; không sửa mã, không merge, không deploy. Việc tích hợp thực tế chỉ bắt đầu sau khi Product Owner yêu cầu triển khai và các điều kiện API/billing/bảo mật được xác minh.
+**Kết luận:** YandexGPT được thiết kế như Independent API Reviewer và đối tác tranh biện, kết nối GitHub qua một adapter có quyền tối thiểu. Thiết kế này không xác nhận đã có AI Advisor 02 Web peer; việc chọn peer vẫn là chủ đề nghiên cứu riêng. Bản đầu tiên chỉ review và báo cáo; không sửa mã, không merge, không deploy. Việc tích hợp thực tế chỉ bắt đầu sau khi Product Owner yêu cầu triển khai và các điều kiện API/billing/bảo mật được xác minh.

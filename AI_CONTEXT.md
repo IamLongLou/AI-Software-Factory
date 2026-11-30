@@ -45,6 +45,7 @@ Vì repository này là Public:
 - Chỉ commit tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được chọn lọc để công khai.
 - Không commit API key, mật khẩu, token, private key, cookie, session, dữ liệu người dùng thật, nội dung backup thật hoặc thông tin cá nhân.
 - Không commit thông tin cá nhân, nội dung trao đổi chưa được phép công bố, chỉ dẫn thử nghiệm chưa được duyệt, hoặc bản nháp chưa được Product Owner chấp thuận.
+- Kho context hội thoại riêng là `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT`; transcript ChatGPT hiện nằm dưới `conversations/chatgpt/telegram-backup/` (các mốc nguồn 05–20). Đây là repository Private, không phải nguồn mặc định mà agent trong repository Public được tự động truy cập hoặc sao chép. Chỉ dùng nội dung mà Product Owner cung cấp/cấp quyền rõ ràng; chỉ đưa bản tóm tắt/decision đã làm sạch lên Factory sau khi được phép.
 - Tài liệu hướng dẫn, ví dụ và chỉ dẫn dùng chung chỉ được công bố sau khi đã được Product Owner chấp thuận và rà soát nội dung.
 - Không coi `.gitignore` là biện pháp bảo vệ secret duy nhất.
 - Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo mật Windows.
@@ -71,7 +72,9 @@ Vì repository này là Public:
 
 ## 8. Quyền thực thi
 
-Mọi hành động trên máy phải tuân theo kiến trúc thực thi và bảo mật đã được chấp thuận. Với phân hệ Local Environment & System Operations dự kiến, người dùng đã xác nhận ba ranh giới: Workspace isolation, Gateway-only execution và Restricted GUI. Không được tuyên bố Gateway hoặc cơ chế thực thi trên Windows đã được triển khai; chúng vẫn đang ở giai đoạn thiết kế. Việc đã chọn IntelliJ + Copilot và ưu tiên PoC Air không cấp quyền thực thi trực tiếp: mọi thao tác local phải tuân thủ MEM-007, không được bypass Gateway. Trước khi Gateway được triển khai/kiểm thử, chỉ được thực hiện PoC read-only hoặc môi trường thử nghiệm disposable có giới hạn và giám sát theo phê duyệt cụ thể.
+Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 3: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
+
+Baseline PoC Tầng 3 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
 
 ## 9. Kỷ luật thay đổi
 

@@ -16,13 +16,13 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 1. Product Owner xác định mục tiêu, vấn đề hoặc thử nghiệm.
 2. Advisor 01 phân tích và chuẩn bị phương án/brief.
-3. Advisor 02 có thể đánh giá độc lập trước (blind review), sau đó tranh biện nếu cần. YandexGPT đã được duyệt ở cấp thiết kế nhưng chưa tích hợp.
+3. AI Advisor 02 dạng Web chat peer phải được đánh giá theo yêu cầu shared context và tương tác song song; Gemini Web là ứng viên ưu tiên thử thực tế nhưng chưa được chọn. YandexGPT là luồng Independent API Review theo MEM-009, tách biệt với vai trò chat peer.
 4. Product Owner chấp thuận phạm vi, quyết định chính và tiêu chí nghiệm thu.
 5. Builder như Google AI Studio Build có thể tạo scaffold/prototype khi hữu ích; không phải bước bắt buộc.
 6. Giao task cho coding/research/test agent phù hợp; chạy song song có kiểm soát trên worktree độc lập.
 7. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
 
-Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR và coding workflow IntelliJ + Copilot; ưu tiên PoC JetBrains Air cho session/worktree. Chưa có Orchestrator riêng được triển khai. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
+Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR; Tầng 3 PoC dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Execution Gateway và Orchestrator riêng chưa triển khai; không mở L1–L3 trên máy thật trước khi Gateway-only execution được kiểm chứng. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
 
 ## Bộ nhớ vận hành AI Team
 
@@ -38,9 +38,10 @@ Các tệp chính:
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
-- **YandexGPT:** Advisor 02 đã được chấp thuận ở cấp thiết kế; blind independent review trước, debate/counter-review sau; chưa tích hợp API/workflow.
+- **YandexGPT:** luồng Independent API Review theo MEM-009 đã được chấp thuận ở cấp thiết kế; blind review trước, debate/counter-review sau; chưa tích hợp API/workflow. Đây không phải vai trò Web chat peer.
+- **AI Advisor 02 Web peer:** lựa chọn còn mở. Gemini Web là ứng viên ưu tiên thử nghiệm thực tế; yêu cầu bao gồm Project Context + Live Discussion + Work State và khả năng hoạt động độc lập/song song. Chưa có nhà cung cấp nào được xác nhận đáp ứng toàn bộ yêu cầu.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
-- **Điều phối:** Level 0 manual đã chọn; GitHub + IntelliJ/Copilot là baseline. JetBrains Air là hướng PoC ưu tiên, chưa xác nhận đáp ứng. Orchestrator riêng chưa triển khai; script nhỏ chỉ xem xét khi có nhu cầu được đo.
+- **Điều phối:** Level 0 manual đã chọn; GitHub + IntelliJ + Cline/Roo Code + Gemini Free là baseline PoC, Copilot fallback. JetBrains Air không phải baseline. Orchestrator riêng chưa triển khai; script nhỏ chỉ xem xét khi có nhu cầu được đo.
 - **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.
 - **GitHub:** nơi lưu artifact đã duyệt, lịch sử thay đổi và dấu vết review.
 

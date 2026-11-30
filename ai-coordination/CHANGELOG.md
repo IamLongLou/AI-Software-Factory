@@ -79,3 +79,14 @@
 - Giữ nguyên MEM-007: thao tác local phải qua Execution Gateway, workspace isolation và Restricted GUI. Gateway chưa triển khai; chưa mở quyền L1–L3.
 - Đồng bộ FACTORY_STATE, TOOLING_LANDSCAPE, OPERATING_MODEL, blueprint Orchestrator, README và FILE_MAP; giữ MEM-011 là lịch sử.
 - Không cài công cụ, tạo API key, bật billing, triển khai Gateway/Orchestrator, thay đổi Windows, bắt đầu Telegram Technical Spike hoặc thay đổi application code.
+
+
+## 2026-11-30 — Đối chiếu Factory với ChatGPT Private Context mới nhất
+
+- Dùng repository Private `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT` làm nguồn đối chiếu định hướng; transcript liên quan hiện gồm các mốc (05)–(20).
+- Đồng bộ các tài liệu nền để nhất quán với MEM-012: Tầng 3 PoC là IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback; JetBrains Air không còn là baseline bắt buộc.
+- Phân biệt hai capability trước đây dễ bị nhập làm một: AI Advisor 02 dạng Web chat peer (yêu cầu shared Project Context + Live Discussion + Work State, concurrent interaction và GitHub integration; provider selection còn mở) và YandexGPT Independent API Reviewer theo MEM-009 (blind review/debate qua GitHub; chưa tích hợp).
+- Làm rõ năng lực Local Environment & System Operations trong blueprint: inventory môi trường, setup SDK/IDE, chẩn đoán lỗi, build/test và system changes theo L0–L3; Gateway-only, least privilege, approval và không tắt công cụ bảo vệ.
+- Ghi nhận LangGraph là ứng viên nghiên cứu Orchestrator Level 3 theo hội thoại (20), chưa được chọn/cài; GitHub vẫn là nguồn chuẩn cho code, task và quyết định đã duyệt.
+- Làm rõ ranh giới dữ liệu: transcript gốc nằm trong repository Private; Factory Public chỉ nhận context/decision đã làm sạch và được Product Owner cho phép.
+- Đây là đồng bộ tài liệu/định nghĩa vai trò. Không cài công cụ, không tạo API key/secret, không bật billing, không triển khai Gateway/Orchestrator, không thay đổi Windows hoặc application code.

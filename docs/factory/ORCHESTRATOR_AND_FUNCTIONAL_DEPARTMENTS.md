@@ -11,7 +11,7 @@
 
 ## 1. Tóm tắt kiến trúc được chọn
 
-Kiến trúc chuẩn năm tầng với ranh giới **Human-led Tầng 2–3 → Orchestrated Product Factory ở Tầng 5** được mô tả tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md).
+Kiến trúc chuẩn năm tầng với ranh giới **Human-led Tầng 1–4 → Orchestrated Product Factory ở Tầng 5** được mô tả tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md).
 
 | Tầng / lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
@@ -151,7 +151,7 @@ AI đề xuất và thực hiện trong quyền được cấp; người dùng p
 
 ## 5. Orchestrator: tổ chức chức năng và module kỹ thuật
 
-Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là bộ điều phối của **Tầng 5**, ghép từ dịch vụ và module hiện có. Product Owner trực tiếp điều hành Tầng 2–3; Orchestrator không quản lý AI Conversation, Google AI Studio hoặc coding agents người dùng vận hành ở ba tầng đó. Orchestrator chỉ nhận quyền điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 4 và gói này đạt DoR.
+Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là bộ điều phối của **Tầng 5**, ghép từ dịch vụ và module hiện có. Product Owner trực tiếp điều hành Tầng 1–4; Orchestrator không quản lý AI Conversation, Google AI Studio hoặc coding agents người dùng vận hành ở ba tầng đó. Orchestrator chỉ nhận quyền điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 4 và gói này đạt DoR.
 
 ### 5.1 Logical modules
 1. **Intake & Project Resolver:** nhận mục tiêu, xác định project/repo/branch và người yêu cầu.

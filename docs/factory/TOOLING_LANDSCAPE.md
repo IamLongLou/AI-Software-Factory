@@ -11,7 +11,7 @@
 - [FACTORY_STATE.md](../../FACTORY_STATE.md) sở hữu snapshot trạng thái hiện tại của Factory.
 - File này sở hữu danh mục công cụ/provider, trạng thái kiểm chứng, điều kiện lựa chọn và nguồn tham khảo.
 
-> **Cập nhật theo MEM-015:** Tầng 1 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
+> **Cập nhật theo MEM-015:** Tầng 2 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
 
 ## 1. Baseline công cụ được chọn
 
@@ -206,6 +206,6 @@ Không giả định công cụ đã cài, có entitlement miễn phí, credenti
 
 ## 8. Phạm vi và lịch sử
 
-Thiết kế Tầng 2 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
+Thiết kế Tầng 2 Web-tab first nằm tại [TIER_2_AI_CONVERSATION.md](../../TIER_2_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
 
 Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

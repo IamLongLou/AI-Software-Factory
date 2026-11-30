@@ -98,3 +98,15 @@
 - Mở rộng shortlist Orchestrator/Multi-agent/Automation gồm LangGraph, Temporal, Microsoft AutoGen, CrewAI, n8n và OpenHands; phân biệt rõ workflow orchestration, durable workflow, multi-agent coordination, automation và coding-agent runtime.
 - Làm rõ LangGraph là ứng viên ưu tiên nghiên cứu, không phải quyết định cài đặt; GitHub, Private Memory repository và Execution Gateway giữ các trách nhiệm độc lập.
 - Cập nhật kiến trúc Level 3 theo quy trình Discover → Evaluate → Adopt/Adapt → Build → Own; không cài đồng loạt và không thay đổi baseline/triển khai thực tế.
+
+
+## 2026-11-30 — Chốt thiết kế Tầng 1 AI Conversation (Web-tab first)
+
+- Chuyển Tầng 1 từ mô tả Advisor Council thành AI Conversation room điều phối các tab Web AI do người dùng tự mở/đăng nhập/bind.
+- Chốt provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Một tab được bind và còn khả dụng tương ứng một participant Web active; số participant phụ thuộc số tab, không phải một giới hạn cố định 3/5.
+- Làm rõ mở nhiều tab không nhân quota; quota/rate limit thuộc account/provider. Tab unavailable không làm mất lịch sử room và không được dùng tab để né giới hạn.
+- Chốt các mode Direct/Broadcast/Sequential/Mention/Roundtable/Debate/Synthesis; AI Debate là mode bên trong AI Conversation.
+- API được chuyển thành channel bổ sung tùy chọn, không phải mặc định Tầng 1. Web-tab first là phương án mặc định; human-mediated handoff là fallback khi automation không được phép hoặc không ổn định.
+- Bổ sung thiết kế tab binding, context ba lớp, event log, status, queue/concurrency, approval và giới hạn quyền trình duyệt.
+- Bổ sung MEM-013; cập nhật kiến trúc, charter, operating model, tooling landscape, vision, blueprint phòng ban, AI_CONTEXT, FACTORY_STATE, FILE_MAP, AI_WORKFLOW và README.
+- Chỉ cập nhật tài liệu. Không cài extension/framework, không kết nối tài khoản/API, không tạo credential, không bật billing, không triển khai Gateway hoặc thay đổi Windows.

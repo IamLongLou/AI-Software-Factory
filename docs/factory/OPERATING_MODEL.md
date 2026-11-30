@@ -32,13 +32,15 @@ Factory theo đuổi hai đầu ra:
 ### Human Command
 Product Owner đặt mục tiêu, quyết định ưu tiên, duyệt brief/phạm vi, phân xử bất đồng cố vấn, phê duyệt chi phí và quyền thực thi, xem xét PR và quyết định merge/release. Có quyền pause, stop hoặc hủy công việc.
 
-### Advisory Council
-- **Advisor 01:** cố vấn chính, phân tích vấn đề, yêu cầu, kiến trúc và kế hoạch.
-- **AI Advisor 02 — Web peer:** vai trò hội thoại độc lập, cần chia sẻ Project Context + Live Discussion + Work State, hoạt động song song với Advisor 01 và có GitHub integration đủ sâu. Provider selection còn mở; Gemini Web là ứng viên ưu tiên thử thực tế, chưa được chọn.
-- **Independent API Reviewer:** YandexGPT theo MEM-009 đã có thiết kế blind independent review rồi debate/counter-review qua GitHub; đây là luồng API review riêng, chưa tích hợp.
-- Cố vấn chuyên môn bổ sung chỉ được gọi khi task cần.
+### AI Conversation — không gian giao tiếp trung tâm của Tầng 1
 
-Khi cần đánh giá độc lập bằng API, lượt đầu nên là blind review: YandexGPT reviewer chưa xem kết luận Advisor 01; sau đó mới mở vòng tranh biện. Với Web peer, yêu cầu chính là cùng bối cảnh và tương tác song song, không phải tự động debate. AI không biểu quyết thay con người. Tài liệu YandexGPT chỉ mô tả luồng API review; không chứng minh đã tích hợp và không thay thế việc chọn Web peer.
+Tầng 1 dùng mô hình **Web-tab first**: Founder/Product Owner tự mở, đăng nhập và bind các tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi hoặc provider được bổ sung sau. Một tab Web hợp lệ tương ứng một participant hoạt động; số AI trong room phụ thuộc số tab người dùng mở/bind và còn khả dụng. Nhiều tab cùng account không nhân quota.
+
+AI Conversation Manager điều phối Direct Chat, Broadcast, Sequential, Mention/Ask, Roundtable, Debate và Synthesis; chuyển có chọn lọc context/phản hồi giữa các tab; lưu message source và status. Các AI Web không tự chia sẻ lịch sử.
+
+API là channel bổ sung tùy chọn, không phải mặc định. Web connector/automation chỉ dùng khi được provider cho phép và kiểm chứng; nếu không thì human-mediated copy/paste. YandexGPT MEM-009 là API reviewer riêng, không thay thế mô hình Web-tab.
+
+Context ba lớp gồm Project Context, Live Discussion và Work State. Product Owner có thể tham gia, ngắt lời, pause/stop và là người quyết định cuối cùng. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md).
 
 ### Orchestration / Control Plane
 Orchestrator quản lý intake, task, dependency, phân công, runtime/provider, workspace, concurrency, trạng thái, checkpoint, handoff, retry, log và báo cáo. Nó áp dụng chính sách đã duyệt, không tự quyết định product scope.
@@ -50,18 +52,18 @@ Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/bac
 
 ## 4. Luồng làm việc tham chiếu
 
-1. Product Owner nêu ý tưởng, vấn đề hoặc mục tiêu.
-2. Advisor 01 phân tích; Advisor 02 đánh giá độc lập/tranh biện khi có giá trị.
-3. Product Owner chọn hướng và duyệt brief, phạm vi, acceptance criteria.
-4. Google AI Studio Build hoặc builder khác có thể tạo scaffold/prototype **khi hữu ích**; không bắt buộc mọi task.
-5. Planner/Orchestrator chia thành task có ID, dependency, phạm vi file, đầu ra và tiêu chí hoàn thành.
-6. Giao task cho agent phù hợp; task độc lập có thể chạy song song ở worktree/branch riêng, mỗi workspace chỉ có một writer.
-7. Agent kiểm tra môi trường, cài/cấu hình, sửa code, chạy PowerShell/terminal, build/test và xử lý lỗi trong mức quyền được duyệt; cập nhật trạng thái và cung cấp diff/log/evidence.
-8. Reviewer/Tester xác minh; agent xử lý finding.
-9. Product Owner xem xét PR và quyết định merge/release.
-10. Factory lưu quyết định kỹ thuật, kết quả thử nghiệm và bài học.
+1. Product Owner mở AI Conversation room và bind những tab Web AI đang mở/đăng nhập.
+2. Chọn participant, mode, context và giới hạn lượt/concurrency.
+3. Manager gửi yêu cầu đến các tab được chọn theo kiểu song song hoặc tuần tự.
+4. Manager chuyển ý kiến qua lại giữa các tab khi cần; ghi nguồn và trạng thái từng phản hồi.
+5. Product Owner tham gia/mention/interrupt; Debate/Synthesis chỉ chạy khi được yêu cầu và có giới hạn.
+6. Product Owner duyệt brief/decision; Builder có thể scaffold khi hữu ích.
+7. Planner/Orchestrator phân rã task; agent phù hợp thực thi trong workspace riêng theo MEM-007 và approval.
+8. Reviewer/Tester xác minh diff, commit, test evidence và Learning Output.
+9. Product Owner duyệt PR và quyết định merge/release.
+10. Factory lưu decision, artifact và bài học đã được phép công bố.
 
-Nghiên cứu nhỏ không cần scaffold; bug nhỏ có thể giao trực tiếp cho coding agent sau khi brief đủ rõ.
+Không bắt buộc gọi mọi provider cho mọi yêu cầu. Số participant active không vượt số tab Web được bind và còn khả dụng. Không giả định API là kênh mặc định hoặc quota vô hạn.
 
 ## 5. Ba phương thức sử dụng AI phải được phân biệt
 

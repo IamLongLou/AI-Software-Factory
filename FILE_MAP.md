@@ -25,6 +25,7 @@
 | Task và portfolio cấp Factory | GitHub Issues / Projects (theo baseline Level 0–1) | Tạo task database riêng hoặc bản Markdown trùng lặp |
 | Task board thủ công hiện có của Telegram | [TASK_BOARD.md](projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md) | Trạng thái của toàn Factory |
 | Kiến trúc tổng thể bốn tầng và Orchestrator ngang | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Blueprint phòng ban hoặc tool shortlist |
+| Đặc tả Tầng 1 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md) | Kiến trúc tổng thể hoặc danh mục provider |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](ai-coordination/AI_WORKFLOW.md) | Transcript chat |
@@ -54,7 +55,7 @@
 | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Kiến trúc tổng thể chuẩn của Factory: bốn tầng và Orchestrator ngang; baseline Tầng 3, quyền agent, approval gates và Gateway readiness. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |
 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Blueprint 12 phòng ban chức năng và Project Squad; 17 logical modules; trong đó năng lực Local Environment & System Operations được nêu rõ trong nhóm Platform/DevOps/SRE. Bao gồm Provider Pool, nguồn dữ liệu chuẩn, DoR/DoD và lộ trình Level 0–3. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
 | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Phân biệt công cụ đã chọn làm baseline, công cụ đang thử nghiệm và ứng viên nghiên cứu; ghi điều kiện, trade-off và link nguồn. | Khi xác minh/cập nhật phiên bản, quota, license, bảo mật hoặc kết quả PoC. |
-| [AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md](docs/factory/AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md) | Đặc tả nhu cầu phòng thảo luận nhiều AI và hồ sơ đánh giá OpenTeam; ghi rõ NO-GO và các tiêu chí tìm phương án thay thế. | Khi có ứng viên mới, kết quả kiểm chứng hoặc quyết định thay đổi. |
+| [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md) | Đặc tả chuẩn Tầng 1 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 1 hoặc có kết quả PoC. |
 
 ## 5. Điều phối AI dùng chung — workflow, handoff và mẫu biểu
 

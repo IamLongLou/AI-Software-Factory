@@ -22,7 +22,7 @@ Nguyên tắc xuyên suốt:
 
 ```mermaid
 flowchart TB
-  L1["TẦNG 1 — HUMAN COMMAND & AI ADVISORY<br/>Commander / Product Owner · ChatGPT Advisor 01 · AI Advisor 02 Web peer (selection open)<br/>YandexGPT Independent API Reviewer (MEM-009) is separate"]
+  L1["TẦNG 1 — AI CONVERSATION (WEB-TAB FIRST)<br/>Founder / Product Owner + Conversation Manager<br/>User-opened AI Web tabs: ChatGPT · Gemini · DeepSeek · Qwen · Kimi"]
   L2["TẦNG 2 — BUILDER (OPTIONAL)<br/>Google AI Studio Build hoặc công cụ tương đương"]
   L3["TẦNG 3 — LOCAL ENGINEERING EXECUTION<br/>IntelliJ IDEA · Cline · Roo Code · Gemini Free · Copilot fallback"]
   L4["TẦNG 4 — WORK MANAGEMENT, CI & QUALITY<br/>GitHub Issues · Projects · Pull Requests · Actions"]
@@ -39,15 +39,17 @@ flowchart TB
 
 Orchestrator là lớp điều phối ngang, không phải Tầng 5 hay một siêu-agent. Giai đoạn đầu ưu tiên GitHub, cấu hình, agent/runtime có sẵn và adapter mỏng; chưa có quyết định xây platform riêng.
 
-## 3. Tầng 1 — Human Command & AI Advisory
+## 3. Tầng 1 — AI Conversation (Web-tab first)
 
-**Thành phần:** Người dùng / Commander / Product Owner; Advisor 01 là ChatGPT Web. **AI Advisor 02 dạng Web peer vẫn đang được lựa chọn** theo yêu cầu ba bên cùng context và hoạt động song song; Gemini Web là ứng viên ưu tiên thử thực tế nhưng chưa được chọn. **YandexGPT theo MEM-009 là Independent API Reviewer** riêng, không được đồng nhất với Web peer.
+**AI Conversation là không gian giao tiếp trung tâm của Tầng 1 và dùng mô hình Web-tab first.** Founder/Product Owner tự mở, đăng nhập và chọn các tab Web AI tham gia room. AI Conversation Manager bind tab, quản lý participant/lượt nói/context, chuyển câu trả lời qua lại và lưu hội thoại chung.
 
-**Trách nhiệm:** xác định vấn đề/mục tiêu; thảo luận phương án; làm rõ yêu cầu; đánh giá rủi ro, trade-off và chi phí; duyệt brief, phạm vi, acceptance criteria và quyền thực thi.
+**Provider pool khởi đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Một tab hợp lệ, đã bind tương ứng một participant Web đang hoạt động. Do đó số participant Web thực tế phụ thuộc số tab người dùng đã mở/bind và còn khả dụng; không phải con số cố định 3 hoặc 5. Nhiều tab cùng account không nhân quota.
 
-**Bối cảnh chung cho các cố vấn:** (1) Project Context — mục tiêu, kiến trúc, repository, quyết định; (2) Live Discussion — trao đổi gần nhất, lập luận và câu hỏi chưa giải quyết; (3) Work State — task, trạng thái thực thi, GitHub branch/PR và việc còn dang dở. Hai luồng AI cần có thể hoạt động độc lập/song song; người dùng chủ động chọn bên trả lời, không buộc chờ một AI dài hạn kết thúc. Context phải được cấp có kiểm soát; không giả định tự động đồng bộ toàn bộ lịch sử ChatGPT Web.
+**Chế độ:** Direct Chat, Broadcast, Sequential, Mention/Ask, Roundtable, Debate và Synthesis. Debate là mode trong room. Các tab Web không tự chia sẻ context; Manager chuyển có chọn lọc Project Context, Live Discussion và Work State vào từng tab. Người dùng có thể tham gia, ngắt lời, pause hoặc stop.
 
-**Đầu ra:** quyết định được duyệt; Product/Task Brief; scope in/out; acceptance criteria; ràng buộc kỹ thuật, dữ liệu, bảo mật, quota/chi phí và mức quyền. Independent API Reviewer (YandexGPT theo thiết kế) có thể review độc lập rồi debate/counter-review. AI advisors tư vấn, không biểu quyết hoặc thay Product Owner quyết định.
+**API là channel bổ sung tùy chọn**, không phải mặc định Tầng 1. API participant phải được hiển thị riêng, với quota/billing tách khỏi Web account. Không tự bật billing, tạo key hoặc dùng tab để né rate limit. Browser automation phải theo điều khoản provider; nếu không khả thi thì dùng human-mediated copy/paste.
+
+Tầng 1 chỉ tư vấn, thảo luận, phản biện và chuẩn bị brief/decision. Không tự có quyền sửa repository hoặc chạy lệnh. YandexGPT MEM-009 tiếp tục là Independent API Reviewer riêng, không thay AI Conversation/Web Peer. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md).
 
 ## 4. Tầng 2 — Builder (optional)
 

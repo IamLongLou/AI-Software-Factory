@@ -39,15 +39,16 @@ Tự chủ không có nghĩa tự viết lại mọi framework, tự huấn luy�
 
 ## 3. Con người, AI và quyền quyết định
 
-- **Product Owner / Commander (con người):** đặt mục tiêu, chọn ưu tiên, duyệt phạm vi, rủi ro, chi phí, quyền thực thi và kết quả; quyết định merge/release/deploy.
-- **AI Advisor 01:** ChatGPT Web là cố vấn chính trong bối cảnh hiện tại.
-- **AI Advisor 02 — Web peer:** mục tiêu là một AI Web độc lập có thể tham gia cùng bối cảnh, hiểu Project Context + Live Discussion + Work State, hoạt động song song và có GitHub integration đủ sâu. Provider chưa được chọn; Gemini Web là ứng viên ưu tiên thử thực tế theo transcript mới hơn, nhưng còn các giới hạn về snapshot GitHub và usage policy cần kiểm chứng.
-- **Independent API Reviewer:** YandexGPT theo MEM-009 có thiết kế blind review rồi debate/counter-review qua GitHub. Đây là reviewer API riêng, không thay thế yêu cầu Web peer và chưa được tích hợp.
-- **Coding / Execution Agents:** làm việc trong task và workspace được giao; có thể đọc/sửa code, chạy build/test theo quyền đã cấp.
-- **Reviewers / Testers / Security reviewers:** kiểm tra độc lập và đưa ra bằng chứng/finding; không tự cấp quyền hoặc phê duyệt thay Product Owner.
-- **Orchestrator:** khi cần, điều phối task, dependency, agent, workspace, trạng thái, handoff, quota và quality gates. Nó thi hành policy đã duyệt, không phải “sếp AI” thay con người.
+- **Founder / Product Owner:** chủ trì AI Conversation, mở/bind tab Web, chọn participant/mode/context, duyệt quyền/chi phí/dữ liệu và quyết định cuối cùng.
+- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1 theo mô hình Web-tab first.
+- **AI Conversation Manager:** điều phối các tab Web người dùng đã mở/bind, context, lượt nói, phản biện, trạng thái, pause/stop và lưu lịch sử.
+- **Provider pool ban đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mỗi tab hợp lệ được bind là một participant Web active; số participant thực tế phụ thuộc số tab đang mở và còn khả dụng.
+- **Web Peer:** capability/role của participant Web độc lập, không gắn cứng với một provider.
+- **YandexGPT Independent API Reviewer:** thiết kế MEM-009 riêng; không thay thế AI Conversation hoặc Web Peer.
+- **Coding / Execution Agents:** thực thi task trong workspace/runtime được cấp; AI chat participant không mặc nhiên có quyền filesystem/CLI/GitHub write.
+- **Orchestrator:** điều phối xuyên tầng task, runtime, workspace, state, quota, approval và audit; không phải người quyết định thay Founder.
 
-Một role không bắt buộc gắn với một model hay provider. Chọn runtime/model theo năng lực đã kiểm chứng, quyền, dữ liệu, quota và chi phí.
+Provider, model, participant role, channel và coding runtime là các lớp riêng.
 
 ## 4. Factory và các project
 
@@ -61,16 +62,15 @@ Factory là lớp dùng chung cho nhiều dự án:
 
 ## 5. Hướng triển khai hiện tại
 
-Không bắt đầu bằng cách tự viết một multi-agent platform lớn. Lộ trình được chọn:
+Tầng 1 đã chốt thiết kế **AI Conversation theo mô hình Web-tab first**: người dùng tự mở/đăng nhập và bind các tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi. Số AI Web active phụ thuộc số tab hợp lệ đang mở/bind; nhiều tab cùng account không nhân quota. API chỉ là channel bổ sung tùy chọn, không phải mặc định. Ưu tiên Discover/Evaluate browser extension/tab orchestration có sẵn trước khi tự xây.
 
-- **Level 0 — Dùng công cụ sẵn có:** GitHub Issues/Projects/PR làm nơi quản lý task và bằng chứng; PoC Tầng 3 dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, GitHub Copilot là fallback. Điều phối thủ công, con người kiểm soát; JetBrains Air không còn là baseline bắt buộc.
-- **Level 1 — Chuẩn hóa:** Issue templates, labels, Project fields, `AGENTS.md`, GitHub Actions cho quality gates và registry YAML/Markdown.
-- **Level 2 — Tự động hóa mỏng:** chỉ viết script/CLI nhỏ khi có điểm nghẽn lặp lại, đo được như handoff, routing, quota, worktree hoặc recovery.
+Các tầng sau vẫn giữ lộ trình:
+- **Level 0 — Dùng công cụ sẵn có:** GitHub Issues/Projects/PR; PoC Tầng 3 dùng IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot fallback.
+- **Level 1 — Chuẩn hóa:** Issue templates, labels, Project fields, AGENTS.md, GitHub Actions và registry YAML/Markdown.
+- **Level 2 — Tự động hóa mỏng:** chỉ viết script/CLI khi có bottleneck lặp lại, đo được.
 - **Level 3 — Nền tảng nâng cao:** chỉ đánh giá framework/control plane/durable workflow khi PoC chứng minh Level 0–2 không đáp ứng.
 
-Không tự xây coding agent, task database, CI server hoặc multi-agent platform ngay từ đầu. LangGraph hiện là một ứng viên đáng nghiên cứu cho orchestration có state/checkpoint/human-in-the-loop, nhưng chỉ ở shortlist Level 3: chưa được chọn, cài đặt hoặc phê duyệt triển khai. Không cài Paperclip, Armada, LangGraph, Temporal hay công cụ tương tự chỉ vì chúng nằm trong danh sách nghiên cứu.
-
-**Lưu ý quan trọng về an toàn:** MEM-007 yêu cầu Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai. Vì vậy, việc Cline, Roo Code hoặc Copilot có khả năng thao tác terminal, filesystem hoặc GUI không đồng nghĩa được phép cho agent tự do thực thi; mọi PoC phải nằm trong ranh giới thực thi đã được duyệt. Không được bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập/xóa dữ liệu ngoài workspace.
+Mô hình Tầng 1 không cấp quyền thực thi local cho AI participant. Mọi file/CLI/Git/package manager/GUI ở tầng sau tiếp tục tuân thủ MEM-007; Execution Gateway chưa triển khai. Không bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập dữ liệu ngoài scope.
 
 ## 6. Quản lý task và tính liên tục
 
@@ -104,6 +104,8 @@ Factory tiến bộ khi:
 - Factory không phình to hơn nhu cầu thực tế.
 
 ## 9. Đọc tiếp ở đâu?
+
+- [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md) — thiết kế Tầng 1 Web-tab first.
 
 | Muốn hiểu | Tài liệu |
 |---|---|

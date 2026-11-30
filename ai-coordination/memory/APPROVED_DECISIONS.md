@@ -177,3 +177,28 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Tài liệu kiến trúc chuẩn:** `docs/factory/FACTORY_ARCHITECTURE.md`  
 **Blueprint phòng ban/logical modules:** `docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md`  
 **Nguồn trạng thái công cụ/provider:** `docs/factory/TOOLING_LANDSCAPE.md`
+
+
+## MEM-013 — Tầng 1 sử dụng AI Conversation theo mô hình Web-tab first
+
+**Trạng thái:** ĐÃ CHẤP THUẬN THIẾT KẾ; TRIỂN KHAI CÔNG CỤ/TAB CONNECTOR CÒN CHỜ DISCOVER, EVALUATE VÀ APPROVAL RIÊNG  
+**Ngày:** 2026-11-30
+
+**Quyết định của Product Owner:**
+
+1. Tầng 1 sử dụng AI Conversation làm không gian giao tiếp trung tâm theo mô hình Web-tab first. Người dùng tự mở/đăng nhập và bind các tab Web AI; AI Conversation Manager điều phối tab, participant, context, lượt nói, phản biện và lịch sử.
+2. Provider pool khởi đầu gồm ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Pool là danh sách provider hỗ trợ về thiết kế, không phải yêu cầu luôn mở đủ tab hoặc xác nhận connector đã hoạt động.
+3. Một tab Web hợp lệ được bind tương ứng một participant Web active. Số AI active trong room phụ thuộc số tab hợp lệ người dùng mở/bind và còn khả dụng; không có giới hạn kiến trúc cứng ở 3 hoặc 5.
+4. Nhiều tab cùng account không nhân quota hoặc tạo thêm entitlement. Tab đóng, hết phiên, lỗi hoặc bị provider giới hạn phải chuyển unavailable/disconnected; không dùng tab/account để né rate limit, quota, CAPTCHA hoặc anti-abuse.
+5. Các mode gồm Direct Chat, Broadcast, Sequential, Mention/Ask, Roundtable, Debate và Synthesis. AI Debate là mode bên trong room, không phải tên thay thế AI Conversation.
+6. Các tab Web không tự chia sẻ hội thoại. Manager chuyển có chọn lọc Project Context, Live Discussion và Work State; giữ nguồn gốc message và tuân thủ data policy. Repository transcript Private không được tự động chia sẻ.
+7. Web-tab mode là mặc định. API là channel bổ sung tùy chọn trong tương lai, chỉ sau approval/credential/quota/billing/data-policy review; không tự tạo key hoặc bật billing. ChatGPT Web subscription và OpenAI API là hai kênh/hạn mức riêng.
+8. Browser automation/extension chỉ thao tác tab mà người dùng chủ động bind và chỉ khi phương thức đó được provider cho phép; không lấy password/cookie/session token, không scrape private endpoint và không bypass CAPTCHA/rate limits. Khi không thể tự động hóa hợp lệ, dùng human-mediated handoff.
+9. Product Owner có thể tham gia, ngắt lời, pause/stop và giữ quyền quyết định cuối cùng. Không dùng majority vote; AI không có quyền local execution/GitHub write mặc định.
+10. YandexGPT theo MEM-009 tiếp tục là Independent API Reviewer riêng. MEM-012 vẫn có hiệu lực đối với baseline Tầng 3, Tầng 2, Tầng 4, Orchestrator ngang và MEM-007; mô tả cũ về thành phần Tầng 1 được làm rõ/thay thế bởi MEM-013.
+
+**Không phê duyệt:** triển khai ứng dụng/extension, browser automation chưa kiểm chứng, API key/credential, billing/subscription, thay đổi Windows, triển khai Gateway hoặc cấp quyền thực thi cho participant.
+
+**Tài liệu thiết kế chuẩn:** docs/factory/TIER_1_AI_CONVERSATION.md  
+**Kiến trúc tổng thể:** docs/factory/FACTORY_ARCHITECTURE.md  
+**Danh mục công cụ/provider:** docs/factory/TOOLING_LANDSCAPE.md

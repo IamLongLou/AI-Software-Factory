@@ -20,49 +20,35 @@ Mỗi task phải xác định `project_id` và giới hạn đường dẫn tro
 
 ## 2. Vai trò và quyền mặc định
 
-| Vai trò | Công cụ | Quyền mặc định | Trách nhiệm |
+| Vai trò | Thành phần | Quyền mặc định | Trách nhiệm |
 |---|---|---|---|
-| Product Owner / Tổng chỉ huy | Người dùng | Phê duyệt | Ra mục tiêu, duyệt phạm vi, quyết định sản phẩm, duyệt merge/deploy |
-| Cố vấn chính / Advisor 01 | ChatGPT Web hoặc runtime được duyệt | Tư vấn, tạo brief | Phân tích, kiến trúc, giải thích kỹ thuật và chuẩn bị Product/Experiment Brief |
-| AI Advisor 02 — shared-context web peer | Nhà cung cấp Web AI cần đánh giá; Gemini Web là ứng viên ưu tiên kiểm tra thực tế theo transcript mới | Chat độc lập, có context chung được cấp; quyền GitHub theo mức đã duyệt | Trao đổi song song với Advisor 01, hiểu Project Context + Live Discussion + Work State; yêu cầu chất lượng/trải nghiệm và mức gián đoạn không kém ChatGPT Web |
-| Independent API Reviewer | YandexGPT theo thiết kế MEM-009 | Chỉ đọc context được cấp; xuất report/debate packet | Review độc lập, phản biện và đối chiếu diff/kiến trúc; không thay thế AI Advisor 02 chat peer |
-| Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Ghi vào intake destination đã cô lập | Tạo scaffold/prototype khi hữu ích; không bắt buộc mọi task |
-| Orchestrator / Control Plane | Level 0 manual: GitHub Issues/Projects/PR + IntelliJ + Cline/Roo Code; Gemini Free là model source PoC, Copilot fallback | Điều phối thủ công; chưa có Orchestrator riêng | Chỉ bổ sung cấu hình Level 1 và thin scripts khi có nhu cầu đo được |
-| AI Planner | Provider/model được cấu hình | Đề xuất kế hoạch có cấu trúc | Chia mục tiêu thành task; không có quyền tự merge hoặc đổi product scope |
-| Coding Agents | IntelliJ IDEA + Cline và Roo Code trong PoC; Gemini Free là model source ưu tiên; Copilot dự phòng | Quyền thực thi theo MEM-007; không có đường bypass Gateway | Inspect/setup/code/build/test/debug trong workspace được giao; L1–L3 chỉ mở sau Gateway và approval được kiểm chứng |
-| Independent QA | Model reviewer được lựa chọn | Mặc định chỉ đọc | Review diff, phát hiện lỗi, ghi finding và yêu cầu bằng chứng |
-| Senior Architecture Review | Model/chuyên gia được lựa chọn | Mặc định chỉ đọc | Tham vấn cho quyết định kiến trúc hoặc vấn đề khó |
-| Trợ lý nghiên cứu/API | Gemini API và provider khác sau khi kiểm chứng | Theo từng task | Nghiên cứu, phản biện, tìm kiếm, phân loại hoặc xử lý nội dung phụ trợ |
+| Founder / Product Owner | Người dùng | Chủ trì và phê duyệt | Mở/bind tab, chọn participant/mode/context, đặt mục tiêu/ngân sách, phân xử và quyết định |
+| AI Conversation Manager | UI + browser-tab orchestration (mục tiêu kiến trúc) | Chỉ thao tác tab do người dùng chọn; chưa triển khai | Quản lý room, participant, turn, context transfer, status, event log, pause/stop và synthesis |
+| AI Web participants | Tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi đã bind | Tư vấn/đề xuất trong context được cấp | Trả lời độc lập, trao đổi và phản biện; không có quyền hệ thống mặc định |
+| Web Peer | Participant Web độc lập được chọn | Chat trong context được cấp | Trao đổi như một peer; số participant active phụ thuộc số tab hợp lệ đã bind |
+| API participants (optional) | Connector/API tương lai | Chỉ sau approval và xác minh | Bổ sung automation; quota/billing tách khỏi Web tabs |
+| Independent API Reviewer | YandexGPT theo MEM-009 | Read-only context; chưa tích hợp | Blind review/debate riêng, không thay AI Conversation |
+| Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Intake cô lập | Scaffold/prototype khi hữu ích |
+| Orchestrator / Control Plane | Cấu hình/CLI/framework tương lai | Theo policy; chưa triển khai riêng | Routing, task, workspace, recovery, audit và báo cáo |
+| Coding Agents | IntelliJ + Cline/Roo Code; Gemini Free, Copilot fallback | Theo MEM-007 và approval | Inspect/setup/code/build/test/debug trong workspace được giao |
+| Reviewer / QA / Security | Participant độc lập theo task | Mặc định read-only | Đánh giá diff/evidence và ghi finding |
 
-Các vai trò là chính sách điều phối, không phải quyền kỹ thuật tự động do GitHub cấp. Orchestrator phải thực thi giới hạn quyền bằng worktree, branch, sandbox và allowlist cấu hình.
-
-### Công cụ và AI đã dùng / trạng thái tích hợp
-
-- ChatGPT Web đã được sử dụng làm cố vấn chính.
-- Google AI Studio Build đã được sử dụng cho việc dựng scaffold/prototype ban đầu.
-- Codex CLI đã được dùng làm công cụ hỗ trợ coding/review; không công khai mã profile hoặc thông tin tài khoản.
-- Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
-- YandexGPT đã được chấp thuận theo MEM-009 cho luồng **independent API review + debate/counter-review**; chưa có API/account/workflow nào được xác minh hoặc triển khai. Không đồng nhất luồng này với AI Advisor 02 dạng Web chat peer có shared context.
-- AI Advisor 02 dạng Web chat peer vẫn là yêu cầu/candidate-selection đang mở. Transcript mới hơn yêu cầu ba lớp context (Project Context, Live Discussion, Work State), hai luồng AI hoạt động độc lập và tương tác song song. Gemini Web là ứng viên ưu tiên để thử thực tế, nhưng chưa được chọn; GitHub import hiện chỉ là snapshot và không tương đương đọc PR/commit hay ghi lên repository.
-- Tầng 3 theo MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Chưa xác minh cài đặt/provenance/quota/Gateway compliance; JetBrains Air không còn là baseline bắt buộc. Orchestrator riêng và Execution Gateway chưa triển khai.
-- DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud vẫn là ứng viên nghiên cứu cho đến khi được kết nối và kiểm chứng.
-
-Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có thể cần coding-agent runtime riêng để đọc/ghi tệp, chạy terminal và kiểm thử.
+Provider, model, participant role, browser tab/channel và coding runtime là các lớp riêng. Một tab hợp lệ đã bind tương ứng một Web participant active; nhiều tab cùng account không nhân quota.
 
 ## 3. Vòng đời từ định hướng đến hoàn thành
 
-1. **Intake:** Product Owner nêu mục tiêu, vấn đề hoặc quyết định cần hỗ trợ.
-2. **Advisor 01:** cố vấn chính phân tích, nêu phương án, giả định, trade-off và câu hỏi mở.
-3. **Advisor 02 (khi phù hợp):** thực hiện blind independent review trước khi được xem kết luận Advisor 01; sau đó có thể debate/counter-review. Không bắt buộc gọi Advisor 02 cho mọi task. YandexGPT đã được chấp thuận về thiết kế nhưng chưa tích hợp API/workflow.
-4. **Product Owner approval:** chọn hướng, duyệt brief, phạm vi, acceptance criteria, quyền và ngân sách cần thiết.
-5. **Preparation:** tạo Product/Experiment Brief và Task Spec. Google AI Studio Build hoặc builder khác chỉ dùng khi hữu ích; nghiên cứu nhỏ, backend/CLI và bug fix có thể giao trực tiếp cho coding agent.
-6. **Planning:** ở Level 0, Product Owner/Advisor chuẩn bị task breakdown thủ công trên GitHub Issue với ID, dependency, phạm vi file, acceptance criteria và kế hoạch test. Planner/Orchestrator tự động chỉ xuất hiện sau khi có công cụ và policy được triển khai, không phải năng lực hiện tại.
-7. **Execution:** giao task cho runtime phù hợp. Task độc lập có thể chạy song song trong worktree/branch riêng; mỗi workspace/branch chỉ có một writer.
-8. **Verification:** reviewer/tester kiểm tra diff, commit, test và artifact thực tế. Finding chưa giải quyết phải được giữ ở trạng thái mở.
-9. **Handoff and continuity:** đối chiếu task state với Git/filesystem/process/test evidence; ghi checkpoint, side effect, artifact, lỗi và next action để agent khác tiếp tục an toàn.
-10. **Review and integration:** Product Owner xem PR và quyết định merge/release/deploy. Không auto-merge.
+1. **Room intake:** Product Owner mở/chọn AI Conversation room theo project và mục tiêu.
+2. **Tab binding:** người dùng tự mở/đăng nhập và bind những tab Web muốn tham gia; chỉ tab bound và available là active participant.
+3. **Mode & context:** chọn Direct/Broadcast/Sequential/Mention/Roundtable/Debate/Synthesis; cấp Project Context, Live Discussion và Work State theo policy.
+4. **Dispatch:** Manager gửi yêu cầu vào đúng tab; chạy song song hoặc tuần tự theo concurrency. Nếu browser connector chưa khả dụng, dùng human-mediated copy/paste.
+5. **Discussion:** chuyển có chọn lọc ý kiến giữa các tab, ghi rõ nguồn/participant; user có thể tham gia, ngắt lời, pause/stop.
+6. **Quota & error:** ghi status quan sát được; rate limit/needs-user-action/disconnect thì dừng tab đó, giữ lịch sử và báo người dùng. Không xoay account/né hạn mức.
+7. **Synthesis & approval:** tổng hợp phương án, căn cứ, giả định, trade-off, bất đồng và điểm cần xác minh. Chỉ Product Owner duyệt mới trở thành decision.
+8. **Preparation & planning:** tạo Product/Experiment Brief và Task Spec; task breakdown ở Level 0 vẫn do Product Owner/Advisor thực hiện trên GitHub.
+9. **Execution:** Builder/coding/research/test agent chỉ tham gia khi phù hợp; workspace riêng, single-writer và MEM-007/approval.
+10. **Verification & integration:** reviewer/tester kiểm tra bằng chứng; Product Owner duyệt PR và quyết định merge/release/deploy.
 
-Trong giai đoạn Level 0, các thao tác điều phối được thực hiện thủ công bằng GitHub Issues/Projects/PR và công cụ đã được cho phép. JetBrains Air chỉ được dùng sau PoC và phải tuân thủ MEM-007. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
+Không bắt buộc mở đủ năm provider hoặc gọi tất cả cho mỗi task. Số Web participant active không vượt số tab được bind và còn khả dụng. API không phải channel mặc định.
 
 ## 4. Quy tắc Git và cô lập builder/intake
 

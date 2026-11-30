@@ -26,9 +26,9 @@ Mỗi task phải xác định `project_id` và giới hạn đường dẫn tro
 | Cố vấn chính / Advisor 01 | ChatGPT Web hoặc runtime được duyệt | Tư vấn, tạo brief | Phân tích, kiến trúc, giải thích kỹ thuật và chuẩn bị Product/Experiment Brief |
 | Cố vấn độc lập / Advisor 02 | YandexGPT theo thiết kế đã duyệt | Chỉ đọc đầu vào; xuất báo cáo | Đánh giá độc lập, tìm giả định yếu/rủi ro, sau đó tranh biện khi cần |
 | Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Ghi vào intake destination đã cô lập | Tạo scaffold/prototype khi hữu ích; không bắt buộc mọi task |
-| Orchestrator / Control Plane | Chưa lựa chọn; đánh giá framework và công cụ có sẵn | Điều phối trong phạm vi đã cấu hình | Quản lý task, phân công runtime/provider, workspace, checkpoint, handoff và báo cáo |
+| Orchestrator / Control Plane | Level 0 manual: GitHub Issues/Projects/PR + IntelliJ Copilot; ưu tiên PoC JetBrains Air | Điều phối thủ công; chưa có Orchestrator riêng | Chỉ bổ sung cấu hình Level 1 và thin scripts khi có nhu cầu đo được |
 | AI Planner | Provider/model được cấu hình | Đề xuất kế hoạch có cấu trúc | Chia mục tiêu thành task; không có quyền tự merge hoặc đổi product scope |
-| Coding Agents | Coding runtime/CLI/API đã được duyệt | Chỉ ghi trong worktree/branch được giao | Đọc, sửa, tạo code và chạy kiểm thử theo phạm vi task |
+| Coding Agents | IntelliJ IDEA + GitHub Copilot là hướng khởi đầu; runtime khác chỉ sau xác minh | Quyền thực thi theo MEM-007; không có đường bypass Gateway | Đọc/sửa code và chạy test chỉ trong phạm vi thực thi đã được phê duyệt |
 | Independent QA | Model reviewer được lựa chọn | Mặc định chỉ đọc | Review diff, phát hiện lỗi, ghi finding và yêu cầu bằng chứng |
 | Senior Architecture Review | Model/chuyên gia được lựa chọn | Mặc định chỉ đọc | Tham vấn cho quyết định kiến trúc hoặc vấn đề khó |
 | Trợ lý nghiên cứu/API | Gemini API và provider khác sau khi kiểm chứng | Theo từng task | Nghiên cứu, phản biện, tìm kiếm, phân loại hoặc xử lý nội dung phụ trợ |
@@ -42,7 +42,7 @@ Các vai trò là chính sách điều phối, không phải quyền kỹ thuậ
 - Codex CLI đã được dùng làm công cụ hỗ trợ coding/review; không công khai mã profile hoặc thông tin tài khoản.
 - Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
 - YandexGPT đã được chấp thuận về vai trò và kiến trúc cố vấn số 2; chưa có API/account/workflow nào được xác minh hoặc triển khai.
-- PowerShell Orchestrator và Execution Gateway vẫn là thành phần đang thiết kế, chưa triển khai.
+- GitHub Copilot trong IntelliJ là coding-agent hướng khởi đầu đã chọn; JetBrains Air là hướng PoC ưu tiên, chưa xác nhận cài đặt hoặc đáp ứng. Orchestrator riêng chưa triển khai; Gateway theo MEM-007 cũng chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud vẫn là ứng viên nghiên cứu cho đến khi được kết nối và kiểm chứng.
 
 Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có thể cần coding-agent runtime riêng để đọc/ghi tệp, chạy terminal và kiểm thử.
@@ -60,7 +60,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 9. **Handoff and continuity:** đối chiếu task state với Git/filesystem/process/test evidence; ghi checkpoint, side effect, artifact, lỗi và next action để agent khác tiếp tục an toàn.
 10. **Review and integration:** Product Owner xem PR và quyết định merge/release/deploy. Không auto-merge.
 
-Trong giai đoạn Orchestrator chưa có, các thao tác điều phối được thực hiện thủ công bằng công cụ đã được cho phép. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
+Trong giai đoạn Level 0, các thao tác điều phối được thực hiện thủ công bằng GitHub Issues/Projects/PR và công cụ đã được cho phép. JetBrains Air chỉ được dùng sau PoC và phải tuân thủ MEM-007. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
 
 ## 4. Quy tắc Git và cô lập builder/intake
 
@@ -119,7 +119,7 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 
 - Việc chuyển giao giữa các công cụ AI phải dựa trên brief, task specification và artifact có phiên bản rõ ràng.
 - GitHub sync chỉ đồng bộ file/commit; nó không tự động chuyển ý định hoặc quyết định chưa được ghi thành tài liệu.
-- PowerShell Orchestrator có thể tự gọi provider API và CLI đã cấu hình, nhưng chỉ trong phạm vi quyền, quota, chi phí và sandbox được cho phép.
+- Không có PowerShell Orchestrator hoặc provider router nào được triển khai hiện tại. Mọi API/provider call cần runtime, credential, quota và billing được xác minh/phê duyệt riêng; không tự bật pay-as-you-go.
 - Không tuyên bố chatbot đã gọi hoặc giao việc cho chatbot khác nếu chưa có integration thực tế.
 - Khi API lỗi, hết quota hoặc model không phù hợp, Orchestrator dùng fallback đã cấu hình; nếu không có fallback an toàn thì báo Product Owner.
 

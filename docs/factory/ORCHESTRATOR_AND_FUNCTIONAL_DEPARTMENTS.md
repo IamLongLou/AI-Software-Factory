@@ -169,7 +169,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 16. **Knowledge/Artifact Publisher:** lưu ADR, research note, test report, release note và lessons vào đúng nơi public/private. Transcript ChatGPT gốc thuộc repository Private; Factory Public chỉ nhận quyết định/tóm tắt đã làm sạch và được Product Owner cho phép.
 17. **Reporting:** báo cáo trạng thái, blocker, quota/chi phí, evidence và quyết định cần Product Owner.
 
-Đây là logical modules; không phải chỉ thị tạo 18 service hoặc 18 agent. Orchestrator chỉ vận hành Tầng 4 sau handover từ Tầng 3. AI Conversation Web-tab first của Tầng 1 là công cụ do Product Owner trực tiếp điều hành, không phải worker pool do Orchestrator quản lý. Baseline Tầng 3 vẫn là IntelliJ, Cline, Roo Code, Gemini Free và Copilot dự phòng; hai phạm vi này không được gộp.
+Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Orchestrator chỉ vận hành Tầng 4 sau handover từ Tầng 3. AI Conversation Web-tab first của Tầng 1 là công cụ do Product Owner trực tiếp điều hành, không phải worker pool do Orchestrator quản lý. Baseline Tầng 3 vẫn là IntelliJ, Cline, Roo Code, Gemini Free và Copilot dự phòng; hai phạm vi này không được gộp.
 
 ### 5.2 Nguồn dữ liệu chuẩn, không tạo database song song
 

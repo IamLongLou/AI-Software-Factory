@@ -1,3 +1,11 @@
+/**
+ * Vite configuration cho scaffold React ở project root dùng bởi Google AI Studio.
+ *
+ * Phạm vi: preview/build scaffold, plugin React + Tailwind, alias import và hành vi HMR.
+ * Đây không phải cấu hình build của UI production tại apps/desktop/renderer/.
+ * Các workaround tại đây phải được kiểm tra trước khi sửa vì chúng phục vụ môi trường
+ * sandbox/builder và không tự động áp dụng cho desktop package.
+ */
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
@@ -9,9 +17,10 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Workaround cho scaffold AI Studio: một số ảnh được sinh ra được tham chiếu bằng URL
+      // root-relative như /src/assets/images/... nên không đi qua module graph của Vite.
+      // Copy thư mục asset sang dist để các URL đó tiếp tục hoạt động sau build.
+      // Chỉ bỏ workaround khi đã chuyển mọi asset sang import/public path và build xác nhận ổn.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -34,10 +43,10 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      // AI Studio có thể đặt DISABLE_HMR=true trong lúc agent chỉnh sửa file. Khi đó tắt HMR
+      // để tránh preview refresh liên tục/flicker; giữ hmr và watch đồng bộ với nhau.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      // Tắt file watcher cùng lúc để giảm CPU khi HMR bị tắt cho phiên chỉnh sửa scaffold.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

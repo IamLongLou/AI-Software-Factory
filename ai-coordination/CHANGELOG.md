@@ -41,3 +41,12 @@
 - Bổ sung NotebookLM/Gemini Notebook như công cụ nghiên cứu nguồn; GitHub vẫn là nguồn chuẩn.
 - Làm rõ Level 0 GitHub + Air + Copilot; Level 1 configuration; Level 2 thin CLI/script khi có bottleneck đo được; Level 3 framework chỉ sau PoC.
 - Giữ nguyên MEM-007 Gateway-only; chưa cho phép Copilot/Air bypass Gateway. Chưa cài công cụ, tạo credential, bật billing/workflow hoặc thay đổi Windows.
+
+
+## 2026-11-30 — Chuẩn hóa mục đích và chức năng tài liệu
+
+- Kiểm kê 56 file Markdown hiện có và tạo `FILE_MAP.md` để mô tả trách nhiệm, phạm vi, thời điểm cập nhật và nguồn chuẩn của từng tài liệu.
+- Bổ sung hướng dẫn comment trong source code: giải thích intent, invariant, trade-off, side effect và ranh giới an toàn; tránh comment lặp lại cú pháp.
+- Cập nhật README cấp Factory, AI_CONTEXT, ai-coordination README/workflow, handoff README, memory README và project README để dẫn người đọc tới đúng nguồn tài liệu.
+- Đồng bộ `memory/SESSION_STATE.md` với baseline Level 0–1; giữ `FACTORY_STATE.md` là nguồn trạng thái toàn Factory.
+- Không thay đổi source code sản phẩm, không cài công cụ, không tạo credential, không bật billing/workflow và không thực hiện runtime test.

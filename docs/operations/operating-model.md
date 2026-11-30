@@ -1,6 +1,6 @@
 # Mô hình vận hành AI Software Factory — năm tầng
 
-**Ngày cập nhật:** 2026-11-30  
+**Ngày cập nhật:** 2026-12-01  
 **Trạng thái:** Quy trình Tầng 1–3 đã được làm rõ; Tầng 4 là giai đoạn chuẩn bị nền tảng cho Tầng 5; Khung kiến trúc Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết; Paperclip + LangGraph đã chọn làm hai nền tảng lõi nhưng chưa triển khai. Gateway và tích hợp chưa mặc nhiên tồn tại.
 
 ## 1. Vai trò của Product Owner
@@ -10,21 +10,25 @@ Product Owner khởi tạo ý tưởng, chủ trì Ban tham mưu, duyệt brief/
 ## 2. Luồng vận hành chuẩn
 
 ### Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC
-1. Product Owner trao đổi ý tưởng với ChatGPT Web.
-2. ChatGPT giúp làm rõ vấn đề và gợi ý nguồn SRC.
-3. Product Owner tự tìm kiếm, tải và chọn nguồn SRC.
-4. Đưa nguồn SRC lên NotebookLM để nghiên cứu, tổng hợp, tra cứu và xác định phần chưa rõ.
-5. Chuyển ý tưởng và bối cảnh nghiên cứu sang Tầng 2.
+
+1. Product Owner gửi một yêu cầu nghiên cứu cho chatbot Web được chọn.
+2. Chatbot phân tích yêu cầu và tạo hai đầu ra riêng: **NotebookLM Research Prompt** và **AI Advisory Council Brief**. Hai đầu ra phải dùng chung mục tiêu, phạm vi và mốc thời gian.
+3. Product Owner sao chép Research Prompt sang NotebookLM, tự tìm/chọn/tải SRC và yêu cầu NotebookLM nghiên cứu.
+4. Product Owner sao chép Council Brief sang AI Conversation ở Tầng 2. Hai luồng có thể được triển khai song song khi thuận tiện.
+5. Product Owner có thể chuyển Research Notes/SRC phù hợp từ NotebookLM sang AI Conversation khi Ban tham mưu cần căn cứ.
+
+Chi tiết xem [Đặc tả luồng nghiên cứu và tham mưu thủ công](../architecture/tiers/tier-1-2-research-council-workflow.md) và [Hướng dẫn sử dụng](ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
 ### Tầng 2 — Ban tham mưu AI
-1. Dùng AI Conversation mở cuộc họp giữa ChatGPT, Gemini, DeepSeek và AI Web phù hợp khác.
-2. Đưa ý tưởng, mục tiêu và bối cảnh SRC vào cuộc họp.
-3. Các AI phân tích, tranh luận, phản biện, đánh giá chéo và tổng hợp.
-4. Product Owner xem xét, chỉnh sửa và phê duyệt.
-5. Lưu raw transcript, advisory report và approved decision thành các loại artifact riêng.
-6. Đưa báo cáo/kết luận đã duyệt vào NotebookLM để đối chiếu với nguồn SRC.
-7. Nếu có mâu thuẫn/thiếu bằng chứng: quay lại Ban tham mưu. Nếu ổn: chốt bộ tài liệu chính thức.
-8. ChatGPT hỗ trợ cập nhật approved brief/decisions lên GitHub; chỉ đưa nội dung được phép công khai lên repository Public.
+
+1. Product Owner dùng AI Conversation mở cuộc thảo luận giữa các chatbot/AI participant đã chọn.
+2. Đưa AI Advisory Council Brief vào cuộc thảo luận; bổ sung SRC/Research Notes khi cần.
+3. Các AI phân tích, tranh luận, phản biện, đánh giá chéo và tổng hợp; Product Owner chủ trì và quyết định phạm vi trao đổi.
+4. Product Owner lưu/sao chép transcript cần kiểm tra, bao gồm nhận định, lập luận, kết luận, bất đồng và nguồn được viện dẫn.
+5. Đưa transcript sang NotebookLM để đối chiếu với SRC gốc. Transcript là nội dung cần kiểm định, không phải bằng chứng tự xác nhận kết luận.
+6. Nếu có mâu thuẫn, thiếu bằng chứng hoặc điểm chưa rõ, Product Owner chuyển các finding cụ thể trở lại Ban tham mưu để thảo luận bổ sung; bổ sung SRC khi vấn đề là thiếu nguồn.
+7. Khi kết quả đối chiếu đủ vững, Product Owner xem xét và duyệt brief/decision. NotebookLM không phê duyệt thay Product Owner.
+8. Chỉ đưa approved brief/decision đã làm sạch và được phép công bố lên GitHub Public.
 
 ### Tầng 3 — Builder (tùy chọn)
 1. Dùng Google AI Studio Build khi cần tạo scaffold/prototype/initial source.
@@ -68,7 +72,7 @@ Không dùng Product Handover Package để mô tả bàn giao Tầng 4. Tầng 
 
 ## 4. NotebookLM và GitHub
 
-**NotebookLM** là Knowledge & Memory Service hỗ trợ xuyên suốt: nghiên cứu SRC ở Tầng 1, đối chiếu kết luận Tầng 2 và tra cứu tri thức được phép chia sẻ. Nó không có quyền phê duyệt, không tự sửa GitHub và không mặc định có sync trực tiếp.
+**NotebookLM** là Knowledge & Memory Service hỗ trợ xuyên tầng: nhận prompt nghiên cứu và SRC ở Tầng 1, nghiên cứu/tổng hợp nguồn, sau đó đối chiếu transcript/kết luận của Tầng 2 với SRC. NotebookLM không có quyền phê duyệt, không tự sửa GitHub và không tự đồng bộ với AI Conversation. Product Owner chuyển prompt, SRC, transcript và finding giữa NotebookLM với AI Conversation bằng thao tác thủ công.
 
 **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues/Projects, Actions và evidence. Paperclip quản lý trạng thái tổ chức/điều hành; mapping giữa Paperclip task và GitHub Issue phải được thiết kế để giữ một định danh liên kết, tránh hai trạng thái xung đột.
 

@@ -2,11 +2,11 @@
 
 ## Mục đích
 
-Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Factory: quy trình AI, hợp đồng brief/handoff, template, bộ nhớ vận hành đã được phép công bố, thiết kế provider và mẫu review. Đây không phải nơi chứa source code hoặc task board riêng của một sản phẩm. Tra `../FILE_MAP.md` để xem chức năng chính xác của từng file.
+Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Factory: quy trình AI, hợp đồng brief/handoff, template, bộ nhớ vận hành đã được phép công bố, thiết kế provider và mẫu review. Đây không phải nơi chứa source code hoặc task board riêng của một sản phẩm. Tra `../../reference/file-map.md` để xem chức năng chính xác của từng file.
 
 ## Ranh giới repository
 
-- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và `ai-coordination/`.
+- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và `./`.
 - Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái riêng: `projects/<project-id>/`.
 - Repository AI Software Factory là Public. Mọi nội dung được commit phải được xem là thông tin công khai.
 - Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
@@ -25,7 +25,7 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR; Tầng 3 PoC dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Execution Gateway và Orchestrator riêng chưa triển khai; không mở L1–L3 trên máy thật trước khi Gateway-only execution được kiểm chứng. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
 
-Thiết kế chuẩn Tầng 1 nằm tại [TIER_1_AI_CONVERSATION.md](../TIER_1_AI_CONVERSATION.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
+Thiết kế chuẩn Tầng 1 nằm tại [TIER_1_AI_CONVERSATION.md](../../architecture/tiers/tier-2-ai-conversation.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
 
 ## Bộ nhớ vận hành AI Team
 
@@ -51,7 +51,7 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [../FILE_MAP.md](../FILE_MAP.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
+- [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.
 - [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.
 - [memory/README.md](memory/README.md) — chính sách bộ nhớ vận hành AI Team.
@@ -65,11 +65,11 @@ Task board và trạng thái từng project nằm trong thư mục project tươ
 
 ## Bắt đầu một phiên AI mới
 
-1. Đọc AI_CONTEXT.md, README.md, PROJECTS.md và FACTORY_STATE.md ở root.
+1. Đọc ../../../AI_CONTEXT.md, README.md, ../projects-index.md và ../factory-state.md ở root.
 2. Đọc AI_WORKFLOW.md, handoff/README.md và memory/README.md.
 3. Đọc memory/SESSION_STATE.md và memory/APPROVED_DECISIONS.md.
-4. Xác định Project ID được giao trong PROJECTS.md.
-5. Với project đó, đọc README.md, AI_CONTEXT.md, PROJECT_STATE.md và ai-coordination/TASK_BOARD.md.
+4. Xác định Project ID được giao trong ../projects-index.md.
+5. Với project đó, đọc README.md, ../../../AI_CONTEXT.md, PROJECT_STATE.md và ../../../projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md.
 6. Đọc tài liệu kiến trúc/ADR/kiểm thử liên quan; sau đó xác minh branch, commit nền và phạm vi task trước khi sửa.
 
 ## An toàn và quyền quyết định

@@ -114,4 +114,4 @@ Ranh giới năm tầng hiện hành được quy định tại MEM-015, làm r�
 - Gateway chưa triển khai. Không mở quyền L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng.
 - Không tự chọn SDLC, tự bật billing, tạo API key, cấp quyền, auto-merge, auto-release hoặc auto-deploy.
 
-Chi tiết ranh giới và thiết kế xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) và [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md).
+Chi tiết ranh giới và thiết kế xem [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) và [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md).

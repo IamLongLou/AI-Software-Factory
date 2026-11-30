@@ -11,7 +11,7 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 
 ## 2. Ranh giới repository
 
-- Tệp ở root và `ai-coordination/` chứa chính sách cấp Factory, quy trình dùng chung, mẫu biểu và bộ nhớ vận hành AI Team.
+- `docs/` chứa tài liệu, quy trình và bộ nhớ vận hành dùng chung cấp Factory.
 - Mỗi sản phẩm hoặc thử nghiệm nằm dưới `projects/<project-id>/`.
 - Mã nguồn, dependency, ví dụ môi trường, kiến trúc, ADR, task board, trạng thái và báo cáo riêng của project phải nằm trong thư mục project tương ứng.
 - Không tạo cây mã nguồn sản phẩm mới tại root repository.
@@ -21,9 +21,9 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 ## 3. Thứ tự tài liệu
 
 Với mỗi task:
-1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.
-2. Tra `FILE_MAP.md` để xác định tài liệu nguồn chuẩn phù hợp với loại thông tin cần đọc/sửa.
-3. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `ai-coordination/memory/`.
+1. Đọc tệp này, README.md, docs/operations/projects-index.md và docs/operations/factory-state.md.
+2. Tra `docs/reference/file-map.md` để xác định tài liệu nguồn chuẩn phù hợp với loại thông tin cần đọc/sửa.
+3. Đọc `docs/operations/ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `docs/operations/ai-coordination/memory/`.
 4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
 5. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
 6. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
@@ -133,7 +133,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 11. Mô tả file và comment trong source code
 
-- Dùng `FILE_MAP.md` làm bản đồ chức năng các tài liệu Markdown; không suy ra chức năng file chỉ từ tên.
+- Dùng `docs/reference/file-map.md` làm bản đồ chức năng các tài liệu Markdown; không suy ra chức năng file chỉ từ tên.
 - README của mỗi thư mục phải giải thích ranh giới thư mục và dẫn đến tài liệu chi tiết, không sao chép nội dung của tài liệu con.
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
 

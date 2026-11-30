@@ -3,7 +3,7 @@
 **Phiên bản:** 1.0  
 **Ngày:** 2026-11-30  
 **Đối tượng:** Người mới tìm hiểu, cộng tác viên, AI agent và bất kỳ ai cần hiểu Factory trước khi tham gia.  
-**Trạng thái:** Tuyên ngôn định hướng đã được Product Owner chấp thuận; các công nghệ và cách triển khai cụ thể vẫn phải tuân thủ trạng thái trong `FACTORY_STATE.md`.
+**Trạng thái:** Tuyên ngôn định hướng đã được Product Owner chấp thuận; các công nghệ và cách triển khai cụ thể vẫn phải tuân thủ trạng thái trong `../operations/factory-state.md`.
 
 ## Đọc trong 3 phút
 
@@ -56,7 +56,7 @@ Ba năng lực xuyên suốt là Human-in-the-loop, Governance & Observability, 
 Factory là lớp dùng chung cho nhiều dự án:
 
 - Root repository: sứ mệnh, quy tắc, kiến trúc, trạng thái Factory và danh mục project.
-- `ai-coordination/`: quy trình, mẫu handoff, registry và vận hành AI dùng chung.
+- `operations/ai-coordination/`: quy trình, mẫu handoff, registry và vận hành AI dùng chung.
 - `projects/<project-id>/`: từng sản phẩm/thử nghiệm độc lập, gồm README, yêu cầu, kiến trúc, mã nguồn, test, tài liệu và trạng thái riêng.
 
 **Telegram Auto Backup là project đầu tiên/case study**, không phải mục đích duy nhất của Factory. Các project tương lai sẽ được đưa vào cùng cấu trúc mà không trộn code hoặc trạng thái sản phẩm với lớp dùng chung.
@@ -115,17 +115,17 @@ Factory tiến bộ khi:
 
 ## 9. Đọc tiếp ở đâu?
 
-- [TIER_2_AI_CONVERSATION.md](../../TIER_2_AI_CONVERSATION.md) — thiết kế Tầng 2 Web-tab first.
+- [TIER_2_AI_CONVERSATION.md](../architecture/tiers/tier-2-ai-conversation.md) — thiết kế Tầng 2 Web-tab first.
 
 | Muốn hiểu | Tài liệu |
 |---|---|
 | Ý đồ và mục đích tổng thể | Tài liệu này |
-| Chức năng từng file, nơi lưu từng loại thông tin | [FILE_MAP.md](../../FILE_MAP.md) |
-| Trạng thái thực tế, quyết định đã duyệt và bước tiếp theo | [FACTORY_STATE.md](../../FACTORY_STATE.md) |
+| Chức năng từng file, nơi lưu từng loại thông tin | [FILE_MAP.md](../reference/file-map.md) |
+| Trạng thái thực tế, quyết định đã duyệt và bước tiếp theo | [FACTORY_STATE.md](../operations/factory-state.md) |
 | Quy tắc bắt buộc cho AI làm việc trong repo | [AI_CONTEXT.md](../../AI_CONTEXT.md) |
-| Mô hình vận hành và vai trò | [OPERATING_MODEL.md](OPERATING_MODEL.md) |
-| Kiến trúc Orchestrator, phòng ban và lộ trình Level 0–3 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) |
-| Công cụ được chọn và các ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) |
-| Danh mục các project | [PROJECTS.md](../../PROJECTS.md) |
+| Mô hình vận hành và vai trò | [OPERATING_MODEL.md](../operations/operating-model.md) |
+| Kiến trúc Orchestrator, phòng ban và lộ trình Level 0–3 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) |
+| Công cụ được chọn và các ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) |
+| Danh mục các project | [PROJECTS.md](../operations/projects-index.md) |
 
-**Quy tắc cho người/agent mới:** đọc tài liệu này trước để hiểu *vì sao* Factory tồn tại; sau đó đọc `AI_CONTEXT.md`, `FACTORY_STATE.md` và tài liệu của project được giao để biết *được phép làm gì, hiện đang ở đâu và bước tiếp theo là gì*. Nếu tài liệu mâu thuẫn, không tự đoán: nêu mâu thuẫn và yêu cầu Product Owner xác nhận.
+**Quy tắc cho người/agent mới:** đọc tài liệu này trước để hiểu *vì sao* Factory tồn tại; sau đó đọc `AI_CONTEXT.md`, `../operations/factory-state.md` và tài liệu của project được giao để biết *được phép làm gì, hiện đang ở đâu và bước tiếp theo là gì*. Nếu tài liệu mâu thuẫn, không tự đoán: nêu mâu thuẫn và yêu cầu Product Owner xác nhận.

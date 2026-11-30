@@ -6,9 +6,9 @@
 **Trạng thái chung:** Khung kiến trúc tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết. Paperclip + LangGraph đã được chọn làm hai nền tảng lõi; Agent Workforce, Runtime/AI Access, QA/Quality Gates, Product Delivery và ba năng lực xuyên suốt đã được định nghĩa ở cấp kiến trúc. Chi tiết công cụ/provider/quota, Gateway/Router implementation, integration và SDLC còn cần PoC/decision. Tầng 4 chuẩn bị nền tảng; không phát triển sản phẩm. Execution Gateway chưa triển khai.
 
 **Phân định nguồn chuẩn:**
-- [VISION_AND_DIRECTION.md](VISION_AND_DIRECTION.md) sở hữu ý đồ và mục tiêu.
-- [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) sở hữu kiến trúc tổ chức, vai trò và logical modules.
-- [FACTORY_STATE.md](../../FACTORY_STATE.md) sở hữu snapshot trạng thái hiện tại của Factory.
+- [VISION_AND_DIRECTION.md](../overview/vision-and-direction.md) sở hữu ý đồ và mục tiêu.
+- [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) sở hữu kiến trúc tổ chức, vai trò và logical modules.
+- [FACTORY_STATE.md](../operations/factory-state.md) sở hữu snapshot trạng thái hiện tại của Factory.
 - File này sở hữu danh mục công cụ/provider, trạng thái kiểm chứng, điều kiện lựa chọn và nguồn tham khảo.
 
 > **Cập nhật theo MEM-017:** Tầng 1 là ChatGPT Web + SRC Research; Tầng 2 là AI Advisory Council; Tầng 3 là Builder; Tầng 4 là Factory Platform Enablement; Tầng 5 là AI Agent Organization & SDLC Execution theo khung Paperclip + LangGraph + Agent Workforce + Runtime/AI Access + QA/Quality Gates + Product Delivery. NotebookLM và GitHub không phải tầng.
@@ -219,6 +219,6 @@ Với Web-account và CLI/account access, provider có thể không cung cấp q
 
 ## 8. Phạm vi và lịch sử
 
-Thiết kế Tầng 2 Web-tab first nằm tại [TIER_2_AI_CONVERSATION.md](../../TIER_2_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
+Thiết kế Tầng 2 Web-tab first nằm tại [TIER_2_AI_CONVERSATION.md](../architecture/tiers/tier-2-ai-conversation.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
 
-Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.
+Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `operations/factory-state.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

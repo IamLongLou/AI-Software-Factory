@@ -221,4 +221,4 @@ Với Web-account và CLI/account access, provider có thể không cung cấp q
 
 Thiết kế Tầng 2 Web-tab first nằm tại [TIER_2_AI_CONVERSATION.md](../architecture/tiers/tier-2-ai-conversation.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
 
-Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.
+Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `operations/factory-state.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

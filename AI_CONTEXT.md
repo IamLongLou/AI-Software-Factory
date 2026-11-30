@@ -11,7 +11,7 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 
 ## 2. Ranh giới repository
 
-- Tệp ở root và `docs/operations/ai-coordination/` chứa chính sách cấp Factory, quy trình dùng chung, mẫu biểu và bộ nhớ vận hành AI Team.
+- `docs/` chứa tài liệu, quy trình và bộ nhớ vận hành dùng chung cấp Factory.
 - Mỗi sản phẩm hoặc thử nghiệm nằm dưới `projects/<project-id>/`.
 - Mã nguồn, dependency, ví dụ môi trường, kiến trúc, ADR, task board, trạng thái và báo cáo riêng của project phải nằm trong thư mục project tương ứng.
 - Không tạo cây mã nguồn sản phẩm mới tại root repository.
@@ -21,7 +21,7 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 ## 3. Thứ tự tài liệu
 
 Với mỗi task:
-1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.
+1. Đọc tệp này, README.md, docs/operations/projects-index.md và docs/operations/factory-state.md.
 2. Tra `docs/reference/file-map.md` để xác định tài liệu nguồn chuẩn phù hợp với loại thông tin cần đọc/sửa.
 3. Đọc `docs/operations/ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `docs/operations/ai-coordination/memory/`.
 4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.

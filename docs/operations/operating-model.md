@@ -120,4 +120,4 @@ Tầng 5 cũng phải sử dụng cùng Execution Security. Paperclip approval h
 - Blueprint tổ chức/phòng ban Tầng 5: [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md).
 - Thiết kế tích hợp Paperclip + LangGraph: [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md).
 - Baseline công cụ/provider: [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md).
-- Quyết định được duyệt: [APPROVED_DECISIONS.md](../../ai-coordination/memory/APPROVED_DECISIONS.md).
+- Quyết định được duyệt: [APPROVED_DECISIONS.md](ai-coordination/memory/APPROVED_DECISIONS.md).

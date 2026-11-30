@@ -6,7 +6,7 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Ranh giới repository
 
-- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và `ai-coordination/`.
+- Quy tắc Factory, mẫu dùng chung và bộ nhớ vận hành AI Team: root repository và `./`.
 - Mã nguồn sản phẩm/thử nghiệm, manifest build, yêu cầu, kiến trúc, task board, kiểm thử và trạng thái riêng: `projects/<project-id>/`.
 - Repository AI Software Factory là Public. Mọi nội dung được commit phải được xem là thông tin công khai.
 - Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
@@ -65,11 +65,11 @@ Task board và trạng thái từng project nằm trong thư mục project tươ
 
 ## Bắt đầu một phiên AI mới
 
-1. Đọc AI_CONTEXT.md, README.md, PROJECTS.md và FACTORY_STATE.md ở root.
+1. Đọc ../../../AI_CONTEXT.md, README.md, ../projects-index.md và ../factory-state.md ở root.
 2. Đọc AI_WORKFLOW.md, handoff/README.md và memory/README.md.
 3. Đọc memory/SESSION_STATE.md và memory/APPROVED_DECISIONS.md.
-4. Xác định Project ID được giao trong PROJECTS.md.
-5. Với project đó, đọc README.md, AI_CONTEXT.md, PROJECT_STATE.md và ai-coordination/TASK_BOARD.md.
+4. Xác định Project ID được giao trong ../projects-index.md.
+5. Với project đó, đọc README.md, ../../../AI_CONTEXT.md, PROJECT_STATE.md và ../../../projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md.
 6. Đọc tài liệu kiến trúc/ADR/kiểm thử liên quan; sau đó xác minh branch, commit nền và phạm vi task trước khi sửa.
 
 ## An toàn và quyền quyết định

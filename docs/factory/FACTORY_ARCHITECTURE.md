@@ -28,10 +28,15 @@ flowchart TB
   H["PRODUCT HANDOVER PACKAGE<br/>Brief đã duyệt · source/repo/commit · trạng thái · backlog · acceptance criteria · rủi ro"]
   L4["TẦNG 4 — ORCHESTRATED PRODUCT FACTORY<br/>Orchestrator + Functional Departments + Project Squad<br/>GitHub Issues · Projects · PR · Actions"]
   OUT["PRODUCT COMPLETION<br/>Integrated source · tests · security/quality evidence · documentation · release candidate"]
+  N["KNOWLEDGE & MEMORY SERVICE<br/>NotebookLM: research, retrieval and consistency checks"]
   L1 -->|"Approved brief / decisions"| L2
   L1 -->|"Direct task when Builder is unnecessary"| L3
   L2 -->|"Prototype / scaffold via reviewed Git handoff"| L3
   L3 --> H --> L4 --> OUT
+  N -. "Selected, curated knowledge; not an authority" .-> L1
+  N -.-> L2
+  N -.-> L3
+  N -.-> L4
 ```
 
 **Ranh giới điều hành:** Product Owner trực tiếp quản lý Tầng 1, Tầng 2 và Tầng 3. Orchestrator không điều hành hoặc tự động phân công agent trong ba tầng này. Sau khi Tầng 3 bàn giao Product Handover Package đạt điều kiện tiếp nhận, Orchestrator mới tiếp quản quy trình ở Tầng 4 để lập kế hoạch, gọi các agent/phòng ban chức năng, điều phối Project Squad và đưa sản phẩm qua các cổng chất lượng.
@@ -39,6 +44,8 @@ flowchart TB
 Tầng 4 vẫn sử dụng GitHub làm nền tảng quản lý task, source, review, CI và evidence; GitHub không đồng nghĩa với Orchestrator. Orchestrator là control plane điều phối công việc; các agent/phòng ban là lực lượng chuyên môn thực hiện; GitHub là system of record.
 
 Execution Security là ràng buộc xuyên suốt mọi hoạt động có thực thi, gồm workspace isolation, Gateway-only execution và Restricted GUI. Đây là policy plane, không phải một tầng sản phẩm.
+
+**NotebookLM là Knowledge & Memory Service xuyên tầng**, hỗ trợ nghiên cứu nguồn, tra cứu và đối chiếu tài liệu cho Tầng 1–4. Nó không phải Tầng 5, không phải Orchestrator và không phải nguồn quyết định chính thức. Chỉ nạp nguồn đã được chọn lọc/phù hợp quyền; GitHub vẫn là source of truth cho quyết định được duyệt, trạng thái và source code.
 
 ## 2.1. Ranh giới quyền điều hành
 

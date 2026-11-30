@@ -56,12 +56,12 @@ Các quyết định được tham chiếu trong `APPROVED_DECISIONS.md`, đặc
 - Telegram Auto Backup – Desktop Edition là project thử nghiệm đầu tiên tại `projects/telegram-auto-backup/`.
 - Technical Spike của Telegram vẫn chờ Product Owner phê duyệt; việc thiết kế Factory không tự động cấp phép bắt đầu spike.
 
-## 6. Việc tiếp theo
+## 6. Trạng thái tài liệu và bước tiếp theo
 
-1. Đồng bộ và review tài liệu cấp Factory cùng bộ nhớ riêng; các thay đổi hiện tại phải đi qua PR.
-2. Sau khi baseline tài liệu được chấp thuận, bắt đầu kiểm chứng Advisor 02 theo hướng manual-first: account, API/model, billing, quota và chi phí.
-3. Thử independent review và debate bằng vấn đề thực tế; đánh giá chất lượng trước khi bật tự động.
-4. Sau đó mới quay lại PoC chọn Orchestrator theo Task Continuity.
-5. Không tạo credential, phát sinh chi phí, bật workflow, cài công cụ hoặc thay đổi Windows nếu chưa có phê duyệt riêng.
+- Đồng bộ baseline Public đã hoàn tất tại PR #12, merge commit `30781250323fffc8db3d7ccaa805c73de0b8d80c`.
+- Đồng bộ bộ nhớ Private đã hoàn tất tại PR #3, merge commit `7cd4505626315969de2a2011f948d866ceb8c033`.
+- Public repo vẫn Public; Private repo vẫn Private.
 
-**Chưa làm trong lần cập nhật trạng thái này:** không triển khai YandexGPT, Orchestrator, Gateway hoặc thay đổi code sản phẩm.
+**Tiếp theo:** bắt đầu kiểm chứng Advisor 02 theo hướng manual-first: xác minh Yandex Cloud account, API/model, billing, quota, giá và điều khoản. Chưa tạo credential/secret hoặc workflow trong bước xác minh. Chỉ thử API tối thiểu khi điều kiện tài khoản/chi phí phù hợp và phạm vi được Product Owner cho phép. Đánh giá independent review rồi debate trước khi xem xét tự động hóa GitHub.
+
+Sau Advisor 02 mới quay lại PoC Orchestrator/Task Continuity. Telegram Technical Spike vẫn cần phê duyệt riêng.

@@ -7,93 +7,84 @@
 
 ## 1. Factory là gì?
 
-AI Software Factory là workbench phát triển phần mềm do con người chỉ huy, phối hợp AI advisors, coding agents và công cụ kỹ thuật để phát triển nhiều project. **Learning Output là ưu tiên tối thượng**, đồng thời hướng tới Product Output có ích.
+AI Software Factory là workbench phát triển phần mềm do Product Owner chỉ huy, kết hợp AI Web, AI Advisory, Builder, local coding agents và định hướng Orchestrated Product Factory. Learning Output là ưu tiên tối thượng, đồng thời hướng tới Product Output hữu ích.
 
-Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Tận dụng giải pháp có sẵn trước, tích hợp mỏng, chỉ tự xây phần thiếu đã được chứng minh và từng bước làm chủ dữ liệu, policy, task state cùng khả năng thay thế.
+## 2. Mô hình năm tầng đã được làm rõ
 
-Đọc [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; đây là tài liệu onboarding cho người mới. Tra [FILE_MAP.md](FILE_MAP.md) để biết mỗi tài liệu trong repository chịu trách nhiệm cho nội dung nào.
+| Tầng | Chức năng | Công cụ / vai trò | Trạng thái |
+|---|---|---|---|
+| **Tầng 1** | Khởi tạo ý tưởng và nghiên cứu SRC | ChatGPT Web → đề xuất nguồn SRC → người dùng tải/chọn → NotebookLM nghiên cứu | Quy trình vận hành được Product Owner mô tả; mức tự động hóa không giả định |
+| **Tầng 2** | Ban tham mưu AI | AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; Product Owner chủ trì và duyệt | AI Conversation đã được chọn; không giả định extension/provider connector đã hoạt động ổn định |
+| **Tầng 3** | Builder | Google AI Studio Build tạo scaffold/prototype/initial source khi cần | Công cụ được chọn; sử dụng tùy dự án, đầu ra phải review |
+| **Tầng 4** | Local AI Engineering | IntelliJ IDEA ưu tiên; Cline + Roo Code; Gemini Free ưu tiên; GitHub Copilot dự phòng; VS Code có thể dùng | Baseline định hướng/PoC; cài đặt, entitlement, quota, Gateway và quyền thực thi phải xác minh |
+| **Tầng 5** | Orchestrated Product Factory | Orchestrator + Functional Departments + Project Squads; tiếp nhận handover từ Tầng 4 | Kiến trúc mục tiêu đang thiết kế; chưa triển khai |
 
-## 2. Các quyết định nền tảng đã được chấp thuận
+### Thứ tự vận hành thực tế
 
-- Human-led: Product Owner giữ quyền cuối cùng về mục tiêu, phạm vi, rủi ro, chi phí, quyền thực thi, merge/release/deploy.
-- Tầng 1 đã chốt AI Conversation Web-tab first; provider pool khởi đầu ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Số participant active phụ thuộc số tab Web được người dùng mở/bind và còn khả dụng.
-- Factory là workbench, không phải hệ thống AI tự trị.
-- Learning Output + Product Output; học hỏi là ưu tiên tối thượng.
-- Adopt → Adapt → Build → Own; reuse-first; không tự xây hệ thống lớn khi công cụ có sẵn đáp ứng.
-- Free-first trong giới hạn terms/fair-use; phân biệt Chat AI Web, coding CLI/subscription và Provider API; không giả định quota vô hạn, không né quota.
-- Cloud-first inference, local-light; không tự chạy model local mặc định.
-- Task Continuity là tiêu chí kiến trúc ưu tiên hàng đầu.
-- Parallelism có kiểm soát: task độc lập có thể dùng worktree riêng; mỗi workspace/branch chỉ có một writer.
+1. Bắt đầu với ChatGPT Web để nêu ý tưởng và xin gợi ý nguồn SRC.
+2. Người dùng tải/chọn nguồn SRC và đưa lên NotebookLM để nghiên cứu.
+3. Đưa ý tưởng + bối cảnh nghiên cứu sang Ban tham mưu AI ở Tầng 2.
+4. Người dùng duyệt kết luận; NotebookLM đối chiếu với nguồn. Nếu chưa ổn, quay lại Ban tham mưu.
+5. Khi ổn, ChatGPT hỗ trợ đưa approved brief/decision lên GitHub.
+6. Tầng 3 dùng Google AI Studio Build tạo nền móng khi cần và đẩy code đã review lên GitHub.
+7. Tầng 4 dùng coding agents trên máy để setup môi trường, build/test, sửa lỗi và phát triển code dưới sự giám sát/cấp quyền của Product Owner.
+8. Tầng 4 chuẩn bị Product Handover Package cho Tầng 5.
+9. Tầng 5 sẽ tiếp nhận và điều phối hoàn thiện sản phẩm sau khi kiến trúc/PoC được phê duyệt.
+
+## 3. NotebookLM và GitHub không phải tầng
+
+- **NotebookLM:** Knowledge & Memory Service hỗ trợ nghiên cứu SRC từ Tầng 1, đối chiếu kết luận Tầng 2 và tra cứu tri thức ở các tầng sau. Không có quyền phê duyệt và không phải source of truth.
+- **GitHub:** System of Record cho brief/decision đã duyệt, source code, branch, commit, PR, Issues, Projects, Actions và evidence. Repository này Public; chỉ commit nội dung được phép công khai.
+- **Execution Security:** lớp policy xuyên suốt, không phải tầng; MEM-007 gồm Workspace Isolation, Gateway-only Execution và Restricted GUI. Gateway chưa triển khai.
+
+## 4. Quyết định và nguyên tắc nền tảng
+
+- Product Owner giữ quyền cuối cùng về mục tiêu, scope, rủi ro, chi phí, quyền thực thi, merge/release/deploy.
+- Free-first trong terms/fair-use; không coi quota miễn phí là vô hạn và không né quota.
+- Cloud-first inference, local-light; không mặc định chạy model local.
+- Adopt → Adapt → Build → Own; reuse-first.
+- Task Continuity và controlled parallelism; mỗi workspace/branch chỉ có một writer.
 - Không auto-merge, auto-release hoặc auto-deploy.
-- MEM-007: Workspace isolation, Gateway-only execution, Restricted GUI. Đây là các ranh giới bắt buộc; Gateway kỹ thuật chưa được triển khai.
+- Local agents không được tự ý xóa/sửa file ngoài workspace, nâng quyền, chạy lệnh phá hủy hoặc vô hiệu hóa antivirus/Defender/Firewall.
+- Mọi thao tác L1–L3 cần đường thực thi tuân thủ Gateway hoặc sandbox được kiểm chứng; Git worktree không phải OS sandbox.
 
-## 3. Kiến trúc bốn tầng và stack khởi đầu
+## 5. Tầng 5 — lộ trình Orchestrator
 
-Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md); đặc tả Tầng 1 là [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md). Tầng 3 theo MEM-012 hướng tới coding agents trực tiếp thực hiện công việc kỹ thuật trong quyền được cấp, dưới sự giám sát và phê duyệt của Product Owner.
+Orchestrator là bộ điều phối của riêng Tầng 5, không điều khiển Tầng 1–4. Chỉ tiếp nhận sau Product Handover Package từ Tầng 4 đạt DoR.
 
-| Tầng / lớp | Lựa chọn hiện tại | Trạng thái |
-|---|---|---|
-| Tầng 1 — AI Conversation (Web-tab first) | Founder/Product Owner + Conversation Manager + tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi do người dùng mở/bind | Thiết kế provider pool đã chốt; tab manager/connector chưa triển khai hoặc xác minh |
-| Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Tùy chọn; đầu ra qua intake riêng, branch/commit và review |
-| Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng | Hướng PoC đã chốt; chưa cài/xác minh hoàn tất, chưa tạo API key |
-| Tầng 4 — Orchestrated Product Factory | Orchestrator + Functional Departments + Project Squads; GitHub Issues/Projects/PR/Actions | Kiến trúc mục tiêu; tiếp nhận handover từ Tầng 3 và điều phối agent hoàn thiện sản phẩm; chưa triển khai |
-| GitHub | Issues + Projects + Pull Requests + Actions | System of record cho task, source, review, CI và evidence; không phải Orchestrator |
-| Execution Security | MEM-007 / Execution Gateway | Ranh giới xuyên suốt; Gateway kỹ thuật chưa triển khai |
-| Execution Security | MEM-007 / Execution Gateway | Ranh giới đã duyệt; Gateway kỹ thuật chưa triển khai |
+1. Level 0 — Manual orchestration trên GitHub.
+2. Level 1 — Configuration-first: Issue templates, labels, Project fields, AGENTS.md, Actions quality gates.
+3. Level 2 — Thin automation khi bottleneck lặp lại, đo được.
+4. Level 3 — Framework/workflow engine sau Discover/Evaluate/PoC.
 
-JetBrains Air không thuộc baseline bắt buộc của Tầng 3 hiện tại; có thể đánh giá lại sau. Không coi lựa chọn công cụ là xác nhận đã cài, có entitlement, quota, credential hoặc khả năng thực thi đã được kiểm chứng.
+Chưa triển khai Orchestrator, agent registry, phòng ban, Project Squad hoặc workflow tự động.
 
-## 4. Orchestrator: lộ trình được chọn
+## 6. Task Continuity và kiểm chứng
 
-Orchestrator là bộ điều phối của Tầng 4, không điều hành Tầng 1–3. Product Owner trực tiếp quản lý ba tầng đầu; sau khi nhận Product Handover Package đạt DoR từ Tầng 3, Orchestrator mới gọi các agent/phòng ban và điều phối quy trình hoàn thiện sản phẩm. Không cần tự xây multi-agent platform lớn ngay. Triển khai tuần tự:
+Task state phải có task ID, mục tiêu, acceptance criteria, dependency, repo/branch/worktree, base commit, diff, trạng thái, test evidence, attempt, lỗi, side effect và handoff. PoC phải kiểm tra worker crash, mất mạng, quota/rate limit, retry, takeover, single-writer và recovery.
 
-1. **Level 0 — Manual orchestration:** Product Owner điều phối trực tiếp; dùng GitHub Issues/Projects/PR và công cụ sẵn có ở Tầng 3.
-2. **Level 1 — Configuration-first:** Issue templates, labels, Project fields, `AGENTS.md`, GitHub Actions quality gates, YAML/Markdown registry và handoff conventions.
-3. **Level 2 — Thin automation:** PowerShell/Node.js CLI hoặc script nhỏ chỉ khi có bottleneck lặp lại, đo được.
-4. **Level 3 — Advanced platform:** chỉ đánh giá Paperclip, Armada, OpenHands SDK, LangGraph, Temporal hoặc giải pháp khác sau PoC chứng minh có nhu cầu.
+## 7. Bảo mật và công bố
 
-GitHub Issues/Projects vẫn là nguồn chuẩn cho task/portfolio. Google AI Studio Build là Builder tùy chọn, không phải Orchestrator.
-
-## 5. Task Continuity và kiểm chứng
-
-Task Continuity giữ cho công việc có thể tiếp tục sau gián đoạn bằng trạng thái và bằng chứng, không phải chuyển hidden reasoning. Tối thiểu phải theo dõi task ID, mục tiêu, acceptance criteria, dependency, repo/branch/worktree, base commit, diff, trạng thái, test evidence, attempt, lỗi, side effect và handoff.
-
-PoC sau này phải kiểm tra worker crash, mất mạng, quota/rate limit, retry, takeover, single-writer và khả năng pause/stop. Không hứa exactly-once cho mọi side effect. Với AI Advisor 02 Web peer, phải kiểm tra riêng khả năng dùng chung Project Context + Live Discussion + Work State, trả lời song song, tiếp tục khi đổi phiên chat và GitHub read/write permissions theo approval.
-
-## 6. Provider pool
-
-### Tầng 1 — AI Conversation (Web-tab first)
-Provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Người dùng tự mở/đăng nhập và bind từng tab vào room. Một tab hợp lệ tương ứng một participant Web active; số participant thực tế phụ thuộc số tab đã bind và còn khả dụng. Nhiều tab cùng account không nhân quota. Tab manager/extension chưa được triển khai hoặc kiểm chứng.
-
-API chỉ là channel bổ sung tùy chọn, không phải mặc định; ChatGPT Web subscription không bao gồm OpenAI API usage. YandexGPT MEM-009 tiếp tục là Independent API Reviewer riêng ở cấp thiết kế, chưa tích hợp.
-
-### Tầng 3 — Local Engineering Execution
-Gemini Free là model source ưu tiên cho PoC Cline/Roo Code; đây là phạm vi riêng, không gộp với Gemini Web tab Tầng 1. GitHub Copilot là fallback.
-
-Mọi quota/terms/data policy phải xác minh theo provider, account và channel. Không có cam kết unlimited; không dùng nhiều tab để né hạn mức và không tự bật billing.
-
-## 7. An toàn và quản trị
-
-- Mọi thao tác local phải tuân thủ MEM-007: workspace isolation, Gateway-only execution và Restricted GUI.
+- MEM-007: Workspace Isolation, Gateway-only Execution, Restricted GUI.
 - Gateway chưa triển khai; không cho agent bypass bằng shell, filesystem, Git, package manager hoặc GUI riêng.
 - Không tắt Defender/Firewall/antivirus, tự nâng quyền, truy cập/xóa dữ liệu ngoài workspace hoặc gửi secret/private data ra ngoài.
 - Không ghi credentials vào repo, prompt hoặc log.
 - Mọi thay đổi vào main qua PR; Product Owner quyết định merge.
-- Đánh giá bằng diff, commit, test, log đã lọc bí mật và artifact thực tế.
+- Đánh giá bằng diff, commit, test, log đã lọc secret và artifact thực tế.
 
 ## 8. Project hiện tại
 
-**Telegram Auto Backup – Desktop Edition** tại `projects/telegram-auto-backup/` là project đầu tiên/case study. Tài liệu và kiến trúc đã được chuẩn bị; Technical Spike vẫn chờ phê duyệt riêng. Việc phát triển Factory không tự động phê duyệt bắt đầu Technical Spike.
+**Telegram Auto Backup – Desktop Edition** tại `projects/telegram-auto-backup/` là project đầu tiên/case study. Technical Spike vẫn chờ phê duyệt riêng.
 
 ## 9. Việc tiếp theo
 
-1. Kiểm kê môi trường Windows/IntelliJ hiện có để tránh cài trùng; chưa cài đặt trong bước inventory.
-2. Xác minh publisher, nguồn phát hành, tương thích IntelliJ và quyền của Cline/Roo Code; kiểm tra đường thực thi có thể bắt buộc qua Gateway.
-3. Thiết kế/kiểm chứng Execution Gateway hoặc sandbox tuân thủ MEM-007 trước khi mở L1–L3.
-4. Xác minh Gemini Free: model ID, quota, terms và data policy; chỉ tạo API key sau phê duyệt riêng.
-5. Benchmark Cline/Roo Code trên synthetic project; Copilot được đánh giá làm fallback khi cần.
-6. Chuẩn hóa GitHub Issues/Projects, templates, labels, `AGENTS.md` và Actions quality gates.
-7. Đánh giá AI Advisor 02 Web peer theo bộ tiêu chí ở transcript 17: chất lượng/trải nghiệm, usage limit, context rollover, GitHub read/write và concurrent interaction; chưa chọn provider.
-8. Telegram Technical Spike vẫn cần phê duyệt riêng.
+1. Chuẩn hóa template brief/decision và quy trình nghiên cứu SRC ở Tầng 1–2.
+2. Chuẩn hóa cách lưu approved brief/decision lên GitHub và cập nhật Knowledge Pack cho NotebookLM.
+3. Kiểm chứng workflow Google AI Studio Build ở Tầng 3.
+4. Kiểm kê Windows/IntelliJ và xác minh provenance, compatibility, quota, terms của Cline/Roo Code/Gemini/Copilot ở Tầng 4.
+5. Thiết kế và kiểm chứng Execution Gateway/sandbox trước khi mở quyền local execution.
+6. Chạy PoC Tầng 4 trên synthetic project với scope nhỏ, approval và evidence.
+7. Chuẩn hóa Product Handover Package.
+8. Tiếp tục thiết kế Tầng 5 sau khi luồng bàn giao ổn định.
 
 **Không có công cụ, credential, workflow, Gateway, Orchestrator/phòng ban agent hoặc thay đổi Windows nào được triển khai chỉ bởi việc cập nhật tài liệu này.**

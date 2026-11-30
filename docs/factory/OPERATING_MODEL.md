@@ -33,24 +33,29 @@ Product Owner khởi tạo ý tưởng, chủ trì Ban tham mưu, duyệt brief/
 4. Có thể bỏ qua Builder nếu dự án không cần.
 
 ### Tầng 4 — Local AI Engineering / Factory Platform Enablement
-1. Kiểm kê OS, IDE, JDK/SDK, Git, container/VM, build tools, workspace và dependency.
-2. Lập kế hoạch cài/configure, nêu nguồn tải, version, quyền, side effect và rollback.
-3. Cài/configure Paperclip, LangGraph, Integration Bridge, Agent Runtime, Provider/Model access và công cụ cần thiết cho Tầng 5 theo phạm vi đã duyệt.
-4. Kết nối GitHub, workspace, lưu trữ state, logging/audit và hệ thống bảo mật.
-5. Thiết lập, kiểm thử Workspace Isolation, Gateway-only Execution, Restricted GUI và approval controls.
-6. Chạy smoke test/integration test bằng synthetic hoặc public data; không dùng dữ liệu private khi chưa được phép.
-7. Ghi inventory, cấu hình không chứa secret, evidence, runbook, recovery/rollback và giới hạn.
-8. Bàn giao Factory Operational Readiness Package. **Không nhận nhiệm vụ phát triển tính năng, sửa bug hay hoàn thiện code của sản phẩm.**
+1. Kiểm kê OS/host, IDE, JDK/SDK, Git, container/VM, build tools, workspace và dependency.
+2. Lập setup plan, nêu source/version, quyền cần dùng, side effect, rollback và approval.
+3. Cài/configure Paperclip, LangGraph, Integration Bridge (theo thiết kế được duyệt), Agent Runtime, Provider/Model access và tool adapters phục vụ Tầng 5.
+4. Đánh giá/cài đặt AI Provider Access Gateway/Router nếu được duyệt; không nhầm với Execution Gateway thuộc MEM-007.
+5. Kết nối GitHub, workspace, storage/state, log/audit, backup/recovery và security controls.
+6. Thiết lập/test Workspace Isolation, Execution Gateway-only, Restricted GUI, least privilege, allowlist, approval, pause/stop/revoke.
+7. Chạy smoke/integration/readiness tests bằng synthetic/public data; xác minh runtime, provider, quota signal và recovery ở mức có thể quan sát.
+8. Ghi inventory, configuration không chứa secret, evidence, runbook, recovery/rollback và giới hạn.
+9. Bàn giao **Factory Operational Readiness Package**. Không phát triển tính năng, sửa bug hoặc hoàn thiện source code của sản phẩm.
 
 ### Tầng 5 — AI Organization Management & Orchestrated Product Factory
-1. Nhận Product Intake gồm approved brief/scope/decisions/acceptance criteria, GitHub project/repository và Builder Artifact (nếu có).
-2. Kiểm tra Operational Readiness từ Tầng 4 và Definition of Ready của dự án; thiếu thì dừng/đề nghị bổ sung.
-3. Paperclip quản lý company/org chart, Agent profiles, reporting hierarchy, project/task assignment, delegation, budget, approval và audit.
-4. Paperclip yêu cầu workflow đã được duyệt thông qua Integration Bridge.
-5. LangGraph thực thi workflow: phân nhánh, điều phối Agent/Runtime/Tool, quản lý dependency, checkpoint, quality gate, rework loop và human approval.
-6. Runtime/Model/Tool thực hiện từng bước theo quyền allowlist; Execution Security kiểm soát filesystem/CLI/GUI.
-7. Kết quả, trạng thái, blocker và evidence được phản hồi về Paperclip; artifact/source/PR/evidence chính thức được lưu trên GitHub.
-8. Product Owner duyệt thay đổi scope/architecture quan trọng, quyền nhạy cảm, chi phí, merge/release/deploy.
+1. Nhận hai đầu vào: **Product Intake** (approved brief, scope, decisions, acceptance criteria, GitHub project/repo, Builder Artifact nếu có) và **Operational Readiness** từ Tầng 4.
+2. Kiểm tra DoR/readiness; thiếu scope, quyền, evidence hoặc security prerequisite thì dừng và yêu cầu bổ sung.
+3. Paperclip quản lý Company, CEO/Manager, phòng ban, Agent Workforce, reporting, project/task, delegation, budget, approval và audit.
+4. Hình thành Project Squad từ Agent Workforce theo nhu cầu; Agent được gắn role/skill, Runtime, Provider/Model, Tools và permission profile đã duyệt.
+5. Paperclip yêu cầu LangGraph chạy workflow version được Product Owner duyệt qua Integration Bridge.
+6. LangGraph điều phối phase/node, dependency, parallel tasks, checkpoint/resume, quality gates, rework loops và human approval.
+7. Runtime thực thi; AI Provider Access Gateway/Router (nếu được triển khai) áp dụng provider/model routing, fallback và quota/cost policy ở các access mode có hỗ trợ. Execution Gateway/Sandbox bảo vệ filesystem/CLI/GUI.
+8. QA/Quality Assurance kiểm tra yêu cầu, thiết kế, code, test, security, privacy, license và evidence xuyên suốt; kết quả fail tạo finding/rework/escalation theo giới hạn.
+9. Product Delivery tổng hợp integrated candidate, acceptance evidence, package, release notes, runbook, rollback và handover.
+10. Product Owner/người có thẩm quyền duyệt nghiệm thu, scope/architecture exception, quyền/budget, merge, release, deploy và bàn giao production.
+
+**Ba năng lực xuyên suốt:** Human-in-the-loop; Governance & Observability; Quota & Resource Management. Chúng áp dụng xuyên Paperclip, LangGraph, Workforce, Runtime/AI Access, QA và Product Delivery; không nhất thiết là ba service riêng.
 
 ## 3. Phân biệt hai loại bàn giao
 

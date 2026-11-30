@@ -100,8 +100,13 @@ Tầng 5 cũng phải sử dụng cùng Execution Security. Paperclip approval h
 
 ## 7. Nguyên tắc vận hành Tầng 5
 
-- Paperclip là AI Organization Control Plane; LangGraph là Workflow & Agent Orchestration.
-- Runtime thực thi; Provider/Model cung cấp suy luận; Tool cung cấp năng lực bên ngoài. Chúng không đồng nhất với Agent role.
+- Paperclip là AI Company Management / Organization Control Plane; LangGraph là SDLC Workflow Orchestration.
+- Agent Workforce được tổ chức theo role/skill và Project Squad; không cần tạo Agent cố định cho mọi chức danh.
+- Runtime thực thi; Provider/Model cung cấp suy luận; Tools cung cấp năng lực bên ngoài. Chúng không đồng nhất với Agent role.
+- AI Provider Access Gateway/Router khác với Execution Gateway theo MEM-007; không giả định route API có thể quản lý quota Web/CLI account.
+- QA + Quality Gates hoạt động xuyên SDLC; review độc lập, evidence, rework và escalation phải được định nghĩa trong workflow.
+- Product Delivery quản lý acceptance/release readiness/package/handover; Product Owner duyệt nghiệm thu, merge/release/deploy.
+- Human-in-the-loop, Governance & Observability và Quota & Resource Management là năng lực xuyên suốt.
 - SDLC workflow phải được nghiên cứu và Product Owner phê duyệt riêng trước khi tự động hóa.
 - Không cần mọi phòng ban/Agent cho mọi dự án; tổ chức Project Squad theo nhu cầu.
 - Bắt đầu bằng PoC nhỏ; không triển khai hàng loạt Agent ngay.

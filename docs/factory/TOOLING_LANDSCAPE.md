@@ -11,7 +11,7 @@
 - [FACTORY_STATE.md](../../FACTORY_STATE.md) sở hữu snapshot trạng thái hiện tại của Factory.
 - File này sở hữu danh mục công cụ/provider, trạng thái kiểm chứng, điều kiện lựa chọn và nguồn tham khảo.
 
-> **Cập nhật theo MEM-015:** Tầng 2 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
+> **Cập nhật theo MEM-015:** Tầng 1 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
 
 ## 1. Baseline công cụ được chọn
 

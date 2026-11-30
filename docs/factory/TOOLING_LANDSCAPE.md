@@ -109,3 +109,62 @@ Không cài đồng loạt công cụ chồng lấn. Chỉ chốt sau PoC.
 - Google AI Studio: https://aistudio.google.com/
 
 **Ghi chú:** đây là shortlist ban đầu, không phải benchmark, security review hoặc phê duyệt license đầy đủ. Xác minh nguồn chính thức lại trước khi dùng.
+
+
+## 12. Baseline công cụ đã được Product Owner chấp thuận (2026-11-30)
+
+| Chức năng | Công cụ baseline | Trạng thái |
+|---|---|---|
+| Coding agent ban đầu | GitHub Copilot trong IntelliJ | Chọn hướng; cần PoC |
+| Quản lý session/worktree | Ưu tiên JetBrains Air | Ưu tiên kiểm tra; không bắt buộc nếu thêm chi phí/thiếu phù hợp |
+| Task và trạng thái | GitHub Issues + Projects | Chọn làm nguồn chuẩn |
+| Automation/CI/quality gates | GitHub Actions | Chọn; workflow thực tế chưa được tạo/xác minh |
+| Builder | Google AI Studio Build | Tùy chọn |
+| Research knowledge base | NotebookLM/Gemini Notebook | Bổ trợ; GitHub vẫn là nguồn chuẩn |
+| Orchestrator | GitHub + Air + Copilot trước; thin CLI/script nếu cần | Chưa triển khai |
+| API billing | Mặc định cấm ngoài phê duyệt | Chính sách đã chấp thuận |
+
+Không tạo task database, CI server, coding agent hoặc multi-agent platform riêng ở giai đoạn đầu.
+
+## 13. Cloud-first AI Provider Pool — ứng viên theo vai trò
+
+Ưu tiên inference cloud, hạn chế model local để bảo vệ CPU/GPU/RAM. Các mục dưới đây là shortlist nghiên cứu, không phải provider đã kết nối hoặc được duyệt billing.
+
+**Tài nguyên đã có/từng thử:** ChatGPT Web/Advisor 01 (tư vấn thủ công, không phải API); YandexGPT/Advisor 02 (vai trò đã duyệt, API/billing/quota chưa xác minh); Gehihi 01/Gemini API (đã từng gọi REST thành công qua PowerShell, cần kiểm tra lại model ID/quota/terms); Google AI Studio Build (builder tùy chọn); Codex CLI profiles 01/02/08 (từng sử dụng, cần xác minh login/quota); GitHub Copilot (coding agent ban đầu đã chọn, cần kiểm tra giới hạn gói).
+
+| Provider/service | Năng lực cần thử | Ghi chú |
+|---|---|---|
+| DeepSeek API | Reasoning/coding/review | Phân biệt API với Web |
+| Groq Cloud | Hosted inference tốc độ cao cho model trong catalog | Provider inference, không phải model |
+| Z.ai / GLM Flash | Tác vụ nhanh, coding/reasoning | Xác minh model ID và quota |
+| Cloudflare Workers AI | Hosted inference, tác vụ phụ trợ | Kiểm tra neurons quota và giá |
+| Cohere Trial | Embedding, reranking, RAG; Command cho text | Trial có thể hết hạn |
+| Alibaba Qwen | Coding/reasoning/multilingual | Đánh giá model và endpoint |
+| Mistral | General/coding/document tasks | Model và free/trial cần xác minh |
+| Cerebras | Hosted inference nhanh | Catalog và rate limit |
+| OpenRouter | Unified access/routing thử nghiệm | Kiểm tra từng model/provider và data policy |
+| NVIDIA NIM | Hosted inference hoặc deployment theo entitlement | Không mặc định self-host |
+| SambaNova | Hosted inference | Xác minh trial/quota |
+| Hugging Face Inference | Model discovery/hosted inference | Endpoint, cold start, privacy, cost |
+| SiliconFlow | Multi-model inference | Region, quota, billing |
+| Ollama Cloud | Hosted model access | Không nhầm với Ollama local |
+
+Gợi ý role mapping là giả thuyết: Gemini/DeepSeek/ChatGPT cho research/planning; model code-capable qua coding runtime cho development; provider độc lập cho review; Groq/Cerebras/GLM Flash cho tác vụ nhanh; Cohere cho retrieval/rerank; Cloudflare cho inference phụ trợ. Mọi mapping phải qua benchmark.
+
+## 14. Knowledge tools
+NotebookLM đã được đổi tên thành Gemini Notebook trong năm 2026. Có thể dùng làm research notebook để tập hợp nguồn, hỏi đáp theo tài liệu và tạo research notes. Không thay GitHub làm source of truth; quyết định, ADR, test evidence và tài liệu chính thức phải được review rồi commit vào repository. Không đưa private ChatGPT memory hoặc secret vào notebook/agent khác nếu chưa được phép.
+
+## 15. Orchestrator decision ladder
+- **Level 0:** GitHub Issues/Projects + Air + Copilot + PR review; orchestration thủ công. Đây là điểm bắt đầu.
+- **Level 1:** Issue templates, labels, project fields, AGENTS.md, GitHub Actions và YAML/Markdown registry.
+- **Level 2:** thin PowerShell/Node.js CLI chỉ khi handoff, provider routing, quota, worktree, state/recovery hoặc reporting gây ma sát lặp lại có thể đo.
+- **Level 3:** chỉ sau PoC mới xem xét Paperclip, Armada, OpenHands SDK, LangGraph, Temporal hoặc gateway framework.
+
+Không cài Paperclip/Armada/LangGraph/Temporal ngay. Không xây vì dự đoán nhu cầu tương lai; cần pain point tái hiện, đánh giá giải pháp có sẵn và chi phí vòng đời.
+
+## 16. Air/Copilot và MEM-007
+Air/Copilot được chọn làm hướng thực thi ban đầu nhưng agent local có thể đọc/sửa workspace và chạy lệnh. MEM-007 yêu cầu mọi thao tác local đi qua Execution Gateway:
+- Không coi Git worktree là sandbox bảo mật OS.
+- Không cấp agent đường shell/filesystem/Git/package manager/GUI riêng vượt Gateway.
+- Trước khi Gateway tương thích được triển khai và kiểm thử, chỉ PoC plan/read-only hoặc workspace thử nghiệm giới hạn, có giám sát.
+- Cloud Run không mặc định miễn phí; chi phí phải được duyệt.

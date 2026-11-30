@@ -115,13 +115,14 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
 
 
-## 12. Ranh giới điều hành bốn tầng và Orchestrator
+## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
 
-- **Tầng 1–3 do Product Owner trực tiếp quản lý:** Tầng 1 là Ban tham mưu AI/AI Conversation; Tầng 2 là Builder tùy chọn (Google AI Studio); Tầng 3 là Local Engineering (IntelliJ, Cline/Roo Code và công cụ đã được duyệt). Không mô tả Orchestrator là lớp điều phối ngang điều khiển ba tầng này.
-- **Tầng 4 là Orchestrated Product Factory:** Orchestrator chỉ bắt đầu điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói đạt Definition of Ready.
-- Ở Tầng 4, Orchestrator phân tích gap, lập kế hoạch, gọi các agent/phòng ban chức năng, tạo Project Squad phù hợp, điều phối engineering/QA/security/DevOps/documentation/integration và thu thập evidence.
-- GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record và automation/quality; GitHub không phải Orchestrator.
-- NotebookLM là Knowledge & Memory Service xuyên Tầng 1–4, hỗ trợ nghiên cứu/tra cứu/đối chiếu; không phải tầng riêng, không phải Orchestrator và không phải source of truth. Chỉ dùng nguồn đã chọn lọc và được phép chia sẻ; không giả định có sync GitHub tự động.
-- Product Owner giữ quyền phê duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ policy. Agent không tự cấp quyền hoặc tự vượt approval gate.
-- Execution Security (workspace isolation, Gateway-only execution, Restricted GUI) là ràng buộc xuyên suốt các hoạt động thực thi; Gateway hiện chưa triển khai, không được tuyên bố đã sẵn sàng.
-- Mô hình trên là kiến trúc mục tiêu; không suy diễn rằng Orchestrator, agent registry, phòng ban hoặc workflow tự động đã được triển khai.
+- **Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC:** Product Owner bắt đầu trao đổi với ChatGPT Web; ChatGPT gợi ý nguồn SRC; người dùng tải/chọn nguồn và đưa lên NotebookLM để nghiên cứu; sau đó chuyển ý tưởng cùng bối cảnh sang Tầng 2.
+- **Tầng 2 — Ban tham mưu AI:** Product Owner dùng AI Conversation tổ chức cuộc họp giữa ChatGPT, Gemini, DeepSeek và các AI Web khác; các AI phân tích/phản biện/tổng hợp; Product Owner đánh giá và duyệt. Kết quả đã duyệt được đưa NotebookLM đối chiếu với SRC; nếu chưa ổn thì quay lại Ban tham mưu; nếu ổn, ChatGPT hỗ trợ ghi approved brief/decision lên GitHub.
+- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa kết quả lên GitHub.
+- **Tầng 4 — Local AI Engineering:** Product Owner trực tiếp giám sát coding agents trên máy. Baseline ưu tiên IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng; VS Code có thể dùng khi phù hợp. Agent có thể inventory/setup môi trường, cài công cụ, chạy build/test, phân tích lỗi và sửa code trong scope được cấp.
+- **Tầng 5 — Orchestrated Product Factory:** blueprint đang thiết kế; dự kiến tiếp nhận Product Handover Package từ Tầng 4, kiểm tra DoR và điều phối các agent/phòng ban để hoàn thiện sản phẩm. Chưa triển khai.
+- **NotebookLM** là Knowledge & Memory Service hỗ trợ xuyên suốt, không phải một tầng và không phải source of truth. Nó nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức được phép chia sẻ; không có quyền phê duyệt hoặc tự sửa GitHub.
+- **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues, Projects, Actions và evidence. Repository Public chỉ nhận nội dung đã được phép công khai; không tự động sao chép raw transcript private.
+- **Execution Security** là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không tuyên bố local agents đã có quyền thao tác hệ thống an toàn.
+- Product Owner giữ quyền quyết định scope, thay đổi kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ rủi ro.

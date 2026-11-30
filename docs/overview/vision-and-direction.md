@@ -115,17 +115,17 @@ Factory tiến bộ khi:
 
 ## 9. Đọc tiếp ở đâu?
 
-- [TIER_2_AI_CONVERSATION.md](../../TIER_2_AI_CONVERSATION.md) — thiết kế Tầng 2 Web-tab first.
+- [TIER_2_AI_CONVERSATION.md](../architecture/tiers/tier-2-ai-conversation.md) — thiết kế Tầng 2 Web-tab first.
 
 | Muốn hiểu | Tài liệu |
 |---|---|
 | Ý đồ và mục đích tổng thể | Tài liệu này |
-| Chức năng từng file, nơi lưu từng loại thông tin | [FILE_MAP.md](../../FILE_MAP.md) |
-| Trạng thái thực tế, quyết định đã duyệt và bước tiếp theo | [FACTORY_STATE.md](../../FACTORY_STATE.md) |
+| Chức năng từng file, nơi lưu từng loại thông tin | [FILE_MAP.md](../reference/file-map.md) |
+| Trạng thái thực tế, quyết định đã duyệt và bước tiếp theo | [FACTORY_STATE.md](../operations/factory-state.md) |
 | Quy tắc bắt buộc cho AI làm việc trong repo | [AI_CONTEXT.md](../../AI_CONTEXT.md) |
-| Mô hình vận hành và vai trò | [OPERATING_MODEL.md](OPERATING_MODEL.md) |
-| Kiến trúc Orchestrator, phòng ban và lộ trình Level 0–3 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) |
-| Công cụ được chọn và các ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) |
-| Danh mục các project | [PROJECTS.md](../../PROJECTS.md) |
+| Mô hình vận hành và vai trò | [OPERATING_MODEL.md](../operations/operating-model.md) |
+| Kiến trúc Orchestrator, phòng ban và lộ trình Level 0–3 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) |
+| Công cụ được chọn và các ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) |
+| Danh mục các project | [PROJECTS.md](../operations/projects-index.md) |
 
 **Quy tắc cho người/agent mới:** đọc tài liệu này trước để hiểu *vì sao* Factory tồn tại; sau đó đọc `AI_CONTEXT.md`, `FACTORY_STATE.md` và tài liệu của project được giao để biết *được phép làm gì, hiện đang ở đâu và bước tiếp theo là gì*. Nếu tài liệu mâu thuẫn, không tự đoán: nêu mâu thuẫn và yêu cầu Product Owner xác nhận.

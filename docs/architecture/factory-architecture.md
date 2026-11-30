@@ -219,7 +219,7 @@ Task mapping Paperclip ↔ GitHub Issue và state sync chi tiết cần được
 
 Không cần tiếp tục tìm một phần mềm quản lý trung tâm khác chỉ để lấp chỗ trống trong mô hình hiện tại. Agent, model, quota, Gateway/Router implementation và SDLC sẽ được quyết định bên trong khung kiến trúc này; không tự động làm thay đổi vai trò Paperclip và LangGraph.
 
-Chi tiết xem [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md).
+Chi tiết xem [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](tiers/tier-5/architecture.md).
 
 ## 9. NotebookLM và GitHub — dịch vụ/nền tảng hỗ trợ, không phải tầng
 

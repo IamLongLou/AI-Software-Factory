@@ -157,8 +157,8 @@ Chưa chọn hoặc cài extension/framework cụ thể. LangGraph, AutoGen, Cre
 
 ## 11. Tài liệu liên quan
 
-- [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md)
-- [OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md)
-- [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md)
-- [APPROVED_DECISIONS.md](ai-coordination/memory/APPROVED_DECISIONS.md)
-- [AI_WORKFLOW.md](ai-coordination/AI_WORKFLOW.md)
+- [FACTORY_ARCHITECTURE.md](../factory-architecture.md)
+- [OPERATING_MODEL.md](../../operations/operating-model.md)
+- [TOOLING_LANDSCAPE.md](../../research/tooling-landscape.md)
+- [APPROVED_DECISIONS.md](../../../ai-coordination/memory/APPROVED_DECISIONS.md)
+- [AI_WORKFLOW.md](../../../ai-coordination/AI_WORKFLOW.md)

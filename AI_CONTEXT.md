@@ -92,17 +92,23 @@ Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation,
 - Đầu ra là Factory Operational Readiness Package: inventory, component/version manifest, config không chứa secret, runtime/provider status, security posture, test evidence, runbook, recovery/rollback và limits.
 - **Không phát triển tính năng, sửa bug, xử lý backlog hoặc hoàn thiện source code của sản phẩm.** Công việc SDLC thuộc Tầng 5.
 
-### Tầng 5 — AI Organization & Orchestrated Product Factory
-- Paperclip quản lý tổ chức, Agent profile, reporting hierarchy, project/task, delegation, budget, approval và audit.
-- LangGraph điều phối workflow đã được Product Owner duyệt: state, node/agent invocation, dependency, branch/parallelism, checkpoint, quality gate, rework và human-in-the-loop.
-- Integration Bridge là thành phần cần thiết kế/PoC; không giả định có adapter native Paperclip–LangGraph.
-- Agent Runtime thực thi; Provider/Model cung cấp suy luận; Tools cung cấp năng lực bên ngoài. Đây là các lớp riêng.
+### Tầng 5 — AI Agent Organization & SDLC Execution
+- **Paperclip** là AI Company Management / Organization Control Plane: quản lý company, CEO/Manager, phòng ban, Agent Workforce profiles, reporting hierarchy, project/task, delegation, budget, approval và audit.
+- **LangGraph** là SDLC Orchestration: điều phối workflow/state, Agent/node invocation, dependency, branching/parallelism, checkpoint/resume, quality gates, rework và human-in-the-loop. SDLC cụ thể phải được Product Owner phê duyệt riêng.
+- **Agent Workforce** là pool Agent theo role/skill: Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery. Role không đồng nghĩa một Agent instance cố định; reviewer cần độc lập đủ với người tạo output.
+- **Runtime & AI Access** gồm Agent Runtime (CLI/SDK/adapters/tools), Provider/Model và AI Provider Access Gateway/Router capability. Runtime/provider/model/quota cụ thể chưa chốt; Gemini, Qwen, DeepSeek, Kimi là pool khảo sát.
+- **QA + Quality Gates** là Quality Assurance xuyên SDLC: review, test, security/privacy/license checks, evidence, defect/rework, DoR/DoD và escalation.
+- **Product Delivery** gồm acceptance, release readiness, packaging, docs/runbook, rollback và handover. Product Owner/người có thẩm quyền duyệt acceptance, merge, release, deploy và production handover.
+- Ba năng lực xuyên suốt: **Human-in-the-loop**, **Governance & Observability**, **Quota & Resource Management**.
+- **Integration Bridge**, AI Provider Access Gateway/Router implementation, Runtime wiring, GitHub task mapping và policy/schema cần thiết kế/PoC; không giả định adapter native hoặc tích hợp đã hoạt động.
 - Tầng 5 nhận Product Intake từ approved brief/decisions ở Tầng 2/GitHub và Builder Artifact tùy chọn từ Tầng 3; đồng thời cần Operational Readiness từ Tầng 4.
-- SDLC workflow phải được nghiên cứu và Product Owner phê duyệt riêng; lựa chọn Paperclip + LangGraph không đồng nghĩa workflow SDLC đã chốt.
+- Không cần tìm một control plane khác chỉ để lấp chỗ trống trong kiến trúc này. Các lựa chọn Agent, Provider, Runtime, quota, gateway implementation và SDLC được quyết định trong khung hiện tại, không tự động làm thay đổi vai trò Paperclip/LangGraph.
 
-**Bảo vệ hệ thống:** không chạy Administrator mặc định; không tự gọi UAC; không tắt/gỡ Defender, Firewall hoặc antivirus; không truy cập toàn ổ đĩa; không xóa/sửa file ngoài workspace; không tự cấp quyền. Thay đổi PATH/JAVA_HOME, registry, service, driver, network hoặc cấu hình bảo mật cần approval riêng, tác động và rollback rõ ràng.
+**Phân biệt Gateway:** Execution Gateway theo MEM-007 bảo vệ thao tác máy (filesystem/CLI/Git/package/GUI); AI Provider Access Gateway/Router định tuyến truy cập model và usage/cost policy. Hai chức năng không thay thế nhau. Không giả định API Router có thể đọc hoặc hợp nhất quota Web/CLI account.
 
-Gateway chưa triển khai; không mở L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng. Paperclip approval và LangGraph interrupt không thay thế OS-level isolation/Gateway. Git worktree không phải sandbox OS. Hết quota thì dừng hoặc chuyển sang provider đã allowlist; không tự bật billing hoặc né giới hạn.
+**Bảo vệ hệ thống:** không chạy Administrator mặc định; không tự gọi UAC; không tắt/gỡ Defender, Firewall hoặc antivirus; không truy cập toàn ổ đĩa; không xóa/sửa file ngoài workspace; không tự cấp quyền. Thay đổi hệ thống cần approval riêng, tác động và rollback rõ ràng.
+
+Execution Gateway chưa triển khai; không mở L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng. Paperclip approval và LangGraph interrupt không thay thế OS-level isolation/Gateway. Git worktree không phải sandbox OS. Hết quota thì dừng hoặc chuyển sang provider đã allowlist; không tự bật billing hoặc né giới hạn.
 
 ## 9. Kỷ luật thay đổi
 
@@ -138,7 +144,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **Tầng 2 — AI Advisory Council:** Product Owner chủ trì AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; đánh giá và duyệt kết luận. NotebookLM đối chiếu với SRC; approved brief/decision được ghi vào GitHub.
 - **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa artifact lên GitHub.
 - **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chỉ chuẩn bị, cài/configure, bảo mật và kiểm chứng môi trường/nền tảng để Tầng 5 hoạt động. Không hoàn thiện sản phẩm hoặc sửa backlog sản phẩm.
-- **Tầng 5 — AI Organization Management & Orchestrated Product Factory:** Paperclip quản lý tổ chức/Agent/dự án/điều hành; LangGraph điều phối workflow/agent execution; Runtime thực thi; Bridge kết nối. Tầng 5 phát triển và hoàn thiện sản phẩm sau khi nhận Product Intake đã duyệt và Operational Readiness đạt yêu cầu.
+- **Tầng 5 — AI Agent Organization & SDLC Execution:** Paperclip quản lý tổ chức/Agent; LangGraph điều phối SDLC workflow; Agent Workforce thực thi nhiệm vụ chuyên môn qua Runtime/AI Access; QA/Quality Gates kiểm soát chất lượng; Product Delivery chuẩn bị acceptance/release/handover. Human-in-the-loop, Governance & Observability và Quota & Resource Management là năng lực xuyên suốt.
 - **NotebookLM** là Knowledge & Memory Service xuyên tầng, không phải một tầng và không phải source of truth. Nó nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức được phép chia sẻ; không có quyền phê duyệt hoặc tự sửa GitHub.
 - **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues/Projects, Actions và evidence. Paperclip giữ trạng thái tổ chức/điều hành; task mapping với GitHub phải được thiết kế để tránh hai trạng thái xung đột.
 - **Execution Security** là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không tuyên bố local agents đã có quyền thao tác hệ thống an toàn.

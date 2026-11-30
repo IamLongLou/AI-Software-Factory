@@ -1,6 +1,6 @@
 # AI Software Factory
 
-**AI Software Factory** là workbench phát triển phần mềm do con người chỉ huy, phối hợp nhiều AI cố vấn và coding agent để tăng tốc nghiên cứu, xây dựng, kiểm thử và hoàn thiện sản phẩm, đồng thời học hỏi kỹ thuật phần mềm.
+**AI Software Factory** là workbench phát triển phần mềm do con người chỉ huy, phối hợp AI cố vấn, Builder tùy chọn và một AI Agent Organization để nghiên cứu, xây dựng, kiểm thử, nghiệm thu và hoàn thiện sản phẩm. Kiến trúc gồm năm tầng; Tầng 4 chuẩn bị nền tảng để Tầng 5 vận hành, còn Tầng 5 quản lý Agent Workforce và SDLC execution bằng Paperclip + LangGraph.
 
 **Mục tiêu tối thượng: HỌC HỎI.** Prototype và sản phẩm là kết quả có thể đạt được khi khả thi và hữu ích, không phải nghĩa vụ của mọi thử nghiệm.
 
@@ -14,7 +14,7 @@
 - **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
 - **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
-Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) về kiến trúc năm tầng và Orchestrator; [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) về Tầng 2 AI Conversation; [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
+Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) về kiến trúc năm tầng và Tầng 5 AI Agent Organization & SDLC Execution; [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) về Tầng 2 AI Conversation; [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
 
 ## Cấu trúc repository
 
@@ -25,7 +25,7 @@ Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.m
 - [MIGRATION_MAP.md](MIGRATION_MAP.md) — hồ sơ lịch sử di chuyển cấu trúc.
 - [FILE_MAP.md](FILE_MAP.md) — chức năng, phạm vi và nguồn chuẩn của từng file Markdown trong repository.
 - [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) — đặc tả chuẩn Tầng 2 AI Conversation Web-tab first.
-- [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md) — thiết kế Tầng 5 với Paperclip + LangGraph; lựa chọn đã chốt, chưa triển khai.
+- [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md) — kiến trúc chi tiết Tầng 5: Paperclip, LangGraph, Agent Workforce, Runtime/AI Access, QA/Quality Gates, Product Delivery và năng lực xuyên suốt; khung đã hình thành, chưa triển khai.
 - [ai-coordination/](ai-coordination/README.md) — quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành của AI Team.
 
 ## Các project hiện có

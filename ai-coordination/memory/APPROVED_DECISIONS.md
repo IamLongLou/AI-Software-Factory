@@ -281,3 +281,32 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** cài đặt/triển khai Paperclip hoặc LangGraph, xây Bridge, tạo Agent hàng loạt, bật billing, tạo API key, mở quyền thực thi, triển khai Gateway/sandbox hoặc tự chọn SDLC workflow. Các việc này cần PoC/approval riêng.
 
 **Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../../docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).
+
+
+
+## MEM-017 — Hoàn thiện khung kiến trúc Tầng 5: AI Agent Organization & SDLC Execution
+
+**Trạng thái:** ĐÃ ĐƯỢC PRODUCT OWNER CHẤP THUẬN Ở CẤP KIẾN TRÚC TỔNG THỂ  
+**Ngày:** 2026-11-30  
+**Phạm vi:** Chuẩn hóa các thành phần và năng lực của Tầng 5; chuyển từ kiến trúc khung sang giai đoạn thiết kế chi tiết.
+
+**Quyết định của Product Owner:**
+
+1. Kiến trúc tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết. Không cần tiếp tục tìm một phần mềm quản lý trung tâm khác chỉ để lấp chỗ trống trong mô hình Paperclip + LangGraph hiện tại.
+2. **Paperclip — AI Company Management / Organization Control Plane:** quản lý company, CEO/Manager, phòng ban, Agent profiles, chức danh/trách nhiệm, reporting hierarchy, project/task, delegation, budget, approval và audit.
+3. **LangGraph — SDLC Orchestration:** điều phối workflow/state, Agent/node invocation, dependency, branching/parallel execution, checkpoint/resume, quality gate, rework loop, escalation và human-in-the-loop.
+4. **Agent Workforce:** pool nhân sự AI chuyên môn theo Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery. Vai trò logic được xác định ở cấp kiến trúc; Agent instance cụ thể chưa khảo sát/chọn hết.
+5. **Runtime & AI Access:** tách Agent Runtime (CLI/SDK/adapters/tools), Model Providers và năng lực AI Provider Access Gateway/Router. Gemini, Qwen, DeepSeek, Kimi và provider khác là pool khảo sát; provider/model/runtime/quota cụ thể chưa chốt.
+6. **AI Provider Access Gateway/Router:** nhu cầu kiến trúc gồm source selection/routing, allowlist, fallback, usage/quota signal, concurrency và cost policy. Giải pháp cụ thể chưa chọn. Không được giả định Gateway/Router có thể đọc hoặc hợp nhất quota của mọi Web account hay CLI account; chỉ áp dụng kiểm soát chính xác khi provider/access mode hỗ trợ.
+7. **QA + Quality Gates:** năng lực Quality Assurance/Governance xuyên SDLC, bao gồm review, test, security/privacy/license checks, evidence, defect/rework, DoR/DoD và escalation. Tiêu chí và gate sequence cụ thể chờ SDLC design.
+8. **Product Delivery:** năng lực nghiệm thu, release readiness, packaging, release notes, documentation/runbook, handover và rollback. Product Owner/người có thẩm quyền giữ quyền quyết định acceptance, merge, release, deploy và production handover.
+9. Ba năng lực xuyên suốt là **Human-in-the-loop**, **Governance & Observability**, và **Quota & Resource Management**; áp dụng xuyên Paperclip, LangGraph, Workforce, Runtime/AI Access, QA và Product Delivery.
+10. Phân biệt **Execution Gateway/Security Gateway** theo MEM-007 (bảo vệ filesystem/CLI/Git/package manager/GUI) với **AI Provider Access Gateway/Router** (truy cập/routing model). Hai chức năng không thay thế nhau.
+11. Khung kiến trúc này đủ để đi vào thiết kế chi tiết, nhưng không xác nhận các thành phần đã cài đặt/tích hợp/vận hành. Integration Bridge, Runtime, Provider/Model, Gateway/Router implementation, quota, Agent cụ thể, QA policy và Product Delivery flow cần khảo sát/PoC.
+12. SDLC workflow cụ thể vẫn là quyết định riêng của Product Owner. Việc chọn LangGraph không có nghĩa quy trình SDLC đã chốt.
+13. Giữ nguyên ranh giới hiện hành: Tầng 4 chuẩn bị/cài đặt/cấu hình/bảo mật/kiểm chứng nền tảng để Tầng 5 hoạt động; Tầng 4 không phát triển tính năng, sửa bug hoặc hoàn thiện sản phẩm. Tầng 5 tiếp nhận Product Intake từ Tầng 2/GitHub và Builder Artifact tùy chọn từ Tầng 3 cùng Operational Readiness từ Tầng 4.
+14. Product Owner giữ quyền quyết định cuối cùng về scope/architecture, Agent permission, provider/billing, risk exception, acceptance, merge, release và deploy. Không auto-merge/release/deploy.
+
+**Không phê duyệt:** chọn Agent instance cụ thể, chọn Runtime/Provider/Model cuối cùng, tạo API key, bật billing, chốt quota, chọn Gateway/Router implementation, xây Integration Bridge, tự chọn SDLC workflow, triển khai production, mở quyền thực thi hoặc thay đổi Windows. Các nội dung này cần thiết kế/PoC/approval riêng.
+
+**Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../../docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).

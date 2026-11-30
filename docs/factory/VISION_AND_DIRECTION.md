@@ -44,12 +44,12 @@ Tự chủ không có nghĩa tự viết lại mọi framework, tự huấn luy�
 - **Tầng 2 — AI Advisory Council:** AI Conversation điều phối các AI Web participant; Product Owner chủ trì và phê duyệt.
 - **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần.
 - **Tầng 4 — Factory Platform Enablement:** Local AI Engineering chuẩn bị host, công cụ, Paperclip, LangGraph, Bridge, Runtime, Provider/Model, GitHub integration và security controls. Không làm tính năng, sửa bug hoặc hoàn thiện sản phẩm.
-- **Tầng 5 — AI Organization & Product Factory:** Paperclip quản lý tổ chức/Agent/project; LangGraph điều phối workflow đã duyệt; Runtime thực thi; Bridge kết nối. Đây là nơi vận hành SDLC và phát triển/hoàn thiện sản phẩm.
+- **Tầng 5 — AI Agent Organization & SDLC Execution:** Paperclip quản lý công ty/nhân sự AI; LangGraph điều phối SDLC; Agent Workforce đảm nhiệm vai trò chuyên môn; Runtime & AI Access kết nối model/tools; QA + Quality Gates kiểm tra xuyên SDLC; Product Delivery chuẩn bị nghiệm thu/phát hành/bàn giao.
 - **NotebookLM:** Knowledge & Memory Service xuyên tầng, không có quyền phê duyệt.
 - **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR và evidence.
 - **Execution Security:** policy xuyên suốt mọi hoạt động thực thi; không phải một tầng.
 
-Agent role, Agent instance, Provider, Model, Runtime, Tool, Workflow và Control Plane là các lớp riêng. Paperclip không tự cung cấp model/runtime chỉ bằng cách tạo hồ sơ Agent; LangGraph không thay thế chức năng quản trị tổ chức của Paperclip.
+Ba năng lực xuyên suốt là Human-in-the-loop, Governance & Observability, và Quota & Resource Management. Agent role, Agent instance, Provider, Model, Runtime, Tool, Workflow và Control Plane là các lớp riêng. Paperclip không tự cung cấp model/runtime chỉ bằng cách tạo hồ sơ Agent; LangGraph không thay thế chức năng quản trị tổ chức của Paperclip.
 
 ## 4. Factory và các project
 
@@ -69,12 +69,16 @@ Năm tầng vận hành theo hai luồng hội tụ ở Tầng 5:
 
 **Tầng 4 không hoàn thiện sản phẩm.** Nó chuẩn bị môi trường và công cụ để Tầng 5 có thể hoạt động an toàn, ổn định. Đầu ra Tầng 4 là Factory Operational Readiness Package, không phải Product Handover Package.
 
-**Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc:**
-- Paperclip là AI Organization Control Plane: tổ chức, nhân sự AI, reporting hierarchy, project/task, delegation, budget, approval và audit.
-- LangGraph là Workflow & Agent Orchestration: graph/state, agent/node invocation, dependency, branch/parallelism, checkpoint/resume, quality gate, rework và human approval.
-- Integration Bridge cần thiết kế/PoC; không giả định adapter native.
-- Agent Runtime, Provider/Model và Tools phải được chọn/kiểm chứng riêng.
-- SDLC workflow vẫn cần nghiên cứu và Product Owner phê duyệt riêng; chưa tự động hóa hoặc triển khai.
+**Khung tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết (MEM-017):**
+- Paperclip: AI Company Management / Organization Control Plane.
+- LangGraph: SDLC Workflow & Agent Orchestration.
+- Agent Workforce: nhân sự AI theo Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery.
+- Runtime & AI Access: CLI/SDK/adapters/tools, Model Providers và nhu cầu AI Provider Access Gateway/Router.
+- QA + Quality Gates: Quality Assurance xuyên SDLC.
+- Product Delivery: acceptance, release readiness, packaging và handover.
+- Human-in-the-loop, Governance & Observability và Quota & Resource Management là năng lực xuyên suốt.
+- Integration Bridge, Runtime, Provider/Model, Gateway/Router implementation và quota cần khảo sát/PoC. Không giả định có adapter native hoặc có thể hợp nhất quota Web/CLI/API.
+- SDLC workflow cụ thể vẫn cần Product Owner nghiên cứu và phê duyệt riêng.
 
 Các thành phần ở Tầng 4–5 chưa mặc nhiên được cài đặt hoặc tích hợp. Mọi thao tác local phải tuân thủ MEM-007; Gateway chưa triển khai. Không bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc mở billing ngoài phê duyệt.
 

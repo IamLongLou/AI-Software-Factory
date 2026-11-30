@@ -1,103 +1,97 @@
 # Điều lệ AI Software Factory
 
-## 1. Sứ mệnh: học hỏi là ưu tiên hàng đầu
+**Phiên bản định hướng:** 2026-11-30
 
-Mục tiêu tối thượng của AI Software Factory là **HỌC HỎI** thông qua nghiên cứu, khám phá, thử nghiệm và thực hành kỹ thuật phần mềm.
+## 1. Sứ mệnh
 
-Factory không bắt buộc biến mọi ý tưởng thành sản phẩm thương mại. Một prototype, benchmark, kết quả không thành công hoặc lý do dừng lại được ghi chép rõ ràng vẫn có thể là kết quả tốt nếu giúp nâng cao hiểu biết và năng lực kỹ thuật.
+AI Software Factory là **workbench phát triển phần mềm đa AI do con người chỉ huy**. Factory phối hợp các AI cố vấn, coding agent và công cụ kỹ thuật để nghiên cứu, xây dựng, kiểm thử và hoàn thiện nhiều sản phẩm.
 
-Thứ tự ưu tiên:
-1. Học các khái niệm, công nghệ, phương pháp và cách ra quyết định trong kỹ thuật phần mềm.
-2. Nghiên cứu, khám phá công cụ, model, Agent, kiến trúc và quy trình mới.
-3. Thiết kế thí nghiệm, so sánh phương án, đo kết quả và ghi lại bài học.
-4. Xây dựng prototype hoặc sản phẩm hữu ích khi khả thi và có giá trị.
+Factory không phải công ty AI tự trị và không nhằm thay thế quyền quyết định của con người.
 
-## 2. Học tập kỹ thuật phần mềm
+**Học hỏi là ưu tiên tối thượng.** Factory theo đuổi hai đầu ra:
+- **Learning Output:** hiểu biết kỹ thuật, phương pháp luận, kiến trúc, lý do lựa chọn, trade-off, cách kiểm chứng và bài học.
+- **Product Output:** phần mềm, tính năng, prototype, mã nguồn, test, tài liệu và artifact kỹ thuật hữu ích.
 
-Factory cần thực hành toàn bộ vòng đời phát triển phần mềm, không chỉ sinh mã nguồn:
+Một thử nghiệm không tạo sản phẩm vẫn có giá trị nếu kiểm chứng được giả thuyết và tạo kiến thức có thể tái sử dụng.
 
-- Khám phá vấn đề, nghiên cứu và đánh giá tính khả thi.
-- Phân tích nghiệp vụ và Requirements Engineering: BRD, SRS, user story và acceptance criteria.
-- Phân tích hệ thống: use case, activity, sequence và state model.
-- Thiết kế UX/UI và tương tác.
-- Kiến trúc phần mềm, ranh giới module và Architecture Decision Record.
-- Kỹ thuật cơ sở dữ liệu: ERD, chuẩn hóa, schema, index và migration.
-- Triển khai: frontend, backend, API, cơ sở dữ liệu, tích hợp và tái cấu trúc.
-- Kỹ thuật chất lượng: test plan, test case, unit, integration, API, E2E và các kiểm thử phi chức năng phù hợp.
-- Build, CI/CD, phát hành, đóng gói và DevOps.
-- Bảo mật, bảo trì, tài liệu và quản lý dự án.
+## 2. Phạm vi học tập kỹ thuật phần mềm
 
-Engineering Learning Mode cần giải thích vì sao lựa chọn được đưa ra, các đánh đổi, phương án thay thế và cách kiểm chứng. Người dùng cần có khả năng tự lập luận và đánh giá các quyết định kỹ thuật.
+Factory hỗ trợ thực hành toàn bộ vòng đời phát triển phần mềm, tùy nhu cầu từng dự án:
+- Khám phá vấn đề, nghiên cứu, phân tích nghiệp vụ và yêu cầu.
+- Mô hình hóa hệ thống, UX/UI, kiến trúc và Architecture Decision Record.
+- Thiết kế cơ sở dữ liệu, schema, migration và tích hợp.
+- Frontend, backend, API, desktop/mobile, sửa lỗi và tái cấu trúc.
+- Unit, integration, API, E2E và kiểm thử phi chức năng phù hợp.
+- Build, CI/CD, phát hành, đóng gói, DevOps, bảo mật và bảo trì.
+- Tài liệu, quản lý tri thức và đánh giá kết quả.
 
-## 3. Tiêu chí thành công
+Engineering Learning Output cần giải thích lý do lựa chọn, các phương án đã cân nhắc, trade-off và cách xác minh. Không chỉ giao mã nguồn mà bỏ qua việc giúp Product Owner hiểu công nghệ.
 
-Ưu tiên:
-- Kiến thức và kỹ năng mới mà người dùng thực sự tiếp thu.
-- Câu hỏi được giải đáp và giả thuyết được kiểm chứng.
-- Khả năng phân tích, thiết kế và giải quyết vấn đề độc lập được cải thiện.
-- Quy trình, mẫu biểu, prototype và công cụ có thể tái sử dụng.
-- Hiểu biết dựa trên bằng chứng về điểm mạnh và giới hạn của AI model/provider.
-- Sản phẩm hữu ích khi khả thi, nhưng không coi số lượng sản phẩm hoặc doanh thu là thước đo duy nhất.
+## 3. Nguyên tắc vận hành
 
-## 4. Triết lý vận hành
+1. **Human-led:** Product Owner là Commander và người quyết định cuối cùng về mục tiêu, phạm vi, ngân sách, quyền thực thi, thay đổi quan trọng, merge và release.
+2. **Learning-first:** ưu tiên hiểu biết và năng lực kỹ thuật; sản phẩm là kết quả thực tiễn quan trọng nhưng không phải thước đo duy nhất.
+3. **Adopt → Adapt → Build → Own:** tận dụng giải pháp có sẵn trước; tích hợp bằng cấu hình/adapter mỏng; chỉ tự xây phần thiếu; từng bước làm chủ thành phần cốt lõi.
+4. **Free-first, quota-resilient:** ưu tiên dịch vụ miễn phí hoặc hạn mức hữu ích, nhưng tuân thủ quota, fair-use, rate limit và điều khoản provider.
+5. **Cloud-first, local-light:** ưu tiên inference từ xa; không chạy model local theo mặc định.
+6. **Task Continuity:** giữ trạng thái công việc có thể kiểm tra và tiếp tục khi agent/runtime bị gián đoạn. Đây là tiêu chí kỹ thuật ưu tiên hàng đầu khi lựa chọn Orchestrator.
+7. **Controlled parallelism:** chạy song song các task độc lập trên worktree/workspace tách biệt; mỗi workspace/branch chỉ có một writer tại một thời điểm.
+8. **Evidence-based:** xác minh bằng diff, commit, test, log và artifact; không xem lời tự báo cáo của AI là bằng chứng.
+9. **Lean & practical:** ưu tiên dễ cài, dễ bảo trì, dễ vận hành, nhanh và ít thành phần chồng lấn.
+10. **Human approval:** không tự ý đổi phạm vi, cấp thêm quyền, merge, release hoặc deploy.
 
-**Ưu tiên miễn phí · Chống phụ thuộc hạn mức · Tiết kiệm token · Ưu tiên dịch vụ đám mây**
+Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặc subscription và Provider API. Không coi quota của các phương thức này là có thể chuyển đổi; không xoay vòng tài khoản để né giới hạn.
 
-- Ưu tiên dịch vụ miễn phí có năng lực phù hợp, free tier hữu ích và quota hợp lệ rộng rãi cho công việc thường ngày.
-- Duy trì nhiều provider độc lập và tuyến dự phòng tuân thủ điều khoản.
-- Chọn Agent theo năng lực đã chứng minh, không chỉ theo thương hiệu.
-- Dành quota trả phí khan hiếm (đặc biệt Codex) cho việc khó, có tác động lớn hoặc đánh giá độc lập.
-- Yêu cầu Product Owner chấp thuận rõ ràng đối với chi phí trả phí đáng kể hoặc phương án dự phòng trả phí.
-- Theo dõi RPM, TPM, quota ngày/tháng, giới hạn context, concurrency, fair-use và mức sẵn sàng.
-- Giảm mức sử dụng bằng cách giới hạn phạm vi task, chọn lọc context, tái sử dụng/cache an toàn và giới hạn retry.
-- Ưu tiên suy luận từ xa để bảo vệ CPU, GPU và RAM cục bộ.
-- Không giả định dịch vụ miễn phí là vô hạn và không tìm cách vượt giới hạn provider.
+## 4. Vai trò phối hợp
 
-## 5. Mô hình tổ chức
+- **Human Commander / Product Owner:** xác định mục tiêu, duyệt brief/phạm vi, phân xử bất đồng, kiểm soát quyền và chi phí, duyệt PR và quyết định cuối cùng.
+- **Advisor 01:** cố vấn chính; hỗ trợ nghiên cứu, phân tích, kiến trúc, lập kế hoạch và giải thích.
+- **Advisor 02:** cố vấn độc lập; đánh giá riêng, tìm giả định yếu/rủi ro và tranh biện sau khi đã hoàn thành lượt độc lập. YandexGPT đã được chọn cho vai trò này ở cấp thiết kế nhưng chưa tích hợp runtime.
+- **Execution Agents:** các vai trò logic như Researcher, Planner, Developer, Tester/QA, Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho mỗi vai trò.
+- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Công cụ cụ thể chưa được chọn hoặc triển khai.
+- **Builder tùy chọn:** Google AI Studio Build hoặc công cụ phù hợp có thể tạo scaffold/prototype khi thực sự tiết kiệm thời gian; không phải bước bắt buộc.
+- **GitHub:** nơi lưu mã nguồn, issue, branch, PR, quyết định, bằng chứng và artifact được phép chia sẻ.
 
-Định hướng tổ chức là ma trận kết hợp:
+Các vai trò là chức năng logic, không phải sơ đồ phòng ban cố định hay cam kết mỗi vai trò dùng một provider riêng.
 
-- **Phòng ban chuyên môn chức năng:** Nghiên cứu & Khám phá sản phẩm; Phân tích nghiệp vụ/hệ thống; UX & Thiết kế; Kiến trúc & Dữ liệu; Kỹ thuật phần mềm; Kỹ thuật chất lượng; DevOps & Bảo mật; Tài liệu & Quản lý tri thức; Điều phối dự án/chương trình.
-- **Project/Experiment Squad:** nhóm tạm thời được tập hợp từ các chuyên gia phù hợp cho một dự án, thí nghiệm hoặc sản phẩm cụ thể.
+## 5. Luồng làm việc tham chiếu
 
-Lập trình dự kiến là khối lượng công việc lớn và có thể sử dụng nhiều Agent chuyên môn hóa cho frontend, backend, cơ sở dữ liệu, tích hợp, sửa lỗi, tái cấu trúc và tự động hóa kiểm thử. Nghiên cứu, mô hình hóa và đo lường cũng là kết quả hợp lệ khi lập trình không phải bước tiếp theo tốt nhất.
+1. Product Owner nêu vấn đề, mục tiêu hoặc quyết định cần hỗ trợ.
+2. Advisor 01 phân tích và trình bày phương án cùng giả định, bằng chứng và câu hỏi mở.
+3. Khi có giá trị hoặc được yêu cầu, Advisor 02 thực hiện blind review độc lập trước khi xem kết luận Advisor 01; sau đó có thể mở vòng debate/counter-review.
+4. Product Owner xem xét các ý kiến và quyết định hướng đi, phạm vi, acceptance criteria.
+5. Tạo Product/Experiment Brief và kế hoạch task. Builder có thể được dùng để scaffold khi hữu ích; task nghiên cứu, backend, CLI hoặc sửa lỗi có thể giao trực tiếp cho coding agent.
+6. Giao task theo năng lực, quyền và quota đã được duyệt. Task độc lập có thể chạy song song trên workspace riêng.
+7. Agent thực thi, ghi trạng thái và bàn giao diff, commit, test evidence cùng Learning Output phù hợp.
+8. Reviewer/Tester xác minh; xử lý finding và cập nhật báo cáo.
+9. Product Owner xem PR và quyết định merge/release.
+10. Factory lưu quyết định, kết quả và bài học có thể tái sử dụng.
 
-Chỉ chạy song song các tác vụ độc lập có interface và quyền sở hữu tệp rõ ràng. Tránh nhiều Agent cùng ghi một tệp/branch và tránh chạy build/test cục bộ thiếu kiểm soát.
+Không bắt buộc gọi Advisor 02, Builder hoặc mọi vai trò cho mọi task. Chọn thành phần theo mức độ quan trọng, rủi ro và lợi ích thực tế.
 
-Sơ đồ tổ chức, nhân sự, vai trò, phân công provider, concurrency và chỉ số hiệu suất chi tiết vẫn cần được thiết kế và phê duyệt riêng.
+## 6. Task Continuity và kiểm soát thực thi
 
-## 6. Quyền quyết định và quy trình làm việc
+Task state phải có thể đối chiếu với repository, branch/worktree, commit SHA, filesystem, process, test evidence, artifact và lịch sử attempt. Handoff không chỉ là chuyển transcript hoặc prompt.
 
-Người dùng là Commander / Founder / Product Owner và người ra quyết định cuối cùng.
+Trước takeover:
+- Đối chiếu trạng thái được lưu với trạng thái thực tế.
+- Không cấp writer mới khi tiến trình cũ còn khả năng ghi.
+- Dùng lock/lease/fencing khi cần nhiều worker.
+- Thiết kế retry idempotent; nếu side effect chưa rõ thì đối soát thay vì chạy lại mù quáng.
+- Không hứa exactly-once cho mọi API hoặc thao tác filesystem.
 
-Quy trình hỗ trợ mặc định:
-1. Người dùng nêu mục tiêu nghiên cứu, thí nghiệm hoặc sản phẩm.
-2. ChatGPT Web nghiên cứu, phân tích, phản biện giả định và chuẩn bị Product/Experiment Brief.
-3. Người dùng chấp thuận rõ ràng phạm vi và quyết định chính.
-4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu trong phạm vi brief đã duyệt.
-5. Artifact bàn giao đi vào đích GitHub intake cô lập.
-6. Orchestrator (khi được triển khai và cho phép) xác minh intake, chia công việc, định tuyến Agent, quản lý branch/worktree cô lập và kiểm tra bằng chứng.
-7. Người dùng duyệt thay đổi lớn, merge, release và quyết định tiếp tục, dừng hoặc phát triển kết quả thành sản phẩm.
+Mọi hành động trên máy phải tuân theo các ranh giới đã được xác nhận: Workspace isolation, Gateway-only execution và Restricted GUI. Các ranh giới này chưa chứng minh Execution Gateway đã được triển khai.
 
-Không ép các tác vụ nghiên cứu nhỏ không cần scaffold phải đi qua AI Studio.
+## 7. Repository và công bố thông tin
 
-## 7. Chất lượng và quản trị
+- Root và `ai-coordination/`: điều lệ, quy tắc Factory, workflow, mẫu dùng chung, quyết định và trạng thái vận hành được phép công khai.
+- `projects/<project-id>/`: mã nguồn, yêu cầu, kiến trúc, ADR, build, test, báo cáo và trạng thái riêng của project.
+- Repository AI Software Factory là Public; mọi nội dung commit phải được xem là công khai.
+- Không công khai credential, dữ liệu người dùng thật, file backup thật, thông tin cá nhân hoặc nội dung trao đổi chưa được phép.
+- Mọi thay đổi vào `main` phải đi qua Pull Request và được Product Owner phê duyệt.
 
-- Tách quyết định đã duyệt khỏi đề xuất và câu hỏi còn mở.
-- Dùng artifact GitHub làm hồ sơ kỹ thuật/vận hành; ghi nhận trạng thái và bằng chứng bằng phiên bản rõ ràng.
-- Dùng branch/worktree cô lập và Pull Request; không ghi trực tiếp vào main.
-- Không tự động merge/deploy hoặc tạo tác động ra bên ngoài nếu chưa được duyệt.
-- Đánh giá diff và bằng chứng kiểm thử cụ thể.
-- Ghi commit SHA, môi trường, lệnh và kết quả chính xác.
-- Dùng PASS, FAIL, NOT_RUN, PREVIEW_ONLY và UNVERIFIED đúng nghĩa.
-- Duy trì least privilege, vệ sinh secret, checkpoint, giới hạn thực thi và cơ chế pause/stop/revoke do con người kiểm soát.
-- Quy tắc và artifact riêng của project phải nằm trong thư mục project tương ứng dưới projects/.
+## 8. Trạng thái công nghệ
 
-## 8. Mô hình repository và quyền công bố
+Các framework, coding agent, builder, provider và workflow engine trong shortlist chỉ là ứng viên cho đến khi được kiểm tra và thử nghiệm. Không coi tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
 
-- Root: điều lệ Factory, bối cảnh toàn cục, danh mục project và trạng thái Factory.
-- `ai-coordination/`: quy trình AI dùng chung, mẫu bàn giao, chính sách và bộ nhớ vận hành AI Team.
-- `projects/<project-id>/`: mã nguồn, yêu cầu, kiến trúc, quyết định, cấu hình build, test, trạng thái và báo cáo của từng project.
-- Repository AI Software Factory là Public; chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
-- Không công khai credential, dữ liệu cá nhân, dữ liệu người dùng thật hoặc nội dung chưa được phép công bố.
-
+Ưu tiên đánh giá công cụ có sẵn theo Task Continuity, human control, dễ cài/vận hành, bảo mật, quota/chi phí, khả năng thay thế và giá trị học hỏi trước khi quyết định tự xây.

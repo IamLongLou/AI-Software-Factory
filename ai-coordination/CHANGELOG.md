@@ -121,3 +121,13 @@
 - Bổ sung cổng bàn giao và danh mục Product Handover Package; giữ Product Owner là người duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy.
 - Đồng bộ FACTORY_ARCHITECTURE, OPERATING_MODEL, ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS, FACTORY_STATE và AI_CONTEXT.
 - Chỉ cập nhật tài liệu/định hướng. Không triển khai Orchestrator, agent/phòng ban, Gateway, workflow tự động, credential, billing hoặc thay đổi source code sản phẩm.
+
+
+## 2026-11-30 — Làm rõ luồng vận hành năm tầng theo Product Owner
+
+- Thay mô hình bốn tầng trước đó bằng thứ tự năm tầng: (1) ChatGPT Web khởi tạo ý tưởng và gợi ý nguồn SRC, người dùng tải/chọn nguồn rồi NotebookLM nghiên cứu; (2) AI Conversation điều hành Ban tham mưu, Product Owner duyệt, NotebookLM đối chiếu, nếu ổn ChatGPT ghi approved brief/decision lên GitHub; (3) Google AI Studio Build tạo nền móng/prototype/source khi cần; (4) Local AI Engineering với IntelliJ IDEA ưu tiên, Cline, Roo Code, Gemini Free ưu tiên và Copilot dự phòng, dưới giám sát/cấp quyền của Product Owner; (5) Orchestrated Product Factory đang thiết kế.
+- Làm rõ NotebookLM và GitHub là dịch vụ/nền tảng hỗ trợ xuyên suốt, không phải tầng đánh số.
+- Chuyển Orchestrator + Functional Departments + Project Squads từ Tầng 4 cũ thành blueprint Tầng 5; Tầng 4 hiện tại là Local AI Engineering.
+- Bổ sung MEM-015; cập nhật kiến trúc tổng thể, operating model, trạng thái Factory và AI_CONTEXT.
+- Giữ MEM-007: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không cấp quyền local execution mặc định, không tắt antivirus/Defender/Firewall, không tự nâng quyền hoặc xóa/sửa file ngoài scope.
+- Chỉ cập nhật tài liệu/định hướng. Không cài công cụ, tạo credential/API key, bật billing, triển khai Gateway/Orchestrator/workflow, thay đổi Windows hoặc source code sản phẩm.

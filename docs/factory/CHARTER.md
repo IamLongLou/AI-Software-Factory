@@ -42,17 +42,19 @@ Engineering Learning Output cần giải thích lý do lựa chọn, các phươ
 
 Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặc subscription và Provider API. Không coi quota của các phương thức này là có thể chuyển đổi; không xoay vòng tài khoản để né giới hạn.
 
+> **Thứ tự vận hành hiện hành (MEM-015):** Tầng 1 là ChatGPT Web khởi tạo ý tưởng và nghiên cứu SRC; Tầng 2 là Ban tham mưu AI dùng AI Conversation; Tầng 3 là Google AI Studio Builder; Tầng 4 là Local AI Engineering; Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub là dịch vụ/nền tảng hỗ trợ xuyên suốt, không phải tầng.
+
 ## 4. Vai trò phối hợp
 
 - **Founder / Human Commander / Product Owner:** chủ trì AI Conversation, mở/bind tab, chọn participant/mode/context, phân xử bất đồng, duyệt chi phí/quyền và quyết định cuối cùng.
-- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1 theo mô hình Web-tab first; mỗi tab Web hợp lệ được người dùng bind là một participant đang hoạt động.
+- **AI Conversation:** không gian giao tiếp trung tâm Tầng 2 theo mô hình Web-tab first; mỗi tab Web hợp lệ được người dùng bind là một participant đang hoạt động.
 - **AI Conversation Manager:** điều phối tab, participant, lượt nói, context packet, quota/status, event log, pause/stop và synthesis; chỉ thao tác trên tab được người dùng chọn và cấp quyền.
 - **Provider pool khởi đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Pool là danh sách provider được hỗ trợ về thiết kế; số participant thực tế phụ thuộc số tab người dùng mở/bind và còn khả dụng.
 - **Participant roles:** Primary, Web Peer, Researcher, Architect, Critic, Security Reviewer và Synthesizer là vai trò chức năng; không gắn cứng role với provider.
-- **API participants:** chỉ là channel bổ sung tùy chọn trong tương lai, được phân biệt rõ với Web tab và có quota/billing riêng; không phải mặc định Tầng 1.
+- **API participants:** chỉ là channel bổ sung tùy chọn trong tương lai, được phân biệt rõ với Web tab và có quota/billing riêng; không phải mặc định Tầng 2.
 - **Independent API Reviewer:** YandexGPT theo MEM-009 vẫn là thiết kế review API riêng, không phải AI Conversation Manager và không thay Web Peer.
 - **Execution Agents:** thực thi task trong runtime/workspace được cấp; AI chat participant không mặc nhiên có quyền filesystem, CLI hoặc GitHub write.
-- **Orchestrator / Control Plane:** điều phối quy trình hoàn thiện sản phẩm tại Tầng 4 sau khi nhận handover đạt DoR từ Tầng 3; không điều hành Tầng 1–3, không thay Product Owner.
+- **Orchestrator / Control Plane:** điều phối quy trình hoàn thiện sản phẩm tại Tầng 5 sau khi nhận handover đạt DoR từ Tầng 4; không điều hành Tầng 1–4, không thay Product Owner.
 - **GitHub:** nguồn chuẩn cho source, issue, branch, commit, PR, quyết định và bằng chứng được phép công bố.
 
 Provider, model, participant role, connector/channel và coding runtime là các lớp riêng.
@@ -94,6 +96,6 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 ## 8. Trạng thái công nghệ
 
-Baseline Tầng 3 đã được làm rõ bởi MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Đây là PoC đã được chọn về mặt định hướng, chưa xác nhận cài đặt, provenance, entitlement, quota hay Gateway compliance. JetBrains Air không phải baseline bắt buộc. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. LangGraph là ứng viên được đưa vào shortlist Orchestrator Level 3 sau thảo luận mới hơn; cùng Paperclip, Armada, OpenHands SDK và Temporal, nó chưa được chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
+Baseline Tầng 4 đã được làm rõ bởi MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Đây là PoC đã được chọn về mặt định hướng, chưa xác nhận cài đặt, provenance, entitlement, quota hay Gateway compliance. JetBrains Air không phải baseline bắt buộc. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. LangGraph là ứng viên được đưa vào shortlist Orchestrator Level 3 sau thảo luận mới hơn; cùng Paperclip, Armada, OpenHands SDK và Temporal, nó chưa được chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
 
 Ưu tiên đánh giá công cụ có sẵn theo Task Continuity, human control, dễ cài/vận hành, bảo mật, quota/chi phí, khả năng thay thế và giá trị học hỏi trước khi quyết định tự xây.

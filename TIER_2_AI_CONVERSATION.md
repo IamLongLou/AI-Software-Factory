@@ -1,4 +1,4 @@
-# Tầng 1 — AI Conversation
+# Tầng 2 — Ban tham mưu AI: AI Conversation
 
 **Ngày chấp thuận định hướng:** 2026-11-30  
 **Trạng thái:** Thiết kế đã được Product Owner chốt; công cụ quản lý tab/room và tích hợp trình duyệt chưa được triển khai hoặc xác minh.  
@@ -6,7 +6,7 @@
 
 ## 1. Quyết định cốt lõi
 
-Tầng 1 sử dụng **AI Conversation** làm không gian giao tiếp trung tâm. Người dùng tự mở các tab Web AI, đăng nhập bằng tài khoản của mình và chọn tab tham gia phòng. AI Conversation Manager liên kết tab với participant, điều phối việc gửi yêu cầu, nhận phản hồi, chuyển ý kiến giữa các AI và lưu lịch sử chung.
+Tầng 2 sử dụng **AI Conversation** làm không gian giao tiếp trung tâm. Người dùng tự mở các tab Web AI, đăng nhập bằng tài khoản của mình và chọn tab tham gia phòng. AI Conversation Manager liên kết tab với participant, điều phối việc gửi yêu cầu, nhận phản hồi, chuyển ý kiến giữa các AI và lưu lịch sử chung.
 
 Đây là phòng hội thoại đa AI được điều phối từ các tab Web, không phải một chatbot đơn lẻ và cũng không mặc định gọi API. Các AI Web không tự chia sẻ lịch sử; Manager phải chuyển có chọn lọc prompt, context và phản hồi liên quan giữa các tab.
 
@@ -15,7 +15,7 @@ Product Owner luôn giữ quyền chủ trì. Manager không được tự đăn
 Phân biệt:
 - **AI Conversation:** phòng hội thoại chung, hiển thị các participant và luồng trao đổi.
 - **AI Conversation Manager:** công cụ điều phối tab, lượt nói, context, quota/status và lịch sử.
-- **AI Debate:** mode phản biện có cấu trúc bên trong phòng, không phải tên thay thế cho Tầng 1.
+- **AI Debate:** mode phản biện có cấu trúc bên trong phòng, không phải tên thay thế cho Tầng 2.
 
 ## 2. Provider pool khởi đầu
 
@@ -114,7 +114,7 @@ Không đoán quota còn lại nếu Website không hiển thị. Khi provider g
 
 ## 7. Web-first, API là kênh bổ sung tùy chọn
 
-Mặc định Tầng 1 là Web-tab mode. Không yêu cầu người dùng có API key để bắt đầu thảo luận đa AI.
+Mặc định Tầng 2 là Web-tab mode. Không yêu cầu người dùng có API key để bắt đầu thảo luận đa AI.
 
 API connector có thể được nghiên cứu như channel bổ sung khi cần automation ổn định hoặc usage metadata. API participant phải được hiển thị riêng là API channel, không giả vờ là Web tab. API quota/billing tách khỏi quota/tài khoản Web; ChatGPT Web subscription không bao gồm OpenAI API usage.
 
@@ -128,7 +128,7 @@ Không triển khai API, tạo key hoặc bật billing chỉ bởi quyết đ�
 - Browser automation/extension chỉ dùng theo điều khoản và cơ chế được provider cho phép. Không dùng private endpoint, bypass CAPTCHA, anti-bot hoặc rate limit.
 - Nếu trang thay đổi hoặc không thể thao tác ổn định, chuyển sang human-mediated copy/paste.
 - Không đưa secret, thông tin cá nhân, source code private hoặc private transcript vào provider chưa được đánh giá data policy và chưa được duyệt.
-- AI Conversation Tầng 1 không có quyền thực thi trên máy. Mọi file/CLI/Git/package manager/GUI ở tầng sau tiếp tục tuân thủ MEM-007; Execution Gateway hiện chưa triển khai.
+- AI Conversation Tầng 2 không có quyền thực thi trên máy. Mọi file/CLI/Git/package manager/GUI ở tầng sau tiếp tục tuân thủ MEM-007; Execution Gateway hiện chưa triển khai.
 
 ## 9. Tiêu chí nghiệm thu trước khi triển khai
 

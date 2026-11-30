@@ -61,8 +61,8 @@ Vì repository này là Public:
 - Giới hạn retry, concurrency, thời gian thực thi và tài nguyên máy.
 - Không ghi credential hoặc payload có chứa secret vào log.
 
-### AI Conversation — Tầng 1 (Web-tab first)
-- Tầng 1 sử dụng AI Conversation; người dùng tự mở/đăng nhập và bind các tab Web AI làm participant.
+### AI Conversation — Tầng 2 (Web-tab first)
+- Tầng 2 sử dụng AI Conversation; người dùng tự mở/đăng nhập và bind các tab Web AI làm participant.
 - Provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Một tab hợp lệ đã bind tương ứng một Web participant active; số participant thực tế phụ thuộc số tab đang mở/bind và còn khả dụng, không phải con số cố định.
 - Nhiều tab cùng account không nhân quota. Không dùng tab để né rate limit, quota, CAPTCHA hoặc anti-abuse.
 - API không phải channel mặc định; chỉ là bổ sung tùy chọn sau khi có approval, credential và xác minh quota/billing/data policy.
@@ -70,7 +70,7 @@ Vì repository này là Public:
 - Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
 - Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
 - AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
-- AI participant Tầng 1 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
+- AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
 ## 7. Kỹ thuật và bằng chứng
 
@@ -83,9 +83,9 @@ Vì repository này là Public:
 
 ## 8. Quyền thực thi
 
-Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 3: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
+Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 4: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
 
-Baseline PoC Tầng 3 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
+Baseline PoC Tầng 4 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
 
 ## 9. Kỷ luật thay đổi
 
@@ -115,13 +115,14 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
 
 
-## 12. Ranh giới điều hành bốn tầng và Orchestrator
+## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
 
-- **Tầng 1–3 do Product Owner trực tiếp quản lý:** Tầng 1 là Ban tham mưu AI/AI Conversation; Tầng 2 là Builder tùy chọn (Google AI Studio); Tầng 3 là Local Engineering (IntelliJ, Cline/Roo Code và công cụ đã được duyệt). Không mô tả Orchestrator là lớp điều phối ngang điều khiển ba tầng này.
-- **Tầng 4 là Orchestrated Product Factory:** Orchestrator chỉ bắt đầu điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói đạt Definition of Ready.
-- Ở Tầng 4, Orchestrator phân tích gap, lập kế hoạch, gọi các agent/phòng ban chức năng, tạo Project Squad phù hợp, điều phối engineering/QA/security/DevOps/documentation/integration và thu thập evidence.
-- GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record và automation/quality; GitHub không phải Orchestrator.
-- NotebookLM là Knowledge & Memory Service xuyên Tầng 1–4, hỗ trợ nghiên cứu/tra cứu/đối chiếu; không phải tầng riêng, không phải Orchestrator và không phải source of truth. Chỉ dùng nguồn đã chọn lọc và được phép chia sẻ; không giả định có sync GitHub tự động.
-- Product Owner giữ quyền phê duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ policy. Agent không tự cấp quyền hoặc tự vượt approval gate.
-- Execution Security (workspace isolation, Gateway-only execution, Restricted GUI) là ràng buộc xuyên suốt các hoạt động thực thi; Gateway hiện chưa triển khai, không được tuyên bố đã sẵn sàng.
-- Mô hình trên là kiến trúc mục tiêu; không suy diễn rằng Orchestrator, agent registry, phòng ban hoặc workflow tự động đã được triển khai.
+- **Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC:** Product Owner bắt đầu trao đổi với ChatGPT Web; ChatGPT gợi ý nguồn SRC; người dùng tải/chọn nguồn và đưa lên NotebookLM để nghiên cứu; sau đó chuyển ý tưởng cùng bối cảnh sang Tầng 2.
+- **Tầng 2 — Ban tham mưu AI:** Product Owner dùng AI Conversation tổ chức cuộc họp giữa ChatGPT, Gemini, DeepSeek và các AI Web khác; các AI phân tích/phản biện/tổng hợp; Product Owner đánh giá và duyệt. Kết quả đã duyệt được đưa NotebookLM đối chiếu với SRC; nếu chưa ổn thì quay lại Ban tham mưu; nếu ổn, ChatGPT hỗ trợ ghi approved brief/decision lên GitHub.
+- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa kết quả lên GitHub.
+- **Tầng 4 — Local AI Engineering:** Product Owner trực tiếp giám sát coding agents trên máy. Baseline ưu tiên IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng; VS Code có thể dùng khi phù hợp. Agent có thể inventory/setup môi trường, cài công cụ, chạy build/test, phân tích lỗi và sửa code trong scope được cấp.
+- **Tầng 5 — Orchestrated Product Factory:** blueprint đang thiết kế; dự kiến tiếp nhận Product Handover Package từ Tầng 4, kiểm tra DoR và điều phối các agent/phòng ban để hoàn thiện sản phẩm. Chưa triển khai.
+- **NotebookLM** là Knowledge & Memory Service hỗ trợ xuyên suốt, không phải một tầng và không phải source of truth. Nó nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức được phép chia sẻ; không có quyền phê duyệt hoặc tự sửa GitHub.
+- **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues, Projects, Actions và evidence. Repository Public chỉ nhận nội dung đã được phép công khai; không tự động sao chép raw transcript private.
+- **Execution Security** là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không tuyên bố local agents đã có quyền thao tác hệ thống an toàn.
+- Product Owner giữ quyền quyết định scope, thay đổi kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ rủi ro.

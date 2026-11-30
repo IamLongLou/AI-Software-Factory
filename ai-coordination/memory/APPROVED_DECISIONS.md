@@ -143,7 +143,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Blueprint:** docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md. Phòng ban, logical modules, DoR/DoD, KPI và provider-role mapping trong blueprint là đề xuất thiết kế; cần PoC và Product Owner review trước triển khai.
 
 
-## MEM-012 — Kiến trúc bốn tầng và Controlled Local Engineering Execution
+## MEM-012 — [LỊCH SỬ] Kiến trúc bốn tầng và Controlled Local Engineering Execution
+
+> Quyết định lịch sử; thứ tự tầng hiện hành được MEM-015 thay thế.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG VÀ PHẠM VI PoC; TRIỂN KHAI KỸ THUẬT CÒN CHỜ APPROVAL GATE RIÊNG  
 **Ngày:** 2026-11-30
@@ -179,7 +181,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Nguồn trạng thái công cụ/provider:** `docs/factory/TOOLING_LANDSCAPE.md`
 
 
-## MEM-013 — Tầng 1 sử dụng AI Conversation theo mô hình Web-tab first
+## MEM-013 — [LỊCH SỬ] AI Conversation Web-tab first (hiện là Tầng 2 theo MEM-015)
+
+> Nội dung thiết kế Web-tab first vẫn có hiệu lực; chỉ số tầng cũ đã được MEM-015 cập nhật.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN THIẾT KẾ; TRIỂN KHAI CÔNG CỤ/TAB CONNECTOR CÒN CHỜ DISCOVER, EVALUATE VÀ APPROVAL RIÊNG  
 **Ngày:** 2026-11-30
@@ -204,7 +208,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Danh mục công cụ/provider:** docs/factory/TOOLING_LANDSCAPE.md
 
 
-## MEM-014 — Human-led Tầng 1–3 và Orchestrated Product Factory tại Tầng 4
+## MEM-014 — [ĐÃ ĐƯỢC MEM-015 THAY THẾ] Human-led Tầng 1–3 và Orchestrated Product Factory tại Tầng 4
+
+> Lưu hồ sơ lịch sử. Thứ tự tầng và vị trí Orchestrator hiện hành được MEM-015 thay thế.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG KIẾN TRÚC; ORCHESTRATOR VÀ CÁC PHÒNG BAN TẦNG 4 CHƯA TRIỂN KHAI  
 **Ngày:** 2026-11-30
@@ -225,3 +231,26 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** triển khai Orchestrator, agent registry, phòng ban/agent, workflow tự động, framework cụ thể, cấp quyền thực thi mới, billing/subscription, auto-merge, auto-release hoặc auto-deploy.
 
 **Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).
+
+
+## MEM-015 — Quy trình năm tầng: ChatGPT research → AI Advisory → Builder → Local Engineering → Product Factory
+
+**Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG VẬN HÀNH; TẦNG 5 ĐANG THIẾT KẾ  
+**Ngày:** 2026-11-30
+
+**Quyết định của Product Owner được làm rõ trong phiên này:**
+
+1. **Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC:** bắt đầu bằng trao đổi với ChatGPT Web; ChatGPT gợi ý nguồn SRC; Product Owner tải/chọn nguồn và đưa lên NotebookLM để nghiên cứu; sau đó chuyển ý tưởng và bối cảnh nghiên cứu sang Tầng 2.
+2. **Tầng 2 — Ban tham mưu AI:** dùng AI Conversation tổ chức họp giữa ChatGPT, Gemini, DeepSeek và các AI Web khác. Các AI phân tích, tranh luận, phản biện và tổng hợp; Product Owner đánh giá, chỉnh sửa và duyệt.
+3. Sau khi duyệt, lưu báo cáo/kết luận phù hợp và đưa kết quả vào NotebookLM để đối chiếu với nguồn SRC. Nếu có mâu thuẫn/thiếu bằng chứng thì quay lại Ban tham mưu; nếu ổn, ChatGPT hỗ trợ đưa approved brief/decision lên GitHub.
+4. **Tầng 3 — Builder:** dùng Google AI Studio Build để tạo nền móng, scaffold, prototype hoặc một phần source code khi cần; Product Owner review và đẩy kết quả lên GitHub.
+5. **Tầng 4 — Local AI Engineering:** dùng coding agents chạy trong IDE trên máy tính để inventory/setup môi trường, cài công cụ, build/test, chẩn đoán lỗi và hỗ trợ phát triển code. Baseline ưu tiên IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng; VS Code có thể dùng khi phù hợp. Product Owner giám sát và cấp quyền.
+6. **Tầng 5 — Orchestrated Product Factory:** là kiến trúc mục tiêu đang thiết kế, dự kiến nhận Product Handover Package từ Tầng 4 và điều phối agent/phòng ban để hoàn thiện sản phẩm. Chưa triển khai.
+7. **NotebookLM không phải tầng:** là Knowledge & Memory Service hỗ trợ nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức xuyên suốt. Không có quyền phê duyệt và không thay thế GitHub.
+8. **GitHub không phải tầng:** là System of Record cho brief/decision đã duyệt, source, branch, commit, PR và evidence.
+9. **Execution Security** tiếp tục là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Không được cho rằng Gateway đã triển khai hoặc agents có quyền hệ thống mặc định.
+10. MEM-015 thay thế cách đánh số/diễn giải bốn tầng tại MEM-014. Các nguyên tắc human oversight, Product Handover, GitHub system-of-record, không auto-merge/release/deploy và bảo mật đã nêu trong MEM-014 vẫn có hiệu lực nếu không mâu thuẫn với thứ tự tầng mới. Orchestrator blueprint được chuyển thành Tầng 5.
+
+**Không phê duyệt:** cài đặt công cụ, tạo credential/API key, bật billing, cấp quyền local execution, triển khai Gateway, Orchestrator, agent registry, phòng ban hoặc workflow tự động.
+
+**Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [FACTORY_STATE.md](../../FACTORY_STATE.md), [AI_CONTEXT.md](../../AI_CONTEXT.md).

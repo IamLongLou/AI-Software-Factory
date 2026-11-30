@@ -14,7 +14,7 @@
 - **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
 - **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
-Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) về kiến trúc bốn tầng và Orchestrator; [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md) về Tầng 1 AI Conversation; [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
+Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) về kiến trúc năm tầng và Orchestrator; [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) về Tầng 2 AI Conversation; [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
 
 ## Cấu trúc repository
 
@@ -24,7 +24,7 @@ Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.m
 - [FACTORY_STATE.md](FACTORY_STATE.md) — trạng thái ở cấp Factory.
 - [MIGRATION_MAP.md](MIGRATION_MAP.md) — hồ sơ lịch sử di chuyển cấu trúc.
 - [FILE_MAP.md](FILE_MAP.md) — chức năng, phạm vi và nguồn chuẩn của từng file Markdown trong repository.
-- [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md) — đặc tả chuẩn Tầng 1 AI Conversation Web-tab first.
+- [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) — đặc tả chuẩn Tầng 2 AI Conversation Web-tab first.
 - [ai-coordination/](ai-coordination/README.md) — quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành của AI Team.
 
 ## Các project hiện có

@@ -105,7 +105,7 @@ Factory tiến bộ khi:
 
 ## 9. Đọc tiếp ở đâu?
 
-- [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md) — thiết kế Tầng 1 Web-tab first.
+- [TIER_2_AI_CONVERSATION.md](../../TIER_2_AI_CONVERSATION.md) — thiết kế Tầng 2 Web-tab first.
 
 | Muốn hiểu | Tài liệu |
 |---|---|

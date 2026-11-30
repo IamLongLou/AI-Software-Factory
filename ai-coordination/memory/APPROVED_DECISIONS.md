@@ -254,3 +254,30 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** cài đặt công cụ, tạo credential/API key, bật billing, cấp quyền local execution, triển khai Gateway, Orchestrator, agent registry, phòng ban hoặc workflow tự động.
 
 **Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [FACTORY_STATE.md](../../FACTORY_STATE.md), [AI_CONTEXT.md](../../AI_CONTEXT.md).
+
+
+
+## MEM-016 — Tầng 4 chỉ chuẩn bị nền tảng; Tầng 5 chọn Paperclip + LangGraph
+
+**Trạng thái:** ĐÃ ĐƯỢC PRODUCT OWNER CHẤP THUẬN  
+**Ngày:** 2026-11-30  
+**Phạm vi:** Làm rõ ranh giới Tầng 4/Tầng 5 và lựa chọn kiến trúc nền tảng Tầng 5.
+
+**Quyết định của Product Owner:**
+
+1. **Tầng 4 — Local AI Engineering / Factory Platform Enablement** chỉ chịu trách nhiệm kiểm kê, chuẩn bị, cài đặt, cấu hình, bảo mật và kiểm chứng môi trường/công cụ/hạ tầng cần thiết để Tầng 5 hoạt động.
+2. Tầng 4 có thể chuẩn bị Paperclip, LangGraph, Integration Bridge, Agent Runtime, Provider/Model access, GitHub integration, storage/logging, Gateway/sandbox và các dependency đã được duyệt.
+3. Tầng 4 không nhận backlog sản phẩm, không phát triển tính năng, không sửa bug và không chịu trách nhiệm hoàn thiện source code sản phẩm.
+4. Đầu ra Tầng 4 → Tầng 5 là **Factory Operational Readiness Package / Operational Readiness Handover**, gồm inventory, component/version manifest, cấu hình không chứa secret, runtime/provider readiness, security posture, test evidence, runbook, recovery/rollback và giới hạn. Đây là bàn giao nền tảng, không phải bàn giao sản phẩm.
+5. Tầng 5 nhận **Product Intake** từ approved brief/decisions ở Tầng 2/GitHub và Builder Artifact tùy chọn từ Tầng 3; đồng thời chỉ thực thi khi Operational Readiness phù hợp đã đạt gate.
+6. **Paperclip được chọn làm AI Organization Control Plane:** quản lý company/org chart, chức danh/Agent profile, reporting hierarchy, project/task assignment, delegation, budget, approval và audit.
+7. **LangGraph được chọn làm Workflow & Agent Orchestration:** điều phối graph/state, Agent/node calls, dependency, branching/parallelism, checkpoint/resume, quality gate, rework và human-in-the-loop.
+8. Paperclip và LangGraph có trách nhiệm bổ sung, không thay thế nhau. Integration Bridge, Agent Runtime, Provider/Model, Tool và Execution Security là các lớp riêng; khả năng tích hợp phải qua PoC.
+9. Không giả định có Paperclip–LangGraph adapter native. Chưa chốt SDLC workflow, runtime cuối cùng, task-state mapping với GitHub, Gateway/sandbox hoặc cơ chế triển khai cụ thể.
+10. GitHub tiếp tục là System of Record cho approved brief/decisions, source, branch/commit, PR và evidence. Trạng thái tổ chức thuộc Paperclip; workflow-run state thuộc LangGraph. Mapping task với GitHub phải được thiết kế để không tạo hai nguồn trạng thái xung đột.
+11. Product Owner giữ quyền duyệt scope/architecture, tuyển hoặc thay đổi Agent nhạy cảm, quyền, ngân sách, provider/billing, merge/release/deploy và ngoại lệ rủi ro.
+12. MEM-016 làm rõ và thay thế các phần mâu thuẫn tại MEM-015 về nhiệm vụ Tầng 4 và loại bàn giao Tầng 4 → Tầng 5. Các nội dung MEM-015 khác tiếp tục có hiệu lực nếu không mâu thuẫn với MEM-016.
+
+**Không phê duyệt:** cài đặt/triển khai Paperclip hoặc LangGraph, xây Bridge, tạo Agent hàng loạt, bật billing, tạo API key, mở quyền thực thi, triển khai Gateway/sandbox hoặc tự chọn SDLC workflow. Các việc này cần PoC/approval riêng.
+
+**Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../../docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).

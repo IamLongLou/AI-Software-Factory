@@ -131,3 +131,14 @@
 - Bổ sung MEM-015; cập nhật kiến trúc tổng thể, operating model, trạng thái Factory và AI_CONTEXT.
 - Giữ MEM-007: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không cấp quyền local execution mặc định, không tắt antivirus/Defender/Firewall, không tự nâng quyền hoặc xóa/sửa file ngoài scope.
 - Chỉ cập nhật tài liệu/định hướng. Không cài công cụ, tạo credential/API key, bật billing, triển khai Gateway/Orchestrator/workflow, thay đổi Windows hoặc source code sản phẩm.
+
+
+
+## 2026-11-30 — Làm rõ Tầng 4 chỉ chuẩn bị nền tảng và chốt Paperclip + LangGraph cho Tầng 5
+
+- Làm rõ Tầng 4 — Local AI Engineering / Factory Platform Enablement — chỉ kiểm kê, cài đặt, cấu hình, bảo mật và kiểm chứng môi trường/công cụ/hạ tầng cần thiết để Tầng 5 hoạt động; không phát triển tính năng, sửa bug hoặc hoàn thiện sản phẩm.
+- Thay bàn giao Product Handover Package từ Tầng 4 bằng Factory Operational Readiness Package / Operational Readiness Handover. Product Intake đi vào Tầng 5 từ approved brief/decisions ở Tầng 2/GitHub và Builder Artifact tùy chọn ở Tầng 3.
+- Ghi nhận MEM-016: Paperclip được chọn làm AI Organization Control Plane; LangGraph được chọn làm Workflow & Agent Orchestration. Integration Bridge, Agent Runtime, Provider/Model, Gateway/sandbox và task mapping phải được thiết kế/PoC riêng.
+- Tạo tài liệu chuyên sâu Tầng 5: TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md; cập nhật FACTORY_ARCHITECTURE, OPERATING_MODEL, ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS, TOOLING_LANDSCAPE, CHARTER, VISION_AND_DIRECTION, AI_CONTEXT, FACTORY_STATE, README và FILE_MAP.
+- Làm rõ SDLC workflow vẫn chưa được chọn và phải được Product Owner phê duyệt riêng. Không giả định Paperclip có LangGraph adapter native; không giả định cài đặt/tích hợp đã hoàn tất.
+- Chỉ cập nhật kiến trúc, quyết định và tài liệu. Không cài công cụ, tạo credential/API key, bật billing, triển khai Bridge/Gateway/Agent, thay đổi Windows hoặc source code sản phẩm.

@@ -39,16 +39,17 @@ Tự chủ không có nghĩa tự viết lại mọi framework, tự huấn luy�
 
 ## 3. Con người, AI và quyền quyết định
 
-- **Founder / Product Owner:** chủ trì AI Conversation, mở/bind tab Web, chọn participant/mode/context, duyệt quyền/chi phí/dữ liệu và quyết định cuối cùng.
-- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1 theo mô hình Web-tab first.
-- **AI Conversation Manager:** điều phối các tab Web người dùng đã mở/bind, context, lượt nói, phản biện, trạng thái, pause/stop và lưu lịch sử.
-- **Provider pool ban đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mỗi tab hợp lệ được bind là một participant Web active; số participant thực tế phụ thuộc số tab đang mở và còn khả dụng.
-- **Web Peer:** capability/role của participant Web độc lập, không gắn cứng với một provider.
-- **YandexGPT Independent API Reviewer:** thiết kế MEM-009 riêng; không thay thế AI Conversation hoặc Web Peer.
-- **Coding / Execution Agents:** thực thi task trong workspace/runtime được cấp; AI chat participant không mặc nhiên có quyền filesystem/CLI/GitHub write.
-- **Orchestrator:** điều phối xuyên tầng task, runtime, workspace, state, quota, approval và audit; không phải người quyết định thay Founder.
+- **Founder / Product Owner:** khởi tạo ý tưởng, chủ trì AI Advisory Council, phê duyệt brief/decision, kiểm tra Builder Artifact, duyệt setup ở Tầng 4 và quyết định cuối cùng về mục tiêu, scope, quyền, chi phí và release ở Tầng 5.
+- **Tầng 1 — Idea & SRC Research:** ChatGPT Web hỗ trợ ý tưởng và đề xuất nguồn; Product Owner lựa chọn SRC; NotebookLM nghiên cứu.
+- **Tầng 2 — AI Advisory Council:** AI Conversation điều phối các AI Web participant; Product Owner chủ trì và phê duyệt.
+- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần.
+- **Tầng 4 — Factory Platform Enablement:** Local AI Engineering chuẩn bị host, công cụ, Paperclip, LangGraph, Bridge, Runtime, Provider/Model, GitHub integration và security controls. Không làm tính năng, sửa bug hoặc hoàn thiện sản phẩm.
+- **Tầng 5 — AI Organization & Product Factory:** Paperclip quản lý tổ chức/Agent/project; LangGraph điều phối workflow đã duyệt; Runtime thực thi; Bridge kết nối. Đây là nơi vận hành SDLC và phát triển/hoàn thiện sản phẩm.
+- **NotebookLM:** Knowledge & Memory Service xuyên tầng, không có quyền phê duyệt.
+- **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR và evidence.
+- **Execution Security:** policy xuyên suốt mọi hoạt động thực thi; không phải một tầng.
 
-Provider, model, participant role, channel và coding runtime là các lớp riêng.
+Agent role, Agent instance, Provider, Model, Runtime, Tool, Workflow và Control Plane là các lớp riêng. Paperclip không tự cung cấp model/runtime chỉ bằng cách tạo hồ sơ Agent; LangGraph không thay thế chức năng quản trị tổ chức của Paperclip.
 
 ## 4. Factory và các project
 
@@ -62,15 +63,20 @@ Factory là lớp dùng chung cho nhiều dự án:
 
 ## 5. Hướng triển khai hiện tại
 
-Tầng 1 đã chốt thiết kế **AI Conversation theo mô hình Web-tab first**: người dùng tự mở/đăng nhập và bind các tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi. Số AI Web active phụ thuộc số tab hợp lệ đang mở/bind; nhiều tab cùng account không nhân quota. API chỉ là channel bổ sung tùy chọn, không phải mặc định. Ưu tiên Discover/Evaluate browser extension/tab orchestration có sẵn trước khi tự xây.
+Năm tầng vận hành theo hai luồng hội tụ ở Tầng 5:
+- **Luồng sản phẩm:** Tầng 1 research → Tầng 2 advisory/approval → GitHub → Tầng 3 Builder nếu cần → Product Intake của Tầng 5.
+- **Luồng nền tảng:** Tầng 4 kiểm kê, cài/configure và kiểm chứng Paperclip, LangGraph, Integration Bridge, Agent Runtime, Provider/Model, GitHub integration và Execution Security → Operational Readiness Handover cho Tầng 5.
 
-Các tầng sau vẫn giữ lộ trình:
-- **Level 0 — Dùng công cụ sẵn có:** GitHub Issues/Projects/PR; PoC Tầng 3 dùng IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot fallback.
-- **Level 1 — Chuẩn hóa:** Issue templates, labels, Project fields, AGENTS.md, GitHub Actions và registry YAML/Markdown.
-- **Level 2 — Tự động hóa mỏng:** chỉ viết script/CLI khi có bottleneck lặp lại, đo được.
-- **Level 3 — Nền tảng nâng cao:** chỉ đánh giá framework/control plane/durable workflow khi PoC chứng minh Level 0–2 không đáp ứng.
+**Tầng 4 không hoàn thiện sản phẩm.** Nó chuẩn bị môi trường và công cụ để Tầng 5 có thể hoạt động an toàn, ổn định. Đầu ra Tầng 4 là Factory Operational Readiness Package, không phải Product Handover Package.
 
-Mô hình Tầng 1 không cấp quyền thực thi local cho AI participant. Mọi file/CLI/Git/package manager/GUI ở tầng sau tiếp tục tuân thủ MEM-007; Execution Gateway chưa triển khai. Không bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập dữ liệu ngoài scope.
+**Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc:**
+- Paperclip là AI Organization Control Plane: tổ chức, nhân sự AI, reporting hierarchy, project/task, delegation, budget, approval và audit.
+- LangGraph là Workflow & Agent Orchestration: graph/state, agent/node invocation, dependency, branch/parallelism, checkpoint/resume, quality gate, rework và human approval.
+- Integration Bridge cần thiết kế/PoC; không giả định adapter native.
+- Agent Runtime, Provider/Model và Tools phải được chọn/kiểm chứng riêng.
+- SDLC workflow vẫn cần nghiên cứu và Product Owner phê duyệt riêng; chưa tự động hóa hoặc triển khai.
+
+Các thành phần ở Tầng 4–5 chưa mặc nhiên được cài đặt hoặc tích hợp. Mọi thao tác local phải tuân thủ MEM-007; Gateway chưa triển khai. Không bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc mở billing ngoài phê duyệt.
 
 ## 6. Quản lý task và tính liên tục
 

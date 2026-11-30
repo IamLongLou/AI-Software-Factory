@@ -46,18 +46,20 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 
 ## 4. Vai trò phối hợp
 
-- **Founder / Human Commander / Product Owner:** chủ trì AI Conversation, mở/bind tab, chọn participant/mode/context, phân xử bất đồng, duyệt chi phí/quyền và quyết định cuối cùng.
-- **AI Conversation:** không gian giao tiếp trung tâm Tầng 2 theo mô hình Web-tab first; mỗi tab Web hợp lệ được người dùng bind là một participant đang hoạt động.
-- **AI Conversation Manager:** điều phối tab, participant, lượt nói, context packet, quota/status, event log, pause/stop và synthesis; chỉ thao tác trên tab được người dùng chọn và cấp quyền.
-- **Provider pool khởi đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Pool là danh sách provider được hỗ trợ về thiết kế; số participant thực tế phụ thuộc số tab người dùng mở/bind và còn khả dụng.
-- **Participant roles:** Primary, Web Peer, Researcher, Architect, Critic, Security Reviewer và Synthesizer là vai trò chức năng; không gắn cứng role với provider.
-- **API participants:** chỉ là channel bổ sung tùy chọn trong tương lai, được phân biệt rõ với Web tab và có quota/billing riêng; không phải mặc định Tầng 2.
-- **Independent API Reviewer:** YandexGPT theo MEM-009 vẫn là thiết kế review API riêng, không phải AI Conversation Manager và không thay Web Peer.
-- **Execution Agents:** thực thi task trong runtime/workspace được cấp; AI chat participant không mặc nhiên có quyền filesystem, CLI hoặc GitHub write.
-- **Orchestrator / Control Plane:** điều phối quy trình hoàn thiện sản phẩm tại Tầng 5 sau khi nhận handover đạt DoR từ Tầng 4; không điều hành Tầng 1–4, không thay Product Owner.
-- **GitHub:** nguồn chuẩn cho source, issue, branch, commit, PR, quyết định và bằng chứng được phép công bố.
+- **Founder / Product Owner:** khởi tạo ý tưởng, chủ trì Ban tham mưu, phê duyệt brief/decision, kiểm tra Builder Artifact, phê duyệt chuẩn bị môi trường và giữ quyền quyết định cuối cùng ở Tầng 5.
+- **Tầng 1 — Idea & SRC Research:** ChatGPT Web hỗ trợ làm rõ ý tưởng và đề xuất nguồn; Product Owner chọn/tải SRC; NotebookLM nghiên cứu và tổng hợp.
+- **Tầng 2 — AI Advisory Council:** AI Conversation điều phối các AI Web participant; Product Owner chủ trì, đánh giá, phân xử bất đồng và duyệt.
+- **Tầng 3 — Builder:** Google AI Studio Build hoặc công cụ tương đương tạo scaffold/prototype/initial source khi cần; Product Owner review.
+- **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chuẩn bị host, môi trường, công cụ, Paperclip, LangGraph, Bridge, Runtime, Provider/Model, GitHub integration và Execution Security để Tầng 5 hoạt động. Tầng 4 không làm backlog, không sửa bug và không hoàn thiện sản phẩm.
+- **Tầng 5 — AI Organization & Orchestrated Product Factory:** Paperclip quản lý tổ chức/Agent/dự án/điều hành; LangGraph điều phối workflow; Runtime thực thi; Integration Bridge kết nối. Tầng 5 chịu trách nhiệm vận hành SDLC và phát triển sản phẩm theo workflow được duyệt.
+- **Paperclip:** AI Organization Control Plane; quản lý company/org chart, Agent profile, reporting hierarchy, delegation, budget, approval và audit.
+- **LangGraph:** Workflow & Agent Orchestration; quản lý graph/state, Agent/node calls, dependency, parallelism, checkpoint, quality gate, rework và human-in-the-loop.
+- **Agent Runtime:** môi trường thực thi; **Provider/Model:** nguồn suy luận; **Tool:** năng lực bên ngoài. Các khái niệm này không đồng nhất.
+- **Integration Bridge:** thành phần kết nối Paperclip–LangGraph cần thiết kế/PoC; không giả định adapter native đã có.
+- **NotebookLM:** Knowledge & Memory Service xuyên tầng, hỗ trợ tri thức theo nguồn; không có quyền phê duyệt.
+- **GitHub:** System of Record cho approved brief/decisions, source, branch, commit, PR và evidence. Mapping task với Paperclip phải được thiết kế để tránh nguồn trạng thái xung đột.
 
-Provider, model, participant role, connector/channel và coding runtime là các lớp riêng.
+Provider, model, role, agent instance, runtime, tool, workflow và control plane là các lớp riêng.
 
 ## 5. Luồng làm việc tham chiếu
 
@@ -96,6 +98,14 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 ## 8. Trạng thái công nghệ
 
-Baseline Tầng 4 đã được làm rõ bởi MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Đây là PoC đã được chọn về mặt định hướng, chưa xác nhận cài đặt, provenance, entitlement, quota hay Gateway compliance. JetBrains Air không phải baseline bắt buộc. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. LangGraph là ứng viên được đưa vào shortlist Orchestrator Level 3 sau thảo luận mới hơn; cùng Paperclip, Armada, OpenHands SDK và Temporal, nó chưa được chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
+Ranh giới năm tầng hiện hành được quy định tại MEM-015 và được làm rõ bởi MEM-016:
+- Tầng 4 chỉ chuẩn bị, cài đặt, cấu hình và kiểm chứng nền tảng để Tầng 5 hoạt động; không phát triển sản phẩm.
+- Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc; chưa xác nhận cài đặt, tích hợp hay vận hành.
+- Paperclip là Organization Control Plane; LangGraph là Workflow & Agent Orchestration; Integration Bridge và Runtime cần PoC.
+- SDLC workflow cụ thể, Runtime cuối cùng, mapping task với GitHub, Gateway/sandbox và permission model còn phải nghiên cứu/kiểm chứng.
+- Baseline Tầng 4 định hướng: IntelliJ IDEA, Cline/Roo Code hỗ trợ setup có kiểm soát, Gemini Free ưu tiên nếu entitlement/quota/terms được xác minh, Copilot dự phòng. Chưa có xác nhận cài đặt/quota/quyền.
+- GitHub Issues/Projects/PR/Actions tiếp tục giữ vai trò system-of-record cho project/source/evidence theo policy; Paperclip giữ trạng thái tổ chức/điều hành; LangGraph giữ workflow run state.
+- Gateway chưa triển khai. Không mở quyền L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng.
+- Không tự chọn SDLC, tự bật billing, tạo API key, cấp quyền, auto-merge, auto-release hoặc auto-deploy.
 
-Ưu tiên đánh giá công cụ có sẵn theo Task Continuity, human control, dễ cài/vận hành, bảo mật, quota/chi phí, khả năng thay thế và giá trị học hỏi trước khi quyết định tự xây.
+Chi tiết ranh giới và thiết kế xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) và [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md).

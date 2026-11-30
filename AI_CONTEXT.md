@@ -81,11 +81,28 @@ Vì repository này là Public:
 - Ghi commit SHA, lệnh, môi trường, kết quả và phát hiện chưa giải quyết.
 - Giải thích các lựa chọn kỹ thuật quan trọng và phương án thay thế khi người dùng yêu cầu Engineering Learning Mode.
 
-## 8. Quyền thực thi
+## 8. Quyền thực thi và ranh giới Tầng 4–5
 
-Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 4: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
+Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**.
 
-Baseline PoC Tầng 4 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
+### Tầng 4 — Local AI Engineering / Factory Platform Enablement
+- Chỉ chuẩn bị, cài đặt, cấu hình và kiểm chứng môi trường/công cụ/hạ tầng cần thiết để Tầng 5 hoạt động.
+- Có thể inventory host/OS/IDE/SDK/Git/build tools; cài/configure Paperclip, LangGraph, Integration Bridge, Agent Runtime, Provider/Model access, GitHub integration, storage/logging và security controls sau approval.
+- Có thể chạy smoke test/readiness test trên synthetic/public workload để xác minh nền tảng.
+- Đầu ra là Factory Operational Readiness Package: inventory, component/version manifest, config không chứa secret, runtime/provider status, security posture, test evidence, runbook, recovery/rollback và limits.
+- **Không phát triển tính năng, sửa bug, xử lý backlog hoặc hoàn thiện source code của sản phẩm.** Công việc SDLC thuộc Tầng 5.
+
+### Tầng 5 — AI Organization & Orchestrated Product Factory
+- Paperclip quản lý tổ chức, Agent profile, reporting hierarchy, project/task, delegation, budget, approval và audit.
+- LangGraph điều phối workflow đã được Product Owner duyệt: state, node/agent invocation, dependency, branch/parallelism, checkpoint, quality gate, rework và human-in-the-loop.
+- Integration Bridge là thành phần cần thiết kế/PoC; không giả định có adapter native Paperclip–LangGraph.
+- Agent Runtime thực thi; Provider/Model cung cấp suy luận; Tools cung cấp năng lực bên ngoài. Đây là các lớp riêng.
+- Tầng 5 nhận Product Intake từ approved brief/decisions ở Tầng 2/GitHub và Builder Artifact tùy chọn từ Tầng 3; đồng thời cần Operational Readiness từ Tầng 4.
+- SDLC workflow phải được nghiên cứu và Product Owner phê duyệt riêng; lựa chọn Paperclip + LangGraph không đồng nghĩa workflow SDLC đã chốt.
+
+**Bảo vệ hệ thống:** không chạy Administrator mặc định; không tự gọi UAC; không tắt/gỡ Defender, Firewall hoặc antivirus; không truy cập toàn ổ đĩa; không xóa/sửa file ngoài workspace; không tự cấp quyền. Thay đổi PATH/JAVA_HOME, registry, service, driver, network hoặc cấu hình bảo mật cần approval riêng, tác động và rollback rõ ràng.
+
+Gateway chưa triển khai; không mở L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng. Paperclip approval và LangGraph interrupt không thay thế OS-level isolation/Gateway. Git worktree không phải sandbox OS. Hết quota thì dừng hoặc chuyển sang provider đã allowlist; không tự bật billing hoặc né giới hạn.
 
 ## 9. Kỷ luật thay đổi
 
@@ -117,12 +134,12 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
 
-- **Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC:** Product Owner bắt đầu trao đổi với ChatGPT Web; ChatGPT gợi ý nguồn SRC; người dùng tải/chọn nguồn và đưa lên NotebookLM để nghiên cứu; sau đó chuyển ý tưởng cùng bối cảnh sang Tầng 2.
-- **Tầng 2 — Ban tham mưu AI:** Product Owner dùng AI Conversation tổ chức cuộc họp giữa ChatGPT, Gemini, DeepSeek và các AI Web khác; các AI phân tích/phản biện/tổng hợp; Product Owner đánh giá và duyệt. Kết quả đã duyệt được đưa NotebookLM đối chiếu với SRC; nếu chưa ổn thì quay lại Ban tham mưu; nếu ổn, ChatGPT hỗ trợ ghi approved brief/decision lên GitHub.
-- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa kết quả lên GitHub.
-- **Tầng 4 — Local AI Engineering:** Product Owner trực tiếp giám sát coding agents trên máy. Baseline ưu tiên IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng; VS Code có thể dùng khi phù hợp. Agent có thể inventory/setup môi trường, cài công cụ, chạy build/test, phân tích lỗi và sửa code trong scope được cấp.
-- **Tầng 5 — Orchestrated Product Factory:** blueprint đang thiết kế; dự kiến tiếp nhận Product Handover Package từ Tầng 4, kiểm tra DoR và điều phối các agent/phòng ban để hoàn thiện sản phẩm. Chưa triển khai.
-- **NotebookLM** là Knowledge & Memory Service hỗ trợ xuyên suốt, không phải một tầng và không phải source of truth. Nó nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức được phép chia sẻ; không có quyền phê duyệt hoặc tự sửa GitHub.
-- **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues, Projects, Actions và evidence. Repository Public chỉ nhận nội dung đã được phép công khai; không tự động sao chép raw transcript private.
+- **Tầng 1 — Idea & SRC Research:** Product Owner bắt đầu với ChatGPT Web; ChatGPT gợi ý nguồn SRC; Product Owner chọn/tải nguồn và đưa lên NotebookLM nghiên cứu.
+- **Tầng 2 — AI Advisory Council:** Product Owner chủ trì AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; đánh giá và duyệt kết luận. NotebookLM đối chiếu với SRC; approved brief/decision được ghi vào GitHub.
+- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa artifact lên GitHub.
+- **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chỉ chuẩn bị, cài/configure, bảo mật và kiểm chứng môi trường/nền tảng để Tầng 5 hoạt động. Không hoàn thiện sản phẩm hoặc sửa backlog sản phẩm.
+- **Tầng 5 — AI Organization Management & Orchestrated Product Factory:** Paperclip quản lý tổ chức/Agent/dự án/điều hành; LangGraph điều phối workflow/agent execution; Runtime thực thi; Bridge kết nối. Tầng 5 phát triển và hoàn thiện sản phẩm sau khi nhận Product Intake đã duyệt và Operational Readiness đạt yêu cầu.
+- **NotebookLM** là Knowledge & Memory Service xuyên tầng, không phải một tầng và không phải source of truth. Nó nghiên cứu SRC, đối chiếu kết luận và tra cứu tri thức được phép chia sẻ; không có quyền phê duyệt hoặc tự sửa GitHub.
+- **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues/Projects, Actions và evidence. Paperclip giữ trạng thái tổ chức/điều hành; task mapping với GitHub phải được thiết kế để tránh hai trạng thái xung đột.
 - **Execution Security** là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không tuyên bố local agents đã có quyền thao tác hệ thống an toàn.
 - Product Owner giữ quyền quyết định scope, thay đổi kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ rủi ro.

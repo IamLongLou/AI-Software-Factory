@@ -42,10 +42,12 @@ API là channel bổ sung tùy chọn, không phải mặc định. Web connecto
 
 Context ba lớp gồm Project Context, Live Discussion và Work State. Product Owner có thể tham gia, ngắt lời, pause/stop và là người quyết định cuối cùng. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md).
 
-### Orchestration / Control Plane
-Orchestrator quản lý intake, task, dependency, phân công, runtime/provider, workspace, concurrency, trạng thái, checkpoint, handoff, retry, log và báo cáo. Nó áp dụng chính sách đã duyệt, không tự quyết định product scope.
+### Orchestrator — control plane của Tầng 4
+Orchestrator chỉ điều hành **Tầng 4**. Product Owner trực tiếp quản lý Tầng 1 (Ban tham mưu AI), Tầng 2 (Builder) và Tầng 3 (Local Engineering). Orchestrator không điều khiển AI Conversation, không tự gọi Google AI Studio và không tiếp quản coding agents mà người dùng đang trực tiếp vận hành ở Tầng 3.
 
-**Kiến trúc bốn tầng:** xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md). Baseline PoC Tầng 3 theo MEM-012 là IntelliJ IDEA + Cline + Roo Code + Gemini Free, với GitHub Copilot dự phòng. Agent được kỳ vọng trực tiếp inspect, setup, code, chạy lệnh, build/test và xử lý lỗi trong quyền được cấp; Product Owner giám sát và quyết định. JetBrains Air không phải thành phần bắt buộc. Orchestrator là lớp điều phối mỏng; GitHub Issues/Projects/PR và Actions giữ vai trò nguồn task/quality. Execution Gateway chưa triển khai.
+Sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói đạt Definition of Ready, Orchestrator mới tiếp nhận: phân tích gap, lập kế hoạch hoàn thiện sản phẩm, gọi các agent/phòng ban, phân rã task, quản lý dependency/workspace/concurrency, thu thập evidence, điều phối QA/security/documentation/integration và chuẩn bị release. Nó áp dụng policy đã duyệt, không tự đổi product scope.
+
+**GitHub là nền tảng hệ thống của Tầng 4**, không phải Orchestrator: Issues/Projects quản lý task/portfolio; Git quản lý source/branch/commit/PR; Actions cung cấp automation và quality gates. Orchestrator điều phối qua các interface/adapter phù hợp. Baseline PoC Tầng 3 theo MEM-012 vẫn là IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot dự phòng. Execution Gateway chưa triển khai.
 
 ### Execution Agents và Quality
 Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/backend/database/integration), Tester/QA, Code Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho từng vai trò; phân công theo năng lực được kiểm chứng, runtime, quyền và quota. Reviewer/Tester xác minh kết quả; không agent nào tự cấp phép, tự merge hoặc tự release ngoài quyền được duyệt.
@@ -58,9 +60,9 @@ Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/bac
 4. Manager chuyển ý kiến qua lại giữa các tab khi cần; ghi nguồn và trạng thái từng phản hồi.
 5. Product Owner tham gia/mention/interrupt; Debate/Synthesis chỉ chạy khi được yêu cầu và có giới hạn.
 6. Product Owner duyệt brief/decision; Builder có thể scaffold khi hữu ích.
-7. Planner/Orchestrator phân rã task; agent phù hợp thực thi trong workspace riêng theo MEM-007 và approval.
-8. Reviewer/Tester xác minh diff, commit, test evidence và Learning Output.
-9. Product Owner duyệt PR và quyết định merge/release.
+7. Sau khi Tầng 3 bàn giao Product Handover Package, Orchestrator Tầng 4 kiểm tra DoR; nếu đạt, lập Product Completion Plan và chia task.
+8. Orchestrator gọi các agent/phòng ban cần thiết, điều phối Project Squad, engineering, QA, security, documentation, integration và quality gates trong policy đã duyệt.
+9. Orchestrator trình Product Owner các quyết định vượt scope/policy; Product Owner duyệt thay đổi lớn, merge/release/deploy và kết quả cuối cùng.
 10. Factory lưu decision, artifact và bài học đã được phép công bố.
 
 Không bắt buộc gọi mọi provider cho mọi yêu cầu. Số participant active không vượt số tab Web được bind và còn khả dụng. Không giả định API là kênh mặc định hoặc quota vô hạn.
@@ -127,7 +129,7 @@ Mỗi giai đoạn phải tạo giá trị thực tế. Không xây trước nh�
 
 ## 11. Trạng thái định hướng
 
-**Đã chấp thuận:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first; Reuse-first; Builder tùy chọn; Task Continuity; kiến trúc bốn tầng; Tầng 3 gồm IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot dự phòng; agent hướng tới controlled execution dưới sự giám sát và approval của con người.
+**Đã chấp thuận:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first; Reuse-first; Builder tùy chọn; Task Continuity; kiến trúc bốn tầng theo mô hình Human-led Tầng 1–3 và Orchestrated Product Factory ở Tầng 4; Tầng 3 gồm IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot dự phòng.
 
 **Chưa triển khai/kiểm chứng:** cài đặt plugin/công cụ; Gemini API key; model ID/quota/terms; Execution Gateway; đường thực thi bắt buộc qua Gateway; Orchestrator riêng; workflow tự động.
 
@@ -135,7 +137,7 @@ Mỗi giai đoạn phải tạo giá trị thực tế. Không xây trước nh�
 
 ## 12. Orchestrator và phòng ban chức năng — blueprint
 
-Dùng mô hình Functional Departments + Project Squads. Phòng ban định nghĩa năng lực, tiêu chuẩn và artifact; Project Squad tập hợp vai trò phù hợp theo từng task/project. Orchestrator điều phối, không thay Product Owner, không tự cấp quyền và không quyết định scope thay con người.
+Dùng mô hình Functional Departments + Project Squads tại Tầng 4. Phòng ban định nghĩa năng lực, tiêu chuẩn và artifact; Project Squad tập hợp vai trò phù hợp theo từng task/project. Orchestrator chỉ tiếp quản sau handover từ Tầng 3, điều phối trong policy đã duyệt, không thay Product Owner, không tự cấp quyền và không quyết định scope thay con người.
 
 Các logical modules gồm Intake/Project Resolver; Requirements/DoR Gate; Planner; Task Scheduler; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting. Đây là module logic, không phải chỉ thị tạo 17 service hoặc 17 agent.
 

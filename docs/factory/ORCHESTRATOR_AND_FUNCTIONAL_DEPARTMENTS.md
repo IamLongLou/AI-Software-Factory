@@ -19,7 +19,7 @@ Ranh giới năm tầng được định nghĩa tại [FACTORY_ARCHITECTURE.md](
 | Tầng 2 — AI Advisory Council | Product Owner + AI Conversation + AI Web tabs | Họp, phản biện, đánh giá, duyệt brief/decision | AI Conversation đã chọn; extension/provider connection cần kiểm chứng |
 | Tầng 3 — Builder (optional) | Google AI Studio Build hoặc tương đương | Tạo scaffold/prototype/initial source khi hữu ích | Tùy dự án; đầu ra phải được review |
 | Tầng 4 — Factory Platform Enablement | IntelliJ/VS Code, local setup agents, cài/configure Paperclip + LangGraph + Bridge + runtimes + security | Chuẩn bị và kiểm chứng môi trường/nền tảng để Tầng 5 vận hành; không làm sản phẩm | Định hướng/PoC; cài đặt, entitlement, quota, Gateway và quyền phải xác minh |
-| Tầng 5 — AI Organization & Product Factory | Paperclip + LangGraph + Agent Runtime + Tools | Quản lý tổ chức/nhân sự/dự án và điều phối workflow phát triển sản phẩm | Lựa chọn kiến trúc đã chốt; chưa triển khai/tích hợp |
+| Tầng 5 — AI Agent Organization & SDLC Execution | Paperclip + LangGraph + Agent Workforce + Runtime/AI Access + QA/Quality Gates + Product Delivery | Quản lý công ty/nhân sự AI, điều phối SDLC, truy cập AI/tools, đảm bảo chất lượng và nghiệm thu/phát hành | Khung kiến trúc đã hình thành; Paperclip + LangGraph đã chọn; các thành phần còn lại cần thiết kế/PoC |
 | Execution Security | MEM-007 / Gateway / sandbox | Workspace isolation, Gateway-only execution, Restricted GUI, least privilege | Ràng buộc đã duyệt; Gateway chưa triển khai |
 
 **Phân biệt hai luồng hội tụ tại Tầng 5:**
@@ -34,7 +34,7 @@ Không tổ chức theo kiểu mỗi phòng ban phải có một model hoặc m�
 
 - **Functional Departments:** định nghĩa năng lực, quy trình, tiêu chuẩn, artifact và reviewer chuyên môn.
 - **Project Squad:** tập hợp các vai trò cần thiết cho một sản phẩm/task; quy mô thay đổi theo độ phức tạp.
-- **Agent Registry:** ánh xạ vai trò logic → kỹ năng → runtime → provider/model đã kiểm chứng → quyền → chất lượng/quota.
+- **Agent Workforce / Registry:** ánh xạ vai trò logic → kỹ năng/capability → Agent instance → runtime → provider/model đã kiểm chứng → quyền → chất lượng/quota.
 - **Bộ điều hành Tầng 5 (Paperclip + LangGraph):** Paperclip quản lý tổ chức, Agent, phân công và trạng thái điều hành; LangGraph triển khai workflow đã duyệt để điều phối luồng hoàn thiện sản phẩm. Chỉ tiếp nhận Product Intake đạt DoR và Operational Readiness hợp lệ; không thay thế Product Owner.
 
 Một agent có thể đảm nhiệm nhiều vai trò nếu đủ năng lực và không tạo xung đột kiểm soát. Một vai trò có thể đổi provider/model mà không đổi quy trình. Với các bước cần độc lập (code review, security review, acceptance review), ưu tiên reviewer khác model/provider hoặc ít nhất khác phiên/context; không để agent tự xác nhận duy nhất sản phẩm do chính nó tạo.
@@ -140,6 +140,16 @@ Security reviewer có thể tạo finding nhưng không cấp quyền thực thi
 
 **Quy tắc:** provider/model là tài nguyên; agent role là chức năng; coding runtime là lớp cấp công cụ. Không nhầm ba khái niệm. Không gán model cố định cho chức danh nếu chưa benchmark.
 
+### 3.13 Product Delivery & Release Readiness — Nghiệm thu và bàn giao sản phẩm
+
+**Mục tiêu:** chuyển kết quả engineering đã qua quality gates thành product/release candidate có thể nghiệm thu, phát hành và bàn giao.
+
+**Vai trò:** Product Delivery Coordinator; Release Manager; Packaging/Build Specialist; Technical Writer; Handover Coordinator.
+
+**Artifact:** integrated build/package; version/release candidate; acceptance evidence; release notes; deployment/handover instructions; user/admin documentation; runbook; known issues; rollback/backup plan.
+
+**Cổng chất lượng:** acceptance criteria đã được chứng minh; test/security findings được xử lý hoặc có risk acceptance của người có thẩm quyền; artifact/revision có thể truy vết; release/deploy approvals đã được ghi nhận. Product Owner/người được ủy quyền quyết định nghiệm thu và release; không auto-release/auto-deploy.
+
 ## 4. Project Squad — cách phòng ban phối hợp
 
 Squad tối thiểu cho feature thông thường:
@@ -166,7 +176,7 @@ Agent Runtime, Provider/Model và Tools là các lớp riêng bên dưới workf
 
 ### 5.1 Logical modules
 
-1. **Organization & Agent Registry:** company, department, position, reporting line, Agent profile, capability và lifecycle.
+1. **Organization & Agent Workforce Registry:** company, department, position, reporting line, Agent profile/instance, role, skill/capability, runtime binding và lifecycle.
 2. **Project & Task Management:** project, task, milestone, blocker, assignment, delegation và external task ID.
 3. **Provider/Model Registry:** endpoint/model, modality, context, tool calling, quota, rate limit, terms, price, status và last-verified date.
 4. **Runtime & Tool Registry:** adapter/runtime, tool capabilities, version, health, permission profile và availability.
@@ -176,15 +186,17 @@ Agent Runtime, Provider/Model và Tools là các lớp riêng bên dưới workf
 8. **Integration Bridge:** mapping Paperclip task/Agent/project với LangGraph thread/run; idempotency, event delivery, timeout, reconciliation.
 9. **Context & Handoff Manager:** Product Intake, task context, Work State, checkpoint và evidence; không tự chia sẻ transcript riêng.
 10. **Workspace/Worktree Manager:** tạo/cô lập workspace, base SHA, file scope và single-writer.
-11. **Execution Adapter / Gateway:** chuyển lệnh tới runtime được hỗ trợ; mọi local filesystem/CLI/Git/package/GUI action tuân thủ MEM-007.
+11. **Execution Security Gateway / Adapter:** chuyển lệnh tới runtime được hỗ trợ; mọi local filesystem/CLI/Git/package/GUI action tuân thủ MEM-007. Đây là Gateway thực thi, khác với AI Provider Access Gateway/Router.
 12. **Quality Gate Manager:** thu test result, review finding, CI result và evidence.
 13. **Budget/Quota Guard:** kiểm tra giới hạn trước request; hard-stop khi chạm quota/chi phí; không tự bật billing.
 14. **State & Recovery Manager:** task/run state, attempt, checkpoint, lease/fencing và reconcile sau gián đoạn.
 15. **Audit & Observability:** correlation ID, event log, routing, tool calls, trạng thái và lỗi; redaction secret.
 16. **Approval & Emergency Control:** xin duyệt, pause, stop, revoke; không tự cấp quyền admin.
 17. **Knowledge/Artifact Publisher & Reporting:** lưu ADR, research note, test report, release note, lessons và báo cáo về đúng nơi public/private.
+18. **AI Provider Access Gateway / Router:** policy routing, provider allowlist, fallback, quota/usage signal, concurrency và cost metadata cho các access mode thực sự hỗ trợ; không giả định kiểm soát được quota Web/CLI account.
+19. **Product Delivery & Release Readiness:** integrated artifact, acceptance evidence, packaging, release notes, runbook, handover và approval routing.
 
-Đây là logical modules, không phải chỉ thị tạo từng service hoặc từng Agent riêng. Paperclip sở hữu trạng thái tổ chức/điều hành; LangGraph sở hữu trạng thái workflow run; GitHub giữ source, approved decisions và bằng chứng kỹ thuật. Mapping task giữa các hệ thống phải được chốt trong PoC/ADR để tránh hai nguồn trạng thái xung đột.
+Đây là logical modules, không phải chỉ thị tạo từng service hoặc từng Agent riêng. QA/Quality Gates là năng lực governance xuyên workflow, không chỉ một module hoặc một bước test. Product Delivery là năng lực chuyển integrated result thành release candidate/handover; không được tự phát hành. Paperclip sở hữu trạng thái tổ chức/điều hành; LangGraph sở hữu trạng thái workflow run; GitHub giữ source, approved decisions và bằng chứng kỹ thuật. Mapping task giữa các hệ thống phải được chốt trong PoC/ADR để tránh hai nguồn trạng thái xung đột.
 
 ### 5.2 Nguồn dữ liệu chuẩn, không tạo database song song
 

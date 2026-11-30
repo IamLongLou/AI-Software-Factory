@@ -142,3 +142,16 @@
 - Tạo tài liệu chuyên sâu Tầng 5: TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md; cập nhật FACTORY_ARCHITECTURE, OPERATING_MODEL, ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS, TOOLING_LANDSCAPE, CHARTER, VISION_AND_DIRECTION, AI_CONTEXT, FACTORY_STATE, README và FILE_MAP.
 - Làm rõ SDLC workflow vẫn chưa được chọn và phải được Product Owner phê duyệt riêng. Không giả định Paperclip có LangGraph adapter native; không giả định cài đặt/tích hợp đã hoàn tất.
 - Chỉ cập nhật kiến trúc, quyết định và tài liệu. Không cài công cụ, tạo credential/API key, bật billing, triển khai Bridge/Gateway/Agent, thay đổi Windows hoặc source code sản phẩm.
+
+
+
+## 2026-11-30 — Hoàn thiện khung kiến trúc Tầng 5: AI Agent Organization & SDLC Execution
+
+- Ghi nhận MEM-017: kiến trúc tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết; không cần tiếp tục tìm một control plane khác chỉ để lấp chỗ trống trong Paperclip + LangGraph.
+- Chuẩn hóa sáu nhóm thành phần: Paperclip (AI Company Management), LangGraph (SDLC Orchestration), Agent Workforce, Runtime & AI Access, QA + Quality Gates, Product Delivery.
+- Xác định ba năng lực xuyên suốt: Human-in-the-loop; Governance & Observability; Quota & Resource Management.
+- Bổ sung AI Provider Access Gateway/Router như năng lực routing/usage/quota/cost theo access mode được hỗ trợ; phân biệt rõ với Execution Gateway theo MEM-007. Không giả định hợp nhất quota Web/CLI/API.
+- Bổ sung status matrix: kiến trúc, vai trò và năng lực đã xác định; Agent cụ thể, Provider/Model, Runtime, quota, Gateway/Router implementation, Integration Bridge và SDLC chi tiết vẫn cần khảo sát/PoC/decision.
+- Đồng bộ TIER_5_PAPERCLIP_LANGGRAPH_DESIGN, FACTORY_ARCHITECTURE, ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS, TOOLING_LANDSCAPE, OPERATING_MODEL, FACTORY_STATE, APPROVED_DECISIONS, AI_CONTEXT, CHARTER, VISION_AND_DIRECTION, README và FILE_MAP.
+- Giữ nguyên ranh giới Tầng 4 chỉ chuẩn bị nền tảng; Tầng 5 nhận Product Intake cùng Operational Readiness; Product Owner giữ quyền nghiệm thu, merge, release và deploy.
+- Chỉ cập nhật kiến trúc/định hướng/tài liệu. Không cài đặt công cụ, tạo credential/API key, bật billing, triển khai Gateway/Bridge/Runtime, mở quyền thực thi hoặc thay đổi source code sản phẩm.

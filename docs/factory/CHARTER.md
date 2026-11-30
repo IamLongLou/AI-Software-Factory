@@ -102,7 +102,7 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 ## 8. Trạng thái công nghệ
 
-Ranh giới năm tầng hiện hành được quy định tại MEM-015 và được làm rõ bởi MEM-016:
+Ranh giới năm tầng hiện hành được quy định tại MEM-015, làm rõ bởi MEM-016 và bổ sung khung Tầng 5 ở MEM-017:
 - Tầng 4 chỉ chuẩn bị, cài đặt, cấu hình và kiểm chứng nền tảng để Tầng 5 hoạt động; không phát triển sản phẩm.
 - Khung tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết (MEM-017); không cần tiếp tục tìm control plane khác chỉ để lấp chỗ trống.
 - Paperclip là AI Company Management; LangGraph là SDLC Orchestration; Agent Workforce, Runtime/AI Access, QA/Quality Gates và Product Delivery đã được xác định ở cấp kiến trúc.

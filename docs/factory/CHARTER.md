@@ -44,31 +44,32 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 
 ## 4. Vai trò phối hợp
 
-- **Human Commander / Product Owner:** xác định mục tiêu, duyệt brief/phạm vi, phân xử bất đồng, kiểm soát quyền và chi phí, duyệt PR và quyết định cuối cùng.
-- **Advisor 01:** cố vấn chính; hỗ trợ nghiên cứu, phân tích, kiến trúc, lập kế hoạch và giải thích.
-- **AI Advisor 02 — Web peer:** vai trò hội thoại độc lập mà Product Owner mong muốn có chất lượng/trải nghiệm ít nhất tương đương ChatGPT Web, context chung gồm Project Context + Live Discussion + Work State, có thể hoạt động song song và có GitHub integration đủ sâu. Lựa chọn provider vẫn mở; Gemini Web là ứng viên ưu tiên thử thực tế, chưa được chọn.
-- **Independent API Reviewer:** YandexGPT theo MEM-009 đã được chấp thuận ở cấp thiết kế cho blind independent review và debate/counter-review qua GitHub. Đây là luồng API review riêng, không chứng minh YandexGPT đáp ứng vai trò Web peer nói trên; chưa tích hợp runtime.
-- **Execution Agents:** các vai trò logic như Researcher, Planner, Developer, Tester/QA, Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho mỗi vai trò.
-- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Lộ trình Level 0–1 đã chọn: GitHub Issues/Projects/PR, IntelliJ IDEA + Cline/Roo Code + Gemini Free cho PoC Tầng 3, Copilot dự phòng; Orchestrator riêng chưa triển khai. JetBrains Air không còn là baseline bắt buộc. LangGraph hiện là ứng viên nghiên cứu Level 3, chưa được chọn/cài.
-- **Builder tùy chọn:** Google AI Studio Build hoặc công cụ phù hợp có thể tạo scaffold/prototype khi thực sự tiết kiệm thời gian; không phải bước bắt buộc.
-- **GitHub:** nơi lưu mã nguồn, issue, branch, PR, quyết định, bằng chứng và artifact được phép chia sẻ.
+- **Founder / Human Commander / Product Owner:** chủ trì AI Conversation, mở/bind tab, chọn participant/mode/context, phân xử bất đồng, duyệt chi phí/quyền và quyết định cuối cùng.
+- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1 theo mô hình Web-tab first; mỗi tab Web hợp lệ được người dùng bind là một participant đang hoạt động.
+- **AI Conversation Manager:** điều phối tab, participant, lượt nói, context packet, quota/status, event log, pause/stop và synthesis; chỉ thao tác trên tab được người dùng chọn và cấp quyền.
+- **Provider pool khởi đầu:** ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Pool là danh sách provider được hỗ trợ về thiết kế; số participant thực tế phụ thuộc số tab người dùng mở/bind và còn khả dụng.
+- **Participant roles:** Primary, Web Peer, Researcher, Architect, Critic, Security Reviewer và Synthesizer là vai trò chức năng; không gắn cứng role với provider.
+- **API participants:** chỉ là channel bổ sung tùy chọn trong tương lai, được phân biệt rõ với Web tab và có quota/billing riêng; không phải mặc định Tầng 1.
+- **Independent API Reviewer:** YandexGPT theo MEM-009 vẫn là thiết kế review API riêng, không phải AI Conversation Manager và không thay Web Peer.
+- **Execution Agents:** thực thi task trong runtime/workspace được cấp; AI chat participant không mặc nhiên có quyền filesystem, CLI hoặc GitHub write.
+- **Orchestrator / Control Plane:** điều phối xuyên tầng task, runtime, workspace, state, quota, approval và audit; không thay Product Owner.
+- **GitHub:** nguồn chuẩn cho source, issue, branch, commit, PR, quyết định và bằng chứng được phép công bố.
 
-Các vai trò là chức năng logic, không phải sơ đồ phòng ban cố định hay cam kết mỗi vai trò dùng một provider riêng.
+Provider, model, participant role, connector/channel và coding runtime là các lớp riêng.
 
 ## 5. Luồng làm việc tham chiếu
 
-1. Product Owner nêu vấn đề, mục tiêu hoặc quyết định cần hỗ trợ.
-2. Advisor 01 phân tích và trình bày phương án cùng giả định, bằng chứng và câu hỏi mở.
-3. Khi có giá trị hoặc được yêu cầu, Advisor 02 thực hiện blind review độc lập trước khi xem kết luận Advisor 01; sau đó có thể mở vòng debate/counter-review.
-4. Product Owner xem xét các ý kiến và quyết định hướng đi, phạm vi, acceptance criteria.
-5. Tạo Product/Experiment Brief và kế hoạch task. Builder có thể được dùng để scaffold khi hữu ích; task nghiên cứu, backend, CLI hoặc sửa lỗi có thể giao trực tiếp cho coding agent.
-6. Giao task theo năng lực, quyền và quota đã được duyệt. Task độc lập có thể chạy song song trên workspace riêng.
-7. Agent thực thi, ghi trạng thái và bàn giao diff, commit, test evidence cùng Learning Output phù hợp.
-8. Reviewer/Tester xác minh; xử lý finding và cập nhật báo cáo.
-9. Product Owner xem PR và quyết định merge/release.
-10. Factory lưu quyết định, kết quả và bài học có thể tái sử dụng.
+1. Product Owner mở AI Conversation room, tự mở/đăng nhập các tab Web AI muốn tham gia và bind tab vào room.
+2. Chọn participant đang khả dụng, mode (Direct/Broadcast/Sequential/Mention/Roundtable/Debate/Synthesis), context được phép và giới hạn lượt.
+3. Manager chuyển prompt/context tới đúng tab; nhận phản hồi và gắn nguồn provider/tab.
+4. Khi cần, Manager chuyển ý kiến của AI này sang tab khác để hỏi đáp hoặc phản biện; các tab không tự chia sẻ lịch sử.
+5. Product Owner có thể tham gia, ngắt lời, pause hoặc stop bất kỳ lúc nào.
+6. Synthesizer trình bày phương án, căn cứ, trade-off, rủi ro và bất đồng còn lại.
+7. Product Owner duyệt brief/acceptance criteria; Builder và các execution agents được dùng ở tầng sau khi phù hợp.
+8. Reviewer/Tester xác minh diff, commit, test evidence và Learning Output.
+9. Product Owner duyệt PR và quyết định merge/release; không auto-merge.
 
-Không bắt buộc gọi Advisor 02, Builder hoặc mọi vai trò cho mọi task. Chọn thành phần theo mức độ quan trọng, rủi ro và lợi ích thực tế.
+AI Debate là mode bên trong AI Conversation. Số participant Web đang hoạt động phụ thuộc số tab đã bind và còn khả dụng; không giới hạn cứng ở 3 hoặc 5. Không gọi API hoặc phát sinh chi phí mặc định.
 
 ## 6. Task Continuity và kiểm soát thực thi
 

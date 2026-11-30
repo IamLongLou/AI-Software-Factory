@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 56 file Markdown đã được kiểm kê trong repository tại ngày 2026-11-30. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 76 file được kiểm kê tại ngày 2026-11-30, gồm 57 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -130,7 +130,31 @@
 | [TEST_REPORT.md](projects/telegram-auto-backup/docs/reports/TEST_REPORT.md) | Sổ bằng chứng kiểm thử: commit, môi trường, lệnh, kết quả và các hạng mục còn NOT_RUN/UNVERIFIED. |
 | [INITIAL_HANDOFF_2026-11-29.md](projects/telegram-auto-backup/docs/reports/archive/INITIAL_HANDOFF_2026-11-29.md) | Handoff lưu trữ lịch sử từ repository cũ; chỉ tra cứu bối cảnh tại thời điểm bàn giao, không dùng để giao việc hiện tại. |
 
-## 8. Quy tắc viết comment và mô tả trong source code
+## 8. Các file hỗ trợ ngoài Markdown
+
+| File | Mục đích và chức năng | Phạm vi / lưu ý |
+|---|---|---|
+| [\.gitignore](.gitignore) | Quy định các file/thư mục Git cần bỏ qua khi stage/commit. | Không phải cơ chế bảo vệ secret duy nhất; vẫn phải kiểm tra staged diff và secret scan. |
+| [HANDOFF_MANIFEST_TEMPLATE.json](ai-coordination/handoff/templates/HANDOFF_MANIFEST_TEMPLATE.json) | Mẫu manifest máy đọc được cho một gói handoff: project, source revision, trạng thái, deliverables, verification và security. | Template tham chiếu cho luồng builder/intake; không phải trạng thái thật của một lần chạy. |
+| [\.env.example](projects/telegram-auto-backup/.env.example) | Mẫu biến môi trường placeholder cho scaffold Google AI Studio trong project Telegram. | Không chứa credential thật; không dùng hoặc đóng gói vào ứng dụng desktop production. |
+| [pom.xml](projects/telegram-auto-backup/backend/java/pom.xml) | Maven project descriptor cho Java Core Backend: tọa độ artifact, dependency, compiler/test plugin và build lifecycle. | Cấu hình hiện có chưa chứng minh build/test Windows đã chạy. |
+| [package-info.java — main](projects/telegram-auto-backup/backend/java/src/main/java/com/telegramautobackup/package-info.java) | Mô tả namespace gốc của Java Core Backend và các ranh giới package dự kiến. | Tên package/module dự kiến không đồng nghĩa module đã được triển khai. |
+| [package-info.java — test](projects/telegram-auto-backup/backend/java/src/test/java/com/telegramautobackup/package-info.java) | Mô tả namespace gốc cho JUnit 5 test của Java Core Backend. | Không phải bằng chứng đã có test hoặc đã thực thi test. |
+| [backup-flow.mmd](projects/telegram-auto-backup/docs/architecture/backup-flow.mmd) | Sơ đồ luồng sao lưu từ chọn thư mục/quét tệp đến versioning, queue và upload. | Sơ đồ trực quan bổ trợ; đặc tả nghiệp vụ chi tiết ở tài liệu kiến trúc tương ứng. |
+| [electron-java-ipc.mmd](projects/telegram-auto-backup/docs/architecture/electron-java-ipc.mmd) | Sơ đồ tuần tự giao tiếp Electron ↔ Java qua JSON-RPC/NDJSON. | Đọc cùng `ipc-json-rpc.md`; sơ đồ không thay thế contract. |
+| [restore-flow.mmd](projects/telegram-auto-backup/docs/architecture/restore-flow.mmd) | Sơ đồ luồng khôi phục, chọn version, tải, xác minh hash và ghi file đích. | Bổ trợ cho thiết kế restore và integrity. |
+| [system-architecture.mmd](projects/telegram-auto-backup/docs/architecture/system-architecture.mmd) | Sơ đồ kiến trúc tổng quan các thành phần và ranh giới của desktop application. | Đọc cùng `system-architecture.md`. |
+| [database-erd.mmd](projects/telegram-auto-backup/docs/database/database-erd.mmd) | Sơ đồ ERD quan hệ bảng SQLite. | Đọc cùng `sqlite-schema.md`; schema text là đặc tả chi tiết. |
+| [index.html](projects/telegram-auto-backup/index.html) | HTML host/entry document cho scaffold React chạy trong môi trường Vite/AI Studio. | Không phải cửa sổ hay renderer production của Electron. |
+| [metadata.json](projects/telegram-auto-backup/metadata.json) | Metadata của scaffold Google AI Studio (ví dụ tên/mô tả/thiết lập builder). | Không phải cấu hình runtime hoặc manifest của ứng dụng desktop phát hành. |
+| [package.json](projects/telegram-auto-backup/package.json) | NPM manifest cho scaffold AI Studio: scripts, dependency và devDependency phục vụ preview/build mẫu. | Không phải manifest dependency chuẩn của desktop production; xem project README/AI_CONTEXT trước khi thêm package. |
+| [App.tsx](projects/telegram-auto-backup/src/App.tsx) | Component React gốc của scaffold AI Studio. | Scaffold hiện chỉ là placeholder; UI production duy nhất nằm ở `apps/desktop/renderer/`. |
+| [index.css](projects/telegram-auto-backup/src/index.css) | CSS entrypoint của scaffold React, hiện nạp Tailwind CSS. | Không phải stylesheet nguồn chuẩn của UI production. |
+| [main.tsx](projects/telegram-auto-backup/src/main.tsx) | Entry point khởi tạo React root và mount component App cho scaffold. | Không khởi chạy Electron hoặc Java backend. |
+| [tsconfig.json](projects/telegram-auto-backup/tsconfig.json) | TypeScript compiler configuration cho scaffold AI Studio. | Phạm vi của scaffold; không tự suy ra cấu hình TypeScript ở renderer production. |
+| [vite.config.ts](projects/telegram-auto-backup/vite.config.ts) | Cấu hình Vite cho preview/build của scaffold, gồm plugin React/Tailwind, alias, HMR và copy asset. | Không phải cấu hình build của `apps/desktop/renderer/`; các workaround cần được giữ hoặc thay thế có kiểm chứng. |
+
+## 9. Quy tắc viết comment và mô tả trong source code
 
 Comment trong source code phải giải thích **ý định, lý do hoặc ràng buộc mà người đọc khó suy ra chỉ từ dòng code**, không diễn giải lại từng lệnh.
 
@@ -143,7 +167,7 @@ Comment trong source code phải giải thích **ý định, lý do hoặc ràng
 - Không ghi secret, dữ liệu cá nhân hoặc nội dung nội bộ nhạy cảm vào comment.
 - Comment không thay thế API contract, ADR, README module hay test. Các tài liệu đó vẫn là nơi mô tả đầy đủ.
 
-## 9. Quy tắc duy trì bản đồ file
+## 10. Quy tắc duy trì bản đồ file
 
 Khi thêm, xóa, đổi tên hoặc chuyển file Markdown:
 1. Cập nhật bản đồ này và link tương ứng trong README gần nhất.

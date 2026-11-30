@@ -1,3 +1,12 @@
+## 2026-12-01 — Đặc tả luồng nghiên cứu thủ công NotebookLM + AI Advisory Council
+
+- Bổ sung đặc tả Tầng 1–2: một yêu cầu nghiên cứu tạo hai đầu ra riêng (NotebookLM Research Prompt và AI Advisory Council Brief), Product Owner tự chuyển nội dung giữa hai khu vực và có thể chạy hai luồng song song.
+- Làm rõ NotebookLM và AI Conversation chưa tích hợp trực tiếp; việc chuyển prompt, SRC, transcript và finding vẫn do Product Owner sao chép/dán hoặc tải tài liệu.
+- Bổ sung vòng đối chiếu transcript Ban tham mưu với SRC trong NotebookLM; phân biệt transcript cần kiểm định với bằng chứng SRC; finding chưa ổn được chuyển có mục tiêu trở lại Council.
+- Bổ sung hướng dẫn sử dụng bằng tiếng Việt, prompt theo từng đề tài; không yêu cầu Master Prompt hay automation.
+- Cập nhật kiến trúc tổng thể, mô hình vận hành, trang điều hướng AI Coordination, Documentation Index và File Map.
+- Chỉ thay đổi tài liệu. Không triển khai tích hợp, API, extension, script, agent hoặc automation; không thay đổi source code sản phẩm.
+
 # Nhật ký thay đổi điều phối AI
 
 ## 2026-11-29

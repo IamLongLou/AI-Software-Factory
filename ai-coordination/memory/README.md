@@ -2,11 +2,11 @@
 
 **Không gian:** Bộ nhớ vận hành AI Team  
 **Repository:** `IamLongLou/AI-Software-Factory` (Public)  
-**Đối tượng sử dụng:** Product Owner, PowerShell Orchestrator và AI Agent được giao quyền phù hợp.
+**Đối tượng sử dụng:** Product Owner, AI assistant/agent được giao quyền phù hợp; Orchestrator tương lai chỉ được đọc phần context đã được phép.
 
 ## Mục đích
 
-Thư mục này lưu quyết định Factory đã duyệt, trạng thái điều phối, hồ sơ công bố thông tin và bối cảnh vận hành được phép chia sẻ giữa các project. Nó không thay thế bộ nhớ/trạng thái riêng của từng project.
+Thư mục này lưu quyết định Factory đã duyệt, trạng thái điều phối, hồ sơ công bố thông tin và bối cảnh vận hành được phép chia sẻ giữa các project. Nó không thay thế bộ nhớ/trạng thái riêng của từng project. `APPROVED_DECISIONS.md` là sổ quyết định; `SESSION_STATE.md` là snapshot hỗ trợ khôi phục; `FACTORY_STATE.md` ở root vẫn là trang trạng thái toàn Factory. Tra `../../FILE_MAP.md` để xác định đúng vai trò từng file.
 
 Vì repository là Public, mọi nội dung trong thư mục này đều có thể được người ngoài đọc. Chỉ ghi thông tin kỹ thuật/vận hành cần thiết và đã được phép công bố. Không lưu credential, dữ liệu cá nhân, dữ liệu người dùng thật hoặc nội dung chưa được duyệt.
 

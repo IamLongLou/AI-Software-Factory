@@ -49,7 +49,7 @@ Orchestrator là lớp điều phối ngang, không phải Tầng 5 hay một si
 
 **API là channel bổ sung tùy chọn**, không phải mặc định Tầng 1. API participant phải được hiển thị riêng, với quota/billing tách khỏi Web account. Không tự bật billing, tạo key hoặc dùng tab để né rate limit. Browser automation phải theo điều khoản provider; nếu không khả thi thì dùng human-mediated copy/paste.
 
-Tầng 1 chỉ tư vấn, thảo luận, phản biện và chuẩn bị brief/decision. Không tự có quyền sửa repository hoặc chạy lệnh. YandexGPT MEM-009 tiếp tục là Independent API Reviewer riêng, không thay AI Conversation/Web Peer. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md).
+Tầng 1 chỉ tư vấn, thảo luận, phản biện và chuẩn bị brief/decision. Không tự có quyền sửa repository hoặc chạy lệnh. YandexGPT MEM-009 tiếp tục là Independent API Reviewer riêng, không thay AI Conversation/Web Peer. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md).
 
 ## 4. Tầng 2 — Builder (optional)
 

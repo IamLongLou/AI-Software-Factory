@@ -3,7 +3,7 @@
 **Mục đích:** Nơi ghi trạng thái lựa chọn, sử dụng, kiểm chứng và shortlist công cụ/provider của Factory. Tài liệu này trả lời: công cụ nào đã chọn, đã dùng, cần PoC hay chỉ là ứng viên nghiên cứu.
 
 **Cập nhật:** 2026-11-30  
-**Trạng thái chung:** Kiến trúc năm tầng đã được chốt; Tầng 4 chuyển sang PoC IntelliJ + Cline + Roo Code + Gemini Free, Copilot dự phòng. Gateway kỹ thuật chưa triển khai; PoC controlled execution chưa hoàn tất.
+**Trạng thái chung:** Ranh giới Tầng 4/Tầng 5 đã được làm rõ. Tầng 4 chuẩn bị nền tảng để Tầng 5 hoạt động, không phát triển sản phẩm. Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc; chưa cài đặt/tích hợp/PoC. Gateway kỹ thuật chưa triển khai.
 
 **Phân định nguồn chuẩn:**
 - [VISION_AND_DIRECTION.md](VISION_AND_DIRECTION.md) sở hữu ý đồ và mục tiêu.
@@ -13,30 +13,34 @@
 
 > **Cập nhật theo MEM-015:** Tầng 1 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
 
-## 1. Baseline công cụ được chọn
+## 1. Baseline công cụ và lựa chọn kiến trúc
 
 | Lĩnh vực | Công cụ / phương án | Trạng thái thực tế và giới hạn |
 |---|---|---|
-| IDE | IntelliJ IDEA | Môi trường Local Engineering Execution được chọn; cần inventory phiên bản và hiện trạng. |
-| Coding agents PoC | Cline + Roo Code | Cả hai được chọn để benchmark chung; publisher/provenance, quyền, tương thích IntelliJ và Gateway cần kiểm chứng. |
-| Model source PoC | Gemini Free | Nguồn model ưu tiên đã chọn; chưa tạo API key; phải xác minh model ID, quota/rate limit, terms và data policy; không coi miễn phí là vô hạn. |
-| Coding agent dự phòng | GitHub Copilot trong IntelliJ IDEA | Giữ làm fallback; entitlement, quota và Gateway compliance cần xác minh. |
-| Workspace/session | Git worktree + handoff conventions | Cô lập thay đổi Git, không phải sandbox OS; mỗi workspace/branch chỉ một writer. |
-| Session manager bổ sung | JetBrains Air | Không phải baseline bắt buộc; có thể đánh giá lại khi có lợi ích được chứng minh. |
-| Task/portfolio | GitHub Issues + Projects + Pull Requests | Nguồn chuẩn; cần cấu hình templates, labels, fields và workflow. |
-| Automation/quality | GitHub Actions | Đã chọn làm quality gates; workflow cụ thể chưa được xác minh. |
-| Builder | Google AI Studio Build | Tùy chọn cho scaffold/prototype; không phải Orchestrator. |
-| Research/knowledge | NotebookLM / Gemini Notebook | Công cụ hỗ trợ nghiên cứu; GitHub vẫn là nguồn chuẩn cho quyết định, source, task và evidence. |
+| IDE / môi trường Tầng 4 | IntelliJ IDEA ưu tiên; VS Code có thể dùng | Môi trường làm việc để chuẩn bị/cấu hình Factory; cần inventory phiên bản và hiện trạng |
+| Local setup agents | Cline + Roo Code; Copilot dự phòng | Công cụ hỗ trợ thao tác setup có kiểm soát; provenance, compatibility, entitlement, quota và Gateway phải xác minh |
+| Organization Control Plane Tầng 5 | Paperclip | **Đã chọn về kiến trúc**; chưa cài/PoC; cần xác minh adapter, database, security, approval, budget và vận hành |
+| Workflow & Agent Orchestration Tầng 5 | LangGraph | **Đã chọn về kiến trúc**; framework phải được cài và lập trình workflow; chưa có workflow SDLC được duyệt |
+| Paperclip–LangGraph integration | Integration Bridge | Cần thiết kế/PoC; không giả định có adapter native hoặc kết nối hoạt động sẵn |
+| Agent Runtime | Gemini CLI là ứng viên PoC đầu tiên; các runtime khác có thể đánh giá | Chưa chốt cuối cùng; cần xác minh account login, quota, session resume, Windows fit và sandbox |
+| Provider / Model | Gemini Free ưu tiên nếu đủ điều kiện; Copilot dự phòng theo entitlement | Phải phân biệt Web, CLI/subscription và Provider API; không mặc định quota tương đương hoặc miễn phí vô hạn |
+| Workspace / isolation | Container/VM/sandbox + Gateway theo thiết kế | Git worktree chỉ cô lập thay đổi Git, không phải OS sandbox; Gateway chưa triển khai |
+| Work/code/evidence | GitHub Issues/Projects/PR/Actions | System of Record cho quyết định, source, branch, PR và evidence; mapping task sang Paperclip cần PoC/ADR |
+| Builder | Google AI Studio Build | Tùy chọn ở Tầng 3 cho scaffold/prototype/initial source |
+| Research/knowledge | NotebookLM / Gemini Notebook | Công cụ hỗ trợ nghiên cứu; GitHub vẫn là nguồn chuẩn cho quyết định và source |
 
-### 1.1 Điều kiện bảo mật và quyền thực thi của Tầng 4
+### 1.1 Phạm vi Tầng 4 — Factory Platform Enablement
 
-- Mục tiêu là agent trực tiếp inspect, lập kế hoạch, cài/cấu hình công cụ được giao, sửa source, chạy PowerShell/terminal, build/test, đọc log, khắc phục lỗi và báo cáo bằng chứng.
-- Phân quyền L0 Inspect; L1 Workspace write; L2 Execute lệnh allowlist; L3 System changes (ví dụ JDK 21, plugin, PATH/JAVA_HOME). L3 cần approval riêng, nguồn/phiên bản rõ ràng và rollback.
-- MEM-007 bắt buộc Workspace isolation, Gateway-only execution và Restricted GUI. Mọi thao tác filesystem/CLI/Git/package manager/GUI phải qua Gateway; không có đường bypass.
-- Gateway chưa triển khai; L1–L3 chưa được mở trên máy thật cho tới khi đường tích hợp được kiểm chứng. Nếu agent không thể bị buộc qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật.
-- Git worktree không phải sandbox OS. Không tự nâng quyền, không gọi UAC/admin, không truy cập toàn ổ đĩa, không tắt Defender/Firewall/antivirus.
-- Gemini Free phải qua kiểm tra model ID, quota, terms và data policy; mặc định PoC dùng synthetic/public data. Không tạo API key/billing hoặc gửi private data khi chưa có approval phù hợp.
-- Cline và Roo Code benchmark trên workspace riêng; không để hai agent cùng ghi một worktree. Copilot chỉ là fallback.
+Tầng 4 chỉ chuẩn bị môi trường và các thành phần cần thiết cho Tầng 5:
+- Kiểm kê Windows/host, IDE, SDK, Git, build tools, container/VM, workspace và dependency.
+- Cài/configure Paperclip, LangGraph, Integration Bridge (sau khi thiết kế được duyệt), Agent Runtime, Provider/Model access, tool adapters và GitHub integration.
+- Chuẩn bị storage/state, logging/audit, backup/recovery, runbook và cách upgrade.
+- Thiết lập/test workspace isolation, Gateway-only execution, Restricted GUI, least privilege, allowlist, approval và pause/stop/revoke.
+- Chạy smoke test bằng synthetic/public data; lập Operational Readiness Package.
+
+**Không thuộc Tầng 4:** phát triển tính năng, sửa bug, nhận backlog hoặc hoàn thiện source code sản phẩm. Công việc SDLC của từng sản phẩm thuộc Tầng 5.
+
+Mọi thao tác cài đặt/hệ thống cần approval tương ứng. Không tự nâng quyền, không tắt Defender/Firewall/antivirus, không mở billing hoặc tạo API key khi chưa được duyệt. Gateway chưa triển khai; không mở quyền L1–L3 trên máy thật trước khi Gateway hoặc sandbox được kiểm chứng.
 
 ## 2. Tầng 2 — AI Conversation Web-tab provider pool
 
@@ -124,45 +128,39 @@ Các mục dưới đây là ứng viên bổ sung hoặc công cụ/API cho cá
 
 Tên provider không đủ để kết luận năng lực. Mỗi model/runtime phải được benchmark trên task thật, có acceptance criteria và bằng chứng.
 
-## 4. Framework và nền tảng nghiên cứu cho giai đoạn sau
+## 4. Nền tảng Tầng 5 đã chọn và các công nghệ bổ sung
 
-Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Theo định hướng ở transcript (20), Factory phải **Discover → Evaluate trước**, không đợi tự thiết kế xong mới khảo sát công nghệ. Vì vậy, cần lập shortlist và so sánh vai trò, mức phù hợp, chi phí, giấy phép, bảo mật, tích hợp và khả năng thay thế ngay từ giai đoạn kiến trúc. Tuy nhiên, khảo sát không đồng nghĩa cài đặt: chỉ Adopt/Adapt hoặc triển khai PoC khi có use case, acceptance criteria, bằng chứng và approval; không cài đồng loạt.
+### 4.1. Lựa chọn chính
 
-### 4.1. Shortlist Orchestration, Multi-agent và Automation
+| Công nghệ | Vai trò trong kiến trúc | Trạng thái |
+|---|---|---|
+| **Paperclip** | AI Organization Control Plane: company/org chart, Agent profile, reporting hierarchy, project/task delegation, budget, approval và audit | **Đã chọn về kiến trúc; chưa cài/PoC** |
+| **LangGraph** | Workflow & Agent Orchestration: graph/state, node invocation, branching, parallelism, checkpoint, resume, rework và human-in-the-loop | **Đã chọn về kiến trúc; chưa cài/PoC** |
+| **Integration Bridge** | Liên kết Paperclip với LangGraph, mapping ID, status/event, approval và evidence | Cần thiết kế/PoC; chưa giả định adapter native |
+| **Agent Runtime** | Thực thi công việc thật và cung cấp tool session | Chưa chốt cuối; Gemini CLI là ứng viên PoC |
+| **Provider/Model** | Cung cấp suy luận theo capability, quota, terms và data policy | Phải xác minh riêng; không đồng nhất quota Web/CLI/API |
 
-| Công nghệ | Nhóm / bài toán chính | Cách Factory nên đánh giá | Trạng thái |
-|---|---|---|---|
-| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên đánh giá cho Orchestrator Tầng 5; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
-| **Temporal** | Durable workflow engine, event history, retry và worker recovery | So sánh khi cần workflow dài hạn, retry bền vững và recovery; đánh giá hạ tầng vận hành, idempotency và độ phức tạp | Ứng viên so sánh; chưa chọn/cài |
-| **Microsoft AutoGen** | Framework phối hợp hội thoại nhiều agent | Đánh giá khả năng phân vai, message flow, human-in-the-loop, tool execution và khả năng kiểm soát vòng lặp agent | Ứng viên nghiên cứu; chưa chọn/cài |
-| **CrewAI** | Role/task-oriented multi-agent orchestration | Đánh giá độ đơn giản khi mô hình hóa team/flow, state, observability, approval và khả năng thay provider/runtime | Ứng viên nghiên cứu; chưa chọn/cài |
-| **n8n** | Workflow automation và tích hợp dịch vụ | Đánh giá cho trigger, webhook, notification và quy trình tích hợp ít cần reasoning; không mặc định dùng làm coding-agent orchestrator | Ứng viên automation; chưa chọn/cài |
-| **OpenHands** | Coding-agent runtime / software engineering agent | Đánh giá khả năng thực thi coding task, sandbox, workspace, provider, Windows/cloud runtime và Gateway-only compatibility; phân biệt runtime với workflow orchestrator | Ứng viên coding runtime; chưa chọn/cài |
+### 4.2. Các công nghệ chưa chọn làm thành phần bổ sung
 
-Các nhóm này **không thay thế hoàn toàn cho nhau**: LangGraph/AutoGen/CrewAI thiên về orchestration hoặc multi-agent; Temporal thiên về durable workflow; n8n thiên về tích hợp/automation; OpenHands là coding-agent runtime. Không chọn công nghệ chỉ vì có nhiều agent hoặc sơ đồ workflow đẹp. Phải chứng minh nó giải quyết bottleneck cụ thể và vẫn giữ GitHub làm nguồn chuẩn cho code/task/approved decisions, Memory repository làm context/session handoff và Execution Gateway làm ranh giới bảo mật độc lập.
+| Công nghệ | Nhóm / vai trò có thể phù hợp | Trạng thái / điều kiện xem xét |
+|---|---|---|
+| Temporal | Durable workflow engine cho workflow dài hạn, retry và worker recovery | Chưa chọn; chỉ xem xét nếu LangGraph + Paperclip không đáp ứng yêu cầu durability cụ thể |
+| CrewAI / AutoGen | Framework multi-agent | Chưa chọn; tránh chồng lấn với LangGraph |
+| n8n | Workflow automation / service integration | Có thể dùng cho trigger/notification/integration phụ nếu có nhu cầu; không thay control plane hoặc SDLC engine |
+| Flowise | Visual AI workflow builder | Chưa chọn; cần chứng minh nhu cầu visual authoring và kiểm tra license/feature boundary |
+| OpenHands | Coding agent/runtime | Chưa chọn; chỉ đánh giá như runtime thay thế/bổ sung, không thay Paperclip/LangGraph |
+| Armada / OpenHands SDK | Orchestration hoặc coding runtime tùy sản phẩm | Chưa chọn; không thêm nếu chưa có gap cụ thể |
+| LiteLLM / OmniRoute | API gateway / model routing | Không phải mặc định; chỉ xem xét khi có nhu cầu API đã được duyệt |
 
+Paperclip và LangGraph không thay thế nhau. Không triển khai Temporal hoặc framework multi-agent thứ ba theo mặc định. Mọi lựa chọn bổ sung phải qua Discover → Evaluate → PoC và approval riêng.
 
-
-| Công cụ | Nhóm | Vai trò có thể phù hợp | Trạng thái / lưu ý |
-|---|---|---|---|
-| Paperclip | Agent control plane | Quản lý agent, task, mục tiêu, trạng thái, quyền và ngân sách | Ứng viên nghiên cứu; không phải lựa chọn hiện tại. Phải hạ quyền và kiểm tra sandbox/approval của từng adapter. |
-| Armada | Coding orchestrator | Điều phối coding task, worktree và pipeline agent | Ứng viên nghiên cứu Level 3; chưa được chọn hoặc ưu tiên PoC hiện tại. Cần kiểm tra Windows, recovery, PR-only và process supervision. |
-| OpenHands Software Agent SDK | Coding runtime / execution SDK | Runtime thao tác code trong workspace được kiểm soát | Ứng viên nghiên cứu; kiểm tra sandbox, Windows/cloud, provider và recovery. |
-| MetaGPT / ChatDev | Multi-agent workflow | Tham khảo SOP và phối hợp nhiều vai trò | Chỉ tham khảo mô hình; không đồng nghĩa cần cài framework. |
-| LangGraph | Agent graph | Điều phối graph, state và checkpoint | Checkpoint graph không tự khôi phục filesystem, CLI process hoặc side effect ngoài graph. |
-| Temporal | Durable workflow | Workflow bền vững, event history, retry và worker recovery | Ứng viên cho nhu cầu continuity tương lai; cần hạ tầng và idempotency. |
-| LiteLLM / OmniRoute | API gateway / routing | Chuẩn hóa API, routing, fallback và quan sát nhiều provider | Chỉ xem xét khi có nhu cầu API thật; không hợp nhất quota Web, CLI và API. |
-
-Nguồn tham khảo chính thức:
-- Paperclip: https://github.com/paperclipai/paperclip
-- Armada: https://github.com/jchristn/Armada
-- OpenHands SDK: https://github.com/OpenHands/software-agent-sdk · https://docs.openhands.dev/sdk
-- MetaGPT: https://github.com/geekan/MetaGPT
-- ChatDev: https://github.com/OpenBMB/ChatDev
-- LangGraph: https://docs.langchain.com/oss/python/langgraph/overview
-- Temporal: https://docs.temporal.io/
-- LiteLLM: https://docs.litellm.ai/docs/
-- OmniRoute: https://github.com/diegosouzapw/omniroute
+Nguồn chính thức:
+- Paperclip: https://github.com/paperclipai/paperclip · https://docs.paperclip.ing/
+- LangGraph: https://github.com/langchain-ai/langgraph · https://docs.langchain.com/oss/python/langgraph/overview
+- Temporal: https://github.com/temporalio/temporal · https://docs.temporal.io/
+- CrewAI: https://github.com/crewAIInc/crewAI
+- Flowise: https://github.com/FlowiseAI/Flowise
+- OpenHands: https://github.com/All-Hands-AI/OpenHands
 
 ## 5. Nguyên tắc lựa chọn và kiểm chứng
 
@@ -182,18 +180,18 @@ Mỗi lựa chọn cần được đánh giá theo:
 7. Learning Output: plan, quyết định, bằng chứng test, finding và bài học.
 8. Khả năng thay thế, mức lock-in và tổng chi phí vòng đời.
 
-## 6. Lộ trình thử nghiệm
+## 6. Lộ trình kiểm chứng theo ranh giới Tầng 4–5
 
-1. **Environment inventory:** kiểm tra hiện trạng máy/IntelliJ/JDK/Git/build tools trước khi cài, tránh trùng lặp.
-2. **Agent provenance & compatibility:** xác minh publisher, nguồn plugin, quyền, IntelliJ compatibility, tool permissions và khả năng bắt buộc Gateway-only execution cho Cline/Roo Code; Copilot là fallback.
-3. **Gemini Free readiness:** xác minh model ID, auth, quota/rate limit, terms và data policy; chỉ tạo API key sau approval riêng.
-4. **Gateway/sandbox readiness:** kiểm tra workspace isolation, CLI/filesystem/GUI mediation, approval, audit, pause/stop/revoke trước L1–L3.
-5. **Controlled execution benchmark:** Cline và Roo Code làm cùng task trên synthetic project và worktree riêng; đo chất lượng, thời gian, context, quota, recovery và mức can thiệp của con người.
-6. **End-to-end environment task:** sau khi quyền được cấp, agent inspect, lập kế hoạch, cài/cấu hình công cụ trong scope được duyệt (ví dụ JDK 21), chạy build/test, phân tích lỗi và xác minh.
-7. **Fallback evaluation:** đánh giá Copilot khi Cline/Roo Code hoặc Gemini Free không đáp ứng; không tự phát sinh chi phí.
-8. **Decision gate:** chọn agent chính, fallback và mức quyền dựa trên bằng chứng.
+1. **Tầng 4 — Environment inventory:** kiểm kê OS/host/IDE/SDK/Git/build tools trước khi cài; xác định dependency và quyền.
+2. **Tầng 4 — Security readiness:** thiết kế/kiểm chứng workspace isolation, Gateway/sandbox, CLI/filesystem/GUI mediation, approval, audit, pause/stop/revoke.
+3. **Paperclip PoC:** org chart, Agent profiles, managers/delegation, project/task, budget/approval, pause/stop, audit và recovery.
+4. **LangGraph PoC:** graph synthetic có state/checkpoint, conditional branch, parallelism, retry, human interrupt, quality gate và rework.
+5. **Runtime/provider PoC:** auth, model, quota, session resume, terms, data policy, chi phí và sandbox. Gemini CLI không mặc định có quota bằng Gemini Web.
+6. **Integration Bridge PoC:** mapping ID, idempotency, status sync, retry, pause/stop, correlation audit và evidence.
+7. **End-to-end pilot:** chỉ sau khi Product Owner phê duyệt SDLC workflow và security readiness; một project nhỏ, synthetic/public data và reviewer độc lập.
+8. **Decision gate:** chỉ mở rộng khi chất lượng, recovery, quota/chi phí, security và effort vận hành đạt tiêu chí.
 
-Không giả định công cụ đã cài, có entitlement miễn phí, credential, quyền thực thi hoặc đã vượt PoC chỉ vì xuất hiện trong tài liệu.
+Không giả định công cụ đã cài, có entitlement miễn phí, credential, quyền thực thi hoặc tích hợp hoạt động chỉ vì xuất hiện trong tài liệu.
 
 ## 7. Quy tắc quota, chi phí và dữ liệu
 

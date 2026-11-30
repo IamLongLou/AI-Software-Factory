@@ -29,7 +29,7 @@ Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Tận dụ
 
 ## 3. Kiến trúc bốn tầng và stack khởi đầu
 
-Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md); đặc tả Tầng 1 là [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md). Tầng 3 theo MEM-012 hướng tới coding agents trực tiếp thực hiện công việc kỹ thuật trong quyền được cấp, dưới sự giám sát và phê duyệt của Product Owner.
+Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md); đặc tả Tầng 1 là [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md). Tầng 3 theo MEM-012 hướng tới coding agents trực tiếp thực hiện công việc kỹ thuật trong quyền được cấp, dưới sự giám sát và phê duyệt của Product Owner.
 
 | Tầng / lớp | Lựa chọn hiện tại | Trạng thái |
 |---|---|---|

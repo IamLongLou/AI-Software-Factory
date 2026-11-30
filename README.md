@@ -1,6 +1,6 @@
 # AI Software Factory
 
-**AI Software Factory** là môi trường nghiên cứu, học hỏi, khám phá và thử nghiệm kỹ thuật phần mềm bằng lực lượng AI Agent chuyên môn hóa, dưới quyền chỉ huy của một Product Owner là con người.
+**AI Software Factory** là workbench phát triển phần mềm do con người chỉ huy, phối hợp nhiều AI cố vấn và coding agent để tăng tốc nghiên cứu, xây dựng, kiểm thử và hoàn thiện sản phẩm, đồng thời học hỏi kỹ thuật phần mềm.
 
 **Mục tiêu tối thượng: HỌC HỎI.** Prototype và sản phẩm là kết quả có thể đạt được khi khả thi và hữu ích, không phải nghĩa vụ của mọi thử nghiệm.
 
@@ -13,7 +13,7 @@
 - **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
 - **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
-Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) để đọc sứ mệnh, quy trình học tập, mô hình tổ chức và nguyên tắc vận hành.
+Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
 
 ## Cấu trúc repository
 

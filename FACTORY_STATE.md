@@ -55,3 +55,21 @@ Không công khai đường dẫn ổ đĩa cá nhân, tên profile tài khoản
 3. Thiết kế định tuyến provider, kiểm soát quota và kiến trúc Orchestrator.
 4. Chuẩn bị kiểm chứng Yandex Cloud account, model, API, billing và quota; sau đó mới triển khai thử YandexGPT manual review qua GitHub Actions.
 5. Chỉ triển khai sau khi người dùng chấp thuận rõ ràng phạm vi tương ứng.
+
+
+## Làm rõ định hướng Human-led Multi-Agent — 2026-11-30
+
+Factory là workbench phát triển phần mềm do con người chỉ huy, dùng nhiều AI cố vấn và coding agent để tăng tốc hoàn thiện sản phẩm; không định vị thành hệ thống AI tự trị.
+
+Mục tiêu kép: Product Output (sản phẩm, prototype, code, test và artifact kỹ thuật) + Learning Output (kiến thức, kỹ thuật, phương pháp luận, lý do lựa chọn, trade-off và bài học). Học hỏi là ưu tiên tối thượng.
+
+- Reuse-first: ưu tiên framework, coding agent và công cụ mã nguồn mở phù hợp.
+- Free-first phân biệt Chat AI Web, CLI/agent dùng tài khoản/subscription và Provider API; không coi quota giữa các phương thức là có thể chuyển đổi.
+- Google AI Studio Build là builder tùy chọn.
+- Có thể chạy nhiều task song song trên worktree độc lập; một workspace/branch chỉ có một writer.
+- Task Continuity là tiêu chí ưu tiên hàng đầu khi đánh giá Orchestrator.
+
+Ứng viên nghiên cứu: Paperclip, Armada, OpenHands SDK, MetaGPT, ChatDev, LangGraph, Temporal, LiteLLM và OmniRoute. Chưa công cụ nào được chọn/cài đặt/tích hợp qua cập nhật này. Xem [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md).
+
+**Chưa quyết định:** Orchestrator, workflow engine, provider/runtime mapping, concurrency limit và cloud/local worker topology.  
+**Chưa triển khai:** không cài công cụ mới, không tạo credential, không thay đổi Windows hoặc runtime sản phẩm trong cập nhật tài liệu này.

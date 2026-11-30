@@ -23,10 +23,10 @@ Mỗi task phải xác định `project_id` và giới hạn đường dẫn tro
 | Vai trò | Công cụ | Quyền mặc định | Trách nhiệm |
 |---|---|---|---|
 | Product Owner / Tổng chỉ huy | Người dùng | Phê duyệt | Ra mục tiêu, duyệt phạm vi, quyết định sản phẩm, duyệt merge/deploy |
-| Cố vấn sản phẩm | ChatGPT Web | Tư vấn, tạo brief | Phân tích, thiết kế, kiến trúc và chuẩn bị Product Brief |
-| Cố vấn độc lập số 2 | YandexGPT qua Yandex Cloud AI Studio | Chỉ đọc đầu vào; xuất báo cáo | Đánh giá độc lập, tìm rủi ro, tranh biện với quan điểm ChatGPT |
-| Công cụ dựng nền tảng ban đầu | Google AI Studio Build | Ghi vào intake destination đã cô lập | Tạo nền tảng ban đầu, prototype, báo cáo và handoff package |
-| Orchestrator | PowerShell trên máy người dùng | Điều phối trong phạm vi cấu hình | Đọc GitHub, xác minh handoff, lập kế hoạch, chọn model, quản lý worktree/branch, log và PR |
+| Cố vấn chính / Advisor 01 | ChatGPT Web hoặc runtime được duyệt | Tư vấn, tạo brief | Phân tích, kiến trúc, giải thích kỹ thuật và chuẩn bị Product/Experiment Brief |
+| Cố vấn độc lập / Advisor 02 | YandexGPT theo thiết kế đã duyệt | Chỉ đọc đầu vào; xuất báo cáo | Đánh giá độc lập, tìm giả định yếu/rủi ro, sau đó tranh biện khi cần |
+| Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Ghi vào intake destination đã cô lập | Tạo scaffold/prototype khi hữu ích; không bắt buộc mọi task |
+| Orchestrator / Control Plane | Chưa lựa chọn; đánh giá framework và công cụ có sẵn | Điều phối trong phạm vi đã cấu hình | Quản lý task, phân công runtime/provider, workspace, checkpoint, handoff và báo cáo |
 | AI Planner | Provider/model được cấu hình | Đề xuất kế hoạch có cấu trúc | Chia mục tiêu thành task; không có quyền tự merge hoặc đổi product scope |
 | Coding Agents | Coding runtime/CLI/API đã được duyệt | Chỉ ghi trong worktree/branch được giao | Đọc, sửa, tạo code và chạy kiểm thử theo phạm vi task |
 | Independent QA | Model reviewer được lựa chọn | Mặc định chỉ đọc | Review diff, phát hiện lỗi, ghi finding và yêu cầu bằng chứng |
@@ -53,7 +53,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 2. **Dựng nền tảng:** Google AI Studio tạo cấu trúc ban đầu theo brief đã duyệt, tạo báo cáo và manifest bàn giao, rồi đồng bộ vào intake destination cô lập.
 3. **Tiếp nhận:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào `projects/<project-id>/`, không nhập ở root Factory.
 4. **Lập kế hoạch:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
-5. **Phân công:** Orchestrator cấp worktree/branch riêng cho coding agent. Mặc định chỉ một coding agent chạy tại một thời điểm để hạn chế tài nguyên máy.
+5. **Phân công:** Orchestrator cấp worktree/branch riêng cho task độc lập. Có thể chạy nhiều agent song song khi dependency và quyền sở hữu file rõ; mỗi workspace/branch chỉ có một writer.
 6. **Triển khai:** Agent đọc context, thực hiện đúng phạm vi, cập nhật tài liệu và báo cáo commit/test thực tế.
 7. **Đánh giá:** Reviewer độc lập kiểm tra đúng diff/commit. YandexGPT có thể thực hiện vòng review độc lập trước khi được cung cấp quan điểm ChatGPT; sau đó có thể tranh biện theo thiết kế YandexGPT Advisor. Dành quota trả phí khan hiếm cho phần khó hoặc quan trọng, không dùng cho tác vụ lặp lại không cần thiết.
 8. **Sửa và xác minh:** Agent xử lý finding; chạy lại test và ghi bằng chứng. Finding chưa giải quyết phải được giữ ở trạng thái mở.
@@ -110,7 +110,7 @@ Không dùng các câu “đã chạy thành công”, “đã hoạt động”
 - Không tắt antivirus, không tạo exclusion để né bảo vệ hệ thống.
 - Không thực hiện upload/download Telegram thật nếu chưa được Product Owner duyệt rõ.
 - Không tải hoặc chạy local model mặc định. Ưu tiên inference qua API trên hạ tầng provider.
-- Mặc định một coding agent tại một thời điểm; không chạy nhiều build/test nặng cùng lúc nếu chưa được cho phép.
+- Mỗi workspace/branch chỉ có một writer. Có thể chạy nhiều agent ở worktree riêng khi task không xung đột và concurrency/build-test load đã được giới hạn.
 - Không ghi API key vào log. Ghi provider/model, task và usage/cost metadata nếu provider cung cấp.
 
 ## 8. Giới hạn tự động hóa
@@ -162,3 +162,16 @@ Giai đoạn đầu:
 - Chỉ tự động hóa cả hai chiều khi có OpenAI API/runtime riêng được duyệt.
 
 YandexGPT chỉ đọc context được cấp và xuất báo cáo. Không sửa source, không tạo commit, không merge, không deploy. Quyền GitHub, secrets, quota, context filtering, prompt-injection protection và giới hạn chi phí phải theo tài liệu [YANDEXGPT_ADVISOR_DESIGN.md](providers/YANDEXGPT_ADVISOR_DESIGN.md).
+
+
+## 13. Free-first: ba phương thức truy cập AI
+
+Phân biệt Chat AI Web (người dùng tương tác, không mặc định có API), coding CLI/agent đăng nhập tài khoản hoặc subscription (chỉ dùng phương thức chính thức; quota theo gói), và Provider API (endpoint, credential, usage, quota, billing riêng). Không coi quota giữa các phương thức là có thể chuyển đổi; không coi subscription web là API credit; không né giới hạn bằng cách xoay tài khoản.
+
+## 14. Engineering Learning Loop
+
+Với task có ý nghĩa, ngoài Product Output cần lưu Learning Output phù hợp: vấn đề/giả thuyết, kiến thức nền, phương án và trade-off, cách kiểm chứng, test/evidence, kết quả và bài học. Mức ghi chép tương xứng với giá trị task.
+
+## 15. Task Continuity là tiêu chí kiến trúc ưu tiên
+
+Worker tiếp quản phải đối chiếu task state với branch, commit, filesystem, process và test evidence trước khi sửa. Không tự retry side effect chưa rõ; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Công nghệ Orchestrator/workflow engine chưa được lựa chọn.

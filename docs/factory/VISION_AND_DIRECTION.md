@@ -106,6 +106,7 @@ Factory tiến bộ khi:
 | Muốn hiểu | Tài liệu |
 |---|---|
 | Ý đồ và mục đích tổng thể | Tài liệu này |
+| Chức năng từng file, nơi lưu từng loại thông tin | [FILE_MAP.md](../../FILE_MAP.md) |
 | Trạng thái thực tế, quyết định đã duyệt và bước tiếp theo | [FACTORY_STATE.md](../../FACTORY_STATE.md) |
 | Quy tắc bắt buộc cho AI làm việc trong repo | [AI_CONTEXT.md](../../AI_CONTEXT.md) |
 | Mô hình vận hành và vai trò | [OPERATING_MODEL.md](OPERATING_MODEL.md) |

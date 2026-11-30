@@ -14,7 +14,7 @@
 - **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
 - **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
-Xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
+Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
 
 ## Cấu trúc repository
 
@@ -35,11 +35,12 @@ Project mới phải được tạo thành thư mục riêng dưới `projects/`
 
 ## Cách bắt đầu
 
-1. Đọc `AI_CONTEXT.md`, `PROJECTS.md` và `FACTORY_STATE.md`.
-2. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định chung trong `ai-coordination/memory/`.
-3. Khi được giao một project, đọc tiếp README, AI_CONTEXT và PROJECT_STATE của chính project đó.
-4. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
-5. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
+1. Đọc [`docs/factory/VISION_AND_DIRECTION.md`](docs/factory/VISION_AND_DIRECTION.md) để hiểu vì sao Factory tồn tại và hướng phát triển.
+2. Đọc `AI_CONTEXT.md`, `PROJECTS.md` và `FACTORY_STATE.md`.
+3. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định chung trong `ai-coordination/memory/`.
+4. Khi được giao một project, đọc tiếp README, AI_CONTEXT và PROJECT_STATE của chính project đó.
+5. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
+6. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
 
    
 **Repository:** `IamLongLou/AI-Software-Factory`  

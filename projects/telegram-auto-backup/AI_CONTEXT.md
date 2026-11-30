@@ -1,6 +1,6 @@
 # AI_CONTEXT.md — Bối cảnh AI của project
 
-Tài liệu này chỉ chứa ràng buộc riêng của project. Mọi quy tắc quản trị và an toàn cấp Factory vẫn nằm trong AI_CONTEXT.md ở root và `ai-coordination/AI_WORKFLOW.md`.
+**Mục đích:** tập hợp các ràng buộc kỹ thuật và bảo mật riêng mà mọi AI/agent phải tuân thủ khi làm việc trong Telegram Auto Backup. File này không mô tả trạng thái tiến độ; trạng thái lấy từ `PROJECT_STATE.md`. Mọi quy tắc quản trị và an toàn cấp Factory vẫn nằm trong `AI_CONTEXT.md` ở root và `ai-coordination/AI_WORKFLOW.md`. Tra [FILE_MAP.md](../../FILE_MAP.md) để biết vai trò các tài liệu project khác.
 
 ## 1. Định danh sản phẩm
 

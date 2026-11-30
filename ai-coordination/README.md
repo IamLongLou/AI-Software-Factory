@@ -2,7 +2,7 @@
 
 ## Mục đích
 
-Thư mục này chứa hệ thống điều phối có thể tái sử dụng cho toàn Factory: quy tắc quy trình, giao thức và mẫu bàn giao, bộ nhớ vận hành AI Team, cùng mẫu đánh giá dùng chung. Đây không phải nơi chứa mã nguồn hoặc task board riêng của một sản phẩm.
+Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Factory: quy trình AI, hợp đồng brief/handoff, template, bộ nhớ vận hành đã được phép công bố, thiết kế provider và mẫu review. Đây không phải nơi chứa source code hoặc task board riêng của một sản phẩm. Tra `../FILE_MAP.md` để xem chức năng chính xác của từng file.
 
 ## Ranh giới repository
 
@@ -22,7 +22,7 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 6. Giao task cho coding/research/test agent phù hợp; chạy song song có kiểm soát trên worktree độc lập.
 7. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
 
-Orchestrator chưa được chọn hoặc triển khai. Cho đến lúc đó, điều phối được thực hiện thủ công qua GitHub và các công cụ đã được cho phép. Không mô tả các bước trên như một pipeline tự động đang hoạt động.
+Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR và coding workflow IntelliJ + Copilot; ưu tiên PoC JetBrains Air cho session/worktree. Chưa có Orchestrator riêng được triển khai. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
 
 ## Bộ nhớ vận hành AI Team
 
@@ -40,13 +40,14 @@ Các tệp chính:
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
 - **YandexGPT:** Advisor 02 đã được chấp thuận ở cấp thiết kế; blind independent review trước, debate/counter-review sau; chưa tích hợp API/workflow.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
-- **Orchestrator / Control Plane:** chưa lựa chọn công cụ hoặc triển khai; PowerShell có thể được xem xét như một thành phần local/integration nếu phù hợp.
+- **Điều phối:** Level 0 manual đã chọn; GitHub + IntelliJ/Copilot là baseline. JetBrains Air là hướng PoC ưu tiên, chưa xác nhận đáp ứng. Orchestrator riêng chưa triển khai; script nhỏ chỉ xem xét khi có nhu cầu được đo.
 - **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.
 - **GitHub:** nơi lưu artifact đã duyệt, lịch sử thay đổi và dấu vết review.
 
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
+- [../FILE_MAP.md](../FILE_MAP.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.
 - [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.
 - [memory/README.md](memory/README.md) — chính sách bộ nhớ vận hành AI Team.

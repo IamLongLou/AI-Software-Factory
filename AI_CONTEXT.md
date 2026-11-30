@@ -22,10 +22,11 @@ Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm 
 
 Với mỗi task:
 1. Đọc tệp này, README.md, PROJECTS.md và FACTORY_STATE.md.
-2. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `ai-coordination/memory/`.
-3. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
-4. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
-5. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
+2. Tra `FILE_MAP.md` để xác định tài liệu nguồn chuẩn phù hợp với loại thông tin cần đọc/sửa.
+3. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `ai-coordination/memory/`.
+4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
+5. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
+6. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
 
 Nếu chưa có project được giao, không tự giả định project và không sửa tệp project.
 
@@ -91,3 +92,10 @@ Mục tiêu là tối ưu thời gian, tốc độ và công sức để dành n
 Tự chủ dài hạn không đồng nghĩa phải tự xây mọi thứ, tự huấn luyện model nền hoặc self-host tất cả. Tự chủ là hiểu và kiểm soát thành phần quan trọng, giữ quyền với dữ liệu/task state/chính sách, dùng interface/adapter có thể thay thế và có khả năng tự vận hành phần cốt lõi khi thực sự cần.
 
 Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo mật/kiểm soát không được đáp ứng, hoặc tổng chi phí tích hợp và bảo trì công cụ có sẵn lớn hơn chi phí giải pháp riêng. Không xây trước những thành phần chưa cần.
+
+
+## 11. Mô tả file và comment trong source code
+
+- Dùng `FILE_MAP.md` làm bản đồ chức năng các tài liệu Markdown; không suy ra chức năng file chỉ từ tên.
+- README của mỗi thư mục phải giải thích ranh giới thư mục và dẫn đến tài liệu chi tiết, không sao chép nội dung của tài liệu con.
+- Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.

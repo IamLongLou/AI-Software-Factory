@@ -1,13 +1,13 @@
 # Quy trình Brief, Handoff và tiếp tục công việc
 
 **Phiên bản:** 2.0  
-**Trạng thái:** Quy trình tham chiếu dùng chung; Orchestrator chưa được lựa chọn hoặc triển khai.
+**Trạng thái:** Quy trình tham chiếu dùng chung; Level 0–1 đã được chọn; Orchestrator riêng chưa triển khai.
 
 Tài liệu này thay thế cách hiểu cũ rằng mọi công việc đều phải đi qua ba giai đoạn cố định ChatGPT → Google AI Studio → PowerShell Orchestrator. Builder chỉ là lựa chọn; task có thể đi thẳng từ brief đã duyệt sang coding/research agent phù hợp.
 
 ## 1. Mục đích
 
-Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat.
+Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat. Ở Level 0, GitHub Issues/Projects/PR là nơi ghi task và handoff; IntelliJ + Copilot là coding-agent hướng khởi đầu, Air là lựa chọn PoC cho session/worktree. Quy trình vẫn do con người điều phối.
 
 Mỗi task có ý nghĩa cần làm rõ:
 - Mục tiêu, phạm vi và phần nằm ngoài phạm vi.
@@ -28,7 +28,7 @@ Mỗi task có ý nghĩa cần làm rõ:
 7. **Handoff and continuity:** cập nhật task state, artifact, side effect, lỗi và bước tiếp theo để agent khác có thể tiếp nhận sau khi đối chiếu trạng thái thực tế.
 8. **Review and integration:** tạo PR; Product Owner quyết định merge/release/deploy.
 
-Trong giai đoạn chưa có Orchestrator, các bước được thực hiện thủ công qua GitHub và công cụ đã được cho phép. Không được mô tả workflow như đã tự động hóa.
+Trong Level 0–1, các bước được thực hiện thủ công hoặc bằng cấu hình GitHub đã được kiểm chứng; chưa có Orchestrator riêng. Không được mô tả workflow như đã tự động hóa.
 
 ## 3. Builder tùy chọn
 
@@ -127,6 +127,7 @@ Không tuyên bố build/test thành công nếu chỉ đọc code, xem preview 
 ## 10. Tài liệu liên quan
 
 - `AI_WORKFLOW.md` — vai trò, Git, QA, bảo mật và phối hợp.
+- `../../FILE_MAP.md` — mục đích, chức năng và nguồn chuẩn của các file Markdown trong repository.
 - `handoff/templates/PRODUCT_BRIEF_TEMPLATE.md` — brief cho sản phẩm/thử nghiệm.
 - `handoff/templates/ORCHESTRATOR_INTAKE_TEMPLATE.md` — mẫu intake tham chiếu cho lớp điều phối tương lai.
 - `handoff/templates/AI_STUDIO_BUILD_PROMPT.md` — chỉ dùng khi chọn Google AI Studio Build.

@@ -54,7 +54,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 3. **Advisor 02 (khi phù hợp):** thực hiện blind independent review trước khi được xem kết luận Advisor 01; sau đó có thể debate/counter-review. Không bắt buộc gọi Advisor 02 cho mọi task. YandexGPT đã được chấp thuận về thiết kế nhưng chưa tích hợp API/workflow.
 4. **Product Owner approval:** chọn hướng, duyệt brief, phạm vi, acceptance criteria, quyền và ngân sách cần thiết.
 5. **Preparation:** tạo Product/Experiment Brief và Task Spec. Google AI Studio Build hoặc builder khác chỉ dùng khi hữu ích; nghiên cứu nhỏ, backend/CLI và bug fix có thể giao trực tiếp cho coding agent.
-6. **Planning:** Planner/Orchestrator (khi được chọn và triển khai) chia task có ID, dependency, phạm vi file, acceptance criteria và kế hoạch test. Hiện Orchestrator chưa được lựa chọn/triển khai; không mô tả bước này là tự động.
+6. **Planning:** ở Level 0, Product Owner/Advisor chuẩn bị task breakdown thủ công trên GitHub Issue với ID, dependency, phạm vi file, acceptance criteria và kế hoạch test. Planner/Orchestrator tự động chỉ xuất hiện sau khi có công cụ và policy được triển khai, không phải năng lực hiện tại.
 7. **Execution:** giao task cho runtime phù hợp. Task độc lập có thể chạy song song trong worktree/branch riêng; mỗi workspace/branch chỉ có một writer.
 8. **Verification:** reviewer/tester kiểm tra diff, commit, test và artifact thực tế. Finding chưa giải quyết phải được giữ ở trạng thái mở.
 9. **Handoff and continuity:** đối chiếu task state với Git/filesystem/process/test evidence; ghi checkpoint, side effect, artifact, lỗi và next action để agent khác tiếp tục an toàn.
@@ -176,7 +176,7 @@ Với task có ý nghĩa, ngoài Product Output cần lưu Learning Output phù 
 
 ## 15. Task Continuity là tiêu chí kiến trúc ưu tiên
 
-Worker tiếp quản phải đối chiếu task state với branch, commit, filesystem, process và test evidence trước khi sửa. Không tự retry side effect chưa rõ; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Công nghệ Orchestrator/workflow engine chưa được lựa chọn.
+Worker tiếp quản phải đối chiếu task state với branch, commit, filesystem, process và test evidence trước khi sửa. Không tự retry side effect chưa rõ; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Lộ trình bắt đầu bằng GitHub Issue/PR và handoff có bằng chứng; chưa chọn hoặc triển khai workflow engine nâng cao.
 
 
 ## 16. Tận dụng trước, tự xây sau, hướng tới tự chủ

@@ -45,7 +45,7 @@ Tài liệu này chỉ phê duyệt hướng thiết kế. Không tạo tài kho
 | YandexGPT | Cố vấn độc lập số 2; review và phản biện | Chỉ đọc đầu vào; xuất báo cáo |
 | GitHub | Nguồn dữ liệu phiên bản hóa và điểm phối hợp | Lưu branch, PR, comment, artifact |
 | GitHub Actions | Bộ kích hoạt và adapter gọi Yandex API | Quyền tối thiểu, không sửa source |
-| PowerShell Orchestrator (tương lai) | Điều phối đa provider, task và ngân sách | Chưa triển khai; tuân theo Execution Gateway khi được xây dựng |
+| Lớp orchestration (chỉ xem xét nếu Level 2–3 được chứng minh cần thiết) | Điều phối/provider adapter theo nhu cầu đã đo được | Chưa triển khai; không mặc định dùng PowerShell hoặc tự xây; phải tuân theo Execution Gateway |
 
 YandexGPT là một model/provider được sử dụng cho vai trò cố vấn. Không đồng nhất model API với một agent có quyền truy cập terminal, filesystem hoặc Git.
 
@@ -245,8 +245,8 @@ Không để model tự tạo review trạng thái APPROVED. Review AI chỉ là
 - Quy tắc vai trò và quy trình dùng chung được ghi trong ai-coordination/AI_WORKFLOW.md.
 - Thiết kế provider và adapter dùng chung nằm trong ai-coordination/providers/.
 - Mỗi project có thể yêu cầu review theo policy Factory; project-specific context vẫn nằm trong projects/<project-id>/.
-- Khi PowerShell Orchestrator được xây dựng, bổ sung YandexGPT như một provider adapter trong AI Provider Pool và một vai trò trong AI Employee Registry.
-- Orchestrator quản lý routing, quota, fallback và audit; GitHub Actions là đường tích hợp sớm cho review PR, không phải một orchestrator thứ hai có quyền tự quyết.
+- Chỉ khi PoC Level 0–1 cho thấy nhu cầu orchestration Level 2–3 chưa được đáp ứng, mới đánh giá cách tích hợp YandexGPT qua provider adapter. Không mặc định xây PowerShell Orchestrator hoặc AI Employee Registry riêng.
+- Nếu được phê duyệt ở giai đoạn sau, lớp orchestration có thể quản lý routing, quota, fallback và audit. Ở giai đoạn hiện tại, GitHub Actions chỉ là công cụ automation/quality gate đã chọn; workflow gọi YandexGPT vẫn chưa được triển khai hoặc cấp quyền.
 
 ## 12. Lộ trình triển khai đề xuất
 

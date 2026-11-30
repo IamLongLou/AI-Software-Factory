@@ -40,7 +40,7 @@ AI Conversation Manager điều phối Direct Chat, Broadcast, Sequential, Menti
 
 API là channel bổ sung tùy chọn, không phải mặc định. Web connector/automation chỉ dùng khi được provider cho phép và kiểm chứng; nếu không thì human-mediated copy/paste. YandexGPT MEM-009 là API reviewer riêng, không thay thế mô hình Web-tab.
 
-Context ba lớp gồm Project Context, Live Discussion và Work State. Product Owner có thể tham gia, ngắt lời, pause/stop và là người quyết định cuối cùng. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md).
+Context ba lớp gồm Project Context, Live Discussion và Work State. Product Owner có thể tham gia, ngắt lời, pause/stop và là người quyết định cuối cùng. Thiết kế chi tiết: [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md).
 
 ### Orchestration / Control Plane
 Orchestrator quản lý intake, task, dependency, phân công, runtime/provider, workspace, concurrency, trạng thái, checkpoint, handoff, retry, log và báo cáo. Nó áp dụng chính sách đã duyệt, không tự quyết định product scope.

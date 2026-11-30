@@ -199,6 +199,6 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 
 **Không phê duyệt:** triển khai ứng dụng/extension, browser automation chưa kiểm chứng, API key/credential, billing/subscription, thay đổi Windows, triển khai Gateway hoặc cấp quyền thực thi cho participant.
 
-**Tài liệu thiết kế chuẩn:** docs/factory/TIER_1_AI_CONVERSATION.md  
+**Tài liệu thiết kế chuẩn:** TIER_1_AI_CONVERSATION.md  
 **Kiến trúc tổng thể:** docs/factory/FACTORY_ARCHITECTURE.md  
 **Danh mục công cụ/provider:** docs/factory/TOOLING_LANDSCAPE.md

@@ -25,7 +25,7 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR; Tầng 3 PoC dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Execution Gateway và Orchestrator riêng chưa triển khai; không mở L1–L3 trên máy thật trước khi Gateway-only execution được kiểm chứng. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
 
-Thiết kế chuẩn Tầng 1 nằm tại [docs/factory/TIER_1_AI_CONVERSATION.md](../docs/factory/TIER_1_AI_CONVERSATION.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
+Thiết kế chuẩn Tầng 1 nằm tại [TIER_1_AI_CONVERSATION.md](../TIER_1_AI_CONVERSATION.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
 
 ## Bộ nhớ vận hành AI Team
 

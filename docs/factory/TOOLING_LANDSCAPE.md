@@ -204,6 +204,6 @@ Không giả định công cụ đã cài, có entitlement miễn phí, credenti
 
 ## 8. Phạm vi và lịch sử
 
-Thiết kế Tầng 1 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 3 với Gemini Web tab Tầng 1.
+Thiết kế Tầng 1 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 3 với Gemini Web tab Tầng 1.
 
 Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

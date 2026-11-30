@@ -57,3 +57,14 @@
 - Làm rõ Java package-info, React scaffold entry points, CSS và Vite config bằng comment mô tả trách nhiệm, ranh giới và điều chưa được triển khai.
 - Làm rõ `.env.example` là placeholder chỉ dành cho Google AI Studio scaffold; không phải cấu hình của desktop production và không chứa credential thật.
 - Không thay đổi hành vi runtime; không chạy build/test trong lần cập nhật comment này.
+
+## 2026-11-30 — Kiểm tra tính nhất quán và tinh gọn tài liệu
+
+- Hoàn thiện `FILE_MAP.md` để tự mô tả vai trò của chính nó; đối chiếu cây Git và xác nhận đủ 57/57 file Markdown trong tổng số 76 file (19 file hỗ trợ khác).
+- Chuẩn hóa `TOOLING_LANDSCAPE.md` thành nguồn chuẩn duy nhất cho danh mục công cụ/provider, trạng thái kiểm chứng, ứng viên nghiên cứu, điều kiện PoC và quota/chi phí; loại bỏ các phần provider/framework/lộ trình bị lặp.
+- Rút `FACTORY_STATE.md` về snapshot provider ngắn gọn và liên kết tới Tooling Landscape; không duy trì shortlist provider ở nhiều tài liệu.
+- Rút `SESSION_STATE.md` về điểm bàn giao/resume; trạng thái Factory và quyết định tiếp tục lấy từ các nguồn chuẩn tương ứng.
+- Điều chỉnh `ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md` để tập trung vào kiến trúc, phòng ban, vai trò và logical modules; chi tiết công cụ/provider tham chiếu Tooling Landscape.
+- Điều chỉnh thiết kế YandexGPT: không mặc định PowerShell Orchestrator; chỉ đánh giá lớp orchestration khi nhu cầu Level 2–3 được chứng minh.
+- Kiểm tra liên kết Markdown tương đối ở 17 tài liệu Markdown thay đổi; không phát hiện liên kết nội bộ hỏng.
+- Không thay đổi logic ứng dụng, không cài công cụ, không tạo credential, không bật billing/workflow và không chạy build/runtime test.

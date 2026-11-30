@@ -121,6 +121,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **Tầng 4 là Orchestrated Product Factory:** Orchestrator chỉ bắt đầu điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói đạt Definition of Ready.
 - Ở Tầng 4, Orchestrator phân tích gap, lập kế hoạch, gọi các agent/phòng ban chức năng, tạo Project Squad phù hợp, điều phối engineering/QA/security/DevOps/documentation/integration và thu thập evidence.
 - GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record và automation/quality; GitHub không phải Orchestrator.
+- NotebookLM là Knowledge & Memory Service xuyên Tầng 1–4, hỗ trợ nghiên cứu/tra cứu/đối chiếu; không phải tầng riêng, không phải Orchestrator và không phải source of truth. Chỉ dùng nguồn đã chọn lọc và được phép chia sẻ; không giả định có sync GitHub tự động.
 - Product Owner giữ quyền phê duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ policy. Agent không tự cấp quyền hoặc tự vượt approval gate.
 - Execution Security (workspace isolation, Gateway-only execution, Restricted GUI) là ràng buộc xuyên suốt các hoạt động thực thi; Gateway hiện chưa triển khai, không được tuyên bố đã sẵn sàng.
 - Mô hình trên là kiến trúc mục tiêu; không suy diễn rằng Orchestrator, agent registry, phòng ban hoặc workflow tự động đã được triển khai.

@@ -1,10 +1,10 @@
 # Các Project
 
-Thư mục này chứa mọi sản phẩm, prototype và thử nghiệm riêng được tạo bởi AI Software Factory.
+Thư mục này là danh mục và ranh giới lưu trữ của các sản phẩm, prototype và thử nghiệm riêng trong AI Software Factory. Nó điều hướng tới từng project, không chứa trạng thái hay mã nguồn chi tiết của project.
 
 Mỗi thư mục con là một ranh giới project độc lập. Mã nguồn, manifest dependency, cấu hình build, scaffold AI Studio, yêu cầu, tài liệu kỹ thuật, bằng chứng kiểm thử và task tracking của project phải nằm trong thư mục đó.
 
-Quy tắc Factory, quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành AI Team nằm ở root repository dưới `ai-coordination/`.
+Quy tắc Factory, quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành AI Team nằm ở root repository và `ai-coordination/`. Bản đồ chức năng tất cả file Markdown nằm tại [FILE_MAP.md](../FILE_MAP.md).
 
 ## Project hiện tại
 

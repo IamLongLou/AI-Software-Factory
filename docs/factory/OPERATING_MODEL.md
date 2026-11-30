@@ -1,7 +1,7 @@
 # Mô hình vận hành AI Software Factory — năm tầng
 
 **Ngày cập nhật:** 2026-11-30  
-**Trạng thái:** Quy trình Tầng 1–3 đã được làm rõ; Tầng 4 là giai đoạn chuẩn bị nền tảng cho Tầng 5; Tầng 5 chọn Paperclip + LangGraph về mặt kiến trúc nhưng chưa triển khai. Gateway và tích hợp chưa mặc nhiên tồn tại.
+**Trạng thái:** Quy trình Tầng 1–3 đã được làm rõ; Tầng 4 là giai đoạn chuẩn bị nền tảng cho Tầng 5; Khung kiến trúc Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết; Paperclip + LangGraph đã chọn làm hai nền tảng lõi nhưng chưa triển khai. Gateway và tích hợp chưa mặc nhiên tồn tại.
 
 ## 1. Vai trò của Product Owner
 
@@ -43,7 +43,7 @@ Product Owner khởi tạo ý tưởng, chủ trì Ban tham mưu, duyệt brief/
 8. Ghi inventory, configuration không chứa secret, evidence, runbook, recovery/rollback và giới hạn.
 9. Bàn giao **Factory Operational Readiness Package**. Không phát triển tính năng, sửa bug hoặc hoàn thiện source code của sản phẩm.
 
-### Tầng 5 — AI Organization Management & Orchestrated Product Factory
+### Tầng 5 — AI Agent Organization & SDLC Execution
 1. Nhận hai đầu vào: **Product Intake** (approved brief, scope, decisions, acceptance criteria, GitHub project/repo, Builder Artifact nếu có) và **Operational Readiness** từ Tầng 4.
 2. Kiểm tra DoR/readiness; thiếu scope, quyền, evidence hoặc security prerequisite thì dừng và yêu cầu bổ sung.
 3. Paperclip quản lý Company, CEO/Manager, phòng ban, Agent Workforce, reporting, project/task, delegation, budget, approval và audit.

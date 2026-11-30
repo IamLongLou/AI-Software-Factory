@@ -269,6 +269,8 @@ GitHub lưu bản có version, review và truy vết. Notebook hỗ trợ nghiê
 - Agent local có thể đọc/sửa workspace và chạy command. Vì MEM-007 đã chọn Gateway-only execution, không được cho Copilot/Air đường thực thi trực tiếp vượt Gateway.
 - Trước khi Gateway được triển khai và kiểm thử, PoC chỉ plan/read-only hoặc workspace thử nghiệm không chứa dữ liệu quan trọng, với quyền tool giới hạn và người giám sát. Không chạy agent tự trị trên project thật.
 - Git worktree cô lập thay đổi Git, nhưng tự nó không phải sandbox bảo mật hệ điều hành.
+- **Air ACP integration is not feature-identical to the full GitHub Copilot plugin.** The November 2026 comparison notes that advanced agent customization/debug experience and Local Sandbox are available in the Copilot plugin but not included in Copilot-in-Air integration. Therefore PoC must compare the Air session-management benefit against missing controls/features; do not assume Air is automatically the safest or most capable path.
+- Cloud runs are a separate execution mode and may require JetBrains Teams/eligible entitlement. Do not purchase or enable paid cloud execution without explicit approval.
 - Xác minh phiên bản IntelliJ/Air/Copilot, gói Copilot, mode/approval, sandbox và quyền lệnh trước khi chốt vận hành.
 - Nếu Air thêm chi phí, dùng IntelliJ Copilot plugin hiện có hoặc quản lý phiên thủ công; không mua Teams/Cloud Run chỉ để giữ kiến trúc đẹp.
 

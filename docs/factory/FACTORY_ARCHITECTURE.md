@@ -22,22 +22,33 @@ Nguyên tắc xuyên suốt:
 
 ```mermaid
 flowchart TB
-  L1["TẦNG 1 — AI CONVERSATION (WEB-TAB FIRST)<br/>Founder / Product Owner + Conversation Manager<br/>User-opened AI Web tabs: ChatGPT · Gemini · DeepSeek · Qwen · Kimi"]
-  L2["TẦNG 2 — BUILDER (OPTIONAL)<br/>Google AI Studio Build hoặc công cụ tương đương"]
-  L3["TẦNG 3 — LOCAL ENGINEERING EXECUTION<br/>IntelliJ IDEA · Cline · Roo Code · Gemini Free · Copilot fallback"]
-  L4["TẦNG 4 — WORK MANAGEMENT, CI & QUALITY<br/>GitHub Issues · Projects · Pull Requests · Actions"]
-  O["ORCHESTRATOR — THIN CROSS-LAYER COORDINATION<br/>Intake · Planning · Routing/Policy · Workspace/Gateway · State/Recovery · Audit/Approval · Reporting"]
-  L1 -->|"Approved brief / scope / decisions"| L2
+  L1["TẦNG 1 — HUMAN-LED AI ADVISORY<br/>Founder / Product Owner + AI Conversation<br/>ChatGPT · Gemini · DeepSeek · các AI Web"]
+  L2["TẦNG 2 — HUMAN-LED BUILDER (OPTIONAL)<br/>Google AI Studio Build hoặc công cụ tương đương"]
+  L3["TẦNG 3 — HUMAN-LED LOCAL ENGINEERING<br/>IntelliJ IDEA · Cline · Roo Code · Gemini Free · Copilot fallback"]
+  H["PRODUCT HANDOVER PACKAGE<br/>Brief đã duyệt · source/repo/commit · trạng thái · backlog · acceptance criteria · rủi ro"]
+  L4["TẦNG 4 — ORCHESTRATED PRODUCT FACTORY<br/>Orchestrator + Functional Departments + Project Squad<br/>GitHub Issues · Projects · PR · Actions"]
+  OUT["PRODUCT COMPLETION<br/>Integrated source · tests · security/quality evidence · documentation · release candidate"]
+  L1 -->|"Approved brief / decisions"| L2
   L1 -->|"Direct task when Builder is unnecessary"| L3
-  L2 -->|"Isolated intake: branch + commit + review"| L3
-  L3 <-->|"Task state · PR · checks · evidence"| L4
-  O -. "Coordinates and enforces policy across all layers" .-> L1
-  O -.-> L2
-  O -.-> L3
-  O -.-> L4
+  L2 -->|"Prototype / scaffold via reviewed Git handoff"| L3
+  L3 --> H --> L4 --> OUT
 ```
 
-Orchestrator là lớp điều phối ngang, không phải Tầng 5 hay một siêu-agent. Giai đoạn đầu ưu tiên GitHub, cấu hình, agent/runtime có sẵn và adapter mỏng; chưa có quyết định xây platform riêng.
+**Ranh giới điều hành:** Product Owner trực tiếp quản lý Tầng 1, Tầng 2 và Tầng 3. Orchestrator không điều hành hoặc tự động phân công agent trong ba tầng này. Sau khi Tầng 3 bàn giao Product Handover Package đạt điều kiện tiếp nhận, Orchestrator mới tiếp quản quy trình ở Tầng 4 để lập kế hoạch, gọi các agent/phòng ban chức năng, điều phối Project Squad và đưa sản phẩm qua các cổng chất lượng.
+
+Tầng 4 vẫn sử dụng GitHub làm nền tảng quản lý task, source, review, CI và evidence; GitHub không đồng nghĩa với Orchestrator. Orchestrator là control plane điều phối công việc; các agent/phòng ban là lực lượng chuyên môn thực hiện; GitHub là system of record.
+
+Execution Security là ràng buộc xuyên suốt mọi hoạt động có thực thi, gồm workspace isolation, Gateway-only execution và Restricted GUI. Đây là policy plane, không phải một tầng sản phẩm.
+
+## 2.1. Ranh giới quyền điều hành
+
+| Phạm vi | Người điều hành | Cách hoạt động |
+|---|---|---|
+| Tầng 1 — Ban tham mưu AI | Product Owner | Người dùng trực tiếp chuẩn bị đề bài, điều hành AI Conversation, xem xét kết luận và duyệt |
+| Tầng 2 — Builder | Product Owner | Người dùng quyết định khi nào dùng Google AI Studio, kiểm tra và chuyển giao đầu ra |
+| Tầng 3 — Local Engineering | Product Owner | Người dùng quản lý IDE/coding agents, scope, workspace và phê duyệt thực thi |
+| Tầng 4 — Product Factory | Orchestrator trong policy đã duyệt | Orchestrator tiếp nhận handover, gọi agent/phòng ban, quản lý task/dependency, kiểm thử và chuẩn bị sản phẩm hoàn thiện |
+| Quyết định trọng yếu | Product Owner | Duyệt scope thay đổi lớn, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ rủi ro |
 
 ## 3. Tầng 1 — AI Conversation (Web-tab first)
 
@@ -127,27 +138,74 @@ Git worktree không phải sandbox OS. Không tắt Defender/Firewall/antivirus;
 
 **Execution Gateway hiện chưa triển khai.** Do đó, đây là năng lực mục tiêu, không có nghĩa agents đã được phép chạy shell/thao tác hệ thống trên máy thật. Trước khi mở L1–L3 phải có đường thực thi tuân thủ Gateway và được kiểm chứng. Nếu plugin không thể bắt buộc đi qua Gateway, tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật được thực thi; không dùng Plan/approval mode của plugin thay kiểm soát OS.
 
-## 6. Tầng 4 — Work Management, CI & Quality
+## 6. Tầng 4 — Orchestrated Product Factory
 
-**Thành phần:** GitHub Issues + Projects + Pull Requests + Actions.
+Tầng 4 là giai đoạn **Orchestrator tiếp nhận sản phẩm từ Tầng 3 và điều hành các agent/phòng ban để hoàn thiện một quy trình phát triển sản phẩm**. Đây không chỉ là một lớp quản lý GitHub/CI.
 
-| Năng lực | Nguồn chuẩn |
+### 6.1. Đầu vào — Product Handover Package
+
+Gói bàn giao tối thiểu từ Tầng 3 gồm:
+- Product brief, scope và quyết định đã được Product Owner duyệt.
+- Repository, branch, commit SHA và hướng dẫn build/run hiện tại.
+- Source code, cấu trúc project, dependency và cấu hình mẫu không chứa secret.
+- Danh sách chức năng đã có, chưa có, lỗi đã biết và giới hạn kỹ thuật.
+- Kiến trúc, interface/API contract, schema/database và ADR liên quan.
+- Backlog, acceptance criteria, non-functional requirements và ưu tiên.
+- Test hiện có, kết quả build/test và evidence.
+- Rủi ro, giả định, câu hỏi mở và các điểm cần Product Owner quyết định.
+
+Orchestrator chạy Intake/Definition-of-Ready gate. Nếu thiếu dữ liệu quan trọng, trả handover về Product Owner bổ sung; không tự suy diễn scope.
+
+### 6.2. Vận hành các phòng ban và Project Squad
+
+Sau khi handover đạt DoR, Orchestrator:
+1. Phân tích khoảng cách giữa trạng thái hiện tại và sản phẩm/acceptance criteria mục tiêu.
+2. Lập Product Completion Plan và chia task theo dependency, chuyên môn, rủi ro và khả năng chạy song song.
+3. Gọi các vai trò/phòng ban cần thiết: Product/Requirements, Architecture, UX/UI, Data, Software Engineering, QA, Security, DevOps/SRE, Documentation và Delivery.
+4. Tạo Project Squad phù hợp; không cần gọi mọi phòng ban cho mọi sản phẩm.
+5. Giao task cho agent/runtime đã đăng ký, có capability và quyền phù hợp.
+6. Thu diff, commit, test report, review findings và evidence; xử lý lỗi hoặc phân công lại khi cần.
+7. Điều phối tích hợp, regression, security/quality review, tài liệu và release readiness.
+8. Trình Product Owner các quyết định vượt policy, thay đổi scope/kiến trúc, chi phí/quyền nhạy cảm và quyết định merge/release/deploy.
+
+Orchestrator có quyền điều phối task trong scope và policy đã duyệt; không có quyền tự đổi mục tiêu sản phẩm hoặc tự phê duyệt ngoại lệ.
+
+### 6.3. GitHub là nền tảng hệ thống, không phải Orchestrator
+
+| Năng lực | Nguồn chuẩn / công cụ |
 |---|---|
 | Task, owner, trạng thái, priority, dependency | GitHub Issues |
 | Portfolio, board, milestone | GitHub Projects |
 | Source, branch, commit, diff, review | Git |
-| Build, test, lint, quality/security checks | GitHub Actions và PR checks |
+| Build, test, lint, security/quality checks | GitHub Actions và PR checks |
 | Kết quả/evidence/quyết định được duyệt | PR, checks và tài liệu versioned |
 
-Tầng 4 lưu dấu vết và kiểm soát chất lượng, không thay Tầng 3 trực tiếp thực hiện kỹ thuật. Thay đổi code đi qua branch/PR; reviewer kiểm tra diff/evidence; Product Owner quyết định merge. Không auto-merge/release/deploy.
+Orchestrator sử dụng GitHub API/events, Actions và các adapter phù hợp để điều phối; GitHub lưu dấu vết và trạng thái chuẩn. Không mặc định mọi chức năng Orchestrator đã được tự động hóa.
 
-## 7. Orchestrator — lớp điều phối mỏng chạy ngang
+### 6.4. Cổng kiểm soát và hoàn tất
 
-Orchestrator kết nối các tầng, không thay Product Owner và không cần thành platform lớn ngay từ đầu.
+- DoR: handover, scope, acceptance criteria, repository và quyền truy cập rõ ràng.
+- Task gate: dependency, single-writer, workspace, capability và policy được kiểm tra.
+- Engineering gate: build/test/lint và review theo loại thay đổi.
+- Independent quality gate: QA/security reviewer độc lập với agent tạo thay đổi khi mức rủi ro yêu cầu.
+- Release readiness: tích hợp, regression, tài liệu, known issues và bằng chứng đầy đủ.
+- Product Owner gate: người dùng quyết định merge/release/deploy; không auto-merge/release/deploy.
 
-Năng lực logic: Intake/Project Resolver; Requirements/DoR Gate; Planner; Task Scheduler; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting.
+### 6.5. Trạng thái triển khai
 
-Lộ trình: **Level 0** manual orchestration; **Level 1** configuration-first (templates, labels, Project fields, `AGENTS.md`, registry và Actions); **Level 2** thin script/CLI khi có bottleneck lặp lại; **Level 3** khảo sát và so sánh từ sớm theo nguyên tắc Discover → Evaluate; shortlist gồm LangGraph, Temporal, Microsoft AutoGen, CrewAI, n8n, OpenHands SDK, Paperclip, Armada và các giải pháp phù hợp khác. Chỉ Adopt/Adapt hoặc triển khai PoC khi có use case, acceptance criteria, đánh giá bảo mật/chi phí và bằng chứng cho thấy công cụ phù hợp; không cài đồng loạt.
+Mô hình Orchestrator + phòng ban + Project Squad là kiến trúc mục tiêu/blueprint. GitHub Issues/Projects/PR/Actions là nền tảng đã chọn nhưng mức cấu hình/automation cần được xác minh. Không tuyên bố Orchestrator, agent registry, các phòng ban hoặc workflow hoàn thiện đã được triển khai.
+
+## 7. Orchestrator — bộ điều phối của riêng Tầng 4
+
+Orchestrator là control plane vận hành **Tầng 4**, không phải lớp điều phối ngang quản lý Tầng 1–3. Product Owner trực tiếp điều hành ba tầng đầu; Orchestrator chỉ tiếp quản sau cổng bàn giao từ Tầng 3.
+
+Năng lực logic gồm: Intake/Project Resolver; Handover/DoR Gate; Product Completion Planner; Task Scheduler; Functional Department & Project Squad Registry; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting.
+
+**Không quản lý Tầng 1:** AI Conversation và Ban tham mưu vẫn do Product Owner trực tiếp sử dụng/điều hành. Orchestrator Tầng 4 có thể nhận brief/decision đã duyệt làm đầu vào, nhưng không điều khiển room, tab Web AI hoặc vòng tranh luận của Tầng 1.
+
+**Không quản lý Tầng 2–3:** Google AI Studio Builder và local coding agents ở Tầng 3 vẫn do Product Owner trực tiếp quản lý. Orchestrator không tự động gọi các công cụ này như worker của Tầng 4 trước thời điểm bàn giao. Sau bàn giao, Tầng 4 có thể dùng agent/runtime riêng trong quyền được duyệt để hoàn thiện sản phẩm.
+
+Lộ trình triển khai Orchestrator vẫn theo Adopt → Adapt → Build → Own: **Level 0** human/manual operation của Tầng 4 dựa trên GitHub; **Level 1** configuration-first; **Level 2** thin script/CLI khi có bottleneck đo được; **Level 3** đánh giá framework/workflow engine sau Discover → Evaluate và PoC. Không xây platform lớn trước khi chứng minh nhu cầu.
 
 Planner có thể dùng AI đề xuất phân rã task; Router/Policy Engine phải kiểm tra quyền bằng policy/config/code xác định. Không để LLM tự cấp quyền, bật billing hoặc sửa policy.
 

@@ -1,11 +1,24 @@
 # Landscape công cụ/framework cần đánh giá
 
 **Ngày rà soát ban đầu:** 2026-11-30  
-**Trạng thái:** Shortlist nghiên cứu; không phải stack đã được phê duyệt.
+**Trạng thái:** Có cả lựa chọn khởi đầu đã được Product Owner chấp thuận và shortlist nghiên cứu. Việc chấp thuận hướng đi không có nghĩa đã cài đặt hoặc PoC thành công.
 
 Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản, license, dependencies, security, phương thức xác thực, quota, Windows/cloud fit và chi phí.
 
-## 1. Control Plane / Agent Management
+## 1. Coding Agent và Session Workspace — lựa chọn khởi đầu
+
+### IntelliJ IDEA + GitHub Copilot
+- Vai trò: coding/execution agent ban đầu trong IDE đang sử dụng.
+- Trạng thái: đã chọn hướng khởi đầu; cần kiểm tra plan/quota, quyền, khả năng giới hạn workspace và tuân thủ Execution Gateway.
+- Không tự động cấp quyền shell/filesystem vượt Gateway.
+
+### JetBrains Air
+- Vai trò: ưu tiên đánh giá làm lớp quản lý agent sessions/worktrees và điều phối coding workflow.
+- Trạng thái: hướng PoC được ưu tiên; chưa xác nhận cài đặt, entitlement, tính năng hoặc tương thích Gateway.
+- Lưu ý: tích hợp Copilot qua ACP trong Air có thể không có đầy đủ tính năng như Copilot plugin chính thức trong IntelliJ; phải kiểm tra feature parity trước khi chọn workflow.
+- Nếu Air không đáp ứng hoặc phát sinh chi phí không được duyệt, dùng IntelliJ Copilot plugin và quản lý session thủ công.
+
+## 2. Control Plane / Agent Management
 
 ### Paperclip
 - Repo: https://github.com/paperclipai/paperclip
@@ -14,7 +27,7 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 - Cần xác minh: mô hình tổ chức AI riêng của Paperclip không phải định hướng sản phẩm bắt buộc của Factory. Một số coding adapter có thể chạy full-auto mặc định; phải hạ quyền và thiết lập sandbox/approval trước khi thử. Mức hỗ trợ adapter không đồng đều; kiểm tra từng runtime.
 - Vai trò dự kiến: ứng viên Control Plane, chưa chọn.
 
-## 2. Coding Orchestrator / Mission Execution
+## 3. Coding Orchestrator / Mission Execution
 
 ### Armada
 - Repo: https://github.com/jchristn/Armada
@@ -23,7 +36,7 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 - Cần xác minh: Windows fit, auth Codex/Gemini CLI, tài nguyên, worker kill/recovery, handoff, PR-only, không auto-merge, quyền thực thi và process supervision.
 - Vai trò dự kiến: ứng viên Coding Orchestrator ưu tiên PoC, chưa chọn.
 
-## 3. Coding Runtime / Execution SDK
+## 4. Coding Runtime / Execution SDK
 
 ### OpenHands Software Agent SDK
 - Repo: https://github.com/OpenHands/software-agent-sdk
@@ -32,13 +45,13 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 - Cần xác minh: sandbox, hạ tầng, Windows/cloud, provider compatibility và session recovery.
 - Vai trò: ứng viên execution runtime; không thay thế toàn bộ Control Plane.
 
-## 4. Multi-Agent Workflow / Agent Graph
+## 5. Multi-Agent Workflow / Agent Graph
 
 - **MetaGPT:** https://github.com/geekan/MetaGPT — tham khảo mô hình vai trò/SOP cho phát triển phần mềm nhiều agent.
 - **ChatDev:** https://github.com/OpenBMB/ChatDev — tham khảo quy trình phối hợp nhiều vai trò AI.
 - **LangGraph:** https://docs.langchain.com/oss/python/langgraph/overview — ứng viên agent graph/checkpoint. Checkpoint graph không tự khôi phục filesystem, process CLI hoặc side effect bên ngoài.
 
-## 5. Durable Workflow
+## 6. Durable Workflow
 
 ### Temporal
 - Docs: https://docs.temporal.io/
@@ -46,19 +59,19 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 - Cần xác minh: hạ tầng vận hành, Activity idempotency, side effect và workspace integration. Durable workflow không tự chuyển context nội bộ của một model sang model khác.
 - Vai trò: ứng viên Task Continuity; chưa chọn.
 
-## 6. Multi-provider API Gateway
+## 7. Multi-provider API Gateway
 
 - **LiteLLM:** https://github.com/BerriAI/litellm · https://docs.litellm.ai/docs/routing — ứng viên chuẩn hóa API, routing, load balancing, retry và fallback.
 - **OmniRoute:** https://github.com/diegosouzapw/omniroute — ứng viên gateway đa provider để đối chiếu.
 - Lưu ý: API gateway không biến ChatGPT/Gemini/DeepSeek Web subscription thành API và không hợp nhất quota web, CLI và API.
 
-## 7. Builder
+## 8. Builder
 
 ### Google AI Studio Build
 - https://aistudio.google.com/
 - Dùng để tạo prototype/scaffold khi tiết kiệm thời gian; không phải Orchestrator/Task Continuity Engine và không bắt buộc với mọi dự án.
 
-## 8. Nguyên tắc lựa chọn: Adopt → Adapt → Build → Own
+## 9. Nguyên tắc lựa chọn: Adopt → Adapt → Build → Own
 
 **Ưu tiên tuyệt đối là tận dụng thứ đã có trước khi tự xây.** Công cụ có sẵn giúp rút ngắn thời gian tạo Factory, tăng tốc công việc sản phẩm và giải phóng thời gian cho nghiên cứu/học hỏi.
 
@@ -69,7 +82,7 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 
 Mục tiêu tự chủ dài hạn không có nghĩa phải tự viết lại framework, tự huấn luyện model nền hoặc self-host toàn bộ. Tự chủ là hiểu, kiểm soát và có khả năng thay thế/tự vận hành phần cốt lõi. Không nên xây quá sớm chỉ để có cảm giác độc lập.
 
-## 9. Tiêu chí đánh giá
+## 10. Tiêu chí đánh giá
 
 1. Task Continuity và phục hồi sau process crash.
 2. Human approval, pause/stop, không auto-merge/deploy.
@@ -81,7 +94,7 @@ Mục tiêu tự chủ dài hạn không có nghĩa phải tự viết lại fra
 8. License, dependencies, security policy, release và hoạt động dự án.
 9. Thời gian cài, tài nguyên vận hành, độ đơn giản và khả năng thay thế.
 
-## 10. PoC đề xuất
+## 11. PoC đề xuất
 
 Dùng repository/workspace mẫu, không tự động sửa dự án chính:
 - Kết nối hai coding runtime bằng login/API chính thức.
@@ -94,7 +107,7 @@ Dùng repository/workspace mẫu, không tự động sửa dự án chính:
 
 Không cài đồng loạt công cụ chồng lấn. Chỉ chốt sau PoC.
 
-## 11. Nguồn chính
+## 12. Nguồn chính
 
 - Paperclip: https://github.com/paperclipai/paperclip
 - Paperclip adapters: https://github.com/paperclipai/paperclip/blob/master/docs/adapters/overview.md
@@ -170,3 +183,13 @@ Air/Copilot được chọn làm hướng thực thi ban đầu nhưng agent loc
 - Không cấp agent đường shell/filesystem/Git/package manager/GUI riêng vượt Gateway.
 - Trước khi Gateway tương thích được triển khai và kiểm thử, chỉ PoC plan/read-only hoặc workspace thử nghiệm giới hạn, có giám sát.
 - Cloud Run không mặc định miễn phí; chi phí phải được duyệt.
+
+
+## 13. Lộ trình áp dụng đã được chọn
+
+- **Level 0:** GitHub Issues/Projects/PR + IntelliJ Copilot; ưu tiên thử Air cho session/worktree; orchestration thủ công.
+- **Level 1:** templates, labels, Project fields, AGENTS.md, Actions và registry Markdown/YAML.
+- **Level 2:** script/CLI mỏng chỉ khi có bottleneck lặp lại, đo được.
+- **Level 3:** chỉ PoC Paperclip, Armada, OpenHands, LangGraph, Temporal hoặc công cụ khác khi Level 0–2 không đáp ứng.
+
+Không cài các công cụ Level 3 trong giai đoạn hiện tại. Đây là shortlist tham khảo, không phải quyết định triển khai.

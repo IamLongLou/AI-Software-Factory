@@ -51,15 +51,19 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 - **Tầng 2 — AI Advisory Council:** AI Conversation điều phối các AI Web participant; Product Owner chủ trì, đánh giá, phân xử bất đồng và duyệt.
 - **Tầng 3 — Builder:** Google AI Studio Build hoặc công cụ tương đương tạo scaffold/prototype/initial source khi cần; Product Owner review.
 - **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chuẩn bị host, môi trường, công cụ, Paperclip, LangGraph, Bridge, Runtime, Provider/Model, GitHub integration và Execution Security để Tầng 5 hoạt động. Tầng 4 không làm backlog, không sửa bug và không hoàn thiện sản phẩm.
-- **Tầng 5 — AI Organization & Orchestrated Product Factory:** Paperclip quản lý tổ chức/Agent/dự án/điều hành; LangGraph điều phối workflow; Runtime thực thi; Integration Bridge kết nối. Tầng 5 chịu trách nhiệm vận hành SDLC và phát triển sản phẩm theo workflow được duyệt.
+- **Tầng 5 — AI Agent Organization & SDLC Execution:** Paperclip quản lý company/CEO/Manager/phòng ban/Agent workforce; LangGraph điều phối SDLC workflow; Runtime & AI Access kết nối Agent với Model Provider/Tools; QA + Quality Gates kiểm soát chất lượng xuyên SDLC; Product Delivery thực hiện acceptance/release readiness/handover. Tầng 5 chịu trách nhiệm vận hành SDLC và phát triển sản phẩm theo workflow được duyệt.
 - **Paperclip:** AI Organization Control Plane; quản lý company/org chart, Agent profile, reporting hierarchy, delegation, budget, approval và audit.
 - **LangGraph:** Workflow & Agent Orchestration; quản lý graph/state, Agent/node calls, dependency, parallelism, checkpoint, quality gate, rework và human-in-the-loop.
 - **Agent Runtime:** môi trường thực thi; **Provider/Model:** nguồn suy luận; **Tool:** năng lực bên ngoài. Các khái niệm này không đồng nhất.
 - **Integration Bridge:** thành phần kết nối Paperclip–LangGraph cần thiết kế/PoC; không giả định adapter native đã có.
+- **Agent Workforce:** pool nhân sự AI chuyên môn theo Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery; role không đồng nghĩa Agent instance cố định.
+- **AI Provider Access Gateway/Router:** năng lực định tuyến Provider/Model, fallback, usage/quota signal và cost policy khi access mode hỗ trợ; khác với Execution Gateway theo MEM-007.
+- **QA + Quality Gates:** review, test, security/privacy/license checks, evidence, rework và escalation; reviewer phải độc lập đủ với Agent tạo output.
+- **Product Delivery:** acceptance, release readiness, packaging, release notes, runbook, rollback và handover.
 - **NotebookLM:** Knowledge & Memory Service xuyên tầng, hỗ trợ tri thức theo nguồn; không có quyền phê duyệt.
 - **GitHub:** System of Record cho approved brief/decisions, source, branch, commit, PR và evidence. Mapping task với Paperclip phải được thiết kế để tránh nguồn trạng thái xung đột.
 
-Provider, model, role, agent instance, runtime, tool, workflow và control plane là các lớp riêng.
+Ba năng lực xuyên suốt là Human-in-the-loop; Governance & Observability; Quota & Resource Management. Provider, model, role, agent instance, runtime, tool, workflow và control plane là các lớp riêng.
 
 ## 5. Luồng làm việc tham chiếu
 
@@ -100,9 +104,11 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 Ranh giới năm tầng hiện hành được quy định tại MEM-015 và được làm rõ bởi MEM-016:
 - Tầng 4 chỉ chuẩn bị, cài đặt, cấu hình và kiểm chứng nền tảng để Tầng 5 hoạt động; không phát triển sản phẩm.
-- Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc; chưa xác nhận cài đặt, tích hợp hay vận hành.
-- Paperclip là Organization Control Plane; LangGraph là Workflow & Agent Orchestration; Integration Bridge và Runtime cần PoC.
-- SDLC workflow cụ thể, Runtime cuối cùng, mapping task với GitHub, Gateway/sandbox và permission model còn phải nghiên cứu/kiểm chứng.
+- Khung tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết (MEM-017); không cần tiếp tục tìm control plane khác chỉ để lấp chỗ trống.
+- Paperclip là AI Company Management; LangGraph là SDLC Orchestration; Agent Workforce, Runtime/AI Access, QA/Quality Gates và Product Delivery đã được xác định ở cấp kiến trúc.
+- Human-in-the-loop, Governance & Observability và Quota & Resource Management là năng lực xuyên suốt.
+- Agent instance cụ thể, Runtime/Provider/Model, quota, AI Provider Access Gateway/Router implementation, Integration Bridge, GitHub task mapping và SDLC workflow còn cần thiết kế/PoC.
+- Phân biệt AI Provider Access Gateway/Router với Execution Gateway theo MEM-007; hai chức năng không thay thế nhau. Execution Gateway chưa triển khai.
 - Baseline Tầng 4 định hướng: IntelliJ IDEA, Cline/Roo Code hỗ trợ setup có kiểm soát, Gemini Free ưu tiên nếu entitlement/quota/terms được xác minh, Copilot dự phòng. Chưa có xác nhận cài đặt/quota/quyền.
 - GitHub Issues/Projects/PR/Actions tiếp tục giữ vai trò system-of-record cho project/source/evidence theo policy; Paperclip giữ trạng thái tổ chức/điều hành; LangGraph giữ workflow run state.
 - Gateway chưa triển khai. Không mở quyền L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng.

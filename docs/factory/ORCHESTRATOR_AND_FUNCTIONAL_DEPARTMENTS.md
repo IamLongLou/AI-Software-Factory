@@ -8,16 +8,15 @@
 
 ## 1. Tóm tắt kiến trúc được chọn
 
-Kiến trúc chuẩn bốn tầng và Orchestrator ngang được mô tả tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md).
+Kiến trúc chuẩn bốn tầng với ranh giới **Human-led Tầng 1–3 → Orchestrated Product Factory ở Tầng 4** được mô tả tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md).
 
 | Tầng / lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
-| Tầng 1 — AI Conversation (Web-tab first) | Founder/Product Owner + Conversation Manager + tab Web ChatGPT, Gemini, DeepSeek, Qwen, Kimi do người dùng mở/bind | Điều phối phòng hội thoại, context, lượt nói, phản biện, status và lưu lịch sử | Thiết kế đã chốt; connector/tab automation chưa triển khai hoặc kiểm chứng |
-| Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Scaffold/prototype; intake riêng, branch và commit | Tùy chọn |
-| Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; Copilot dự phòng | Agent inspect, setup, code, chạy lệnh, build/test và debug trong quyền được cấp | PoC đã chốt; chưa cài/xác minh; Gateway chưa triển khai |
-| Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + PR + Actions | Task, trạng thái, review, quality gates và evidence | Nguồn chuẩn đã chọn |
-| Orchestrator — cross-layer | Lớp điều phối mỏng | Intake, plan, routing/policy, workspace, recovery, approval, audit, reporting | Mục tiêu; chưa triển khai |
-| Execution Security | MEM-007 / Gateway | Workspace isolation, Gateway-only execution, Restricted GUI | Ranh giới đã duyệt; Gateway chưa triển khai |
+| Tầng 1 — Ban tham mưu AI | Product Owner + AI Conversation + các AI Web tabs | Người dùng trực tiếp điều hành nghiên cứu, phản biện, tổng hợp và duyệt brief/decision | Thiết kế đã chốt; connector/tab automation chưa triển khai hoặc kiểm chứng |
+| Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Product Owner chủ động dùng để tạo scaffold/prototype; tự kiểm tra và bàn giao | Tùy chọn |
+| Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; Copilot dự phòng | Product Owner trực tiếp quản lý coding agents, workspace, scope và approval; chuẩn bị sản phẩm bàn giao | PoC đã chốt; chưa cài/xác minh; Gateway chưa triển khai |
+| Tầng 4 — Orchestrated Product Factory | Orchestrator + Functional Departments + Project Squad; GitHub Issues/Projects/PR/Actions | Tiếp nhận Product Handover Package, phân công agent/phòng ban, điều phối engineering, QA, security, docs, integration và release readiness | Kiến trúc mục tiêu; Orchestrator/phòng ban chưa triển khai |
+| Execution Security | MEM-007 / Gateway | Workspace isolation, Gateway-only execution, Restricted GUI cho mọi hoạt động thực thi có liên quan | Ranh giới đã duyệt; Gateway chưa triển khai |
 
 JetBrains Air không thuộc baseline bắt buộc Tầng 3 hiện tại. Không được hiểu lựa chọn công cụ là xác nhận đã cài, kết nối, có quota hoặc được quyền thực thi.
 
@@ -28,7 +27,7 @@ Không tổ chức theo kiểu mỗi phòng ban phải có một model hoặc m�
 - **Functional Departments:** định nghĩa năng lực, quy trình, tiêu chuẩn, artifact và reviewer chuyên môn.
 - **Project Squad:** tập hợp các vai trò cần thiết cho một sản phẩm/task; quy mô thay đổi theo độ phức tạp.
 - **Agent Registry:** ánh xạ vai trò logic → kỹ năng → runtime → provider/model đã kiểm chứng → quyền → chất lượng/quota.
-- **Orchestrator:** phân công, theo dõi dependency và kiểm soát luồng; không thay thế Product Owner và không tự phán quyết nghiệp vụ.
+- **Orchestrator (Tầng 4):** sau khi nhận handover đạt DoR, phân công agent/phòng ban, theo dõi dependency và kiểm soát luồng hoàn thiện sản phẩm; không thay thế Product Owner và không tự phán quyết nghiệp vụ.
 
 Một agent có thể đảm nhiệm nhiều vai trò nếu đủ năng lực và không tạo xung đột kiểm soát. Một vai trò có thể đổi provider/model mà không đổi quy trình. Với các bước cần độc lập (code review, security review, acceptance review), ưu tiên reviewer khác model/provider hoặc ít nhất khác phiên/context; không để agent tự xác nhận duy nhất sản phẩm do chính nó tạo.
 
@@ -149,7 +148,7 @@ AI đề xuất và thực hiện trong quyền được cấp; người dùng p
 
 ## 5. Orchestrator: tổ chức chức năng và module kỹ thuật
 
-Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là lớp điều phối ghép từ dịch vụ và module hiện có.
+Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là bộ điều phối của **Tầng 4**, ghép từ dịch vụ và module hiện có. Product Owner trực tiếp điều hành Tầng 1–3; Orchestrator không quản lý AI Conversation, Google AI Studio hoặc coding agents người dùng vận hành ở ba tầng đó. Orchestrator chỉ nhận quyền điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói này đạt DoR.
 
 ### 5.1 Logical modules
 1. **Intake & Project Resolver:** nhận mục tiêu, xác định project/repo/branch và người yêu cầu.
@@ -159,7 +158,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 5. **Agent Registry:** vai trò, capability, runtime, tool permissions, readiness, lịch sử chất lượng.
 6. **Provider/Model Registry:** endpoint/model, modality, context, tool calling, quota, rate limit, terms, price, status, last-verified date.
 7. **Router/Policy Engine:** chọn runtime/provider theo capability, data classification, quota, availability và cost policy; mặc định deny khi chưa rõ.
-8. **AI Conversation & Context Manager:** quản lý room/participant và tab Web người dùng đã bind; điều phối Direct/Broadcast/Sequential/Roundtable/Debate/Synthesis, lưu event log và chuyển context packet riêng theo participant. Context Hub tách (a) Project Context, (b) Live Discussion, (c) Work State; số Web participant active phụ thuộc số tab hợp lệ đang bind. Private ChatGPT transcript repository là nguồn riêng; không cấp tự động cho provider/tab khác.
+8. **Context & Handoff Manager:** tiếp nhận Product Handover Package đã được Product Owner duyệt; quản lý Project Context, task context, Work State, checkpoint và handoff giữa các agent/phòng ban trong Tầng 4. Không điều khiển AI Conversation room/tab Web của Tầng 1; transcript riêng không được tự động chia sẻ.
 9. **Workspace/Worktree Manager:** tạo/cô lập worktree, base SHA, file scope, single-writer và cleanup có phê duyệt.
 10. **Execution Adapter / Gateway:** chuyển lệnh tới runtime được hỗ trợ; mọi local filesystem/CLI/Git/package/GUI action tuân thủ MEM-007.
 11. **Quality Gate Manager:** thu kết quả Actions, test report, review findings và evidence.
@@ -170,7 +169,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 16. **Knowledge/Artifact Publisher:** lưu ADR, research note, test report, release note và lessons vào đúng nơi public/private. Transcript ChatGPT gốc thuộc repository Private; Factory Public chỉ nhận quyết định/tóm tắt đã làm sạch và được Product Owner cho phép.
 17. **Reporting:** báo cáo trạng thái, blocker, quota/chi phí, evidence và quyết định cần Product Owner.
 
-Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Với Tầng 1, ưu tiên Discover/Evaluate extension/tab orchestration có sẵn trước khi tự xây; mô hình Web-tab first dùng ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Baseline Tầng 3 vẫn là IntelliJ, Cline, Roo Code, Gemini Free và Copilot dự phòng; hai phạm vi này không được gộp.
+Đây là logical modules; không phải chỉ thị tạo 18 service hoặc 18 agent. Orchestrator chỉ vận hành Tầng 4 sau handover từ Tầng 3. AI Conversation Web-tab first của Tầng 1 là công cụ do Product Owner trực tiếp điều hành, không phải worker pool do Orchestrator quản lý. Baseline Tầng 3 vẫn là IntelliJ, Cline, Roo Code, Gemini Free và Copilot dự phòng; hai phạm vi này không được gộp.
 
 ### 5.2 Nguồn dữ liệu chuẩn, không tạo database song song
 

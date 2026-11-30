@@ -40,7 +40,7 @@ Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Ưu tiên 
 | Google AI Studio Build | Đã sử dụng cho scaffold/prototype; chỉ là lựa chọn tùy tình huống |
 | Codex CLI | Đã được sử dụng cho coding/review trong các phiên trước; cần xác minh runtime/auth hiện tại trước khi tự động hóa |
 | Gemini API | Đã ghi nhận thử nghiệm gọi REST trực tiếp thành công; cần xác minh lại model, quota và cấu hình trước khi phụ thuộc |
-| Orchestrator / Control Plane | Chưa chọn công cụ, chưa triển khai |
+| Orchestrator / Control Plane | Baseline đã chọn: GitHub + Air + Copilot + Actions; orchestration thủ công/configuration-first; chưa triển khai script/CLI |
 | Execution Gateway | Ba ranh giới cấp cao đã được chấp thuận; chưa triển khai cơ chế thực thi Windows |
 | Provider routing / AI Agent Registry | Chưa triển khai thành hệ thống vận hành |
 | Telegram Auto Backup | Project thử nghiệm đầu tiên; Technical Spike vẫn chờ Product Owner phê duyệt |
@@ -49,7 +49,7 @@ PowerShell có thể được xem xét như công cụ local/integration nếu p
 
 ## 4. Orchestrator và Task Continuity
 
-Chưa chọn giữa tự xây, framework Multi-Agent, Hybrid hoặc Hybrid + Durable Workflow Engine. Cũng chưa chọn Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, database-backed task engine hay giải pháp khác.
+Đã chấp thuận baseline theo MEM-011: Copilot trong IntelliJ là execution agent đầu tiên; ưu tiên Air quản lý session/worktree; GitHub Issues/Projects giữ task state; GitHub Actions làm automation/quality gates; Orchestrator là lớp mỏng. Bắt đầu Level 0 manual orchestration, Level 1 configuration; chỉ viết thin CLI/script khi có bottleneck đo được. Chưa triển khai Orchestrator.
 
 Shortlist hiện tại:
 - Paperclip — Control Plane / agent management.
@@ -89,3 +89,17 @@ Xem `projects/telegram-auto-backup/PROJECT_STATE.md` để biết trạng thái 
 6. Chỉ tạo credential, bật workflow, phát sinh chi phí, cài công cụ hoặc thay đổi máy sau khi có phạm vi phê duyệt tương ứng.
 
 Không có công cụ mới, credential, workflow, Orchestrator hoặc Gateway nào được triển khai bởi riêng việc cập nhật tài liệu này.
+
+
+## 8. Cập nhật baseline Orchestrator — MEM-011 (2026-11-30)
+
+Sáu quyết định công cụ đã được Product Owner chấp thuận: Copilot trong IntelliJ là execution agent ban đầu; ưu tiên Air quản lý session; GitHub Issues/Projects là task/status source of truth; GitHub Actions là automation/quality gates; Orchestrator khởi đầu mỏng; không API billing/chi phí ngoài phê duyệt.
+
+Mô hình tổ chức mục tiêu là Functional Departments + Project Squads: Product/Discovery, Requirements/BA, UX/UI, Architecture, Data, Software Engineering (Frontend/Backend/Integration/Database/Refactoring/Tooling), QA, Security/Privacy/Compliance, DevOps/SRE, Documentation/Research/Knowledge, Project/Delivery và AI Platform Operations.
+
+Provider pool cloud-first gồm tài nguyên đã có/từng thử (ChatGPT Web, YandexGPT, Gehihi 01/Gemini API, Codex CLI, Copilot) và ứng viên nghiên cứu (DeepSeek, Groq, Z.ai/GLM Flash, Cloudflare Workers AI, Cohere Trial, Qwen, Mistral, Cerebras, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow, Ollama Cloud). Chưa có ứng viên mới nào được coi là kết nối/được duyệt billing.
+
+NotebookLM/Gemini Notebook là công cụ nghiên cứu bổ trợ. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM, OmniRoute chưa cài. MEM-007 Gateway-only vẫn hiệu lực: Copilot/Air không được bypass Gateway. Xem docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md.
+
+## 9. Phạm vi cập nhật lần này
+Chỉ cập nhật tài liệu và tạo PR review. Không cài công cụ, tạo credential, bật billing/workflow, sửa cấu hình Windows, thay đổi mã nguồn sản phẩm hoặc bắt đầu Telegram Technical Spike.

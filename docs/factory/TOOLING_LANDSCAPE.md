@@ -197,7 +197,7 @@ Mỗi lựa chọn cần được đánh giá theo:
 
 Không giả định công cụ đã cài, có entitlement miễn phí, credential, quyền thực thi hoặc tích hợp hoạt động chỉ vì xuất hiện trong tài liệu.
 
-## 6A. Phân biệt hai loại Gateway
+### Phân biệt hai loại Gateway
 
 Kiến trúc có hai nhu cầu khác nhau, không được nhập làm một:
 

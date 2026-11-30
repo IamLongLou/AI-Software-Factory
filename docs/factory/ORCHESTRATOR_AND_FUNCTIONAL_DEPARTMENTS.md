@@ -183,61 +183,29 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 - Không cho LLM tự tạo endpoint, tự chọn billing option hoặc tự tăng quyền.
 - Plan phải có schema kiểm tra được; task không đạt DoR không được đưa vào execution queue.
 
-## 6. AI Provider Pool — danh mục nghiên cứu cloud-first
+## 6. AI Provider Pool — chính sách và phân bổ vai trò cloud-first
 
-Ưu tiên suy luận trên cloud, hạn chế chạy model local để bảo vệ CPU/GPU/RAM. Cloud inference không đồng nghĩa cloud execution; coding agent vẫn cần workspace/runtime để thao tác code. Không tự động self-host model.
+Ưu tiên inference trên cloud để bảo vệ CPU/GPU/RAM; không mặc định self-host model. Cloud inference không đồng nghĩa cloud execution: coding agent vẫn cần workspace/runtime riêng và phải tuân thủ MEM-007.
 
-### 6.1 Tài nguyên đã có hoặc đã từng thử
+**Nguồn chuẩn cho danh mục cụ thể:** [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) ghi provider/runtime đã từng dùng, ứng viên, trạng thái xác minh, quota/chi phí cần kiểm tra và nguồn tham khảo. Không duy trì một shortlist provider thứ hai trong blueprint này.
 
-| Tên | Vai trò/ý nghĩa | Trạng thái đúng |
-|---|---|---|
-| ChatGPT Web / Advisor 01 | Tư vấn, kiến trúc, phân tích, tổng hợp | Đang sử dụng thủ công; không phải API endpoint |
-| YandexGPT / Advisor 02 | Blind independent review rồi debate | Vai trò đã duyệt; chưa xác minh API/billing/quota/workflow |
-| Gehihi 01 / Gemini API | Planner/research API thử nghiệm | Đã từng gọi REST thành công qua PowerShell; cần xác minh lại model ID, key storage, quota và terms |
-| Google AI Studio Build | Scaffold/prototype | Đã sử dụng; builder tùy chọn |
-| Codex CLI profiles 01/02/08 | Coding/review cho task quan trọng | Đã từng sử dụng; cần xác minh login/quota/runtime hiện tại |
-| GitHub Copilot | Coding agent ban đầu trong IntelliJ/Air | Đã chọn hướng; quota/plan và quyền thực thi cần kiểm tra |
+### 6.1 Vai trò trong provider pool
 
-### 6.2 Provider/service candidates cần benchmark
+- **Advisor:** ChatGPT Web và YandexGPT theo thiết kế; Web subscription không phải API.
+- **Planning/research:** chỉ dùng model/API đã được xác minh model ID, quota, terms và data policy.
+- **Coding:** model code-capable phải đi cùng coding-agent runtime; một API text model không tự trở thành coding agent.
+- **Independent review:** ưu tiên provider/model/session khác với người tạo thay đổi; blind first pass trước debate.
+- **QA/test design:** model có thể đề xuất test; test execution phải do test runner thật thực hiện.
+- **Retrieval:** chỉ thêm embedding/reranking/RAG khi có corpus và use case rõ.
+- **Fast utility/fallback:** chỉ chọn sau benchmark và allowlist; không dựng API gateway riêng ngay từ đầu.
 
-| Provider/service | Vai trò thử nghiệm hợp lý | Điều cần xác minh |
-|---|---|---|
-| DeepSeek API | General reasoning, code generation/review tùy model | Tách API với DeepSeek Web; giá, quota, data policy, tool calling |
-| Groq Cloud | Inference nhanh cho model được host; classification, short analysis, fallback | Groq là inference provider, không phải một model duy nhất; catalog, rate limits, context |
-| Z.ai / GLM Flash | Tác vụ nhanh, coding/reasoning tùy model | Model ID hiện hành, API compatibility, free quota, benchmark |
-| Alibaba Qwen | Coding, reasoning, multilingual, structured output tùy model | Model/hosting endpoint, tool use, quota, license |
-| Mistral | General/coding/document tasks tùy model | Model cụ thể, API terms, free/trial availability |
-| Cerebras | Fast inference cho model được hỗ trợ | Catalog, rate limit, context, availability |
-| Cloudflare Workers AI | Hosted inference và edge/workflow phụ trợ | Neurons quota, model catalog, account requirements, pricing |
-| Cohere Trial | Embeddings, reranking, retrieval/RAG; Command cho language tasks | Trial expiry/credit, retrieval quality, data terms; không coi trial là miễn phí vĩnh viễn |
-| OpenRouter | Unified API access/routing thử nghiệm | Provider routing, free model availability, data policy, per-model price/rate limit |
-| NVIDIA NIM | Hosted model/API hoặc deployment tùy dịch vụ | Cloud entitlement khác self-host; giá và account requirements |
-| SambaNova | Hosted inference, reasoning/code models tùy catalog | Trial/free availability, quota, model availability |
-| Hugging Face Inference | Model discovery và hosted inference thử nghiệm | Endpoint type, cold start, quota, privacy, billing |
-| SiliconFlow | Multi-model API inference | Model availability, region, free credit/quota, terms |
-| Ollama Cloud | Hosted model access nếu phù hợp | Terms, quota, billing; không đồng nghĩa chạy Ollama local |
+### 6.2 Free-first, quota và chi phí
 
-**Không provider nào trong bảng được coi là đã tích hợp hoặc được duyệt billing.** Tên provider không đủ để kết luận năng lực.
-
-### 6.3 Gợi ý phân công năng lực — giả thuyết để benchmark
-- Planning/requirements: model reasoning/structured output đáng tin cậy; validate JSON schema.
-- Coding: model code-capable kết hợp coding-agent runtime có file/terminal tools; API text model một mình không phải coding agent.
-- Independent review: provider/model khác agent viết code nếu có thể; blind context trước khi review.
-- QA/test design: model tạo test cases; test execution phải là test runner thật.
-- Research: Gemini/DeepSeek/ChatGPT và nguồn tài liệu; xác minh độc lập.
-- Retrieval: Cohere embeddings/rerank hoặc giải pháp tương đương khi có corpus/use case RAG rõ.
-- Fast utility/classification: Groq/Cerebras/GLM Flash nếu benchmark đủ chất lượng.
-- Fallback: OpenRouter/LiteLLM hoặc provider-native fallback chỉ sau đánh giá; không xây gateway riêng ngay.
-
-### 6.4 Chính sách Free-first và quota
-- Ưu tiên free tier/trial hợp lệ và quyền lợi đang có.
-- Free không có nghĩa unlimited; quota có thể thay đổi, hết hạn, rate-limit hoặc model biến mất.
-- Không xoay tài khoản, không né fair-use, không gọi API trả phí ngầm.
-- Tách Web subscription, coding CLI/subscription và API usage.
-- Provider record cần source URL, model ID, last verified, quota window, RPM/TPM/daily cap, cost, data terms, region, concurrency, context, tool calling, fallback và owner.
-- Hết quota: dừng hoặc chuyển sang phương án miễn phí đã allowlist; không tự bật pay-as-you-go.
-- Giữ Codex cho task khó/giá trị cao nếu quota hiện có hạn.
-
+- Ưu tiên free tier/trial hợp lệ nhưng không giả định miễn phí vô hạn.
+- Tách quota Web subscription, coding CLI/subscription và Provider API.
+- Không xoay tài khoản né quota hoặc vi phạm fair-use.
+- Hết quota thì dừng hoặc chuyển sang lựa chọn miễn phí đã allowlist; không tự bật pay-as-you-go.
+- Provider chỉ được dùng làm dependency sau khi xác minh model, terms, data policy, quota, cost và chất lượng trên task đại diện.
 ## 7. Knowledge Management — NotebookLM/Gemini Notebook và GitHub
 
 NotebookLM (đổi tên thành Gemini Notebook trong năm 2026) phù hợp như research notebook/source-grounded knowledge assistant: gom tài liệu, hỏi đáp theo nguồn, so sánh tài liệu và tạo research summary/learning material.
@@ -255,27 +223,20 @@ GitHub lưu bản có version, review và truy vết. Notebook hỗ trợ nghiê
 ## 8. Tool stack — chọn công cụ sẵn có trước
 
 ### 8.1 Baseline đã chọn
-- **IntelliJ IDEA + GitHub Copilot:** execution agent đầu tiên; không tự xây coding agent.
-- **JetBrains Air:** ưu tiên thử làm agent session/worktree manager nếu tương thích và không tạo chi phí ngoài duyệt.
-- **GitHub Issues/Projects:** task/state/portfolio chuẩn; không tạo task DB riêng.
-- **GitHub Actions:** automation và quality gates; không dựng CI/CD server riêng.
-- **Google AI Studio Build:** builder tùy chọn.
-- **NotebookLM/Gemini Notebook:** nghiên cứu tài liệu và learning support; không thay GitHub.
-- **PowerShell/Node.js:** chỉ dùng script/adapter mỏng nếu có khoảng trống cụ thể; không mặc định làm nền tảng lớn.
 
-### 8.2 Giới hạn và điều kiện thực tế của Air + Copilot
-- JetBrains Air quản lý session, resume và worktree; GitHub Copilot đã được tích hợp làm agent qua ACP.
-- Air có thể chạy agent local hoặc cloud tùy gói/tính năng. Không mặc định Cloud Run là miễn phí.
-- Agent local có thể đọc/sửa workspace và chạy command. Vì MEM-007 đã chọn Gateway-only execution, không được cho Copilot/Air đường thực thi trực tiếp vượt Gateway.
-- Trước khi Gateway được triển khai và kiểm thử, PoC chỉ plan/read-only hoặc workspace thử nghiệm không chứa dữ liệu quan trọng, với quyền tool giới hạn và người giám sát. Không chạy agent tự trị trên project thật.
-- Git worktree cô lập thay đổi Git, nhưng tự nó không phải sandbox bảo mật hệ điều hành.
-- **Air ACP integration is not feature-identical to the full GitHub Copilot plugin.** The November 2026 comparison notes that advanced agent customization/debug experience and Local Sandbox are available in the Copilot plugin but not included in Copilot-in-Air integration. Therefore PoC must compare the Air session-management benefit against missing controls/features; do not assume Air is automatically the safest or most capable path.
-- Cloud runs are a separate execution mode and may require JetBrains Teams/eligible entitlement. Do not purchase or enable paid cloud execution without explicit approval.
-- Xác minh phiên bản IntelliJ/Air/Copilot, gói Copilot, mode/approval, sandbox và quyền lệnh trước khi chốt vận hành.
-- Nếu Air thêm chi phí, dùng IntelliJ Copilot plugin hiện có hoặc quản lý phiên thủ công; không mua Teams/Cloud Run chỉ để giữ kiến trúc đẹp.
+- **Coding:** IntelliJ IDEA + GitHub Copilot làm hướng khởi đầu; không tự xây coding agent.
+- **Session/worktree:** ưu tiên đánh giá JetBrains Air; không bắt buộc nếu không đáp ứng hoặc phát sinh chi phí không được duyệt.
+- **Work management:** GitHub Issues/Projects/PR là nguồn chuẩn; không tạo task database riêng.
+- **Automation/quality:** GitHub Actions; không dựng CI/CD server riêng khi chưa cần.
+- **Builder/research:** Google AI Studio Build và NotebookLM/Gemini Notebook chỉ là công cụ bổ trợ.
 
+Trạng thái entitlement, quota, license, provider và điều kiện PoC được quản lý tập trung trong [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md), không lặp danh sách chi tiết tại đây.
+
+### 8.2 Giới hạn bảo mật và khả năng thực tế của Air + Copilot
+
+MEM-007 vẫn có hiệu lực: không cho Copilot/Air thực thi trực tiếp vượt Gateway. Agent local có thể đọc/sửa workspace và chạy command; Git worktree không phải sandbox bảo mật OS. Trước khi Gateway tương thích được triển khai/kiểm thử, PoC chỉ plan/read-only hoặc workspace thử nghiệm/disposable, không chứa dữ liệu quan trọng, với giới hạn tool và người giám sát. Phải so sánh feature parity giữa Copilot plugin trong IntelliJ và tích hợp qua ACP trong Air; không mặc định Cloud Runs miễn phí hoặc được entitlement.
 ### 8.3 Framework chưa chọn
-Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute vẫn là ứng viên nghiên cứu. Không cài nhiều công cụ chồng lấn. Chỉ xem xét sau khi baseline GitHub + Air + Copilot được PoC và có yêu cầu continuity/automation chưa đáp ứng.
+Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute chỉ là shortlist nghiên cứu Level 3. Chi tiết vai trò và điều kiện đánh giá nằm trong [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Không cài công cụ chồng lấn trước khi Level 0–1 được PoC và có bottleneck chưa đáp ứng.
 
 ## 9. GitHub-first workflow và quality gates
 

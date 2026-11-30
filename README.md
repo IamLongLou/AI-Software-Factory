@@ -22,7 +22,8 @@ Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.m
 - [projects/](projects/README.md) — mọi sản phẩm và thử nghiệm phần mềm được đặt trong thư mục riêng.
 - [AI_CONTEXT.md](AI_CONTEXT.md) — quy tắc chung bắt buộc cho AI khi làm việc trong repository.
 - [FACTORY_STATE.md](FACTORY_STATE.md) — trạng thái ở cấp Factory.
-- [MIGRATION_MAP.md](MIGRATION_MAP.md) — bản đồ hợp nhất tài liệu và project.
+- [MIGRATION_MAP.md](MIGRATION_MAP.md) — hồ sơ lịch sử di chuyển cấu trúc.
+- [FILE_MAP.md](FILE_MAP.md) — chức năng, phạm vi và nguồn chuẩn của từng file Markdown trong repository.
 - [ai-coordination/](ai-coordination/README.md) — quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành của AI Team.
 
 ## Các project hiện có
@@ -37,10 +38,11 @@ Project mới phải được tạo thành thư mục riêng dưới `projects/`
 
 1. Đọc [`docs/factory/VISION_AND_DIRECTION.md`](docs/factory/VISION_AND_DIRECTION.md) để hiểu vì sao Factory tồn tại và hướng phát triển.
 2. Đọc `AI_CONTEXT.md`, `PROJECTS.md` và `FACTORY_STATE.md`.
-3. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định chung trong `ai-coordination/memory/`.
-4. Khi được giao một project, đọc tiếp README, AI_CONTEXT và PROJECT_STATE của chính project đó.
-5. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
-6. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
+3. Tra `FILE_MAP.md` để biết file nào chịu trách nhiệm cho từng loại thông tin và tránh sửa sai chỗ.
+4. Đọc `ai-coordination/AI_WORKFLOW.md` và các quyết định chung trong `ai-coordination/memory/`.
+5. Khi được giao một project, đọc tiếp README, AI_CONTEXT và PROJECT_STATE của chính project đó.
+6. Tuân thủ phạm vi project, branch/worktree, review, test, bảo mật và các cổng phê duyệt.
+7. Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner phê duyệt.
 
    
 **Repository:** `IamLongLou/AI-Software-Factory`  

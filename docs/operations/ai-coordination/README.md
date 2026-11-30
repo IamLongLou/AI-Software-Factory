@@ -12,20 +12,18 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 - Chỉ công bố tài liệu kỹ thuật/vận hành, trạng thái, kết quả và artifact đã được Product Owner chấp thuận.
 - Mỗi task và handoff phải nêu Project ID. Agent dự án không được sửa project khác hoặc quy tắc Factory nếu task không cấp rõ phạm vi đó.
 
-## Quy trình tiêu chuẩn
+## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-1. Product Owner mở AI Conversation room, nêu project và mục tiêu.
-2. Người dùng tự mở/đăng nhập và bind các tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi muốn tham gia.
-3. Chọn mode và context; Manager gửi/chuyển phản hồi giữa các tab theo Direct/Broadcast/Sequential/Roundtable/Debate/Synthesis.
-4. Số Web participant active phụ thuộc số tab đã bind và còn khả dụng; nhiều tab cùng account không nhân quota. API là channel tùy chọn, không phải mặc định.
-5. Product Owner xem synthesis và quyết định; YandexGPT MEM-009 vẫn là Independent API Reviewer riêng.
-6. Builder như Google AI Studio Build có thể tạo scaffold/prototype khi hữu ích.
-7. Giao task cho coding/research/test agent; chạy song song có kiểm soát trên worktree độc lập.
-8. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
+1. Product Owner gửi một yêu cầu nghiên cứu cho chatbot ở Khu vực/Tab 1.
+2. Chatbot trả về hai phần riêng: NotebookLM Research Prompt và AI Advisory Council Brief.
+3. Product Owner tự sao chép phần Research Prompt sang NotebookLM; chọn/thêm SRC và yêu cầu nghiên cứu.
+4. Product Owner tự sao chép Council Brief sang AI Conversation ở Khu vực/Tab 2 để chủ trì Ban tham mưu.
+5. Hai luồng có thể được tiến hành song song. Khi cần, Product Owner chuyển Research Notes/SRC sang AI Conversation.
+6. Sau thảo luận, Product Owner chuyển transcript sang NotebookLM để đối chiếu với SRC gốc.
+7. Nếu còn điểm thiếu căn cứ/mâu thuẫn/chưa rõ, Product Owner chuyển finding cụ thể trở lại AI Conversation; bổ sung SRC khi thiếu nguồn.
+8. Product Owner xem xét kết quả đối chiếu và duyệt brief/decision. Chỉ nội dung đã duyệt, làm sạch và được phép công khai mới được đưa lên GitHub.
 
-Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR; Tầng 3 PoC dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Execution Gateway và Orchestrator riêng chưa triển khai; không mở L1–L3 trên máy thật trước khi Gateway-only execution được kiểm chứng. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
-
-Thiết kế chuẩn Tầng 1 nằm tại [TIER_1_AI_CONVERSATION.md](../../architecture/tiers/tier-2-ai-conversation.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
+Đây là quy trình **thủ công/bán tự động ở mức thao tác của Product Owner**. NotebookLM và AI Conversation chưa tích hợp trực tiếp; không có cơ chế tự đồng bộ, tự chuyển prompt hoặc tự lặp vòng thảo luận. Xem [đặc tả luồng](../../architecture/tiers/tier-1-2-research-council-workflow.md) và [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
 ## Bộ nhớ vận hành AI Team
 
@@ -40,7 +38,7 @@ Các tệp chính:
 ## Vai trò
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
-- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1, Web-tab first; pool khởi đầu ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Số participant active phụ thuộc số tab người dùng mở/bind và còn khả dụng.
+- **AI Conversation:** không gian giao tiếp trung tâm Tầng 2, Web-tab first; pool khởi đầu ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Số participant active phụ thuộc số tab người dùng mở/bind và còn khả dụng.
 - **AI Conversation Manager:** mục tiêu kiến trúc quản lý tab, room, context, lượt nói, status và lịch sử; chưa triển khai.
 - **YandexGPT:** Independent API Reviewer theo MEM-009; không thay thế AI Conversation/Web Peer.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
@@ -51,6 +49,8 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
+- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt để thao tác thủ công giữa chatbot chuẩn bị, NotebookLM và AI Conversation.
+- [Đặc tả luồng nghiên cứu Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) — nguồn chuẩn về hai đầu ra, trình tự chuyển nội dung và vòng đối chiếu.
 - [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.
 - [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.

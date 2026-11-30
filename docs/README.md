@@ -7,6 +7,7 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 
 ## Architecture
 - [Factory Architecture](architecture/factory-architecture.md)
+- [Đặc tả luồng nghiên cứu và tham mưu Tầng 1–2](architecture/tiers/tier-1-2-research-council-workflow.md)
 - [Tier 2 — AI Conversation](architecture/tiers/tier-2-ai-conversation.md)
 - [Tier 5 — Paperclip + LangGraph](architecture/tiers/tier-5/architecture.md)
 - [Tier 5 — Organization and Functional Departments](architecture/tiers/tier-5/organization-and-departments.md)
@@ -15,6 +16,7 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 - [Factory State](operations/factory-state.md)
 - [Operating Model](operations/operating-model.md)
 - [AI Coordination](operations/ai-coordination/README.md)
+- [Hướng dẫn sử dụng luồng nghiên cứu](operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md)
 - [Project Index](operations/projects-index.md)
 
 ## Governance

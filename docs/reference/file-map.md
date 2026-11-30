@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 78 file được kiểm kê sau thay đổi này, gồm 59 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 82 file được kiểm kê sau thay đổi này, gồm 63 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -27,6 +27,7 @@
 | Kiến trúc tổng thể năm tầng: Tầng 1 Idea/SRC; Tầng 2 Advisory; Tầng 3 Builder; Tầng 4 chuẩn bị nền tảng; Tầng 5 AI Agent Organization & SDLC Execution gồm Paperclip, LangGraph, Workforce, Runtime/AI Access, QA và Delivery | [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md) | Blueprint phòng ban hoặc tool shortlist |
 | Thiết kế chi tiết Tầng 5: Paperclip, LangGraph, Agent Workforce, Runtime & AI Access/Gateway Router, QA/Quality Gates, Product Delivery và Human/Governance/Quota capabilities | [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md) | Mô hình phòng ban hoặc danh mục công cụ |
 | Đặc tả Tầng 2 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Kiến trúc tổng thể hoặc danh mục provider |
+| Đặc tả luồng thủ công nối chuẩn bị nghiên cứu Tầng 1 với AI Advisory Council Tầng 2: hai đầu ra, chuyển nội dung giữa công cụ, đối chiếu SRC và vòng làm rõ | [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Tài liệu mô tả tầng tổng thể hoặc danh sách công cụ |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](../operations/ai-coordination/AI_WORKFLOW.md) | Transcript chat |
@@ -46,6 +47,7 @@
 | [docs/operations/projects-index.md](../operations/projects-index.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [docs/archive/migrations/migration-map.md](../archive/migrations/migration-map.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
 | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Đặc tả chuẩn Tầng 2 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
+| [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả cách Product Owner vận hành thủ công hai khu vực Tầng 1–2; chatbot chuẩn bị hai đầu ra để chuyển sang NotebookLM và AI Conversation, sau đó đưa transcript về NotebookLM kiểm tra. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
 
@@ -66,6 +68,7 @@
 |---|---|---|
 | [docs/operations/ai-coordination/README.md](../operations/ai-coordination/README.md) | Trang điều hướng cho toàn bộ quy trình AI dùng chung, bộ nhớ, provider, handoff và báo cáo. Không phải task board của một project. | Khi thêm/bớt nhóm tài liệu hoặc thay quy trình đọc. |
 | [AI_WORKFLOW.md](../operations/ai-coordination/AI_WORKFLOW.md) | Quy trình làm việc: vai trò, vòng đời task, Git, review, test, bảo mật, quota, handoff và quyền. Là hướng dẫn vận hành chi tiết. | Khi thay đổi workflow hoặc baseline công cụ được duyệt. |
+| [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) | Hướng dẫn thao tác bằng tiếng Việt cho Product Owner; là tài liệu sử dụng thực tế, không thay thế đặc tả kiến trúc. | Khi thay đổi cách sử dụng chatbot chuẩn bị, NotebookLM hoặc AI Conversation. |
 | [CHANGELOG.md](../operations/ai-coordination/CHANGELOG.md) | Nhật ký thay đổi theo thời gian; ghi sự kiện, PR/commit và phạm vi cập nhật. Không phải nguồn trạng thái hiện tại. | Sau thay đổi đã merge hoặc mốc tài liệu/kỹ thuật quan trọng. |
 | [handoff/README.md](../operations/ai-coordination/handoff/README.md) | Quy trình chuẩn chuyển brief/task giữa người, AI và công cụ; định nghĩa continuity, evidence, takeover và trạng thái công việc. | Khi thay đổi hợp đồng handoff hoặc cách tiếp nhận công việc. |
 | [AI_STUDIO_BUILD_PROMPT.md](../operations/ai-coordination/handoff/templates/AI_STUDIO_BUILD_PROMPT.md) | Yêu cầu và ràng buộc đưa cho Google AI Studio Build khi quyết định dùng nó để tạo scaffold/prototype. Không phải prompt bắt buộc cho mọi task. | Khi thay đổi điều kiện sử dụng builder hoặc tiêu chí scaffold. |

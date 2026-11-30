@@ -3,7 +3,7 @@
 **Phiên bản:** 1.0  
 **Ngày:** 2026-11-30  
 **Đối tượng:** Người mới tìm hiểu, cộng tác viên, AI agent và bất kỳ ai cần hiểu Factory trước khi tham gia.  
-**Trạng thái:** Tuyên ngôn định hướng đã được Product Owner chấp thuận; các công nghệ và cách triển khai cụ thể vẫn phải tuân thủ trạng thái trong `FACTORY_STATE.md`.
+**Trạng thái:** Tuyên ngôn định hướng đã được Product Owner chấp thuận; các công nghệ và cách triển khai cụ thể vẫn phải tuân thủ trạng thái trong `../operations/factory-state.md`.
 
 ## Đọc trong 3 phút
 
@@ -56,7 +56,7 @@ Ba năng lực xuyên suốt là Human-in-the-loop, Governance & Observability, 
 Factory là lớp dùng chung cho nhiều dự án:
 
 - Root repository: sứ mệnh, quy tắc, kiến trúc, trạng thái Factory và danh mục project.
-- `ai-coordination/`: quy trình, mẫu handoff, registry và vận hành AI dùng chung.
+- `operations/ai-coordination/`: quy trình, mẫu handoff, registry và vận hành AI dùng chung.
 - `projects/<project-id>/`: từng sản phẩm/thử nghiệm độc lập, gồm README, yêu cầu, kiến trúc, mã nguồn, test, tài liệu và trạng thái riêng.
 
 **Telegram Auto Backup là project đầu tiên/case study**, không phải mục đích duy nhất của Factory. Các project tương lai sẽ được đưa vào cùng cấu trúc mà không trộn code hoặc trạng thái sản phẩm với lớp dùng chung.
@@ -128,4 +128,4 @@ Factory tiến bộ khi:
 | Công cụ được chọn và các ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) |
 | Danh mục các project | [PROJECTS.md](../operations/projects-index.md) |
 
-**Quy tắc cho người/agent mới:** đọc tài liệu này trước để hiểu *vì sao* Factory tồn tại; sau đó đọc `AI_CONTEXT.md`, `FACTORY_STATE.md` và tài liệu của project được giao để biết *được phép làm gì, hiện đang ở đâu và bước tiếp theo là gì*. Nếu tài liệu mâu thuẫn, không tự đoán: nêu mâu thuẫn và yêu cầu Product Owner xác nhận.
+**Quy tắc cho người/agent mới:** đọc tài liệu này trước để hiểu *vì sao* Factory tồn tại; sau đó đọc `AI_CONTEXT.md`, `../operations/factory-state.md` và tài liệu của project được giao để biết *được phép làm gì, hiện đang ở đâu và bước tiếp theo là gì*. Nếu tài liệu mâu thuẫn, không tự đoán: nêu mâu thuẫn và yêu cầu Product Owner xác nhận.

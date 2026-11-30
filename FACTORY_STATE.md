@@ -16,6 +16,7 @@ Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Tận dụ
 ## 2. Các quyết định nền tảng đã được chấp thuận
 
 - Human-led: Product Owner giữ quyền cuối cùng về mục tiêu, phạm vi, rủi ro, chi phí, quyền thực thi, merge/release/deploy.
+- Tầng 1 đã chốt AI Conversation Web-tab first; provider pool khởi đầu ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Số participant active phụ thuộc số tab Web được người dùng mở/bind và còn khả dụng.
 - Factory là workbench, không phải hệ thống AI tự trị.
 - Learning Output + Product Output; học hỏi là ưu tiên tối thượng.
 - Adopt → Adapt → Build → Own; reuse-first; không tự xây hệ thống lớn khi công cụ có sẵn đáp ứng.
@@ -28,11 +29,11 @@ Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Tận dụ
 
 ## 3. Kiến trúc bốn tầng và stack khởi đầu
 
-Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md). Tầng 3 theo MEM-012 hướng tới coding agents trực tiếp thực hiện công việc kỹ thuật trong quyền được cấp, dưới sự giám sát và phê duyệt của Product Owner.
+Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md); đặc tả Tầng 1 là [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md). Tầng 3 theo MEM-012 hướng tới coding agents trực tiếp thực hiện công việc kỹ thuật trong quyền được cấp, dưới sự giám sát và phê duyệt của Product Owner.
 
 | Tầng / lớp | Lựa chọn hiện tại | Trạng thái |
 |---|---|---|
-| Tầng 1 — Human Command & AI Advisory | Product Owner + ChatGPT Advisor 01 + AI Advisor 02 Web peer (provider selection open); YandexGPT Independent API Reviewer theo MEM-009 là luồng riêng | Human-led đã duyệt; Web peer chưa chọn; Yandex API reviewer chưa tích hợp |
+| Tầng 1 — AI Conversation (Web-tab first) | Founder/Product Owner + Conversation Manager + tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi do người dùng mở/bind | Thiết kế provider pool đã chốt; tab manager/connector chưa triển khai hoặc xác minh |
 | Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Tùy chọn; đầu ra qua intake riêng, branch/commit và review |
 | Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng | Hướng PoC đã chốt; chưa cài/xác minh hoàn tất, chưa tạo API key |
 | Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + Pull Requests + Actions | Đã chọn làm nguồn chuẩn; cần tiếp tục cấu hình/kiểm chứng |
@@ -60,18 +61,15 @@ PoC sau này phải kiểm tra worker crash, mất mạng, quota/rate limit, ret
 
 ## 6. Provider pool
 
-Factory đang có một số tài nguyên đã dùng/thử và danh sách ứng viên cần benchmark. Trạng thái xác minh, model cụ thể, quota, terms, data policy và chi phí được quản lý tập trung trong [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md), không lặp danh sách provider tại đây.
+### Tầng 1 — AI Conversation (Web-tab first)
+Provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Người dùng tự mở/đăng nhập và bind từng tab vào room. Một tab hợp lệ tương ứng một participant Web active; số participant thực tế phụ thuộc số tab đã bind và còn khả dụng. Nhiều tab cùng account không nhân quota. Tab manager/extension chưa được triển khai hoặc kiểm chứng.
 
-- ChatGPT Web / Advisor 01: cố vấn thủ công; không phải API endpoint.
-- YandexGPT Independent API Reviewer: thiết kế MEM-009 đã được duyệt; chưa xác minh account, model, API, billing, quota hoặc workflow. Không đại diện cho vai trò AI Advisor 02 Web peer.
-- AI Advisor 02 Web peer: lựa chọn nhà cung cấp còn mở; Gemini Web là ứng viên ưu tiên thử thực tế theo transcript mới hơn, nhưng còn phải xác minh usage limits, context continuity, concurrent interaction và độ sâu GitHub integration.
-- Gemini API / Gehihi 01: đã từng gọi REST thành công; cần xác minh lại model ID, key storage, quota và terms.
-- Cline + Roo Code / IntelliJ: hai coding agent được chọn cho PoC; cần xác minh plugin, quyền, tương thích Gateway và benchmark.
-- Gemini Free: nguồn model ưu tiên cho PoC; model ID, quota, terms và data policy cần xác minh; chưa tạo API key.
-- GitHub Copilot: phương án dự phòng; entitlement, quota và quyền cần xác minh.
-- Codex CLI: đã dùng trước đây; cần xác minh auth, quota và runtime hiện tại.
+API chỉ là channel bổ sung tùy chọn, không phải mặc định; ChatGPT Web subscription không bao gồm OpenAI API usage. YandexGPT MEM-009 tiếp tục là Independent API Reviewer riêng ở cấp thiết kế, chưa tích hợp.
 
-Không provider/model nào được coi là đã tích hợp hoặc được duyệt billing chỉ vì xuất hiện trong tài liệu. Không xoay tài khoản né quota; không phát sinh chi phí ngoài phê duyệt.
+### Tầng 3 — Local Engineering Execution
+Gemini Free là model source ưu tiên cho PoC Cline/Roo Code; đây là phạm vi riêng, không gộp với Gemini Web tab Tầng 1. GitHub Copilot là fallback.
+
+Mọi quota/terms/data policy phải xác minh theo provider, account và channel. Không có cam kết unlimited; không dùng nhiều tab để né hạn mức và không tự bật billing.
 
 ## 7. An toàn và quản trị
 

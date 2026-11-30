@@ -49,6 +49,12 @@ Sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói 
 
 **GitHub là nền tảng hệ thống của Tầng 4**, không phải Orchestrator: Issues/Projects quản lý task/portfolio; Git quản lý source/branch/commit/PR; Actions cung cấp automation và quality gates. Orchestrator điều phối qua các interface/adapter phù hợp. Baseline PoC Tầng 3 theo MEM-012 vẫn là IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot dự phòng. Execution Gateway chưa triển khai.
 
+### Knowledge & Memory Service — NotebookLM
+
+NotebookLM là dịch vụ tri thức hỗ trợ xuyên Tầng 1–4, không phải một tầng riêng và không phải Orchestrator. Nó hỗ trợ nghiên cứu nguồn SRC trước Ban tham mưu, tra cứu bối cảnh/decision đã được phép chia sẻ, đối chiếu kết luận sau tham mưu và cung cấp tài liệu tham khảo cho các công đoạn xây dựng/hoàn thiện.
+
+NotebookLM không có quyền phê duyệt quyết định, không tự sửa source of truth và không tự động đồng bộ toàn bộ GitHub repository. Chỉ đưa vào notebook những nguồn đã chọn lọc, phù hợp quyền truy cập và được phép chia sẻ. GitHub vẫn là nguồn chuẩn cho source code, trạng thái và quyết định chính thức đã duyệt.
+
 ### Execution Agents và Quality
 Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/backend/database/integration), Tester/QA, Code Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho từng vai trò; phân công theo năng lực được kiểm chứng, runtime, quyền và quota. Reviewer/Tester xác minh kết quả; không agent nào tự cấp phép, tự merge hoặc tự release ngoài quyền được duyệt.
 

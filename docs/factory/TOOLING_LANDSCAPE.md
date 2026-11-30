@@ -3,7 +3,7 @@
 **Mục đích:** Nơi ghi trạng thái lựa chọn, sử dụng, kiểm chứng và shortlist công cụ/provider của Factory. Tài liệu này trả lời: công cụ nào đã chọn, đã dùng, cần PoC hay chỉ là ứng viên nghiên cứu.
 
 **Cập nhật:** 2026-11-30  
-**Trạng thái chung:** Ranh giới Tầng 4/Tầng 5 đã được làm rõ. Tầng 4 chuẩn bị nền tảng để Tầng 5 hoạt động, không phát triển sản phẩm. Tầng 5 đã chọn Paperclip + LangGraph về mặt kiến trúc; chưa cài đặt/tích hợp/PoC. Gateway kỹ thuật chưa triển khai.
+**Trạng thái chung:** Khung kiến trúc tổng thể Tầng 5 đã hình thành đủ để chuyển sang thiết kế chi tiết. Paperclip + LangGraph đã được chọn làm hai nền tảng lõi; Agent Workforce, Runtime/AI Access, QA/Quality Gates, Product Delivery và ba năng lực xuyên suốt đã được định nghĩa ở cấp kiến trúc. Chi tiết công cụ/provider/quota, Gateway/Router implementation, integration và SDLC còn cần PoC/decision. Tầng 4 chuẩn bị nền tảng; không phát triển sản phẩm. Execution Gateway chưa triển khai.
 
 **Phân định nguồn chuẩn:**
 - [VISION_AND_DIRECTION.md](VISION_AND_DIRECTION.md) sở hữu ý đồ và mục tiêu.
@@ -11,7 +11,7 @@
 - [FACTORY_STATE.md](../../FACTORY_STATE.md) sở hữu snapshot trạng thái hiện tại của Factory.
 - File này sở hữu danh mục công cụ/provider, trạng thái kiểm chứng, điều kiện lựa chọn và nguồn tham khảo.
 
-> **Cập nhật theo MEM-015:** Tầng 1 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
+> **Cập nhật theo MEM-017:** Tầng 1 là ChatGPT Web + SRC Research; Tầng 2 là AI Advisory Council; Tầng 3 là Builder; Tầng 4 là Factory Platform Enablement; Tầng 5 là AI Agent Organization & SDLC Execution theo khung Paperclip + LangGraph + Agent Workforce + Runtime/AI Access + QA/Quality Gates + Product Delivery. NotebookLM và GitHub không phải tầng.
 
 ## 1. Baseline công cụ và lựa chọn kiến trúc
 
@@ -22,9 +22,13 @@
 | Organization Control Plane Tầng 5 | Paperclip | **Đã chọn về kiến trúc**; chưa cài/PoC; cần xác minh adapter, database, security, approval, budget và vận hành |
 | Workflow & Agent Orchestration Tầng 5 | LangGraph | **Đã chọn về kiến trúc**; framework phải được cài và lập trình workflow; chưa có workflow SDLC được duyệt |
 | Paperclip–LangGraph integration | Integration Bridge | Cần thiết kế/PoC; không giả định có adapter native hoặc kết nối hoạt động sẵn |
+| Agent Workforce | Pool Agent theo role/department trong Paperclip | Mô hình đã xác định; Agent instance, tuyển/chọn và capability cụ thể chưa khảo sát hết |
 | Agent Runtime | Gemini CLI là ứng viên PoC đầu tiên; các runtime khác có thể đánh giá | Chưa chốt cuối cùng; cần xác minh account login, quota, session resume, Windows fit và sandbox |
-| Provider / Model | Gemini Free ưu tiên nếu đủ điều kiện; Copilot dự phòng theo entitlement | Phải phân biệt Web, CLI/subscription và Provider API; không mặc định quota tương đương hoặc miễn phí vô hạn |
-| Workspace / isolation | Container/VM/sandbox + Gateway theo thiết kế | Git worktree chỉ cô lập thay đổi Git, không phải OS sandbox; Gateway chưa triển khai |
+| Provider / Model | Pool khảo sát gồm Gemini, Qwen, DeepSeek, Kimi và nguồn khác | Chưa chốt provider/model cụ thể cho Tầng 5; quota, terms, access mode và data policy cần xác minh |
+| AI Provider Access Gateway / Router | Logical capability cho routing, allowlist, fallback, quota/usage signal và cost policy | Nhu cầu đã xác định; giải pháp cụ thể chưa chọn. API routing chỉ áp dụng khi provider hỗ trợ; không giả định hợp nhất quota Web/CLI |
+| QA / Quality Gates | LangGraph gates + Paperclip approvals + GitHub checks + independent reviewers | Năng lực xuyên SDLC đã xác định; test criteria, gate sequence và evidence contract còn mở |
+| Product Delivery | Acceptance, release readiness, packaging, documentation và handover | Năng lực đã xác định; workflow nghiệm thu/phát hành/bàn giao cụ thể chưa chốt |
+| Workspace / isolation | Container/VM/sandbox + Execution Gateway theo thiết kế | Git worktree chỉ cô lập thay đổi Git, không phải OS sandbox; Execution Gateway chưa triển khai |
 | Work/code/evidence | GitHub Issues/Projects/PR/Actions | System of Record cho quyết định, source, branch, PR và evidence; mapping task sang Paperclip cần PoC/ADR |
 | Builder | Google AI Studio Build | Tùy chọn ở Tầng 3 cho scaffold/prototype/initial source |
 | Research/knowledge | NotebookLM / Gemini Notebook | Công cụ hỗ trợ nghiên cứu; GitHub vẫn là nguồn chuẩn cho quyết định và source |
@@ -33,9 +37,9 @@
 
 Tầng 4 chỉ chuẩn bị môi trường và các thành phần cần thiết cho Tầng 5:
 - Kiểm kê Windows/host, IDE, SDK, Git, build tools, container/VM, workspace và dependency.
-- Cài/configure Paperclip, LangGraph, Integration Bridge (sau khi thiết kế được duyệt), Agent Runtime, Provider/Model access, tool adapters và GitHub integration.
+- Cài/configure Paperclip, LangGraph, Integration Bridge (sau khi thiết kế được duyệt), Agent Runtime, Provider/Model access, AI Provider Access Gateway/Router (nếu được chọn), tool adapters và GitHub integration.
 - Chuẩn bị storage/state, logging/audit, backup/recovery, runbook và cách upgrade.
-- Thiết lập/test workspace isolation, Gateway-only execution, Restricted GUI, least privilege, allowlist, approval và pause/stop/revoke.
+- Thiết lập/test workspace isolation, Execution Gateway-only execution, Restricted GUI, least privilege, allowlist, approval và pause/stop/revoke. Phân biệt Execution Gateway bảo vệ thao tác máy với AI Provider Access Gateway/Router quản lý truy cập model.
 - Chạy smoke test bằng synthetic/public data; lập Operational Readiness Package.
 
 **Không thuộc Tầng 4:** phát triển tính năng, sửa bug, nhận backlog hoặc hoàn thiện source code sản phẩm. Công việc SDLC của từng sản phẩm thuộc Tầng 5.
@@ -192,6 +196,17 @@ Mỗi lựa chọn cần được đánh giá theo:
 8. **Decision gate:** chỉ mở rộng khi chất lượng, recovery, quota/chi phí, security và effort vận hành đạt tiêu chí.
 
 Không giả định công cụ đã cài, có entitlement miễn phí, credential, quyền thực thi hoặc tích hợp hoạt động chỉ vì xuất hiện trong tài liệu.
+
+## 6A. Phân biệt hai loại Gateway
+
+Kiến trúc có hai nhu cầu khác nhau, không được nhập làm một:
+
+- **Execution Gateway / Security Gateway (MEM-007):** kiểm soát filesystem, CLI/PowerShell, Git, package manager và GUI; thực thi workspace isolation, least privilege, allowlist, approval, audit, pause/stop/revoke. Đây là ranh giới an toàn của thao tác trên máy/host.
+- **AI Provider Access Gateway / Router:** quản lý truy cập Provider/Model: routing, allowlist, fallback, concurrency và usage/cost metadata khi access mode/provider hỗ trợ.
+
+Một thành phần có thể tích hợp các phần này nếu ranh giới bảo mật vẫn độc lập, nhưng không được coi AI API Router là thay thế Execution Gateway. Ngược lại, Execution Gateway không tự cung cấp model routing.
+
+Với Web-account và CLI/account access, provider có thể không cung cấp quota telemetry hoặc khả năng routing cho gateway. Không hứa hẹn quản lý tập trung chính xác khi chưa có dữ liệu; dùng hạn mức thủ công, concurrency caps và hard-stop an toàn nếu cần.
 
 ## 7. Quy tắc quota, chi phí và dữ liệu
 

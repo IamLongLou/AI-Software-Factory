@@ -113,3 +113,14 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - Dùng `FILE_MAP.md` làm bản đồ chức năng các tài liệu Markdown; không suy ra chức năng file chỉ từ tên.
 - README của mỗi thư mục phải giải thích ranh giới thư mục và dẫn đến tài liệu chi tiết, không sao chép nội dung của tài liệu con.
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
+
+
+## 12. Ranh giới điều hành bốn tầng và Orchestrator
+
+- **Tầng 1–3 do Product Owner trực tiếp quản lý:** Tầng 1 là Ban tham mưu AI/AI Conversation; Tầng 2 là Builder tùy chọn (Google AI Studio); Tầng 3 là Local Engineering (IntelliJ, Cline/Roo Code và công cụ đã được duyệt). Không mô tả Orchestrator là lớp điều phối ngang điều khiển ba tầng này.
+- **Tầng 4 là Orchestrated Product Factory:** Orchestrator chỉ bắt đầu điều phối sau khi Product Owner bàn giao Product Handover Package từ Tầng 3 và gói đạt Definition of Ready.
+- Ở Tầng 4, Orchestrator phân tích gap, lập kế hoạch, gọi các agent/phòng ban chức năng, tạo Project Squad phù hợp, điều phối engineering/QA/security/DevOps/documentation/integration và thu thập evidence.
+- GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record và automation/quality; GitHub không phải Orchestrator.
+- Product Owner giữ quyền phê duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ policy. Agent không tự cấp quyền hoặc tự vượt approval gate.
+- Execution Security (workspace isolation, Gateway-only execution, Restricted GUI) là ràng buộc xuyên suốt các hoạt động thực thi; Gateway hiện chưa triển khai, không được tuyên bố đã sẵn sàng.
+- Mô hình trên là kiến trúc mục tiêu; không suy diễn rằng Orchestrator, agent registry, phòng ban hoặc workflow tự động đã được triển khai.

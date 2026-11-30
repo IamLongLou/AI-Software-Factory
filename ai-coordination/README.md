@@ -14,15 +14,18 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình tiêu chuẩn
 
-1. Product Owner xác định mục tiêu, vấn đề hoặc thử nghiệm.
-2. Advisor 01 phân tích và chuẩn bị phương án/brief.
-3. AI Advisor 02 dạng Web chat peer phải được đánh giá theo yêu cầu shared context và tương tác song song; Gemini Web là ứng viên ưu tiên thử thực tế nhưng chưa được chọn. YandexGPT là luồng Independent API Review theo MEM-009, tách biệt với vai trò chat peer.
-4. Product Owner chấp thuận phạm vi, quyết định chính và tiêu chí nghiệm thu.
-5. Builder như Google AI Studio Build có thể tạo scaffold/prototype khi hữu ích; không phải bước bắt buộc.
-6. Giao task cho coding/research/test agent phù hợp; chạy song song có kiểm soát trên worktree độc lập.
-7. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
+1. Product Owner mở AI Conversation room, nêu project và mục tiêu.
+2. Người dùng tự mở/đăng nhập và bind các tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi muốn tham gia.
+3. Chọn mode và context; Manager gửi/chuyển phản hồi giữa các tab theo Direct/Broadcast/Sequential/Roundtable/Debate/Synthesis.
+4. Số Web participant active phụ thuộc số tab đã bind và còn khả dụng; nhiều tab cùng account không nhân quota. API là channel tùy chọn, không phải mặc định.
+5. Product Owner xem synthesis và quyết định; YandexGPT MEM-009 vẫn là Independent API Reviewer riêng.
+6. Builder như Google AI Studio Build có thể tạo scaffold/prototype khi hữu ích.
+7. Giao task cho coding/research/test agent; chạy song song có kiểm soát trên worktree độc lập.
+8. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
 
 Baseline đã chọn Level 0–1: điều phối thủ công bằng GitHub Issues/Projects/PR; Tầng 3 PoC dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Execution Gateway và Orchestrator riêng chưa triển khai; không mở L1–L3 trên máy thật trước khi Gateway-only execution được kiểm chứng. Level 1 sẽ chuẩn hóa templates, labels, Project fields, AGENTS.md, Actions và registry. Chỉ bổ sung thin script/CLI nếu có bottleneck lặp lại, đo được. Không mô tả các bước này như pipeline tự động đã hoạt động.
+
+Thiết kế chuẩn Tầng 1 nằm tại [docs/factory/TIER_1_AI_CONVERSATION.md](../docs/factory/TIER_1_AI_CONVERSATION.md). Browser automation chỉ dùng theo điều khoản provider; không lấy cookie/password/session token hoặc né quota. API là channel bổ sung tùy chọn, không phải mặc định.
 
 ## Bộ nhớ vận hành AI Team
 
@@ -37,9 +40,9 @@ Các tệp chính:
 ## Vai trò
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
-- **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
-- **YandexGPT:** luồng Independent API Review theo MEM-009 đã được chấp thuận ở cấp thiết kế; blind review trước, debate/counter-review sau; chưa tích hợp API/workflow. Đây không phải vai trò Web chat peer.
-- **AI Advisor 02 Web peer:** lựa chọn còn mở. Gemini Web là ứng viên ưu tiên thử nghiệm thực tế; yêu cầu bao gồm Project Context + Live Discussion + Work State và khả năng hoạt động độc lập/song song. Chưa có nhà cung cấp nào được xác nhận đáp ứng toàn bộ yêu cầu.
+- **AI Conversation:** không gian giao tiếp trung tâm Tầng 1, Web-tab first; pool khởi đầu ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Số participant active phụ thuộc số tab người dùng mở/bind và còn khả dụng.
+- **AI Conversation Manager:** mục tiêu kiến trúc quản lý tab, room, context, lượt nói, status và lịch sử; chưa triển khai.
+- **YandexGPT:** Independent API Reviewer theo MEM-009; không thay thế AI Conversation/Web Peer.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
 - **Điều phối:** Level 0 manual đã chọn; GitHub + IntelliJ + Cline/Roo Code + Gemini Free là baseline PoC, Copilot fallback. JetBrains Air không phải baseline. Orchestrator riêng chưa triển khai; script nhỏ chỉ xem xét khi có nhu cầu được đo.
 - **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.

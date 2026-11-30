@@ -47,7 +47,7 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [handoff/README.md](handoff/README.md) — quy trình bàn giao ba giai đoạn.
+- [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.
 - [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.
 - [memory/README.md](memory/README.md) — chính sách bộ nhớ vận hành AI Team.
 - [memory/SESSION_STATE.md](memory/SESSION_STATE.md) — trạng thái vận hành toàn Factory.

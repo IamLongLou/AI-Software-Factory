@@ -1,6 +1,6 @@
 # Kiến trúc tổng thể AI Software Factory — mô hình năm tầng
 
-**Ngày cập nhật:** 2026-11-30  
+**Ngày cập nhật:** 2026-12-01  
 **Trạng thái:** Ranh giới năm tầng và lựa chọn kiến trúc Tầng 5 (Paperclip + LangGraph) đã được Product Owner chấp thuận. Tầng 4 và Tầng 5 chưa được triển khai đầy đủ; cài đặt, kết nối, quota, Gateway và quyền thực thi phải được kiểm chứng riêng.  
 **Phạm vi:** Kiến trúc dùng chung cho toàn Factory, không gắn riêng với Telegram Auto Backup.
 
@@ -23,30 +23,37 @@ Factory vận hành theo năm tầng có ranh giới trách nhiệm riêng. Tầ
 ~~~mermaid
 flowchart TB
   PO["PRODUCT OWNER — khởi tạo, điều hành, phê duyệt"]
-  L1["TẦNG 1 — IDEA & SRC RESEARCH<br/>ChatGPT Web → gợi ý nguồn → người dùng chọn/tải"]
-  N["NOTEBOOKLM — Knowledge & Memory Service<br/>Nghiên cứu SRC · tổng hợp · tra cứu · đối chiếu"]
-  L2["TẦNG 2 — AI ADVISORY COUNCIL<br/>AI Conversation: ChatGPT · Gemini · DeepSeek · AI Web khác"]
-  V{"Product Owner duyệt<br/>và đối chiếu SRC đạt yêu cầu?"}
+  PREP["KHU VỰC / TAB 1 — Chatbot chuẩn bị<br/>Một yêu cầu nghiên cứu"]
+  A["A. NotebookLM Research Prompt"]
+  B["B. AI Advisory Council Brief"]
+  N["NOTEBOOKLM<br/>SRC · Research Notes · Evidence Review"]
+  C["KHU VỰC / TAB 2 — AI ADVISORY COUNCIL<br/>AI Conversation"]
+  T["Council Transcript — nội dung cần kiểm định"]
+  V{"Product Owner xem xét<br/>kết quả đối chiếu"}
   G["GITHUB — System of Record<br/>Approved brief/decisions · source · issues/PR · evidence"]
   L3["TẦNG 3 — BUILDER (tùy chọn)<br/>Google AI Studio Build → scaffold/prototype/initial source"]
-  L4["TẦNG 4 — LOCAL AI ENGINEERING<br/>Chuẩn bị môi trường, cài/configure và kiểm thử nền tảng Tầng 5"]
-  R["OPERATIONAL READINESS HANDOVER<br/>Environment · runtimes · models · tools · security · evidence"]
+  L4["TẦNG 4 — LOCAL AI ENGINEERING<br/>Chuẩn bị môi trường và nền tảng Tầng 5"]
+  R["OPERATIONAL READINESS HANDOVER<br/>Environment · runtimes · tools · security · evidence"]
   L5["TẦNG 5 — AI AGENT ORGANIZATION & SDLC EXECUTION<br/>Paperclip · LangGraph · Agent Workforce<br/>Runtime/AI Access · QA/Quality Gates · Product Delivery"]
   OUT["Sản phẩm được phát triển, kiểm thử<br/>và chuẩn bị Release Readiness"]
-  PO --> L1 --> N --> L2 --> V
-  V -- "Chưa ổn: quay lại tham mưu" --> L2
-  V -- "Đã duyệt" --> G
+  PO --> PREP
+  PREP --> A
+  PREP --> B
+  A -->|"PO sao chép/dán"| N
+  B -->|"PO sao chép/dán"| C
+  N -. "PO chuyển ghi chú/SRC phù hợp khi cần" .-> C
+  C --> T
+  T -->|"PO sao chép/dán"| N
+  N --> V
+  V -- "Cần làm rõ" --> C
+  V -- "Cần bổ sung SRC" --> N
+  V -- "PO duyệt" --> G
   G --> L3
   L3 --> G
   L3 -. "Builder output nếu có" .-> L5
   G --> L5
   L4 --> R --> L5
   L5 --> OUT
-  N -. "Tri thức/đối chiếu xuyên tầng" .-> L1
-  N -.-> L2
-  N -.-> L3
-  N -.-> L4
-  N -.-> L5
 ~~~
 
 Luồng sản phẩm và luồng chuẩn bị nền tảng là hai luồng hội tụ tại Tầng 5:
@@ -54,35 +61,38 @@ Luồng sản phẩm và luồng chuẩn bị nền tảng là hai luồng hội
 - **Luồng sản phẩm:** Tầng 1 → Tầng 2 → GitHub → Tầng 3 (nếu cần) → Tầng 5.
 - **Luồng nền tảng:** Tầng 4 chuẩn bị và kiểm chứng môi trường, sau đó bàn giao Operational Readiness cho Tầng 5.
 
-**Thứ tự bắt đầu là Tầng 1 — ChatGPT Web, không phải NotebookLM.** NotebookLM chỉ được đưa vào sau khi người dùng chọn nguồn SRC để nghiên cứu. NotebookLM và GitHub là dịch vụ hỗ trợ xuyên tầng, không phải tầng riêng.
+Trong luồng Tầng 1–2, chatbot chuẩn bị tạo hai đầu ra cho cùng một yêu cầu; Product Owner tự chuyển từng đầu ra tới NotebookLM và AI Conversation. NotebookLM và AI Conversation không có tích hợp trực tiếp trong quy trình hiện tại. Chi tiết xem [Đặc tả luồng nghiên cứu và tham mưu thủ công](tiers/tier-1-2-research-council-workflow.md) và [Hướng dẫn sử dụng](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+
+**Thứ tự bắt đầu là Tầng 1 — chatbot chuẩn bị, không phải NotebookLM.** NotebookLM và GitHub là dịch vụ hỗ trợ xuyên tầng, không phải tầng riêng. Product Owner giữ quyền phê duyệt cuối cùng.
 
 ## 3. Tầng 1 — Khởi tạo ý tưởng và nghiên cứu nguồn SRC
 
-**Công cụ đầu mối:** ChatGPT Web.
+**Công cụ đầu mối:** Chatbot Web do Product Owner lựa chọn và NotebookLM.
 
-1. Product Owner trao đổi ý tưởng, vấn đề và mục tiêu sơ bộ với ChatGPT Web.
-2. ChatGPT giúp làm rõ vấn đề và đề xuất nguồn SRC: tài liệu chính thức, tiêu chuẩn, repository, nghiên cứu hoặc tài liệu kỹ thuật.
-3. Product Owner tự tìm kiếm, tải và chọn lọc nguồn SRC.
-4. Product Owner đưa nguồn đã chọn lên NotebookLM.
-5. NotebookLM nghiên cứu, tóm tắt, đối chiếu, trả lời có dẫn nguồn và chỉ ra phần còn thiếu.
-6. Product Owner chuyển ý tưởng cùng bối cảnh nghiên cứu sang Tầng 2.
+1. Product Owner nêu yêu cầu nghiên cứu cho chatbot chuẩn bị.
+2. Chatbot phân tích yêu cầu và tạo đồng thời hai đầu ra tách biệt: (A) NotebookLM Research Prompt để tìm kiếm/tiếp nhận và nghiên cứu SRC; (B) AI Advisory Council Brief để chuẩn bị nội dung thảo luận ở Tầng 2.
+3. Hai đầu ra phải dùng chung mục tiêu, phạm vi và mốc thời gian; các câu hỏi của Council cần có hướng tìm bằng chứng tương ứng trong Research Prompt.
+4. Product Owner tự sao chép/dán phần A vào NotebookLM; tự chọn, tải hoặc bổ sung SRC theo nhu cầu và kết quả thực tế.
+5. Product Owner tự sao chép/dán phần B sang AI Conversation ở Tầng 2. Hai luồng có thể được triển khai song song khi phù hợp.
+6. NotebookLM nghiên cứu/tổng hợp SRC; Product Owner có thể chuyển Research Notes hoặc SRC phù hợp sang Council khi cần.
 
-**Đầu ra:** Problem/Idea Brief sơ bộ, bộ nguồn SRC và ghi chú nghiên cứu có nguồn. ChatGPT đề xuất nguồn không đồng nghĩa nguồn đã được xác minh; Product Owner lựa chọn và kiểm tra nguồn trước khi dùng.
+**Đầu ra:** NotebookLM Research Prompt, AI Advisory Council Brief, bộ SRC do Product Owner chọn và Research Notes có trích dẫn. Chatbot chỉ chuẩn bị prompt/brief; không được coi nguồn đề xuất là nguồn đã xác minh.
+
+Quy trình thao tác chi tiết nằm trong [Đặc tả luồng nghiên cứu và tham mưu thủ công](tiers/tier-1-2-research-council-workflow.md).
 
 ## 4. Tầng 2 — Ban tham mưu AI
 
-**Công cụ:** AI Conversation với các AI Web đã đăng nhập như ChatGPT, Gemini, DeepSeek và provider phù hợp khác.
+**Công cụ:** AI Conversation với các AI Web participant do Product Owner mở/chọn, ví dụ ChatGPT, Gemini, DeepSeek và provider phù hợp khác.
 
-1. Product Owner chủ trì cuộc họp, cung cấp ý tưởng, câu hỏi, mục tiêu và bối cảnh SRC từ Tầng 1.
-2. Các AI phân tích, tranh luận, phản biện, đánh giá chéo và đề xuất phương án.
-3. AI Conversation hỗ trợ tổng hợp; không mặc định ép một thứ tự luân phiên cố định giữa provider.
-4. Product Owner xem xét, đánh giá, chỉnh sửa và phê duyệt kết luận.
-5. Phân biệt raw transcript, advisory report và approved decision.
-6. Đưa kết quả đã duyệt vào NotebookLM để đối chiếu với nguồn SRC và tri thức hiện có.
-7. Nếu có mâu thuẫn, thiếu bằng chứng hoặc điểm chưa rõ, quay lại Ban tham mưu. Nếu ổn, chốt bộ tài liệu chính thức.
-8. ChatGPT hỗ trợ ghi approved brief/decisions lên GitHub; chỉ công bố nội dung đã làm sạch và được phép đưa vào repository Public.
+1. Product Owner đưa AI Advisory Council Brief từ Tầng 1 vào AI Conversation và chủ trì thảo luận.
+2. Các AI phân tích, tranh luận, phản biện và đánh giá các giả thuyết; Product Owner có thể chuyển thêm Research Notes/SRC từ NotebookLM khi cần.
+3. Product Owner lưu hoặc sao chép transcript cần thiết, bao gồm kết luận, lập luận, bất đồng và nguồn được viện dẫn.
+4. Product Owner đưa transcript sang NotebookLM để đối chiếu với SRC gốc. Transcript là nội dung cần kiểm định, không phải bằng chứng tự xác nhận kết luận.
+5. Nếu phát hiện điểm thiếu căn cứ, mâu thuẫn hoặc chưa rõ, Product Owner chuyển đúng finding trở lại AI Conversation để Ban tham mưu thảo luận bổ sung; nếu thiếu SRC, Product Owner bổ sung nguồn phù hợp.
+6. Khi kết quả đối chiếu đủ vững và Product Owner duyệt, chốt brief/decision. NotebookLM hỗ trợ đánh giá, không có quyền phê duyệt cuối cùng.
+7. Raw transcript, advisory report và approved decision là các loại nội dung khác nhau. Chỉ brief/decision đã được làm sạch và được phép công bố mới được đưa lên GitHub Public.
 
-**Đầu ra:** Approved Product Brief, scope, requirements, acceptance criteria sơ bộ, approved decisions và open questions được ghi nhận trên GitHub.
+**Đầu ra:** Advisory Report, danh sách nguồn/bằng chứng và bất đồng còn lại, cùng Approved Product Brief/Decision sau khi Product Owner duyệt. Tầng 3 chỉ tiếp nhận kết quả đã được PO chấp thuận.
 
 ## 5. Tầng 3 — Builder (tùy chọn)
 

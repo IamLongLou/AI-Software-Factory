@@ -3,7 +3,7 @@
 **Mục đích:** Nơi ghi trạng thái lựa chọn, sử dụng, kiểm chứng và shortlist công cụ/provider của Factory. Tài liệu này trả lời: công cụ nào đã chọn, đã dùng, cần PoC hay chỉ là ứng viên nghiên cứu.
 
 **Cập nhật:** 2026-11-30  
-**Trạng thái chung:** Baseline Level 0–1 đã được chọn; chưa có Orchestrator riêng, chưa có Gateway kỹ thuật và chưa có PoC Air/Copilot hoàn tất.
+**Trạng thái chung:** Kiến trúc bốn tầng đã được chốt; Tầng 3 chuyển sang PoC IntelliJ + Cline + Roo Code + Gemini Free, Copilot dự phòng. Gateway kỹ thuật chưa triển khai; PoC controlled execution chưa hoàn tất.
 
 **Phân định nguồn chuẩn:**
 - [VISION_AND_DIRECTION.md](VISION_AND_DIRECTION.md) sở hữu ý đồ và mục tiêu.
@@ -15,34 +15,42 @@
 
 | Lĩnh vực | Công cụ / phương án | Trạng thái thực tế và giới hạn |
 |---|---|---|
-| Coding agent | GitHub Copilot trong IntelliJ IDEA | Đã chọn hướng khởi đầu; chưa xác minh đầy đủ plan, quota, quyền và PoC. Không được bypass MEM-007. |
-| Session/worktree | JetBrains Air | Ưu tiên đánh giá; chưa xác nhận đã cài, entitlement, chi phí hoặc tương thích Gateway. Không bắt buộc phải dùng nếu không phù hợp. |
-| Task/portfolio | GitHub Issues + Projects + Pull Requests | Đã chọn làm nguồn chuẩn; cần cấu hình templates, labels, fields và workflow. Không tạo task database riêng lúc này. |
-| Automation/quality | GitHub Actions | Đã chọn làm lớp automation và quality gates; workflow cụ thể chưa được xác minh. Không tự bật workflow có side effect hoặc API billing. |
-| Builder | Google AI Studio Build | Công cụ tùy chọn cho scaffold/prototype; không phải coding control plane hoặc Orchestrator. |
-| Research/knowledge | NotebookLM / Gemini Notebook | Hỗ trợ nghiên cứu có nguồn; không thay GitHub làm nguồn chuẩn cho quyết định, source, task và evidence. Không đưa private memory hoặc secret vào đây khi chưa được phép. |
+| IDE | IntelliJ IDEA | Môi trường Local Engineering Execution được chọn; cần inventory phiên bản và hiện trạng. |
+| Coding agents PoC | Cline + Roo Code | Cả hai được chọn để benchmark chung; publisher/provenance, quyền, tương thích IntelliJ và Gateway cần kiểm chứng. |
+| Model source PoC | Gemini Free | Nguồn model ưu tiên đã chọn; chưa tạo API key; phải xác minh model ID, quota/rate limit, terms và data policy; không coi miễn phí là vô hạn. |
+| Coding agent dự phòng | GitHub Copilot trong IntelliJ IDEA | Giữ làm fallback; entitlement, quota và Gateway compliance cần xác minh. |
+| Workspace/session | Git worktree + handoff conventions | Cô lập thay đổi Git, không phải sandbox OS; mỗi workspace/branch chỉ một writer. |
+| Session manager bổ sung | JetBrains Air | Không phải baseline bắt buộc; có thể đánh giá lại khi có lợi ích được chứng minh. |
+| Task/portfolio | GitHub Issues + Projects + Pull Requests | Nguồn chuẩn; cần cấu hình templates, labels, fields và workflow. |
+| Automation/quality | GitHub Actions | Đã chọn làm quality gates; workflow cụ thể chưa được xác minh. |
+| Builder | Google AI Studio Build | Tùy chọn cho scaffold/prototype; không phải Orchestrator. |
+| Research/knowledge | NotebookLM / Gemini Notebook | Công cụ hỗ trợ nghiên cứu; GitHub vẫn là nguồn chuẩn cho quyết định, source, task và evidence. |
 
-### 1.1 Điều kiện bảo mật khi thử Copilot và Air
+### 1.1 Điều kiện bảo mật và quyền thực thi của Tầng 3
 
-- MEM-007 yêu cầu Workspace isolation, Gateway-only execution và Restricted GUI. Chọn Copilot/Air không tạo ngoại lệ.
-- Agent local có thể đọc/sửa workspace hoặc chạy command; Git worktree chỉ cô lập thay đổi Git, không phải sandbox bảo mật hệ điều hành.
-- Cho tới khi Execution Gateway tương thích được triển khai và kiểm thử, PoC chỉ giới hạn ở plan/read-only hoặc workspace thử nghiệm/disposable không chứa dữ liệu quan trọng, có giới hạn tool và người giám sát. Không chạy agent tự trị trên project thật.
-- Tích hợp Copilot qua ACP trong Air không mặc định có feature parity với Copilot plugin đầy đủ trong IntelliJ. Phải kiểm tra khả năng agent customization/debug, sandbox, approval mode và session resume trước khi chọn.
-- Cloud Runs, Teams entitlement và các tính năng trả phí phải được xác minh riêng. Không mua hoặc bật billing khi chưa có phê duyệt.
-- Nếu Air không tạo đủ giá trị, dùng IntelliJ Copilot plugin và quản lý phiên thủ công.
+- Mục tiêu là agent trực tiếp inspect, lập kế hoạch, cài/cấu hình công cụ được giao, sửa source, chạy PowerShell/terminal, build/test, đọc log, khắc phục lỗi và báo cáo bằng chứng.
+- Phân quyền L0 Inspect; L1 Workspace write; L2 Execute lệnh allowlist; L3 System changes (ví dụ JDK 21, plugin, PATH/JAVA_HOME). L3 cần approval riêng, nguồn/phiên bản rõ ràng và rollback.
+- MEM-007 bắt buộc Workspace isolation, Gateway-only execution và Restricted GUI. Mọi thao tác filesystem/CLI/Git/package manager/GUI phải qua Gateway; không có đường bypass.
+- Gateway chưa triển khai; L1–L3 chưa được mở trên máy thật cho tới khi đường tích hợp được kiểm chứng. Nếu agent không thể bị buộc qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật.
+- Git worktree không phải sandbox OS. Không tự nâng quyền, không gọi UAC/admin, không truy cập toàn ổ đĩa, không tắt Defender/Firewall/antivirus.
+- Gemini Free phải qua kiểm tra model ID, quota, terms và data policy; mặc định PoC dùng synthetic/public data. Không tạo API key/billing hoặc gửi private data khi chưa có approval phù hợp.
+- Cline và Roo Code benchmark trên workspace riêng; không để hai agent cùng ghi một worktree. Copilot chỉ là fallback.
 
 ## 2. Tài nguyên AI đã có hoặc từng thử
 
 | Tài nguyên | Vai trò dự kiến | Trạng thái cần hiểu đúng |
 |---|---|---|
-| ChatGPT Web / Advisor 01 | Cố vấn chính: phân tích, thiết kế, nghiên cứu và tổng hợp | Đã sử dụng thủ công; không phải API endpoint. |
-| YandexGPT / Advisor 02 | Blind independent review rồi debate/counter-review | Vai trò đã được chấp thuận ở cấp thiết kế; account, model, API, billing, quota và workflow chưa xác minh. |
-| Gemini API / Gehihi 01 | Thử nghiệm API cho research/planning | Đã từng gọi REST thành công qua PowerShell; phải xác minh lại model ID, key storage, quota, terms và data policy trước khi phụ thuộc. |
-| Codex CLI profiles 01/02/08 | Coding/review trong các phiên trước | Đã từng sử dụng; phải xác minh lại auth, quota và runtime. |
-| Google AI Studio Build | Scaffold/prototype | Đã sử dụng; là builder tùy chọn. |
-| GitHub Copilot | Coding agent trong IntelliJ | Đã chọn hướng khởi đầu; cần xác minh plan/quota và quyền thực thi. |
+| ChatGPT Web / Advisor 01 | Cố vấn chính | Đã sử dụng thủ công; không phải API endpoint. |
+| YandexGPT / Advisor 02 | Blind independent review rồi debate/counter-review | Vai trò được duyệt ở cấp thiết kế; account, model, API, billing, quota và workflow chưa xác minh. |
+| Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới cho PoC hiện tại đã có. |
+| Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Gemini Free | Model source ưu tiên cho Cline/Roo Code | Đã chọn định hướng; chưa tạo API key; quota/terms/data policy cần xác minh. |
+| GitHub Copilot | Coding agent dự phòng | Giữ làm fallback; entitlement/quota/quyền cần xác minh. |
+| Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
+| Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn. |
 
-Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định gói miễn phí là vô hạn.
+Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định miễn phí là vô hạn. Không gửi code private/sensitive tới Gemini Free trước khi xác minh điều khoản dữ liệu và có approval phù hợp.
 
 ## 3. Provider/service candidates cần benchmark
 
@@ -112,12 +120,16 @@ Mỗi lựa chọn cần được đánh giá theo:
 
 ## 6. Lộ trình thử nghiệm
 
-1. **Level 0:** GitHub Issues/Projects/PR + IntelliJ/Copilot; điều phối thủ công. PoC ban đầu chỉ plan/read-only hoặc workspace thử nghiệm theo MEM-007.
-2. **Level 1:** cấu hình Issue templates, labels, Project fields, `AGENTS.md`, GitHub Actions quality gates và registry Markdown/YAML.
-3. **Level 2:** chỉ viết thin PowerShell/Node.js script hoặc CLI khi có bottleneck lặp lại, đo được; không xây task database hay agent runtime riêng.
-4. **Level 3:** sau PoC và khi có nhu cầu cụ thể mới đánh giá control plane, coding orchestrator, execution SDK, durable workflow hoặc API gateway.
+1. **Environment inventory:** kiểm tra hiện trạng máy/IntelliJ/JDK/Git/build tools trước khi cài, tránh trùng lặp.
+2. **Agent provenance & compatibility:** xác minh publisher, nguồn plugin, quyền, IntelliJ compatibility, tool permissions và khả năng bắt buộc Gateway-only execution cho Cline/Roo Code; Copilot là fallback.
+3. **Gemini Free readiness:** xác minh model ID, auth, quota/rate limit, terms và data policy; chỉ tạo API key sau approval riêng.
+4. **Gateway/sandbox readiness:** kiểm tra workspace isolation, CLI/filesystem/GUI mediation, approval, audit, pause/stop/revoke trước L1–L3.
+5. **Controlled execution benchmark:** Cline và Roo Code làm cùng task trên synthetic project và worktree riêng; đo chất lượng, thời gian, context, quota, recovery và mức can thiệp của con người.
+6. **End-to-end environment task:** sau khi quyền được cấp, agent inspect, lập kế hoạch, cài/cấu hình công cụ trong scope được duyệt (ví dụ JDK 21), chạy build/test, phân tích lỗi và xác minh.
+7. **Fallback evaluation:** đánh giá Copilot khi Cline/Roo Code hoặc Gemini Free không đáp ứng; không tự phát sinh chi phí.
+8. **Decision gate:** chọn agent chính, fallback và mức quyền dựa trên bằng chứng.
 
-Không giả định một công cụ đã được cài, có entitlement miễn phí, có credential, được phép thực thi hoặc đã vượt qua PoC chỉ vì nó xuất hiện trong tài liệu này.
+Không giả định công cụ đã cài, có entitlement miễn phí, credential, quyền thực thi hoặc đã vượt PoC chỉ vì xuất hiện trong tài liệu.
 
 ## 7. Quy tắc quota, chi phí và dữ liệu
 

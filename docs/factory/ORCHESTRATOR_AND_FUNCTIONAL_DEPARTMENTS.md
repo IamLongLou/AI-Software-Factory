@@ -1,25 +1,25 @@
 # AI Software Factory — Orchestrator & Functional Departments Blueprint
 
 **Ngày thiết kế:** 2026-11-30  
-**Trạng thái:** Sáu quyết định nền tảng đã được Product Owner chấp thuận. Mô hình phòng ban là blueprint đề xuất để kiểm chứng trước triển khai.  
+**Trạng thái:** Kiến trúc bốn tầng và baseline PoC Tầng 3 đã được Product Owner chấp thuận; Orchestrator/phòng ban vẫn là blueprint; Gateway và công cụ chưa triển khai.  
 **Phạm vi:** Factory dùng chung cho nhiều sản phẩm; Telegram Auto Backup chỉ là project thử nghiệm đầu tiên.
 
 > **Nguyên tắc tối thượng: Adopt → Adapt → Build → Own.** Tận dụng tối đa sản phẩm, framework, agent runtime, dịch vụ cloud và module đã có. Chỉ viết adapter/configuration mỏng khi cần kết nối. Chỉ tự xây thành phần mới khi PoC chứng minh có khoảng trống thực sự. Không tự xây coding agent, task database, CI server hoặc multi-agent platform ngay từ đầu.
 
 ## 1. Tóm tắt kiến trúc được chọn
 
-| Lớp | Thành phần khởi đầu | Trách nhiệm | Trạng thái |
-|---|---|---|---|
-| Human Command & Advisory | Product Owner, ChatGPT Advisor 01, YandexGPT Advisor 02 theo thiết kế | Mục tiêu, phân xử, duyệt phạm vi/rủi ro/chi phí/kết quả | Human-led đã chấp thuận; Advisor 02 chưa tích hợp |
-| Builder | Google AI Studio Build khi hữu ích | Scaffold/prototype và bàn giao qua GitHub | Tùy chọn, không phải Orchestrator |
-| Local Engineering Agent | IntelliJ IDEA + GitHub Copilot; ưu tiên thử JetBrains Air để quản lý session/worktree | Đọc, lập kế hoạch, sửa code, chạy build/test trong phạm vi được cấp | Đã chọn hướng ban đầu; PoC chưa hoàn tất |
-| Work Management | GitHub Issues + Projects + Pull Requests | Task, trạng thái, priority, review và handoff | Đã chọn làm nguồn chuẩn; cần cấu hình board |
-| Automation & Quality | GitHub Actions | CI, build/test/lint/security checks phù hợp | Đã chọn; chưa có workflow Factory được xác minh |
-| Knowledge & Research | GitHub docs + NotebookLM/Gemini Notebook | Nghiên cứu tài liệu, tổng hợp, học hỏi | Công cụ bổ trợ; GitHub vẫn là nguồn chuẩn |
-| Orchestration | Ban đầu GitHub + Air + Copilot; script/CLI mỏng chỉ khi cần | Điều phối intake, task, handoff, policy, evidence | Chưa triển khai |
-| Execution Security | Execution Gateway theo MEM-007 | Workspace isolation, Gateway-only execution, Restricted GUI | Ba ranh giới đã duyệt; Gateway chưa triển khai |
+Kiến trúc chuẩn bốn tầng và Orchestrator ngang được mô tả tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md).
 
-Không được hiểu bảng này là xác nhận mọi công cụ đã cài, kết nối, cấp quyền hoặc có quota miễn phí. Tool adoption và runtime capability phải được kiểm tra bằng PoC riêng.
+| Tầng / lớp | Thành phần | Trách nhiệm | Trạng thái |
+|---|---|---|---|
+| Tầng 1 — Human Command & AI Advisory | Product Owner + ChatGPT Advisor 01 + YandexGPT Advisor 02 theo thiết kế | Quyết định, brief, scope, risk, quyền và approval | Human-led đã duyệt; Advisor 02 chưa tích hợp |
+| Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Scaffold/prototype; intake riêng, branch và commit | Tùy chọn |
+| Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; Copilot dự phòng | Agent inspect, setup, code, chạy lệnh, build/test và debug trong quyền được cấp | PoC đã chốt; chưa cài/xác minh; Gateway chưa triển khai |
+| Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + PR + Actions | Task, trạng thái, review, quality gates và evidence | Nguồn chuẩn đã chọn |
+| Orchestrator — cross-layer | Lớp điều phối mỏng | Intake, plan, routing/policy, workspace, recovery, approval, audit, reporting | Mục tiêu; chưa triển khai |
+| Execution Security | MEM-007 / Gateway | Workspace isolation, Gateway-only execution, Restricted GUI | Ranh giới đã duyệt; Gateway chưa triển khai |
+
+JetBrains Air không thuộc baseline bắt buộc Tầng 3 hiện tại. Không được hiểu lựa chọn công cụ là xác nhận đã cài, kết nối, có quota hoặc được quyền thực thi.
 
 ## 2. Nguyên tắc thiết kế tổ chức: phòng ban chức năng + Project Squad ma trận
 
@@ -161,7 +161,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 16. **Knowledge/Artifact Publisher:** lưu ADR, research note, test report, release note và lessons vào đúng nơi public/private.
 17. **Reporting:** báo cáo trạng thái, blocker, quota/chi phí, evidence và quyết định cần Product Owner.
 
-Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Ưu tiên dùng GitHub, Air, Copilot, Actions và cấu hình trước.
+Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Ưu tiên dùng GitHub, IntelliJ, Cline/Roo Code, Gemini Free, Copilot dự phòng, Actions và cấu hình trước.
 
 ### 5.2 Nguồn dữ liệu chuẩn, không tạo database song song
 
@@ -224,19 +224,30 @@ GitHub lưu bản có version, review và truy vết. Notebook hỗ trợ nghiê
 
 ### 8.1 Baseline đã chọn
 
-- **Coding:** IntelliJ IDEA + GitHub Copilot làm hướng khởi đầu; không tự xây coding agent.
-- **Session/worktree:** ưu tiên đánh giá JetBrains Air; không bắt buộc nếu không đáp ứng hoặc phát sinh chi phí không được duyệt.
-- **Work management:** GitHub Issues/Projects/PR là nguồn chuẩn; không tạo task database riêng.
-- **Automation/quality:** GitHub Actions; không dựng CI/CD server riêng khi chưa cần.
-- **Builder/research:** Google AI Studio Build và NotebookLM/Gemini Notebook chỉ là công cụ bổ trợ.
+- **IDE:** IntelliJ IDEA.
+- **Coding agents PoC:** Cline và Roo Code; benchmark chung, workspace riêng, mỗi workspace một writer.
+- **Model source:** Gemini Free; model ID, quota, terms và data policy cần xác minh; chưa tạo API key.
+- **Fallback:** GitHub Copilot trong IntelliJ; entitlement/quota cần xác minh.
+- **Work management:** GitHub Issues/Projects/PR; không tạo task database riêng.
+- **Automation/quality:** GitHub Actions.
+- **Builder/research:** Google AI Studio Build và NotebookLM/Gemini Notebook là bổ trợ.
+- **Session/worktree:** Git worktree và handoff conventions; JetBrains Air không bắt buộc.
 
-Trạng thái entitlement, quota, license, provider và điều kiện PoC được quản lý tập trung trong [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md), không lặp danh sách chi tiết tại đây.
+Chi tiết công cụ/provider xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md).
 
-### 8.2 Giới hạn bảo mật và khả năng thực tế của Air + Copilot
+### 8.2 Controlled execution và điều kiện an toàn
 
-MEM-007 vẫn có hiệu lực: không cho Copilot/Air thực thi trực tiếp vượt Gateway. Agent local có thể đọc/sửa workspace và chạy command; Git worktree không phải sandbox bảo mật OS. Trước khi Gateway tương thích được triển khai/kiểm thử, PoC chỉ plan/read-only hoặc workspace thử nghiệm/disposable, không chứa dữ liệu quan trọng, với giới hạn tool và người giám sát. Phải so sánh feature parity giữa Copilot plugin trong IntelliJ và tích hợp qua ACP trong Air; không mặc định Cloud Runs miễn phí hoặc được entitlement.
+Mục tiêu Tầng 3 là agent trực tiếp kiểm tra môi trường, lập kế hoạch, cài/cấu hình công cụ được giao, sửa file trong workspace, chạy PowerShell/terminal, build/test, đọc log, xử lý lỗi và báo cáo bằng chứng. Con người giám sát, quản lý và phê duyệt scope, quyền, chi phí và thay đổi hệ thống.
+
+Phân quyền L0 Inspect, L1 Workspace write, L2 Execute lệnh allowlist, L3 System changes (ví dụ JDK 21, plugin, PATH/JAVA_HOME). L3 cần approval riêng, có nguồn/phiên bản/tác động/rollback.
+
+MEM-007 bắt buộc Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa triển khai; không cho agent dùng shell/filesystem/Git/package manager/GUI trực tiếp để bypass. Trước khi mở L1–L3 phải kiểm chứng đường qua Gateway; nếu không thể, tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật. Không tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập toàn ổ đĩa.
+
+Gemini Free cần xác minh model ID, quota, terms và data policy; PoC mặc định dùng synthetic/public data. Không tạo API key hoặc bật billing nếu chưa được duyệt. Copilot chỉ là fallback và cũng phải tuân thủ Gateway.
+
 ### 8.3 Framework chưa chọn
-Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute chỉ là shortlist nghiên cứu Level 3. Chi tiết vai trò và điều kiện đánh giá nằm trong [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Không cài công cụ chồng lấn trước khi Level 0–1 được PoC và có bottleneck chưa đáp ứng.
+
+Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute chỉ là shortlist nghiên cứu Level 3. Không cài công cụ chồng lấn trước khi có bottleneck được chứng minh.
 
 ## 9. GitHub-first workflow và quality gates
 
@@ -264,9 +275,9 @@ Thay đổi đúng scope; diff/commit reviewable; build/test phù hợp đã ch�
 ## 10. Khi nào GitHub + Air đã đủ, khi nào cần Orchestrator script/CLI?
 
 ### Level 0 — Manual orchestration (điểm bắt đầu)
-GitHub Issues/Projects + Air + Copilot + PR review.
+GitHub Issues/Projects/PR + IntelliJ, Cline/Roo Code và Copilot dự phòng; Product Owner điều phối/phê duyệt.
 
-Đủ khi số task song song ít và quản lý được; người dùng trực tiếp duyệt giao việc; chưa cần auto-route nhiều API provider; task khôi phục được từ Issue/branch/PR/handoff; Actions đáp ứng kiểm tra tự động. Không cần script Orchestrator lúc này.
+Đủ khi số task song song ít và quản lý được; người dùng trực tiếp giao việc/duyệt quyền; agent thao tác trong workspace qua Gateway; task khôi phục được từ Issue/branch/PR/handoff; Actions đáp ứng kiểm tra tự động. Không cần script Orchestrator lúc này.
 
 ### Level 1 — Configuration-first
 Thêm Issue templates, labels, Project fields/views, AGENTS.md, workflow GitHub Actions và file YAML/Markdown versioned cho provider/agent capability. Đây vẫn là cấu hình, không phải platform riêng.
@@ -311,14 +322,15 @@ Trước takeover: reconcile Git, filesystem, process và test evidence. Không 
 
 ## 13. PoC theo thứ tự
 
-1. **PoC-A IntelliJ/Air/Copilot:** xác minh phiên bản, login, plan mode, resume, worktree, diff review, tool permissions, quota; thử read-only trước. Không vượt Gateway.
-2. **PoC-B GitHub workflow:** Issue template, Project board, PR, Actions tối thiểu với contents: read, không secret/API billing.
-3. **PoC-C Provider capability matrix:** kiểm tra tài liệu chính thức và request nhỏ chỉ với provider đã có quyền; ghi quota, terms, latency, tool calling, quality, data policy. Không bật pay-as-you-go.
-4. **PoC-D Department task exercise:** một feature mẫu đi qua Requirements → Architecture → Implementation → QA → Security/Docs → PR.
-5. **PoC-E Continuity:** worker interruption, network loss, rate-limit, retry, takeover, single-writer và audit.
-6. **Decision gate:** so sánh GitHub + Air + Copilot với thin CLI. Chỉ chọn script nếu thao tác tay lặp lại là bottleneck.
+1. **Environment inventory:** agent kiểm tra cấu hình Windows, IntelliJ, JDK, Git, build tools và plugin; chưa cài ở bước này.
+2. **Cline/Roo provenance & compatibility:** xác minh publisher, nguồn phát hành, quyền, IntelliJ compatibility và khả năng Gateway-only execution.
+3. **Gemini Free readiness:** xác minh model ID, quota, auth, terms và data policy; tạo API key cần approval riêng.
+4. **Gateway/sandbox:** kiểm chứng workspace isolation, command/file mediation, Restricted GUI, audit, pause/stop/revoke và không có đường bypass.
+5. **Controlled engineering benchmark:** Cline/Roo Code làm cùng task trên synthetic project trong workspace riêng; inspect, plan, sửa, chạy build/test và báo cáo.
+6. **Environment setup task:** sau approval L3, agent cài/cấu hình công cụ còn thiếu (ví dụ JDK 21), xác minh và ghi rollback/evidence.
+7. **Fallback decision:** đánh giá Copilot khi Cline/Roo Code hoặc Gemini Free không đáp ứng; dựa trên chất lượng, quota, recovery, can thiệp, thời gian, an toàn và Learning Output.
 
-Mọi PoC cần Product Owner phê duyệt phạm vi trước khi cài đặt, kết nối account hoặc cho agent sửa project thật.
+Mọi thao tác L1–L3 chờ Gateway/sandbox được kiểm chứng và approval theo scope. Không bắt đầu Telegram Technical Spike chỉ bởi PoC Factory.
 
 ## 14. Chỉ số đánh giá
 

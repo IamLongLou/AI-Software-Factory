@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 76 file được kiểm kê tại ngày 2026-11-30, gồm 57 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 77 file được kiểm kê sau thay đổi này, gồm 58 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -24,6 +24,7 @@
 | Trạng thái hiện tại của một project | [PROJECT_STATE.md](projects/telegram-auto-backup/PROJECT_STATE.md) của project đó | Handoff archive hoặc ROADMAP |
 | Task và portfolio cấp Factory | GitHub Issues / Projects (theo baseline Level 0–1) | Tạo task database riêng hoặc bản Markdown trùng lặp |
 | Task board thủ công hiện có của Telegram | [TASK_BOARD.md](projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md) | Trạng thái của toàn Factory |
+| Kiến trúc tổng thể bốn tầng và Orchestrator ngang | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Blueprint phòng ban hoặc tool shortlist |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](ai-coordination/AI_WORKFLOW.md) | Transcript chat |
@@ -50,6 +51,7 @@
 | [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) | Giải thích cho người mới vì sao Factory tồn tại, mục tiêu tối thượng, triết lý Adopt → Adapt → Build → Own và lộ trình phát triển. Đây là tài liệu onboarding về ý đồ, không phải trạng thái triển khai. | Khi định hướng chiến lược thay đổi được Product Owner chấp thuận. |
 | [CHARTER.md](docs/factory/CHARTER.md) | Điều lệ nền tảng: sứ mệnh, phạm vi, nguyên tắc quản trị, vai trò, quy trình chung và giới hạn quyền. | Khi thay đổi nguyên tắc/cam kết cấp Factory. |
 | [OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) | Mô tả cách con người, advisors, execution agents, reviewer và orchestration phối hợp trong vòng đời công việc. | Khi thay đổi cách vận hành hoặc ranh giới vai trò. |
+| [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Kiến trúc tổng thể chuẩn của Factory: bốn tầng và Orchestrator ngang; baseline Tầng 3, quyền agent, approval gates và Gateway readiness. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |
 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Blueprint chi tiết về 12 phòng ban chức năng, Project Squad, 17 logical modules, provider pool, nguồn dữ liệu chuẩn, DoR/DoD và lộ trình Level 0–3. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
 | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Phân biệt công cụ đã chọn làm baseline, công cụ đang thử nghiệm và ứng viên nghiên cứu; ghi điều kiện, trade-off và link nguồn. | Khi xác minh/cập nhật phiên bản, quota, license, bảo mật hoặc kết quả PoC. |
 | [AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md](docs/factory/AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md) | Đặc tả nhu cầu phòng thảo luận nhiều AI và hồ sơ đánh giá OpenTeam; ghi rõ NO-GO và các tiêu chí tìm phương án thay thế. | Khi có ứng viên mới, kết quả kiểm chứng hoặc quyết định thay đổi. |

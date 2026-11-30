@@ -136,3 +136,39 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** cài công cụ, tạo API key, bật billing, thay đổi Windows, triển khai Gateway, auto-merge/release/deploy.
 
 **Blueprint:** docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md. Phòng ban, logical modules, DoR/DoD, KPI và provider-role mapping trong blueprint là đề xuất thiết kế; cần PoC và Product Owner review trước triển khai.
+
+
+## MEM-012 — Kiến trúc bốn tầng và Controlled Local Engineering Execution
+
+**Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG VÀ PHẠM VI PoC; TRIỂN KHAI KỸ THUẬT CÒN CHỜ APPROVAL GATE RIÊNG  
+**Ngày:** 2026-11-30
+
+**Quyết định của Product Owner:**
+
+1. Factory sử dụng kiến trúc bốn tầng:
+   - **Tầng 1 — Human Command & AI Advisory:** người dùng/Commander/Product Owner + ChatGPT Advisor 01 + YandexGPT Advisor 02 theo thiết kế.
+   - **Tầng 2 — Builder (optional):** Google AI Studio Build hoặc công cụ tương đương khi cần scaffold/prototype; đầu ra qua intake riêng với branch và commit rõ ràng.
+   - **Tầng 3 — Local Engineering Execution:** IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là phương án dự phòng.
+   - **Tầng 4 — Work Management, CI & Quality:** GitHub Issues + Projects + Pull Requests + Actions.
+2. Orchestrator là lớp điều phối mỏng chạy ngang các tầng, không phải tầng riêng và không phải chỉ thị xây multi-agent platform lớn.
+3. Cline và Roo Code cùng nằm trong PoC để so sánh bằng benchmark chung; không để hai agent cùng ghi vào một workspace/branch.
+4. Gemini Free là nguồn model ưu tiên; quota không vô hạn. Model ID, auth, quota/rate limit, terms và data policy phải xác minh. Chưa tạo API key.
+5. GitHub Copilot được giữ làm phương án dự phòng; entitlement, quota và Gateway compliance phải xác minh.
+6. JetBrains Air không phải thành phần bắt buộc của Tầng 3 hiện tại; có thể đánh giá lại sau nếu có lợi ích được chứng minh.
+7. **Mục tiêu thực thi:** agent trực tiếp kiểm tra môi trường, lập kế hoạch, cài/cấu hình công cụ được giao, thao tác file trong workspace, chạy PowerShell/terminal/build/test, phân tích log, sửa lỗi và xác minh kết quả. Người dùng giám sát, quản lý, quyết định và phê duyệt; AI không chỉ đưa hướng dẫn để người dùng tự làm lại.
+8. Phân quyền L0 Inspect, L1 Workspace write, L2 Execute lệnh allowlist, L3 System changes. Cài công cụ hệ thống như JDK 21, plugin, PATH/JAVA_HOME hoặc cấu hình Windows thuộc L3 và cần approval riêng theo scope, nguồn, phiên bản, side effect và rollback.
+9. MEM-007 tiếp tục bắt buộc: Workspace isolation, Gateway-only execution và Restricted GUI. Agent không được có đường CLI/filesystem/Git/package manager/GUI riêng để bypass Gateway; không tự nâng quyền, tắt Defender/Firewall/antivirus hoặc truy cập tự do toàn ổ đĩa.
+10. Product Owner giữ quyền duyệt mục tiêu, scope, quyền, chi phí, ngoại lệ và kết quả; không auto-merge, auto-release hoặc auto-deploy. GitHub Issues/Projects/PR/Actions tiếp tục là nền tảng work management và quality.
+
+**Hiệu lực đối với MEM-011:** MEM-011 được giữ nguyên như hồ sơ lịch sử của baseline ban đầu. MEM-012 thay thế lựa chọn Tầng 3 đang áp dụng: Cline + Roo Code + Gemini Free, Copilot dự phòng; JetBrains Air không còn là thành phần mặc định. Các nguyên tắc còn tương thích của MEM-011 vẫn có hiệu lực, gồm GitHub Issues/Projects, GitHub Actions, Orchestrator mỏng và không phát sinh chi phí ngoài phê duyệt.
+
+**Điều kiện triển khai và giới hạn:**
+- Không xác nhận Cline/Roo Code/Copilot đã cài, plugin đã qua kiểm tra provenance, API key đã có, model/quota đã xác minh hoặc PoC đã thành công.
+- Execution Gateway chưa triển khai. Không mở L1–L3 cho agent trên máy thật trước khi có đường thực thi tuân thủ MEM-007 được kiểm chứng. Nếu plugin không hỗ trợ Gateway-only execution thì tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới được thực thi kỹ thuật.
+- Không tạo API key, bật billing, mua subscription, thay đổi Windows hoặc triển khai Gateway chỉ bởi quyết định kiến trúc này; từng hoạt động cần approval theo phạm vi.
+- PoC ưu tiên inventory, provenance/compatibility, synthetic project, benchmark, bypass/security tests, recovery và evidence. Sau khi Gateway đạt, mới mở dần L1–L3 theo approval.
+- Việc chấp thuận kiến trúc Factory không phê duyệt bắt đầu Telegram Technical Spike.
+
+**Tài liệu kiến trúc chuẩn:** `docs/factory/FACTORY_ARCHITECTURE.md`  
+**Blueprint phòng ban/logical modules:** `docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md`  
+**Nguồn trạng thái công cụ/provider:** `docs/factory/TOOLING_LANDSCAPE.md`

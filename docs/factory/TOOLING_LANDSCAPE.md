@@ -67,6 +67,40 @@ Quota thuộc tài khoản/provider, không thuộc tab. Nhiều tab trong cùng
 
 Status tối thiểu: AVAILABLE, BUSY, NEEDS_USER_ACTION, RATE_LIMITED, DISCONNECTED, ERROR và UNKNOWN. Khi một tab lỗi/hết hạn mức, giữ lịch sử room, đánh dấu participant unavailable và cho người dùng chọn tab khác, chờ hoặc dùng human-mediated flow. Không tự xoay account, mở tab để né giới hạn hay bật billing.
 
+
+### 2.3 Tài nguyên AI đã có hoặc từng thử — hồ sơ tham chiếu
+
+Bảng này giữ lại lịch sử sử dụng/đánh giá trước khi chốt Web-tab first. Trạng thái lịch sử không có nghĩa công cụ đã kết nối hoặc còn là baseline Tầng 1 hiện tại.
+
+| Tài nguyên | Vai trò / bối cảnh | Trạng thái cần hiểu đúng |
+|---|---|---|
+| ChatGPT Web / Advisor 01 | AI Web hội thoại đã dùng | Đã sử dụng thủ công; nay là một provider participant trong pool Web-tab first, không phải API endpoint. |
+| YandexGPT Independent API Reviewer | Blind independent review rồi debate/counter-review qua GitHub | Thiết kế MEM-009 được duyệt; account, model, API, billing, quota và workflow chưa xác minh. Vẫn là reviewer API riêng, không phải participant Web pool mặc định. |
+| Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới hoặc API connector Tầng 1 đã có. API không phải channel mặc định Tầng 1. |
+| Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Gemini Free | Model source ưu tiên cho Cline/Roo Code | Đã chọn định hướng cho Tầng 3; chưa tạo API key; quota/terms/data policy cần xác minh. Tách biệt Gemini Web tab Tầng 1. |
+| GitHub Copilot | Coding agent dự phòng | Giữ làm fallback Tầng 3; entitlement/quota/quyền cần xác minh. |
+| Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
+| Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn, không phải AI Conversation Manager. |
+| Gemini Web | Candidate từng được ưu tiên thử cho Web peer | Ghi nhận lịch sử đánh giá trước MEM-013. Gemini hiện nằm trong provider pool Web-tab first; các tiêu chí khả dụng, quota, context và connector vẫn cần thử nghiệm. GitHub repository import dạng snapshot không tự đồng bộ và không cung cấp commit history/PR/write. |
+| Claude Web | Candidate so sánh Web peer trước đây | Không thuộc provider pool khởi đầu đã chốt; chỉ xem xét bổ sung sau này nếu có đánh giá/approval mới. Quota, GitHub integration, context sharing và khả năng đồng thời cần kiểm tra; không giả định gói Free không giới hạn. |
+
+Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định miễn phí là vô hạn. Không gửi code private/sensitive tới Gemini Free trước khi xác minh điều khoản dữ liệu và có approval phù hợp.
+
+### 2.4 Web Peer — tiêu chí năng lực cần đánh giá
+
+Các tiêu chí dưới đây được giữ lại từ yêu cầu Web peer trước đây và nay áp dụng như **tiêu chí đánh giá participant Web trong AI Conversation**, không phải quyết định chọn một provider duy nhất:
+
+- Chất lượng suy luận và trải nghiệm chat tương đương hoặc tốt hơn ChatGPT Web.
+- Usage limit không thường xuyên chặn cuộc trao đổi; chấp nhận chuyển chat khi đầy context nhưng không xem việc bị khóa quota là điều mong muốn.
+- GitHub integration chính thức là mục tiêu mong muốn; mọi quyền đọc/ghi phải được provider hỗ trợ và được Product Owner phê duyệt.
+- Hỗ trợ context ba lớp: Project Context, Live Discussion và Work State.
+- Có thể hoạt động độc lập/song song với các participant khác; người dùng chủ động chọn AI trả lời.
+- Ưu tiên miễn phí/hạn mức rộng hợp lệ; không tuyên bố dịch vụ nào vô hạn và không tìm cách né quota.
+
+**Trạng thái hiện tại:** Web-tab first và provider pool ChatGPT, Gemini, DeepSeek, Qwen, Kimi đã được chốt ở cấp thiết kế. Chưa có connector/tab automation nào được kiểm chứng; từng provider cần thử thực tế về thao tác, chất lượng, context, quota, policy và độ ổn định. YandexGPT API reviewer vẫn là capability riêng.
+ 
 ## 3. Provider/service candidates cần benchmark
 
 Các mục dưới đây là ứng viên bổ sung hoặc công cụ/API cho các tầng khác; không phải channel mặc định của Tầng 1. Tầng 1 đã chốt Web-tab first với ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mọi API connector phải qua đánh giá/approval riêng.

@@ -36,6 +36,7 @@ Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Ưu tiên 
 | GitHub làm không gian lưu mã nguồn, quyết định và artifact | Đang sử dụng |
 | ChatGPT Web / Advisor 01 | Đã sử dụng cho tư vấn, nghiên cứu và thiết kế |
 | YandexGPT / Advisor 02 | Đã thiết kế và chấp thuận vai trò; chưa xác minh account, billing, model, API, quota hoặc workflow |
+| AI Roundtable ba bên | Yêu cầu đã ghi nhận; OpenTeam được đánh giá NO-GO cho triển khai hiện tại; chưa chọn nền tảng thay thế hoặc tạo PoC. Xem `docs/factory/AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md` |
 | Google AI Studio Build | Đã sử dụng cho scaffold/prototype; chỉ là lựa chọn tùy tình huống |
 | Codex CLI | Đã được sử dụng cho coding/review trong các phiên trước; cần xác minh runtime/auth hiện tại trước khi tự động hóa |
 | Gemini API | Đã ghi nhận thử nghiệm gọi REST trực tiếp thành công; cần xác minh lại model, quota và cấu hình trước khi phụ thuộc |
@@ -80,10 +81,11 @@ Xem `projects/telegram-auto-backup/PROJECT_STATE.md` để biết trạng thái 
 
 ## 7. Thứ tự công việc tiếp theo
 
-1. Hoàn tất đồng bộ tài liệu Factory và bộ nhớ riêng để một baseline hiện tại, không còn hướng dẫn cũ gây hiểu nhầm.
-2. Sau khi baseline tài liệu được Product Owner chấp thuận, bắt đầu kiểm chứng Tham mưu số 02 theo hướng manual-first: xác minh Yandex Cloud account, API/model, billing, quota và chi phí trước khi kết nối.
-3. Đánh giá chất lượng independent review và debate trên một số vấn đề thực tế; chỉ sau đó mới cân nhắc tự động hóa GitHub.
-4. Sau giai đoạn Advisor 02, quay lại so sánh Orchestrator/Task Continuity bằng PoC.
-5. Chỉ tạo credential, bật workflow, phát sinh chi phí, cài công cụ hoặc thay đổi máy sau khi có phạm vi phê duyệt tương ứng.
+1. Nghiên cứu và so sánh nền tảng AI Roundtable/group chat multi-agent có sẵn, ưu tiên shared thread, tự phản biện nhiều lượt, human interrupt, Task Continuity và tích hợp provider được hỗ trợ chính thức.
+2. OpenTeam hiện NO-GO; không cài hoặc kết nối tài khoản AI Web thật. Chỉ chọn một ứng viên thay thế sau khi kiểm tra tính năng, điều khoản, bảo mật, license và cơ chế dừng/khôi phục.
+3. Sau khi chọn ứng viên Roundtable, thiết kế PoC cô lập và xin Product Owner phê duyệt trước khi cài đặt hoặc kết nối tài khoản.
+4. Tiếp tục kiểm chứng Tham mưu số 02 theo hướng manual-first: xác minh Yandex Cloud account, API/model, billing, quota và chi phí trước khi kết nối.
+5. Sau các bước trên, quay lại so sánh Orchestrator/Task Continuity bằng PoC.
+6. Chỉ tạo credential, bật workflow, phát sinh chi phí, cài công cụ hoặc thay đổi máy sau khi có phạm vi phê duyệt tương ứng.
 
 Không có công cụ mới, credential, workflow, Orchestrator hoặc Gateway nào được triển khai bởi riêng việc cập nhật tài liệu này.

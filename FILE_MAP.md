@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 77 file được kiểm kê sau thay đổi này, gồm 58 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 78 file được kiểm kê sau thay đổi này, gồm 59 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -24,7 +24,8 @@
 | Trạng thái hiện tại của một project | [PROJECT_STATE.md](projects/telegram-auto-backup/PROJECT_STATE.md) của project đó | Handoff archive hoặc ROADMAP |
 | Task và portfolio cấp Factory | GitHub Issues / Projects (theo baseline Level 0–1) | Tạo task database riêng hoặc bản Markdown trùng lặp |
 | Task board thủ công hiện có của Telegram | [TASK_BOARD.md](projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md) | Trạng thái của toàn Factory |
-| Kiến trúc tổng thể năm tầng: Tầng 1 ChatGPT/SRC research; Tầng 2 AI Advisory; Tầng 3 Builder; Tầng 4 Local Engineering; Tầng 5 Orchestrated Product Factory | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Blueprint phòng ban hoặc tool shortlist |
+| Kiến trúc tổng thể năm tầng: Tầng 1 Idea/SRC; Tầng 2 Advisory; Tầng 3 Builder; Tầng 4 chuẩn bị nền tảng; Tầng 5 Paperclip + LangGraph Product Factory | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Blueprint phòng ban hoặc tool shortlist |
+| Thiết kế tích hợp Paperclip + LangGraph, Integration Bridge, Runtime, Product Intake và Operational Readiness | [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md) | Mô hình phòng ban hoặc danh mục công cụ |
 | Đặc tả Tầng 2 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) | Kiến trúc tổng thể hoặc danh mục provider |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Suy đoán từ tên nhà cung cấp |
@@ -53,8 +54,9 @@
 | [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) | Giải thích cho người mới vì sao Factory tồn tại, mục tiêu tối thượng, triết lý Adopt → Adapt → Build → Own và lộ trình phát triển. Đây là tài liệu onboarding về ý đồ, không phải trạng thái triển khai. | Khi định hướng chiến lược thay đổi được Product Owner chấp thuận. |
 | [CHARTER.md](docs/factory/CHARTER.md) | Điều lệ nền tảng: sứ mệnh, phạm vi, nguyên tắc quản trị, vai trò, quy trình chung và giới hạn quyền. | Khi thay đổi nguyên tắc/cam kết cấp Factory. |
 | [OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) | Mô tả cách con người, advisors, execution agents, reviewer và orchestration phối hợp trong vòng đời công việc. | Khi thay đổi cách vận hành hoặc ranh giới vai trò. |
-| [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Kiến trúc tổng thể chuẩn của Factory: Tầng 1 ChatGPT/SRC research, Tầng 2 AI Advisory, Tầng 3 Builder, Tầng 4 Local Engineering, Product Handover Package và Orchestrated Product Factory tại Tầng 5, quyền agent, approval gates và Gateway readiness. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |
-| [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Blueprint 12 phòng ban chức năng và Project Squad vận hành trong Tầng 5; 17 logical modules; trong đó năng lực Local Environment & System Operations được nêu rõ trong nhóm Platform/DevOps/SRE. Bao gồm Provider Pool, nguồn dữ liệu chuẩn, DoR/DoD và lộ trình Level 0–3. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
+| [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Kiến trúc chuẩn năm tầng: Tầng 1–3 tạo/duyệt đầu vào sản phẩm; Tầng 4 chuẩn bị môi trường và nền tảng; Tầng 5 vận hành Paperclip + LangGraph Product Factory; gồm hai loại đầu vào Product Intake và Operational Readiness. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |
+| [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md) | Thiết kế chuyên sâu Tầng 5: Paperclip Control Plane, LangGraph Workflow Orchestration, Integration Bridge, Runtime/Model/Tools, security, PoC và câu hỏi còn mở. | Khi thay đổi lựa chọn nền tảng, hợp đồng tích hợp hoặc kết quả PoC Tầng 5. |
+| [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Blueprint 12 phòng ban chức năng và Project Squad Tầng 5; Paperclip + LangGraph; 17 logical modules; Platform/DevOps/SRE ở cấp sản phẩm; DoR/DoD và lộ trình PoC. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
 | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Phân biệt công cụ đã chọn làm baseline, công cụ đang thử nghiệm và ứng viên nghiên cứu; ghi điều kiện, trade-off và link nguồn. | Khi xác minh/cập nhật phiên bản, quota, license, bảo mật hoặc kết quả PoC. |
 | [AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md](docs/factory/AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md) | Hồ sơ lịch sử yêu cầu roundtable nhiều AI và đánh giá OpenTeam, gồm kết luận NO-GO và tiêu chí lựa chọn thay thế. Không phải blueprint hiện hành của Tầng 2. | Khi có đánh giá hồi cứu hoặc ứng viên liên quan; không thay thế TIER_2_AI_CONVERSATION.md. |
 

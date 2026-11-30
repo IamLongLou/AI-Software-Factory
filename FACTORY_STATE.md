@@ -63,14 +63,15 @@ PoC sau này phải kiểm tra worker crash, mất mạng, quota/rate limit, ret
 
 ## 6. Provider pool
 
-- ChatGPT Web / Advisor 01: đang dùng thủ công, không phải API endpoint.
-- YandexGPT / Advisor 02: vai trò đã duyệt, chưa xác minh account/model/API/billing/quota/workflow.
-- Gemini API / Gehihi 01: từng gọi REST thành công; cần xác minh model ID, key storage, quota và terms trước khi phụ thuộc.
-- GitHub Copilot: coding agent khởi đầu; cần xác minh plan/quota/feature.
-- Codex CLI: từng sử dụng; cần xác minh auth/quota/runtime hiện tại.
-- DeepSeek API, Groq, Z.ai/GLM, Qwen, Mistral, Cerebras, Cloudflare Workers AI, Cohere, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow, Ollama Cloud: ứng viên nghiên cứu, không được coi là tích hợp hoặc phê duyệt billing.
+Factory đang có một số tài nguyên đã dùng/thử và danh sách ứng viên cần benchmark. Trạng thái xác minh, model cụ thể, quota, terms, data policy và chi phí được quản lý tập trung trong [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md), không lặp danh sách provider tại đây.
 
-Mọi provider/model phải được đánh giá theo capability cụ thể, terms, quota, data policy, latency và chi phí. Không phát sinh API billing hoặc chi phí ngoài phê duyệt.
+- ChatGPT Web / Advisor 01: cố vấn thủ công; không phải API endpoint.
+- YandexGPT / Advisor 02: vai trò đã duyệt ở cấp thiết kế; chưa xác minh tài khoản, model, API, billing, quota hoặc workflow.
+- Gemini API / Gehihi 01: đã từng gọi REST thành công; cần xác minh lại model ID, key storage, quota và terms.
+- GitHub Copilot / IntelliJ: coding agent khởi đầu đã chọn; cần PoC và xác minh plan/quota/quyền.
+- Codex CLI: đã dùng trước đây; cần xác minh auth, quota và runtime hiện tại.
+
+Không provider/model nào được coi là đã tích hợp hoặc được duyệt billing chỉ vì xuất hiện trong tài liệu. Không xoay tài khoản né quota; không phát sinh chi phí ngoài phê duyệt.
 
 ## 7. An toàn và quản trị
 

@@ -50,7 +50,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 ## 3. Vòng đời từ định hướng đến hoàn thành
 
 1. **Xác định:** Product Owner nêu mục tiêu. ChatGPT Web hỗ trợ phân tích và chuẩn bị Product Brief. Brief chỉ ở trạng thái đã duyệt khi Product Owner xác nhận rõ.
-2. **Dựng nền tảng:** Google AI Studio tạo cấu trúc ban đầu theo brief đã duyệt, tạo báo cáo và manifest bàn giao, rồi đồng bộ vào intake destination cô lập.
+2. **Dựng nền tảng (khi hữu ích):** Google AI Studio Build hoặc builder phù hợp có thể tạo scaffold/prototype theo brief đã duyệt. Có thể bỏ qua bước này với nghiên cứu nhỏ, backend/CLI hoặc task mà coding agent thực hiện trực tiếp nhanh hơn.
 3. **Tiếp nhận:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào `projects/<project-id>/`, không nhập ở root Factory.
 4. **Lập kế hoạch:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
 5. **Phân công:** Orchestrator cấp worktree/branch riêng cho task độc lập. Có thể chạy nhiều agent song song khi dependency và quyền sở hữu file rõ; mỗi workspace/branch chỉ có một writer.

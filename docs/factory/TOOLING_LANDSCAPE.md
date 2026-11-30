@@ -165,6 +165,8 @@ Không cài Paperclip/Armada/LangGraph/Temporal ngay. Không xây vì dự đoá
 ## 16. Air/Copilot và MEM-007
 Air/Copilot được chọn làm hướng thực thi ban đầu nhưng agent local có thể đọc/sửa workspace và chạy lệnh. MEM-007 yêu cầu mọi thao tác local đi qua Execution Gateway:
 - Không coi Git worktree là sandbox bảo mật OS.
+- Copilot-in-Air qua ACP không có feature parity với full Copilot plugin: advanced agent customization/debug và Local Sandbox không có trong tích hợp Air theo bảng so sánh tháng 11/2026. PoC phải so sánh lợi ích quản lý session với các khả năng này.
+- Cloud runs có entitlement riêng, không mặc định miễn phí; không bật hoặc mua nếu chưa duyệt.
 - Không cấp agent đường shell/filesystem/Git/package manager/GUI riêng vượt Gateway.
 - Trước khi Gateway tương thích được triển khai và kiểm thử, chỉ PoC plan/read-only hoặc workspace thử nghiệm giới hạn, có giám sát.
 - Cloud Run không mặc định miễn phí; chi phí phải được duyệt.

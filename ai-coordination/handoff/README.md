@@ -1,168 +1,133 @@
-# Quy trình bàn giao sản phẩm ba giai đoạn
+# Quy trình Brief, Handoff và tiếp tục công việc
 
-**Phiên bản:** 1.2  
-**Mục đích:** Giúp Product Owner thực hiện ba thao tác chính: xác định sản phẩm cùng ChatGPT, dựng nền tảng với Google AI Studio, sau đó tiếp tục phát triển qua Orchestrator cục bộ.
+**Phiên bản:** 2.0  
+**Trạng thái:** Quy trình tham chiếu dùng chung; Orchestrator chưa được lựa chọn hoặc triển khai.
 
-Quy trình này bổ sung cho `AI_WORKFLOW.md`. Các quy tắc QA, Git, bảo mật và review hiện có vẫn có hiệu lực.
+Tài liệu này thay thế cách hiểu cũ rằng mọi công việc đều phải đi qua ba giai đoạn cố định ChatGPT → Google AI Studio → PowerShell Orchestrator. Builder chỉ là lựa chọn; task có thể đi thẳng từ brief đã duyệt sang coding/research agent phù hợp.
 
-## 1. Ba thao tác
+## 1. Mục đích
 
-### Thao tác 1 — Xác định sản phẩm với ChatGPT Web
+Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat.
 
-Product Owner thảo luận mục tiêu sản phẩm, yêu cầu, trải nghiệm người dùng, ràng buộc và kiến trúc với ChatGPT.
+Mỗi task có ý nghĩa cần làm rõ:
+- Mục tiêu, phạm vi và phần nằm ngoài phạm vi.
+- Acceptance criteria và dependency.
+- Repository, branch/worktree và commit nền.
+- File được phép thay đổi, quyền được cấp và điều kiện phải dừng.
+- Kế hoạch test, bằng chứng và Learning Output mong đợi.
+- Trạng thái, artifact, lỗi và bước tiếp theo.
 
-Sau khi thiết kế xong:
-- Chuẩn bị Product Brief để Product Owner xem xét.
-- Tách quyết định đã duyệt, đề xuất và câu hỏi còn mở.
-- Chỉ đưa nội dung đã được duyệt vào Product Brief và artifact bàn giao.
-- Chỉ chuyển Product Brief vào gói bàn giao khi Product Owner đã chấp thuận phạm vi và các quyết định chính.
+## 2. Luồng tham chiếu
 
-ChatGPT phải phân biệt:
-- **Quyết định đã duyệt:** Product Owner đã chấp thuận rõ ràng.
-- **Đề xuất:** ý tưởng vẫn cần được duyệt.
-- **Câu hỏi còn mở:** thông tin chưa biết, không được tự quyết thay người dùng.
+1. **Intake:** Product Owner nêu vấn đề, ý tưởng, lỗi hoặc mục tiêu.
+2. **Advisory:** Advisor 01 phân tích. Advisor 02 có thể thực hiện blind review độc lập trước khi thấy quan điểm Advisor 01; sau đó có thể tranh biện. Không bắt buộc dùng Advisor 02 cho mọi task.
+3. **Approval:** Product Owner chọn hướng, duyệt phạm vi, kiến trúc quan trọng và tiêu chí nghiệm thu.
+4. **Preparation:** tạo Product/Experiment Brief, Research Brief hoặc Task Spec. Builder như Google AI Studio Build chỉ được dùng khi thật sự hữu ích.
+5. **Execution:** giao coding/research/test task cho agent/runtime phù hợp. Task độc lập có thể chạy song song trên worktree riêng; một workspace/branch chỉ có một writer.
+6. **Verification:** reviewer/tester kiểm tra đúng diff, commit, lệnh, log và bằng chứng. Phân biệt PASS, FAIL, NOT_RUN, PREVIEW_ONLY và UNVERIFIED.
+7. **Handoff and continuity:** cập nhật task state, artifact, side effect, lỗi và bước tiếp theo để agent khác có thể tiếp nhận sau khi đối chiếu trạng thái thực tế.
+8. **Review and integration:** tạo PR; Product Owner quyết định merge/release/deploy.
 
-### Thao tác 2 — Dựng nền tảng và bàn giao bằng Google AI Studio
+Trong giai đoạn chưa có Orchestrator, các bước được thực hiện thủ công qua GitHub và công cụ đã được cho phép. Không được mô tả workflow như đã tự động hóa.
 
-Product Owner mở Google AI Studio Build và sử dụng Product Brief đã được duyệt để tạo nền tảng ban đầu.
+## 3. Builder tùy chọn
 
-AI Studio cần:
-1. Đọc và tuân theo Product Brief.
-2. Tạo cấu trúc dự án ban đầu và chỉ triển khai phần nền tảng đã được duyệt.
-3. Giữ nguyên stack và kiến trúc đã duyệt. Không thay sản phẩm desktop Java/Electron thành ứng dụng web-only Node.js chỉ vì đó là môi trường mặc định của Build.
-4. Tạo báo cáo bàn giao và manifest có thể đọc bằng máy theo mẫu trong thư mục này.
-5. Chỉ báo cáo những test/preview thực sự đã chạy.
-6. Đồng bộ/push dự án và gói bàn giao vào vị trí GitHub intake đã cấu hình.
-7. Dừng sau khi bàn giao. Không merge vào nhánh `main` chuẩn và không deploy dịch vụ production.
+Google AI Studio Build có thể tạo scaffold/prototype khi:
+- Brief đã được duyệt.
+- Công cụ phù hợp với stack và loại sản phẩm.
+- Việc scaffold tiết kiệm thời gian hơn giao trực tiếp cho coding agent.
 
-Gói bàn giao được lưu theo cấu trúc:
+Có thể bỏ qua builder đối với nghiên cứu nhỏ, backend/CLI, bug fix hoặc task có thể giao thẳng cho coding agent. Template `AI_STUDIO_BUILD_PROMPT.md` và các mẫu handoff chuyên biệt vẫn có thể dùng khi chọn AI Studio; chúng không áp dụng bắt buộc cho mọi task.
 
-```text
-ai-coordination/handoffs/<HANDOFF_ID>/
-  PRODUCT_BRIEF.md
-  AI_STUDIO_HANDOFF.md
-  manifest.json
-```
+Khi dùng builder:
+- Xác minh repository/branch đích trước khi sync.
+- Không ghi trực tiếp vào `main` chuẩn.
+- Không âm thầm thay đổi stack, kiến trúc hoặc phạm vi đã duyệt.
+- Ghi đúng những gì đã chạy; preview không phải runtime test.
+- Rà soát secret, dữ liệu riêng tư, manifest và commit SHA trước khi tiếp nhận.
 
-Artifact phải được rà soát để không chứa credential, dữ liệu cá nhân hoặc nội dung chưa được phép công bố.
+## 4. Hợp đồng Task/Handoff
 
-### Thao tác 3 — Tiếp tục bằng PowerShell Orchestrator
+Mỗi handoff nên có các trường:
 
-Product Owner mở Orchestrator và nhập mục tiêu phát triển tiếp theo.
+| Trường | Ý nghĩa |
+|---|---|
+| `task_id`, `project_id` | Định danh công việc và project |
+| `goal`, `scope`, `out_of_scope` | Mục tiêu và ranh giới |
+| `acceptance_criteria` | Điều kiện hoàn thành |
+| `dependencies` | Task hoặc quyết định cần trước |
+| `repository`, `branch`, `worktree`, `base_sha` | Nguồn và vùng làm việc |
+| `allowed_paths`, `permissions` | File và quyền được cấp |
+| `provider`, `runtime`, `attempt` | Công cụ/agent và lần chạy |
+| `step_status`, `errors`, `side_effects` | Tiến độ, lỗi và tác động đã xảy ra |
+| `artifacts`, `test_evidence` | Kết quả và bằng chứng |
+| `checkpoint`, `next_action` | Điểm tiếp tục và bước kế tiếp |
+| `learning_output` | Kiến thức, trade-off và bài học |
 
-Orchestrator phải:
-1. Lấy metadata bàn giao mới nhất từ GitHub.
-2. Tìm gói mới nhất có trạng thái `AI_STUDIO_READY`.
-3. Ghi chính xác source repository, branch và commit SHA đã kiểm tra.
-4. Xác minh manifest, tệp bắt buộc, sai lệch kiến trúc, bằng chứng test và bảo mật secret.
-5. So sánh đầu ra AI Studio với repository sản phẩm chuẩn.
-6. Nhập các thay đổi được chấp nhận vào worktree/branch cô lập; không ghi đè trực tiếp lên `main`.
-7. Dùng mục tiêu mới của Product Owner để yêu cầu AI Planner chia công việc thành task.
-8. Định tuyến task tới model phù hợp theo năng lực, quota, chi phí và mức sẵn sàng.
-9. Ghi phân công, đầu ra, bằng chứng test và vấn đề chưa giải quyết vào GitHub sau khi rà soát nội dung.
-10. Tạo Pull Request để review. Không merge nếu chưa được Product Owner chấp thuận.
+Không coi transcript hoặc lời tóm tắt của agent là nguồn trạng thái duy nhất.
 
-Nếu xác minh phát hiện secret, thay thế kiến trúc ngoài dự kiến, ghi đè mơ hồ, thiếu bằng chứng bàn giao hoặc xung đột không thể giải quyết an toàn, hãy dừng và giải thích trở ngại. Không tự phỏng đoán.
+## 5. Task Continuity và takeover
 
-## 2. Ranh giới trách nhiệm
+Trước khi worker mới tiếp tục:
+1. Đọc task spec, quyết định đã duyệt và checkpoint.
+2. Kiểm tra repository, branch, base/head SHA và `git status`.
+3. Kiểm tra filesystem, tiến trình còn chạy và các side effect có thể đã xảy ra.
+4. Xem lại test evidence và artifact thực tế.
+5. Xác nhận worker cũ không còn khả năng ghi trước khi cấp writer mới.
+6. Đối soát trạng thái không rõ ràng; không retry mù quáng.
 
-| Thành phần | Chịu trách nhiệm | Không chịu trách nhiệm |
-|---|---|---|
-| Product Owner | Mục tiêu, duyệt phạm vi, ưu tiên, quyết định merge/deploy cuối cùng | Tự định tuyến model cho từng task |
-| ChatGPT Web | Khám phá sản phẩm, thảo luận kiến trúc và chuẩn bị brief | Truy cập trực tiếp tab trình duyệt hoặc tự thao tác thay người dùng |
-| Google AI Studio Build | Scaffold/prototype ban đầu, báo cáo triển khai và bàn giao GitHub | Tự thay kiến trúc đã duyệt; merge vào main chuẩn |
-| GitHub | Lịch sử phiên bản, gói bàn giao, task, báo cáo và dấu vết review | Tự quyết định phạm vi hoặc tiêu chí nghiệm thu |
-| PowerShell Orchestrator | Xác minh intake, lập kế hoạch task, định tuyến model, cô lập worktree, theo dõi trạng thái/mức sử dụng | Quyết định sản phẩm, tiết lộ secret hoặc hành động production chưa duyệt |
-| Coding/review model | Triển khai, phân tích hoặc review trong phạm vi giới hạn | Thay đổi phạm vi dự án hoặc tự merge công việc của mình |
+Khi nhiều worker hoạt động, cần cơ chế lease/lock/fencing phù hợp. Retry phải idempotent khi có thể. Không hứa exactly-once cho thao tác file/API tùy ý.
 
-## 3. Intake GitHub và an toàn repository chuẩn
-
-Repository sản phẩm chuẩn cùng nhánh `main` là nguồn dữ liệu chuẩn.
-
-Hành vi GitHub sync của Google AI Studio phải được kiểm tra trong tài khoản thực tế. Không giả định Build có thể chọn bất kỳ branch nào:
-- Nếu giao diện AI Studio hiện tại cho phép chọn và xác nhận branch bàn giao riêng, dùng `handoff/aistudio/<HANDOFF_ID>`.
-- Nếu AI Studio chỉ ghi vào default branch, kết nối nó với một kho tiếp nhận tách biệt, không dùng repository sản phẩm chuẩn.
-- Orchestrator phải được cấu hình rõ `canonical_repo` và `ai_studio_intake_repo` khi dùng kho tiếp nhận.
-
-Kho tiếp nhận chỉ là vùng tiếp nhận, không phải nguồn dữ liệu chuẩn cuối cùng. Orchestrator nhập thay đổi đã review vào branch mới của repository chuẩn và mở PR.
-
-Trước mỗi lần AI Studio sync, phải xác minh repository và branch đích hiển thị trên giao diện. Không dựa vào giả định.
-
-## 4. Máy trạng thái bàn giao
+## 6. Trạng thái công việc tham chiếu
 
 ```text
 DRAFT
-  -> APPROVED_FOR_BUILD
-  -> AI_STUDIO_BUILDING
-  -> AI_STUDIO_READY
-  -> ORCHESTRATOR_VALIDATING
-  -> READY_FOR_ORCHESTRATION
+  -> READY_FOR_APPROVAL
+  -> APPROVED
+  -> READY_FOR_EXECUTION
   -> IN_PROGRESS
+  -> VERIFYING
   -> REVIEW
   -> WAITING_FOR_PRODUCT_OWNER
   -> ACCEPTED
 ```
 
-Bất kỳ giai đoạn nào cũng có thể chuyển sang `BLOCKED` khi thiếu quyết định, dependency, xác minh hoặc quyền cần thiết.
+Có thể chuyển sang `BLOCKED`, `PAUSED`, `CANCELLED` hoặc `FAILED` khi có lý do. Trạng thái phải phản ánh bằng chứng thực tế; không tự suy diễn task hoàn thành từ lời báo cáo AI.
 
-Chỉ Product Owner được duyệt Product Brief, thay đổi phạm vi, triển khai production và merge vào `main` chuẩn. Orchestrator chỉ cập nhật trạng thái vận hành sau khi thu thập được bằng chứng.
+## 7. Bằng chứng và Learning Output
 
-## 5. Hợp đồng bàn giao tiêu chuẩn
+Báo cáo tối thiểu:
+- Commit SHA được kiểm tra.
+- Môi trường/runtime/toolchain.
+- Lệnh hoặc thao tác thực tế đã chạy.
+- PASS / FAIL / NOT_RUN / PREVIEW_ONLY / UNVERIFIED.
+- Diff, log hoặc artifact liên quan đã loại bỏ bí mật.
+- Finding chưa giải quyết và bước tiếp theo.
+- Bài học, trade-off và cách xác minh với task có ý nghĩa.
 
-Mỗi lần bàn giao sử dụng một ID bất biến, ví dụ `SLA-20261129-001`.
+Không tuyên bố build/test thành công nếu chỉ đọc code, xem preview hoặc nhận báo cáo từ agent khác.
 
-Artifact bắt buộc:
+## 8. Bảo mật và phê duyệt
 
-| Tệp | Người tạo | Mục đích |
-|---|---|---|
-| `PRODUCT_BRIEF.md` | ChatGPT chuẩn bị, Product Owner duyệt | Hợp đồng về phạm vi và kiến trúc sản phẩm |
-| `AI_STUDIO_HANDOFF.md` | Google AI Studio | Báo cáo dễ đọc về phần dựng và xác minh |
-| `manifest.json` | Google AI Studio, Orchestrator xác minh | Metadata để định tuyến và tiếp nhận bằng máy |
-| `ORCHESTRATOR_INTAKE.md` | Orchestrator | Quyết định tiếp nhận, SHA nguồn, xác minh, xung đột và task tiếp theo |
+- Không commit API key, token, Telegram credential/session, dữ liệu người dùng hoặc backup thật.
+- Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo vệ Windows.
+- Không cấp quyền ngoài phạm vi task; không thực thi lệnh phá hủy khi chưa được duyệt.
+- Ưu tiên suy luận từ xa; không tải/chạy local model theo mặc định.
+- Không tự merge, release, deploy hoặc thực hiện thao tác Telegram thật.
+- Mọi thay đổi vào `main` qua PR và Product Owner phê duyệt.
 
-Ba tệp đầu được tạo trước khi Orchestrator tiếp nhận. Tệp thứ tư được Orchestrator tạo sau khi đã lấy và xác minh đúng commit nguồn.
+## 9. Ranh giới Factory monorepo
 
-Không chỉnh sửa gói bàn giao đã hoàn tất để viết lại lịch sử. Nếu có thay đổi quan trọng, tạo handoff ID mới và liên kết tới lần trước.
+- Mọi handoff phải nêu Project ID.
+- Tài liệu và quy tắc Factory dùng chung ở root / `ai-coordination/`.
+- Mã nguồn, build file, test, ADR, task board và trạng thái riêng của project nằm dưới `projects/<project-id>/`.
+- Intake/staging của builder không phải nguồn dữ liệu chuẩn cuối cùng.
+- Khi tiếp nhận, xác minh repository nguồn, branch, SHA, manifest, secret, kiến trúc và xung đột trước khi nhập thay đổi vào branch mới.
 
-## 6. Giới hạn và xác minh AI Studio
+## 10. Tài liệu liên quan
 
-Google AI Studio Build hữu ích cho scaffold/prototype, nhưng môi trường web mặc định dùng React và Node.js. Nếu sản phẩm đã duyệt là Electron + React + Java 21, AI Studio không được thay backend Java hoặc tuyên bố đã test Java/Maven/Electron nếu thực tế không chạy các công cụ đó trong môi trường phù hợp.
-
-Dùng các nhãn:
-- `PASS`: đã chạy lệnh và thành công; phải kèm lệnh và kết quả liên quan.
-- `FAIL`: đã chạy lệnh nhưng thất bại; kèm lỗi.
-- `NOT_RUN`: chưa thực thi.
-- `PREVIEW_ONLY`: chỉ xem preview trực quan, không phải runtime test.
-- `UNVERIFIED`: không có bằng chứng đáng tin cậy.
-
-## 7. Quy tắc bảo mật và tài nguyên
-
-- Không commit API key, giá trị `.env`, Telegram Bot Token, API Hash, user session, file backup thật hoặc dữ liệu cá nhân.
-- Chỉ dùng dữ liệu kiểm thử giả lập.
-- Không upload/download Telegram thật nếu chưa được Product Owner duyệt riêng.
-- Không push trực tiếp vào `main` chuẩn, không force-push hoặc auto-merge.
-- Ưu tiên suy luận model từ xa; không tải hoặc chạy model cục bộ nếu Product Owner chưa thay đổi chính sách.
-- Mặc định một coding agent tại một thời điểm để giảm CPU/RAM cục bộ. Chỉ chạy song song các task độc lập khi được bật rõ ràng.
-- Có thể ghi provider/model, task, usage token/chi phí ước tính khi có dữ liệu và lý do fallback. Không bao giờ ghi API key.
-
-## 8. Ý nghĩa của “ba thao tác”
-
-Product Owner không cần tự chép task list giữa nhiều AI Agent hoặc tự chọn model cho từng task lập trình.
-
-Quy trình con người lặp lại chỉ gồm:
-1. Thảo luận và duyệt sản phẩm với ChatGPT.
-2. Dựng nền tảng ban đầu trong Google AI Studio và đồng bộ gói bàn giao.
-3. Mở Orchestrator và nêu mục tiêu tiếp theo.
-
-Orchestrator thực hiện các bước intake, định tuyến, theo dõi task và báo cáo ở giữa. Orchestrator chỉ dừng để xin phê duyệt tại các cổng an toàn và quyết định sản phẩm đã định nghĩa.
-
-## 9. Hợp đồng đích trong Monorepo
-
-Repository này là Factory monorepo. Mọi handoff phải nêu Project ID rõ ràng.
-
-- Intake/staging của AI Studio không phải thư mục project chuẩn.
-- Orchestrator phải xác minh repository nguồn, branch, commit SHA, manifest, secret, kiến trúc và xung đột tệp trước khi nhập.
-- Tệp sản phẩm được chấp nhận phải nằm dưới `projects/<project-id>/`; không đặt `package.json`, `src/`, `backend/`, `apps/`, `docs/` hoặc tệp sản phẩm khác ở root Factory.
-- Quy định Factory, quy tắc điều phối AI và mẫu dùng chung nằm ở root / `ai-coordination/`.
-- Nếu AI Studio không thể nhắm an toàn tới thư mục lồng nhau, dùng kho intake tách biệt hoặc branch cô lập; Orchestrator thực hiện ánh xạ đường dẫn có kiểm soát.
-- Product Owner xem xét PR kết quả. Không ghi trực tiếp lên main chuẩn.
+- `AI_WORKFLOW.md` — vai trò, Git, QA, bảo mật và phối hợp.
+- `handoff/templates/PRODUCT_BRIEF_TEMPLATE.md` — brief cho sản phẩm/thử nghiệm.
+- `handoff/templates/ORCHESTRATOR_INTAKE_TEMPLATE.md` — mẫu intake tham chiếu cho lớp điều phối tương lai.
+- `handoff/templates/AI_STUDIO_BUILD_PROMPT.md` — chỉ dùng khi chọn Google AI Studio Build.
+- `providers/YANDEXGPT_ADVISOR_DESIGN.md` — thiết kế Advisor 02.

@@ -23,3 +23,12 @@
 - Ghi nhận Reuse-first, phân biệt Chat AI Web/CLI subscription/Provider API và builder AI Studio tùy chọn.
 - Đặt Task Continuity làm tiêu chí kiến trúc ưu tiên; Orchestrator/workflow engine chưa được chọn.
 - Bổ sung shortlist nghiên cứu Paperclip, Armada, OpenHands, MetaGPT, ChatDev, LangGraph, Temporal, LiteLLM và OmniRoute.
+
+
+## 2026-11-30 — Đồng bộ baseline tài liệu theo mô hình hiện tại
+- Rà soát tài liệu để thống nhất Human-led Multi-Agent Workbench, Learning-first và Adopt → Adapt → Build → Own.
+- Làm rõ Google AI Studio Build là tùy chọn; Orchestrator chưa được chọn/triển khai và PowerShell không mặc định là nền tảng cuối cùng.
+- Làm rõ controlled parallelism: task độc lập có thể dùng worktree riêng; một workspace/branch chỉ có một writer.
+- Giữ MEM-004/MEM-005 như lịch sử quyết định, đồng thời ghi rõ hiệu lực hiện tại đã được MEM-010 làm rõ.
+- Chuẩn hóa quy trình brief/handoff theo hướng tool-agnostic; Advisor 02 vẫn ở trạng thái thiết kế, chưa kết nối.
+- Không cài công cụ, tạo credential, bật workflow, phát sinh chi phí hoặc thay đổi code sản phẩm trong đợt tài liệu này.

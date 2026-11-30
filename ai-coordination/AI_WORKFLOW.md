@@ -16,7 +16,7 @@ Mỗi lần bàn giao phải xác định:
 - Lệnh kiểm thử đã chạy cùng kết quả thực tế.
 - Vấn đề còn thiếu, rủi ro và quyết định cần Product Owner.
 
-Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình ba giai đoạn và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
+Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình brief/handoff và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
 
 ## 2. Vai trò và quyền mặc định
 
@@ -49,18 +49,20 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 
 ## 3. Vòng đời từ định hướng đến hoàn thành
 
-1. **Xác định:** Product Owner nêu mục tiêu. ChatGPT Web hỗ trợ phân tích và chuẩn bị Product Brief. Brief chỉ ở trạng thái đã duyệt khi Product Owner xác nhận rõ.
-2. **Dựng nền tảng (khi hữu ích):** Google AI Studio Build hoặc builder phù hợp có thể tạo scaffold/prototype theo brief đã duyệt. Có thể bỏ qua bước này với nghiên cứu nhỏ, backend/CLI hoặc task mà coding agent thực hiện trực tiếp nhanh hơn.
-3. **Tiếp nhận:** Product Owner mở Orchestrator và nêu mục tiêu tiếp theo. Orchestrator lấy đúng commit, xác minh gói bàn giao, kiểm tra secret, kiến trúc và xung đột file; mọi source/project artifact được nhập vào `projects/<project-id>/`, không nhập ở root Factory.
-4. **Lập kế hoạch:** AI Planner chia mục tiêu thành task có ID, phạm vi file, acceptance criteria, phụ thuộc và kế hoạch test. Orchestrator áp dụng giới hạn chi phí/quota và chọn model phù hợp.
-5. **Phân công:** Orchestrator cấp worktree/branch riêng cho task độc lập. Có thể chạy nhiều agent song song khi dependency và quyền sở hữu file rõ; mỗi workspace/branch chỉ có một writer.
-6. **Triển khai:** Agent đọc context, thực hiện đúng phạm vi, cập nhật tài liệu và báo cáo commit/test thực tế.
-7. **Đánh giá:** Reviewer độc lập kiểm tra đúng diff/commit. YandexGPT có thể thực hiện vòng review độc lập trước khi được cung cấp quan điểm ChatGPT; sau đó có thể tranh biện theo thiết kế YandexGPT Advisor. Dành quota trả phí khan hiếm cho phần khó hoặc quan trọng, không dùng cho tác vụ lặp lại không cần thiết.
-8. **Sửa và xác minh:** Agent xử lý finding; chạy lại test và ghi bằng chứng. Finding chưa giải quyết phải được giữ ở trạng thái mở.
-9. **Báo cáo:** Orchestrator cập nhật task board, handoff receipt, trạng thái hiện tại, log đã lọc bí mật và PR.
-10. **Duyệt và tích hợp:** Product Owner duyệt PR và quyết định merge vào `main`. Không auto-merge.
+1. **Intake:** Product Owner nêu mục tiêu, vấn đề hoặc quyết định cần hỗ trợ.
+2. **Advisor 01:** cố vấn chính phân tích, nêu phương án, giả định, trade-off và câu hỏi mở.
+3. **Advisor 02 (khi phù hợp):** thực hiện blind independent review trước khi được xem kết luận Advisor 01; sau đó có thể debate/counter-review. Không bắt buộc gọi Advisor 02 cho mọi task. YandexGPT đã được chấp thuận về thiết kế nhưng chưa tích hợp API/workflow.
+4. **Product Owner approval:** chọn hướng, duyệt brief, phạm vi, acceptance criteria, quyền và ngân sách cần thiết.
+5. **Preparation:** tạo Product/Experiment Brief và Task Spec. Google AI Studio Build hoặc builder khác chỉ dùng khi hữu ích; nghiên cứu nhỏ, backend/CLI và bug fix có thể giao trực tiếp cho coding agent.
+6. **Planning:** Planner/Orchestrator (khi được chọn và triển khai) chia task có ID, dependency, phạm vi file, acceptance criteria và kế hoạch test. Hiện Orchestrator chưa được lựa chọn/triển khai; không mô tả bước này là tự động.
+7. **Execution:** giao task cho runtime phù hợp. Task độc lập có thể chạy song song trong worktree/branch riêng; mỗi workspace/branch chỉ có một writer.
+8. **Verification:** reviewer/tester kiểm tra diff, commit, test và artifact thực tế. Finding chưa giải quyết phải được giữ ở trạng thái mở.
+9. **Handoff and continuity:** đối chiếu task state với Git/filesystem/process/test evidence; ghi checkpoint, side effect, artifact, lỗi và next action để agent khác tiếp tục an toàn.
+10. **Review and integration:** Product Owner xem PR và quyết định merge/release/deploy. Không auto-merge.
 
-## 4. Quy tắc Git và cô lập AI Studio
+Trong giai đoạn Orchestrator chưa có, các thao tác điều phối được thực hiện thủ công bằng công cụ đã được cho phép. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
+
+## 4. Quy tắc Git và cô lập builder/intake
 
 - `main` là nhánh ổn định; không dùng để thử nghiệm trực tiếp.
 - Branch có thể dùng quy ước: `feat/<task-id>-<short-name>`, `fix/<task-id>-<short-name>`, `docs/<short-name>`, `handoff/<handoff-id>`.

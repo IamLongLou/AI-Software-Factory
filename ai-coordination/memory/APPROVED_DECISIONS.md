@@ -9,11 +9,13 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 
 ## MEM-004 — Quy trình sản phẩm ba giai đoạn
 
-**Trạng thái:** ĐÃ CHẤP THUẬN  
-**Quyết định:**
+**Trạng thái:** ĐÃ CHẤP THUẬN TẠI THỜI ĐIỂM BAN ĐẦU; TRÌNH TỰ VẬN HÀNH ĐÃ ĐƯỢC LÀM RÕ LẠI BỞI MEM-010.  
+**Quyết định lịch sử:**
 1. Người dùng + ChatGPT Web xác định sản phẩm, yêu cầu và phạm vi.
 2. Google AI Studio tạo nền tảng ban đầu theo brief đã được duyệt và bàn giao qua GitHub intake cô lập.
 3. Người dùng mở PowerShell Orchestrator và nêu mục tiêu tiếp theo; Orchestrator xác minh, phân rã, định tuyến, điều phối và báo cáo.
+
+**Hiệu lực hiện tại:** đây không còn là pipeline bắt buộc ba giai đoạn. Theo MEM-010, Google AI Studio là builder tùy chọn; task có thể đi trực tiếp từ brief đã duyệt tới coding/research agent. Orchestrator chưa được lựa chọn hoặc triển khai; PowerShell không mặc định là nền tảng điều phối cuối cùng.
 
 ## MEM-005 — Quyền kiểm soát của con người và bảo vệ tài nguyên
 
@@ -22,7 +24,7 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 - Người dùng là Product Owner và người phê duyệt cuối cùng.
 - Không ghi trực tiếp vào `main` chuẩn, không tự động merge/deploy và không thao tác Telegram thật khi chưa duyệt.
 - Ưu tiên suy luận model từ xa; mặc định không chạy model cục bộ.
-- Mặc định một coding agent hoạt động tại một thời điểm.
+- Quy tắc lịch sử về một coding agent tại một thời điểm đã được làm rõ bởi MEM-010: cho phép chạy song song task độc lập trên worktree/workspace riêng, nhưng mỗi workspace/branch chỉ có một writer tại một thời điểm.
 - Dành quota Codex cho công việc khó hoặc có tác động lớn.
 - Không để lộ API key hoặc dữ liệu nhạy cảm trong log/artifact công khai.
 

@@ -82,7 +82,7 @@ Trước khi thay đổi tài liệu dùng chung hoặc tài liệu project:
 - Thực hiện thay đổi cấu trúc qua Pull Request để Product Owner xem xét.
 
 
-## 11. Tận dụng trước, tự xây sau, hướng tới tự chủ
+## 10. Tận dụng trước, tự xây sau, hướng tới tự chủ
 
 Nguyên tắc tối thượng khi phát triển Factory là ưu tiên dùng những gì đã có và đã giải quyết tốt vấn đề. Trình tự mặc định: Adopt (dùng) → Adapt (tích hợp/tùy biến mỏng) → Build (chỉ tự xây phần thiếu) → Own (từng bước làm chủ và duy trì khả năng thay thế).
 

@@ -14,17 +14,15 @@ Thư mục này chứa hệ thống điều phối có thể tái sử dụng ch
 
 ## Quy trình tiêu chuẩn
 
-1. Product Owner xác định mục tiêu nghiên cứu, thí nghiệm hoặc sản phẩm.
-2. ChatGPT Web hỗ trợ nghiên cứu, phân tích, phản biện và chuẩn bị Product/Experiment Brief.
-3. Product Owner chấp thuận phạm vi và các quyết định chính.
-4. Google AI Studio Build có thể dựng scaffold/prototype ban đầu theo brief đã duyệt.
-5. Gói bàn giao được đưa vào đích tiếp nhận đã cấu hình.
-6. Orchestrator xác minh repository, branch, commit SHA, manifest, dependency, bảo mật và xung đột.
-7. Artifact project được chấp nhận sẽ được nhập dưới `projects/<project-id>/` trên branch/worktree cô lập.
-8. Agent triển khai, review và kiểm thử trong phạm vi được giao.
-9. Product Owner xem xét Pull Request và quyết định merge/release cuối cùng.
+1. Product Owner xác định mục tiêu, vấn đề hoặc thử nghiệm.
+2. Advisor 01 phân tích và chuẩn bị phương án/brief.
+3. Advisor 02 có thể đánh giá độc lập trước (blind review), sau đó tranh biện nếu cần. YandexGPT đã được duyệt ở cấp thiết kế nhưng chưa tích hợp.
+4. Product Owner chấp thuận phạm vi, quyết định chính và tiêu chí nghiệm thu.
+5. Builder như Google AI Studio Build có thể tạo scaffold/prototype khi hữu ích; không phải bước bắt buộc.
+6. Giao task cho coding/research/test agent phù hợp; chạy song song có kiểm soát trên worktree độc lập.
+7. Xác minh diff, commit, test evidence và Learning Output; tạo PR để Product Owner duyệt.
 
-Xem [handoff/README.md](handoff/README.md) để biết quy trình chi tiết.
+Orchestrator chưa được chọn hoặc triển khai. Cho đến lúc đó, điều phối được thực hiện thủ công qua GitHub và các công cụ đã được cho phép. Không mô tả các bước trên như một pipeline tự động đang hoạt động.
 
 ## Bộ nhớ vận hành AI Team
 
@@ -40,16 +38,16 @@ Các tệp chính:
 
 - **Product Owner:** người dùng, Commander và người ra quyết định cuối cùng.
 - **ChatGPT Web:** cố vấn nghiên cứu, phân tích và thiết kế.
-- **YandexGPT:** Cố vấn AI số 2 đã được chấp thuận về định hướng; thực hiện review độc lập và tranh biện qua GitHub khi được triển khai.
+- **YandexGPT:** Advisor 02 đã được chấp thuận ở cấp thiết kế; blind independent review trước, debate/counter-review sau; chưa tích hợp API/workflow.
 - **Google AI Studio Build:** công cụ dựng scaffold/prototype ban đầu sau khi được duyệt.
-- **PowerShell Orchestrator:** lớp điều phối và kiểm soát thực thi được lên kế hoạch; chưa triển khai.
+- **Orchestrator / Control Plane:** chưa lựa chọn công cụ hoặc triển khai; PowerShell có thể được xem xét như một thành phần local/integration nếu phù hợp.
 - **AI Planner / Coding Agents / Reviewers:** vai trò sẽ được cấu hình sau khi đánh giá năng lực model/runtime, quyền hạn và quota.
 - **GitHub:** nơi lưu artifact đã duyệt, lịch sử thay đổi và dấu vết review.
 
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [handoff/README.md](handoff/README.md) — quy trình bàn giao ba giai đoạn.
+- [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.
 - [handoff/templates/](handoff/templates/) — Product Brief, báo cáo bàn giao, manifest và mẫu tiếp nhận.
 - [memory/README.md](memory/README.md) — chính sách bộ nhớ vận hành AI Team.
 - [memory/SESSION_STATE.md](memory/SESSION_STATE.md) — trạng thái vận hành toàn Factory.

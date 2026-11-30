@@ -114,15 +114,6 @@ Khi đánh giá framework/dịch vụ, cân nhắc Task Continuity, human contro
 
 Mọi thao tác local phải tuân theo Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai. Không xóa dữ liệu ngoài workspace, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc gửi dữ liệu nhạy cảm ra ngoài. Duy trì least privilege, approval gate, audit log, checkpoint/backup, pause/stop/revoke. Không tự merge/release/deploy.
 
-## 11. Trạng thái định hướng
-
-**Đã làm rõ:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first tuân thủ; Reuse-first; AI Studio là builder tùy chọn; Task Continuity là tiêu chí ưu tiên hàng đầu.
-
-**Chưa quyết định:** Paperclip/Armada/OpenHands hay công cụ khác; tự xây Orchestrator hay adapter; Temporal/LangGraph/custom engine; provider mapping; concurrency limit; cloud/local worker topology.
-
-Xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Các công cụ trong đó chỉ là ứng viên nghiên cứu.
-
-
 ## 10. Lộ trình tự chủ theo từng bước
 
 - **Hiện tại:** dùng công cụ có sẵn để nhanh chóng hình thành workflow và tạo sản phẩm; chỉ viết cấu hình/adapter tối thiểu.
@@ -130,3 +121,11 @@ Xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Các công cụ trong đó ch�
 - **Tự chủ khi cần:** tự quản lý những phần thật sự tạo lợi thế hoặc cần kiểm soát cao như task state, policy, integration và dữ liệu; cân nhắc tự vận hành/self-host một số dịch vụ khi có lợi ích rõ ràng.
 
 Mỗi giai đoạn phải tạo giá trị thực tế. Không xây trước những thành phần chưa cần và không hy sinh tốc độ giao sản phẩm chỉ để đạt kiến trúc tự chủ trên giấy.
+
+## 11. Trạng thái định hướng
+
+**Đã làm rõ:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first tuân thủ; Reuse-first; AI Studio là builder tùy chọn; Task Continuity là tiêu chí ưu tiên hàng đầu.
+
+**Chưa quyết định:** Paperclip/Armada/OpenHands hay công cụ khác; tự xây Orchestrator hay adapter; Temporal/LangGraph/custom engine; provider mapping; concurrency limit; cloud/local worker topology.
+
+Xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Các công cụ trong đó chỉ là ứng viên nghiên cứu.

@@ -50,3 +50,10 @@
 - Cập nhật README cấp Factory, AI_CONTEXT, ai-coordination README/workflow, handoff README, memory README và project README để dẫn người đọc tới đúng nguồn tài liệu.
 - Đồng bộ `memory/SESSION_STATE.md` với baseline Level 0–1; giữ `FACTORY_STATE.md` là nguồn trạng thái toàn Factory.
 - Không thay đổi source code sản phẩm, không cài công cụ, không tạo credential, không bật billing/workflow và không thực hiện runtime test.
+
+
+### Mở rộng bản đồ file và làm rõ source comments
+- Mở rộng `FILE_MAP.md` từ 56 Markdown ban đầu thành bản đồ 76 file được kiểm kê: 57 Markdown và 19 file hỗ trợ khác (source, config, manifest, sơ đồ).
+- Làm rõ Java package-info, React scaffold entry points, CSS và Vite config bằng comment mô tả trách nhiệm, ranh giới và điều chưa được triển khai.
+- Làm rõ `.env.example` là placeholder chỉ dành cho Google AI Studio scaffold; không phải cấu hình của desktop production và không chứa credential thật.
+- Không thay đổi hành vi runtime; không chạy build/test trong lần cập nhật comment này.

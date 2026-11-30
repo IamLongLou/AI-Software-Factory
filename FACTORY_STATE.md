@@ -78,12 +78,19 @@ Task Continuity cần được kiểm chứng qua worker crash, mất mạng, qu
 
 Xem `projects/telegram-auto-backup/PROJECT_STATE.md` để biết trạng thái chi tiết của project.
 
-## 7. Thứ tự công việc tiếp theo
+## 7. Trạng thái tài liệu và bước tiếp theo
 
-1. Hoàn tất đồng bộ tài liệu Factory và bộ nhớ riêng để một baseline hiện tại, không còn hướng dẫn cũ gây hiểu nhầm.
-2. Sau khi baseline tài liệu được Product Owner chấp thuận, bắt đầu kiểm chứng Tham mưu số 02 theo hướng manual-first: xác minh Yandex Cloud account, API/model, billing, quota và chi phí trước khi kết nối.
-3. Đánh giá chất lượng independent review và debate trên một số vấn đề thực tế; chỉ sau đó mới cân nhắc tự động hóa GitHub.
-4. Sau giai đoạn Advisor 02, quay lại so sánh Orchestrator/Task Continuity bằng PoC.
-5. Chỉ tạo credential, bật workflow, phát sinh chi phí, cài công cụ hoặc thay đổi máy sau khi có phạm vi phê duyệt tương ứng.
+**Đã hoàn tất đồng bộ baseline tài liệu ngày 2026-11-30:**
+- Public PR #12 đã merge vào `main`; merge commit `30781250323fffc8db3d7ccaa805c73de0b8d80c`.
+- Private memory PR #3 đã merge vào `main`; merge commit `7cd4505626315969de2a2011f948d866ceb8c033`.
+- Repo Public vẫn là Public; repo bộ nhớ vẫn là Private.
+- Các tài liệu hiện hành đã được đồng bộ theo Human-led Multi-Agent, Learning-first và Adopt → Adapt → Build → Own.
 
-Không có công cụ mới, credential, workflow, Orchestrator hoặc Gateway nào được triển khai bởi riêng việc cập nhật tài liệu này.
+**Bước tiếp theo — Tham mưu số 02 (YandexGPT), manual-first:**
+1. Xác minh Yandex Cloud account, billing, model/API khả dụng, quota, giá và điều khoản hiện hành.
+2. Chưa tạo API key, GitHub Secret hoặc workflow trong bước xác minh.
+3. Chỉ khi account/quota/cost phù hợp và phạm vi triển khai được chấp thuận, thực hiện một API request tối thiểu trong môi trường an toàn.
+4. Đánh giá chất lượng independent review trước; sau đó thử debate/counter-review có người chuyển tiếp.
+5. Chỉ cân nhắc GitHub Actions tự động sau khi manual MVP chứng minh có giá trị thực tế.
+
+Orchestrator/Task Continuity PoC tiếp tục được xếp sau giai đoạn kiểm chứng Advisor 02. Không phát sinh chi phí, tạo credential, cài công cụ hoặc thay đổi Windows khi chưa được duyệt riêng.

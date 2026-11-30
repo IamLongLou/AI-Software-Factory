@@ -44,7 +44,7 @@
 | [FACTORY_STATE.md](FACTORY_STATE.md) | Ảnh chụp trạng thái vận hành hiện tại: baseline được duyệt, stack, mức sẵn sàng, rủi ro và công việc tiếp theo. Đây là trang trạng thái ngắn gọn của Factory. | Sau quyết định, PoC, merge hoặc thay đổi trạng thái quan trọng. |
 | [PROJECTS.md](PROJECTS.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [MIGRATION_MAP.md](MIGRATION_MAP.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
-| [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) | Đặc tả chuẩn Tầng 2 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 1 hoặc có kết quả PoC. |
+| [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) | Đặc tả chuẩn Tầng 2 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
 

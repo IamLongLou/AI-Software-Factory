@@ -48,7 +48,7 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 - **Advisor 01:** cố vấn chính; hỗ trợ nghiên cứu, phân tích, kiến trúc, lập kế hoạch và giải thích.
 - **Advisor 02:** cố vấn độc lập; đánh giá riêng, tìm giả định yếu/rủi ro và tranh biện sau khi đã hoàn thành lượt độc lập. YandexGPT đã được chọn cho vai trò này ở cấp thiết kế nhưng chưa tích hợp runtime.
 - **Execution Agents:** các vai trò logic như Researcher, Planner, Developer, Tester/QA, Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho mỗi vai trò.
-- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Công cụ cụ thể chưa được chọn hoặc triển khai.
+- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Lộ trình khởi đầu đã chọn là Level 0 manual với GitHub Issues/Projects/PR + IntelliJ Copilot, ưu tiên PoC JetBrains Air; Level 1 chuẩn hóa cấu hình/Actions. Chưa triển khai Orchestrator riêng; framework nâng cao chưa được chọn.
 - **Builder tùy chọn:** Google AI Studio Build hoặc công cụ phù hợp có thể tạo scaffold/prototype khi thực sự tiết kiệm thời gian; không phải bước bắt buộc.
 - **GitHub:** nơi lưu mã nguồn, issue, branch, PR, quyết định, bằng chứng và artifact được phép chia sẻ.
 
@@ -92,6 +92,6 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 ## 8. Trạng thái công nghệ
 
-Các framework, coding agent, builder, provider và workflow engine trong shortlist chỉ là ứng viên cho đến khi được kiểm tra và thử nghiệm. Không coi tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
+IntelliJ IDEA + GitHub Copilot là coding-agent hướng khởi đầu đã chọn; JetBrains Air là hướng PoC ưu tiên để đánh giá session/worktree, chưa xác nhận cài đặt hoặc phù hợp. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal và các workflow engine khác vẫn là ứng viên nghiên cứu Level 3, chưa chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
 
 Ưu tiên đánh giá công cụ có sẵn theo Task Continuity, human control, dễ cài/vận hành, bảo mật, quota/chi phí, khả năng thay thế và giá trị học hỏi trước khi quyết định tự xây.

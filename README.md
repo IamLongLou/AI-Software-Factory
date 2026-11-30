@@ -25,6 +25,7 @@ Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.m
 - [MIGRATION_MAP.md](MIGRATION_MAP.md) — hồ sơ lịch sử di chuyển cấu trúc.
 - [FILE_MAP.md](FILE_MAP.md) — chức năng, phạm vi và nguồn chuẩn của từng file Markdown trong repository.
 - [TIER_2_AI_CONVERSATION.md](TIER_2_AI_CONVERSATION.md) — đặc tả chuẩn Tầng 2 AI Conversation Web-tab first.
+- [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md) — thiết kế Tầng 5 với Paperclip + LangGraph; lựa chọn đã chốt, chưa triển khai.
 - [ai-coordination/](ai-coordination/README.md) — quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành của AI Team.
 
 ## Các project hiện có

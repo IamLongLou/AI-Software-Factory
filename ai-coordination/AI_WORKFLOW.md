@@ -16,7 +16,7 @@ Mỗi lần bàn giao phải xác định:
 - Lệnh kiểm thử đã chạy cùng kết quả thực tế.
 - Vấn đề còn thiếu, rủi ro và quyết định cần Product Owner.
 
-Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình ba giai đoạn và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
+Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình brief/handoff và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
 
 ## 2. Vai trò và quyền mặc định
 
@@ -62,7 +62,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 
 Trong giai đoạn Orchestrator chưa có, các thao tác điều phối được thực hiện thủ công bằng công cụ đã được cho phép. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
 
-## 4. Quy tắc Git và cô lập AI Studio
+## 4. Quy tắc Git và cô lập builder/intake
 
 - `main` là nhánh ổn định; không dùng để thử nghiệm trực tiếp.
 - Branch có thể dùng quy ước: `feat/<task-id>-<short-name>`, `fix/<task-id>-<short-name>`, `docs/<short-name>`, `handoff/<handoff-id>`.

@@ -70,7 +70,7 @@ Vì repository này là Public:
 
 ## 8. Quyền thực thi
 
-Mọi hành động trên máy phải tuân theo kiến trúc thực thi và bảo mật đã được chấp thuận. Với phân hệ Local Environment & System Operations dự kiến, người dùng đã xác nhận ba ranh giới: Workspace isolation, Gateway-only execution và Restricted GUI. Không được tuyên bố Gateway hoặc cơ chế thực thi trên Windows đã được triển khai; chúng vẫn đang ở giai đoạn thiết kế.
+Mọi hành động trên máy phải tuân theo kiến trúc thực thi và bảo mật đã được chấp thuận. Với phân hệ Local Environment & System Operations dự kiến, người dùng đã xác nhận ba ranh giới: Workspace isolation, Gateway-only execution và Restricted GUI. Không được tuyên bố Gateway hoặc cơ chế thực thi trên Windows đã được triển khai; chúng vẫn đang ở giai đoạn thiết kế. Việc đã chọn IntelliJ + Copilot và ưu tiên PoC Air không cấp quyền thực thi trực tiếp: mọi thao tác local phải tuân thủ MEM-007, không được bypass Gateway. Trước khi Gateway được triển khai/kiểm thử, chỉ được thực hiện PoC read-only hoặc môi trường thử nghiệm disposable có giới hạn và giám sát theo phê duyệt cụ thể.
 
 ## 9. Kỷ luật thay đổi
 

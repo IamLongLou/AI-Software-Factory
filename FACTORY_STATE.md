@@ -36,15 +36,16 @@ Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_
 | Tầng 1 — AI Conversation (Web-tab first) | Founder/Product Owner + Conversation Manager + tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi do người dùng mở/bind | Thiết kế provider pool đã chốt; tab manager/connector chưa triển khai hoặc xác minh |
 | Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Tùy chọn; đầu ra qua intake riêng, branch/commit và review |
 | Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng | Hướng PoC đã chốt; chưa cài/xác minh hoàn tất, chưa tạo API key |
-| Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + Pull Requests + Actions | Đã chọn làm nguồn chuẩn; cần tiếp tục cấu hình/kiểm chứng |
-| Orchestrator | Thin cross-layer coordination layer | Kiến trúc đã chọn; chưa triển khai riêng |
+| Tầng 4 — Orchestrated Product Factory | Orchestrator + Functional Departments + Project Squads; GitHub Issues/Projects/PR/Actions | Kiến trúc mục tiêu; tiếp nhận handover từ Tầng 3 và điều phối agent hoàn thiện sản phẩm; chưa triển khai |
+| GitHub | Issues + Projects + Pull Requests + Actions | System of record cho task, source, review, CI và evidence; không phải Orchestrator |
+| Execution Security | MEM-007 / Execution Gateway | Ranh giới xuyên suốt; Gateway kỹ thuật chưa triển khai |
 | Execution Security | MEM-007 / Execution Gateway | Ranh giới đã duyệt; Gateway kỹ thuật chưa triển khai |
 
 JetBrains Air không thuộc baseline bắt buộc của Tầng 3 hiện tại; có thể đánh giá lại sau. Không coi lựa chọn công cụ là xác nhận đã cài, có entitlement, quota, credential hoặc khả năng thực thi đã được kiểm chứng.
 
 ## 4. Orchestrator: lộ trình được chọn
 
-Orchestrator là lớp điều phối mỏng chạy ngang bốn tầng, không phải tầng sản phẩm riêng và không cần tự xây multi-agent platform ngay. Triển khai tuần tự:
+Orchestrator là bộ điều phối của Tầng 4, không điều hành Tầng 1–3. Product Owner trực tiếp quản lý ba tầng đầu; sau khi nhận Product Handover Package đạt DoR từ Tầng 3, Orchestrator mới gọi các agent/phòng ban và điều phối quy trình hoàn thiện sản phẩm. Không cần tự xây multi-agent platform lớn ngay. Triển khai tuần tự:
 
 1. **Level 0 — Manual orchestration:** Product Owner điều phối trực tiếp; dùng GitHub Issues/Projects/PR và công cụ sẵn có ở Tầng 3.
 2. **Level 1 — Configuration-first:** Issue templates, labels, Project fields, `AGENTS.md`, GitHub Actions quality gates, YAML/Markdown registry và handoff conventions.
@@ -95,4 +96,4 @@ Mọi quota/terms/data policy phải xác minh theo provider, account và channe
 7. Đánh giá AI Advisor 02 Web peer theo bộ tiêu chí ở transcript 17: chất lượng/trải nghiệm, usage limit, context rollover, GitHub read/write và concurrent interaction; chưa chọn provider.
 8. Telegram Technical Spike vẫn cần phê duyệt riêng.
 
-**Không có công cụ, credential, workflow, Gateway, Orchestrator hoặc thay đổi Windows nào được triển khai chỉ bởi việc cập nhật tài liệu này.**
+**Không có công cụ, credential, workflow, Gateway, Orchestrator/phòng ban agent hoặc thay đổi Windows nào được triển khai chỉ bởi việc cập nhật tài liệu này.**

@@ -35,7 +35,7 @@ Không tổ chức theo kiểu mỗi phòng ban phải có một model hoặc m�
 - **Functional Departments:** định nghĩa năng lực, quy trình, tiêu chuẩn, artifact và reviewer chuyên môn.
 - **Project Squad:** tập hợp các vai trò cần thiết cho một sản phẩm/task; quy mô thay đổi theo độ phức tạp.
 - **Agent Registry:** ánh xạ vai trò logic → kỹ năng → runtime → provider/model đã kiểm chứng → quyền → chất lượng/quota.
-- **Orchestrator (Tầng 5):** sau khi nhận handover đạt DoR, phân công agent/phòng ban, theo dõi dependency và kiểm soát luồng hoàn thiện sản phẩm; không thay thế Product Owner và không tự phán quyết nghiệp vụ.
+- **Bộ điều hành Tầng 5 (Paperclip + LangGraph):** Paperclip quản lý tổ chức, Agent, phân công và trạng thái điều hành; LangGraph triển khai workflow đã duyệt để điều phối luồng hoàn thiện sản phẩm. Chỉ tiếp nhận Product Intake đạt DoR và Operational Readiness hợp lệ; không thay thế Product Owner.
 
 Một agent có thể đảm nhiệm nhiều vai trò nếu đủ năng lực và không tạo xung đột kiểm soát. Một vai trò có thể đổi provider/model mà không đổi quy trình. Với các bước cần độc lập (code review, security review, acceptance review), ưu tiên reviewer khác model/provider hoặc ít nhất khác phiên/context; không để agent tự xác nhận duy nhất sản phẩm do chính nó tạo.
 

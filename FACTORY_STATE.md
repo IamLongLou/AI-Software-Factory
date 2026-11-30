@@ -11,7 +11,7 @@ AI Software Factory là workbench phát triển phần mềm do con người ch�
 
 Nguyên tắc chiến lược: **Adopt → Adapt → Build → Own**. Tận dụng giải pháp có sẵn trước, tích hợp mỏng, chỉ tự xây phần thiếu đã được chứng minh và từng bước làm chủ dữ liệu, policy, task state cùng khả năng thay thế.
 
-Đọc [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; đây là tài liệu onboarding cho người mới.
+Đọc [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; đây là tài liệu onboarding cho người mới. Tra [FILE_MAP.md](FILE_MAP.md) để biết mỗi tài liệu trong repository chịu trách nhiệm cho nội dung nào.
 
 ## 2. Các quyết định nền tảng đã được chấp thuận
 

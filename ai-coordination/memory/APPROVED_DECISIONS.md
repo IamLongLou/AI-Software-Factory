@@ -143,7 +143,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Blueprint:** docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md. Phòng ban, logical modules, DoR/DoD, KPI và provider-role mapping trong blueprint là đề xuất thiết kế; cần PoC và Product Owner review trước triển khai.
 
 
-## MEM-012 — Kiến trúc bốn tầng và Controlled Local Engineering Execution
+## MEM-012 — [LỊCH SỬ] Kiến trúc bốn tầng và Controlled Local Engineering Execution
+
+> Quyết định lịch sử; thứ tự tầng hiện hành được MEM-015 thay thế.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG VÀ PHẠM VI PoC; TRIỂN KHAI KỸ THUẬT CÒN CHỜ APPROVAL GATE RIÊNG  
 **Ngày:** 2026-11-30
@@ -179,7 +181,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Nguồn trạng thái công cụ/provider:** `docs/factory/TOOLING_LANDSCAPE.md`
 
 
-## MEM-013 — Tầng 1 sử dụng AI Conversation theo mô hình Web-tab first
+## MEM-013 — [LỊCH SỬ] AI Conversation Web-tab first (hiện là Tầng 2 theo MEM-015)
+
+> Nội dung thiết kế Web-tab first vẫn có hiệu lực; chỉ số tầng cũ đã được MEM-015 cập nhật.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN THIẾT KẾ; TRIỂN KHAI CÔNG CỤ/TAB CONNECTOR CÒN CHỜ DISCOVER, EVALUATE VÀ APPROVAL RIÊNG  
 **Ngày:** 2026-11-30
@@ -204,7 +208,9 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Danh mục công cụ/provider:** docs/factory/TOOLING_LANDSCAPE.md
 
 
-## MEM-014 — Human-led Tầng 1–3 và Orchestrated Product Factory tại Tầng 4
+## MEM-014 — [ĐÃ ĐƯỢC MEM-015 THAY THẾ] Human-led Tầng 1–3 và Orchestrated Product Factory tại Tầng 4
+
+> Lưu hồ sơ lịch sử. Thứ tự tầng và vị trí Orchestrator hiện hành được MEM-015 thay thế.
 
 **Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG KIẾN TRÚC; ORCHESTRATOR VÀ CÁC PHÒNG BAN TẦNG 4 CHƯA TRIỂN KHAI  
 **Ngày:** 2026-11-30

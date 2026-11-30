@@ -75,3 +75,27 @@ Không đưa đường dẫn ổ đĩa cá nhân, vị trí secret, tên profile
 3. Tiếp tục nghiên cứu cơ chế thực thi ranh giới Workspace trên Windows cho Execution Gateway.
 4. Tiếp tục thiết kế Company Structure, AI Employee Registry, quy trình SDLC và chính sách định tuyến provider/quota cho Orchestrator.
 5. Chỉ bắt đầu Technical Spike của project hoặc triển khai hệ thống khi có phê duyệt rõ ràng từ Product Owner.
+
+
+## 8. Làm rõ định hướng Human-led Multi-Agent — 2026-11-30
+
+Product Owner làm rõ Factory không nhằm trở thành công ty AI tự trị. Đây là workbench phát triển phần mềm do con người chỉ huy, dùng nhiều AI cố vấn và coding agent để tăng tốc nghiên cứu, xây dựng, kiểm thử và hoàn thiện sản phẩm.
+
+Mục tiêu kép: Product Output (sản phẩm, prototype, code, test, tài liệu và artifact kỹ thuật) + Learning Output (kiến thức, kỹ thuật, phương pháp luận, lý do lựa chọn, trade-off và bài học). Học hỏi là ưu tiên tối thượng.
+
+Nguyên tắc mới được làm rõ:
+- Reuse-first: ưu tiên framework/coding agent/mã nguồn mở phù hợp trước khi tự xây.
+- Free-first phân biệt Chat AI Web, CLI/subscription và Provider API; không coi quota các kênh này có thể chuyển đổi.
+- Google AI Studio Build là builder tùy chọn.
+- Có thể chạy nhiều agent trên worktree độc lập; mỗi workspace/branch chỉ có một writer.
+- Task Continuity là tiêu chí kiến trúc ưu tiên hàng đầu.
+
+Paperclip, Armada, OpenHands SDK, MetaGPT, ChatDev, LangGraph, Temporal, LiteLLM và OmniRoute chỉ là ứng viên nghiên cứu; chưa công cụ nào được chọn/cài đặt/tích hợp. Xem [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md) và [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md).
+
+## 9. Bước tiếp theo
+
+1. Đánh giá Paperclip và Armada theo human control, Task Continuity, coding CLI, Windows fit và mức dễ vận hành.
+2. Làm PoC trong workspace mẫu; chưa cài đồng loạt công cụ hay thay đổi cấu hình máy.
+3. Kiểm chứng riêng Chat AI Web, CLI subscription và API của từng provider.
+4. Xác định cách xuất Product Output và Learning Output.
+5. Chỉ chọn Orchestrator sau khi so sánh và có bằng chứng; ưu tiên tái sử dụng hơn tự xây.

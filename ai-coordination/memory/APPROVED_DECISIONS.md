@@ -81,3 +81,34 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 - Việc tạo tài khoản, phát sinh chi phí, cấp credential và bật workflow thực tế cần yêu cầu triển khai tiếp theo.
 
 **Tài liệu thiết kế:** ai-coordination/providers/YANDEXGPT_ADVISOR_DESIGN.md
+
+
+## MEM-010 — Định hướng Human-led Multi-Agent và Reuse-first
+
+**Trạng thái:** ĐÃ CHẤP THUẬN Ở CẤP NGUYÊN TẮC; CÔNG NGHỆ CHƯA CHỐT  
+**Ngày:** 2026-11-30
+
+**Quyết định:**
+- Factory là workbench phát triển phần mềm do con người chỉ huy, không phải hệ thống AI tự trị.
+- Product Owner giữ quyền cuối cùng về mục tiêu, phạm vi, ngân sách, quyền thực thi, merge và release.
+- Kết hợp nhiều AI cố vấn/coding agent khi có lợi; vai trò logic không gắn cứng với provider/model.
+- Mục tiêu kép là tăng tốc hoàn thiện sản phẩm và tích lũy kiến thức/phương pháp; học hỏi là ưu tiên tối thượng.
+- Free-first phân biệt Chat AI Web, coding CLI/subscription và Provider API; không coi quota web là API credit, không né giới hạn.
+- Reuse-first: ưu tiên framework, coding agent và dự án mã nguồn mở phù hợp trước khi tự xây.
+- Google AI Studio Build là builder tùy chọn.
+- Task Continuity là tiêu chí kiến trúc ưu tiên hàng đầu. Cho phép song song trên worktree riêng; mỗi workspace/branch chỉ có một writer.
+
+**Chưa quyết định:** Orchestrator, workflow engine, provider/runtime mapping, concurrency limit và cloud/local worker topology.
+
+**Giới hạn:** MEM-010 không phê duyệt cài đặt, tạo API key, phát sinh chi phí, thay đổi Windows, triển khai Orchestrator/Gateway hoặc auto-merge/deploy.
+
+
+### Làm rõ thêm MEM-010 — Tận dụng trước, tự xây sau, hướng tới tự chủ
+
+Thứ tự ưu tiên áp dụng là **Adopt → Adapt → Build → Own**:
+- Ưu tiên sử dụng giải pháp đã có và đã chứng minh phù hợp.
+- Tích hợp bằng cấu hình, adapter hoặc plugin mỏng trước khi tự viết hệ thống riêng.
+- Chỉ tự xây phần còn thiếu khi có khoảng trống/yêu cầu đặc thù rõ ràng và có so sánh chi phí vòng đời.
+- Từng bước làm chủ dữ liệu, task state, policy, interface và khả năng thay thế/tự vận hành thành phần cốt lõi.
+
+Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luyện model nền hoặc self-host tất cả. Không xây trước những gì chưa cần; ưu tiên thời gian cho sản phẩm, nghiên cứu và học hỏi.

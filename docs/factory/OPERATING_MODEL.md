@@ -92,11 +92,21 @@ Chưa chốt Temporal, LangGraph hay custom task engine. Chỉ quyết định s
 
 Với task quan trọng, Learning Output nên ghi vấn đề/giả thuyết, kiến thức nền, phương án và trade-off, tài liệu tham khảo, cách kiểm chứng, test/evidence, kết quả và bài học. Artifact có thể là ADR, Research Note, Experiment Report, Test Report hoặc Learning Note. Mức ghi chép phải tương xứng với giá trị task.
 
-## 8. Reuse-first và tiêu chí chọn công cụ
+## Nguyên tắc tối thượng: Tận dụng trước, tự xây sau, hướng tới tự chủ
 
-Ưu tiên theo thứ tự: tính năng sẵn có trong công cụ đang dùng → framework/dự án mã nguồn mở phù hợp → adapter/extension nhỏ → tự xây phần còn thiếu hoặc cần enforcement riêng.
+Factory phải ưu tiên sử dụng những gì đã tồn tại và đã giải quyết tốt vấn đề: framework, phần mềm mã nguồn mở, coding agent, SDK, dịch vụ cloud, workflow engine và công cụ vận hành. Mục tiêu là rút ngắn thời gian xây dựng, tăng tốc hoàn thiện sản phẩm và dành nguồn lực cho nghiên cứu, học hỏi, kiểm chứng thay vì viết lại những thành phần phổ biến.
 
-Đánh giá theo Task Continuity, human control, runtime/API compatibility, workspace isolation, Windows/cloud fit, bảo mật, quota/chi phí, license/dependencies, bảo trì và thời gian cài/vận hành. Không chạy nhiều orchestrator trùng chức năng; chỉ một hệ thống làm chủ task lifecycle.
+Thứ tự hành động:
+1. **Adopt — Dùng:** ưu tiên công cụ/framework đã trưởng thành, phù hợp và có thể kiểm chứng.
+2. **Adapt — Tích hợp/tùy biến:** cấu hình, viết adapter, plugin hoặc workflow mỏng để chúng phối hợp; không fork hoặc sửa sâu nếu chưa cần.
+3. **Build — Tự xây phần thiếu:** chỉ viết thành phần riêng khi có khoảng trống rõ ràng, yêu cầu đặc thù/kiểm soát/bảo mật mà giải pháp có sẵn không đáp ứng, hoặc tổng chi phí vòng đời của giải pháp có sẵn cao hơn.
+4. **Own — Từng bước làm chủ:** hiểu cách vận hành, giữ quyền kiểm soát dữ liệu/trạng thái/chính sách và khả năng thay thế hoặc tự vận hành các thành phần cốt lõi khi cần.
+
+Tự chủ dài hạn không đồng nghĩa tự viết lại mọi framework, tự huấn luyện foundation model hoặc bắt buộc self-host toàn bộ hệ thống. Tự chủ nghĩa là có thể hiểu, kiểm soát, thay thế hoặc tự vận hành những thành phần cốt lõi; tránh khóa chặt vào một vendor; bảo đảm task state, artifact, dữ liệu và quy trình có thể xuất/chuyển đổi.
+
+Không biến mục tiêu tự chủ tương lai thành lý do để xây quá nhiều ngay từ đầu. Chỉ đầu tư vào thành phần riêng khi có bằng chứng về nhu cầu; ưu tiên interface/adapter có thể thay thế.
+
+Khi đánh giá framework/dịch vụ, cân nhắc Task Continuity, human control, runtime/API compatibility, workspace isolation, Windows/cloud fit, bảo mật, quota/chi phí, license/dependencies, mức bảo trì và thời gian cài/vận hành. Không chọn chỉ vì số lượng tính năng hoặc stars; cần PoC theo workflow thật.
 
 ## 9. Local, cloud và an toàn
 
@@ -104,10 +114,19 @@ Với task quan trọng, Learning Output nên ghi vấn đề/giả thuyết, ki
 
 Mọi thao tác local phải tuân theo Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai. Không xóa dữ liệu ngoài workspace, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc gửi dữ liệu nhạy cảm ra ngoài. Duy trì least privilege, approval gate, audit log, checkpoint/backup, pause/stop/revoke. Không tự merge/release/deploy.
 
-## 10. Trạng thái định hướng
+## 11. Trạng thái định hướng
 
 **Đã làm rõ:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first tuân thủ; Reuse-first; AI Studio là builder tùy chọn; Task Continuity là tiêu chí ưu tiên hàng đầu.
 
 **Chưa quyết định:** Paperclip/Armada/OpenHands hay công cụ khác; tự xây Orchestrator hay adapter; Temporal/LangGraph/custom engine; provider mapping; concurrency limit; cloud/local worker topology.
 
 Xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Các công cụ trong đó chỉ là ứng viên nghiên cứu.
+
+
+## 10. Lộ trình tự chủ theo từng bước
+
+- **Hiện tại:** dùng công cụ có sẵn để nhanh chóng hình thành workflow và tạo sản phẩm; chỉ viết cấu hình/adapter tối thiểu.
+- **Làm chủ:** chuẩn hóa interface, task schema, event/audit format, provider adapter và artifact format để có thể thay thế từng công cụ.
+- **Tự chủ khi cần:** tự quản lý những phần thật sự tạo lợi thế hoặc cần kiểm soát cao như task state, policy, integration và dữ liệu; cân nhắc tự vận hành/self-host một số dịch vụ khi có lợi ích rõ ràng.
+
+Mỗi giai đoạn phải tạo giá trị thực tế. Không xây trước những thành phần chưa cần và không hy sinh tốc độ giao sản phẩm chỉ để đạt kiến trúc tự chủ trên giấy.

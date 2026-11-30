@@ -175,3 +175,16 @@ Với task có ý nghĩa, ngoài Product Output cần lưu Learning Output phù 
 ## 15. Task Continuity là tiêu chí kiến trúc ưu tiên
 
 Worker tiếp quản phải đối chiếu task state với branch, commit, filesystem, process và test evidence trước khi sửa. Không tự retry side effect chưa rõ; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Công nghệ Orchestrator/workflow engine chưa được lựa chọn.
+
+
+## 16. Tận dụng trước, tự xây sau, hướng tới tự chủ
+
+Trước khi đề xuất viết một thành phần mới, Agent/Planner phải kiểm tra tính năng đã có trong công cụ hiện dùng, framework và dự án mã nguồn mở được duy trì, SDK/API hoặc adapter phù hợp. Thứ tự ưu tiên là Adopt → Adapt → Build → Own.
+
+- Ưu tiên dùng giải pháp có sẵn nếu đáp ứng yêu cầu chất lượng, bảo mật, quyền kiểm soát và Task Continuity.
+- Ưu tiên cấu hình/adapter/plugin mỏng trước khi fork hoặc sửa sâu.
+- Chỉ tự xây khi ghi rõ khoảng trống, phương án có sẵn đã khảo sát, lý do không phù hợp và chi phí bảo trì dự kiến.
+- Lựa chọn nên giữ khả năng thay thế: interface rõ, dữ liệu và task state có thể export, tránh gắn chặt vào API/format độc quyền khi có lựa chọn hợp lý.
+- Tự chủ dài hạn là khả năng hiểu, kiểm soát, thay thế và tự vận hành phần cốt lõi khi cần; không phải tự viết lại mọi thứ hoặc self-host bằng mọi giá.
+
+Mục tiêu là dành thời gian cho sản phẩm và học hỏi, không tiêu hao thời gian xây lại những thành phần đã có. Xem [OPERATING_MODEL.md](../docs/factory/OPERATING_MODEL.md).

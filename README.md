@@ -7,6 +7,7 @@
 ## Nguyên tắc chung
 
 - **Con người giữ quyền chỉ huy:** Người dùng là Commander / Founder / Product Owner và có quyền quyết định cuối cùng.
+- **Tận dụng trước, tự xây sau:** ưu tiên framework, phần mềm và agent đã có; chỉ tự xây phần thiếu; từng bước làm chủ và hướng tới tự chủ dài hạn.
 - **Ưu tiên miễn phí, chống phụ thuộc hạn mức và tiết kiệm token:** Ưu tiên dịch vụ miễn phí hoặc hạn mức rộng, đa nhà cung cấp hợp lệ, kiểm soát quota và không tìm cách vượt giới hạn nhà cung cấp.
 - **Ưu tiên dịch vụ đám mây:** Ưu tiên inference từ xa để bảo vệ CPU, GPU và RAM của máy người dùng.
 - **Quyền tối thiểu cần thiết:** Agent chỉ nhận quyền cần thiết cho nhiệm vụ và project được giao.

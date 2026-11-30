@@ -73,3 +73,12 @@ Mục tiêu kép: Product Output (sản phẩm, prototype, code, test và artifa
 
 **Chưa quyết định:** Orchestrator, workflow engine, provider/runtime mapping, concurrency limit và cloud/local worker topology.  
 **Chưa triển khai:** không cài công cụ mới, không tạo credential, không thay đổi Windows hoặc runtime sản phẩm trong cập nhật tài liệu này.
+
+
+## Nguyên tắc tối thượng — Tận dụng trước, tự xây sau, hướng tới tự chủ
+
+Factory ưu tiên dùng framework, phần mềm, coding agent và dịch vụ đã có để tối ưu thời gian/tốc độ; dành công sức cho nghiên cứu, học hỏi và sản phẩm thay vì viết lại thành phần phổ biến.
+
+Thứ tự ưu tiên: Adopt → Adapt → Build → Own. Chỉ tự xây khi có khoảng trống rõ hoặc yêu cầu đặc thù/kiểm soát/bảo mật không được giải pháp sẵn có đáp ứng. Tự chủ dài hạn là từng bước làm chủ dữ liệu, trạng thái, chính sách và khả năng thay thế/tự vận hành thành phần cốt lõi; không đồng nghĩa tự viết lại toàn bộ hay self-host bằng mọi giá.
+
+Nguyên tắc này được bổ sung vào MEM-010 và tài liệu mô hình vận hành. Chưa lựa chọn/cài đặt công cụ mới trong lần cập nhật này.

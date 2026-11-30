@@ -101,3 +101,14 @@ Chỉ các quyết định Product Owner đã chấp thuận rõ ràng mới đ�
 **Chưa quyết định:** Orchestrator, workflow engine, provider/runtime mapping, concurrency limit và cloud/local worker topology.
 
 **Giới hạn:** MEM-010 không phê duyệt cài đặt, tạo API key, phát sinh chi phí, thay đổi Windows, triển khai Orchestrator/Gateway hoặc auto-merge/deploy.
+
+
+### Làm rõ thêm MEM-010 — Tận dụng trước, tự xây sau, hướng tới tự chủ
+
+Thứ tự ưu tiên áp dụng là **Adopt → Adapt → Build → Own**:
+- Ưu tiên sử dụng giải pháp đã có và đã chứng minh phù hợp.
+- Tích hợp bằng cấu hình, adapter hoặc plugin mỏng trước khi tự viết hệ thống riêng.
+- Chỉ tự xây phần còn thiếu khi có khoảng trống/yêu cầu đặc thù rõ ràng và có so sánh chi phí vòng đời.
+- Từng bước làm chủ dữ liệu, task state, policy, interface và khả năng thay thế/tự vận hành thành phần cốt lõi.
+
+Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luyện model nền hoặc self-host tất cả. Không xây trước những gì chưa cần; ưu tiên thời gian cho sản phẩm, nghiên cứu và học hỏi.

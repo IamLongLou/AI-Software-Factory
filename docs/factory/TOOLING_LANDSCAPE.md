@@ -58,7 +58,18 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 - https://aistudio.google.com/
 - Dùng để tạo prototype/scaffold khi tiết kiệm thời gian; không phải Orchestrator/Task Continuity Engine và không bắt buộc với mọi dự án.
 
-## 8. Tiêu chí đánh giá
+## 8. Nguyên tắc lựa chọn: Adopt → Adapt → Build → Own
+
+**Ưu tiên tuyệt đối là tận dụng thứ đã có trước khi tự xây.** Công cụ có sẵn giúp rút ngắn thời gian tạo Factory, tăng tốc công việc sản phẩm và giải phóng thời gian cho nghiên cứu/học hỏi.
+
+- **Adopt:** dùng framework, phần mềm, coding agent hoặc dịch vụ đã trưởng thành và phù hợp.
+- **Adapt:** cấu hình, kết nối bằng adapter/plugin/API và tùy biến quy trình; ưu tiên lớp tích hợp mỏng, có thể thay thế.
+- **Build:** chỉ tự viết phần còn thiếu hoặc cần kiểm soát riêng sau khi chứng minh giải pháp hiện có không đáp ứng, hoặc chi phí tích hợp/vận hành cao hơn.
+- **Own:** từng bước làm chủ dữ liệu, task state, chính sách, định dạng artifact và khả năng thay thế/tự vận hành các thành phần cốt lõi.
+
+Mục tiêu tự chủ dài hạn không có nghĩa phải tự viết lại framework, tự huấn luyện model nền hoặc self-host toàn bộ. Tự chủ là hiểu, kiểm soát và có khả năng thay thế/tự vận hành phần cốt lõi. Không nên xây quá sớm chỉ để có cảm giác độc lập.
+
+## 9. Tiêu chí đánh giá
 
 1. Task Continuity và phục hồi sau process crash.
 2. Human approval, pause/stop, không auto-merge/deploy.
@@ -70,7 +81,7 @@ Trước khi cài đặt hoặc vận hành phải kiểm tra lại phiên bản
 8. License, dependencies, security policy, release và hoạt động dự án.
 9. Thời gian cài, tài nguyên vận hành, độ đơn giản và khả năng thay thế.
 
-## 9. PoC đề xuất
+## 10. PoC đề xuất
 
 Dùng repository/workspace mẫu, không tự động sửa dự án chính:
 - Kết nối hai coding runtime bằng login/API chính thức.
@@ -83,7 +94,7 @@ Dùng repository/workspace mẫu, không tự động sửa dự án chính:
 
 Không cài đồng loạt công cụ chồng lấn. Chỉ chốt sau PoC.
 
-## 10. Nguồn chính
+## 11. Nguồn chính
 
 - Paperclip: https://github.com/paperclipai/paperclip
 - Paperclip adapters: https://github.com/paperclipai/paperclip/blob/master/docs/adapters/overview.md

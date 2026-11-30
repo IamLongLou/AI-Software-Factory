@@ -3,13 +3,15 @@
 **Mục đích:** Nơi ghi trạng thái lựa chọn, sử dụng, kiểm chứng và shortlist công cụ/provider của Factory. Tài liệu này trả lời: công cụ nào đã chọn, đã dùng, cần PoC hay chỉ là ứng viên nghiên cứu.
 
 **Cập nhật:** 2026-11-30  
-**Trạng thái chung:** Kiến trúc bốn tầng đã được chốt; Tầng 3 chuyển sang PoC IntelliJ + Cline + Roo Code + Gemini Free, Copilot dự phòng. Gateway kỹ thuật chưa triển khai; PoC controlled execution chưa hoàn tất.
+**Trạng thái chung:** Kiến trúc năm tầng đã được chốt; Tầng 4 chuyển sang PoC IntelliJ + Cline + Roo Code + Gemini Free, Copilot dự phòng. Gateway kỹ thuật chưa triển khai; PoC controlled execution chưa hoàn tất.
 
 **Phân định nguồn chuẩn:**
 - [VISION_AND_DIRECTION.md](VISION_AND_DIRECTION.md) sở hữu ý đồ và mục tiêu.
 - [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) sở hữu kiến trúc tổ chức, vai trò và logical modules.
 - [FACTORY_STATE.md](../../FACTORY_STATE.md) sở hữu snapshot trạng thái hiện tại của Factory.
 - File này sở hữu danh mục công cụ/provider, trạng thái kiểm chứng, điều kiện lựa chọn và nguồn tham khảo.
+
+> **Cập nhật theo MEM-015:** Tầng 1 hiện là ChatGPT Web + nghiên cứu SRC; Tầng 2 là AI Conversation; Tầng 3 là Google AI Studio Build; Tầng 4 là Local AI Engineering (IntelliJ IDEA, Cline, Roo Code, Gemini Free; Copilot dự phòng); Tầng 5 là Orchestrated Product Factory đang thiết kế. NotebookLM và GitHub không phải tầng.
 
 ## 1. Baseline công cụ được chọn
 
@@ -26,7 +28,7 @@
 | Builder | Google AI Studio Build | Tùy chọn cho scaffold/prototype; không phải Orchestrator. |
 | Research/knowledge | NotebookLM / Gemini Notebook | Công cụ hỗ trợ nghiên cứu; GitHub vẫn là nguồn chuẩn cho quyết định, source, task và evidence. |
 
-### 1.1 Điều kiện bảo mật và quyền thực thi của Tầng 3
+### 1.1 Điều kiện bảo mật và quyền thực thi của Tầng 4
 
 - Mục tiêu là agent trực tiếp inspect, lập kế hoạch, cài/cấu hình công cụ được giao, sửa source, chạy PowerShell/terminal, build/test, đọc log, khắc phục lỗi và báo cáo bằng chứng.
 - Phân quyền L0 Inspect; L1 Workspace write; L2 Execute lệnh allowlist; L3 System changes (ví dụ JDK 21, plugin, PATH/JAVA_HOME). L3 cần approval riêng, nguồn/phiên bản rõ ràng và rollback.
@@ -36,9 +38,9 @@
 - Gemini Free phải qua kiểm tra model ID, quota, terms và data policy; mặc định PoC dùng synthetic/public data. Không tạo API key/billing hoặc gửi private data khi chưa có approval phù hợp.
 - Cline và Roo Code benchmark trên workspace riêng; không để hai agent cùng ghi một worktree. Copilot chỉ là fallback.
 
-## 2. Tầng 1 — AI Conversation Web-tab provider pool
+## 2. Tầng 2 — AI Conversation Web-tab provider pool
 
-Năm provider khởi đầu do Product Owner chốt cho Tầng 1: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. **Mặc định kết nối bằng tab Web do người dùng tự mở và đăng nhập.**
+Năm provider khởi đầu do Product Owner chốt cho Tầng 2: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. **Mặc định kết nối bằng tab Web do người dùng tự mở và đăng nhập.**
 
 | Provider | Web participant | Điều kiện / trạng thái |
 |---|---|---|
@@ -50,7 +52,7 @@ Năm provider khởi đầu do Product Owner chốt cho Tầng 1: ChatGPT, Gemin
 
 Một tab được người dùng bind và còn khả dụng tương ứng một participant Web active. Vì vậy số AI thực tế trong room phụ thuộc số tab đang mở/bind; không có giới hạn kiến trúc cứng là 3 hoặc 5. Nhiều tab cùng account không nhân quota.
 
-**API Mode không phải mặc định Tầng 1.** Có thể nghiên cứu API connector bổ sung sau này khi có use case và approval riêng; API participant phải được hiển thị là channel API với quota/billing riêng. ChatGPT Web subscription không bao gồm OpenAI API usage.
+**API Mode không phải mặc định Tầng 2.** Có thể nghiên cứu API connector bổ sung sau này khi có use case và approval riêng; API participant phải được hiển thị là channel API với quota/billing riêng. ChatGPT Web subscription không bao gồm OpenAI API usage.
 
 ### 2.1 Web-tab operation và Web Peer
 
@@ -70,17 +72,17 @@ Status tối thiểu: AVAILABLE, BUSY, NEEDS_USER_ACTION, RATE_LIMITED, DISCONNE
 
 ### 2.3 Tài nguyên AI đã có hoặc từng thử — hồ sơ tham chiếu
 
-Bảng này giữ lại lịch sử sử dụng/đánh giá trước khi chốt Web-tab first. Trạng thái lịch sử không có nghĩa công cụ đã kết nối hoặc còn là baseline Tầng 1 hiện tại.
+Bảng này giữ lại lịch sử sử dụng/đánh giá trước khi chốt Web-tab first. Trạng thái lịch sử không có nghĩa công cụ đã kết nối hoặc còn là baseline Tầng 2 hiện tại.
 
 | Tài nguyên | Vai trò / bối cảnh | Trạng thái cần hiểu đúng |
 |---|---|---|
 | ChatGPT Web / Advisor 01 | AI Web hội thoại đã dùng | Đã sử dụng thủ công; nay là một provider participant trong pool Web-tab first, không phải API endpoint. |
 | YandexGPT Independent API Reviewer | Blind independent review rồi debate/counter-review qua GitHub | Thiết kế MEM-009 được duyệt; account, model, API, billing, quota và workflow chưa xác minh. Vẫn là reviewer API riêng, không phải participant Web pool mặc định. |
-| Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới hoặc API connector Tầng 1 đã có. API không phải channel mặc định Tầng 1. |
-| Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
-| Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
-| Gemini Free | Model source ưu tiên cho Cline/Roo Code | Đã chọn định hướng cho Tầng 3; chưa tạo API key; quota/terms/data policy cần xác minh. Tách biệt Gemini Web tab Tầng 1. |
-| GitHub Copilot | Coding agent dự phòng | Giữ làm fallback Tầng 3; entitlement/quota/quyền cần xác minh. |
+| Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới hoặc API connector Tầng 2 đã có. API không phải channel mặc định Tầng 2. |
+| Cline | Coding agent Tầng 4 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Roo Code | Coding agent Tầng 4 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
+| Gemini Free | Model source ưu tiên cho Cline/Roo Code | Đã chọn định hướng cho Tầng 4; chưa tạo API key; quota/terms/data policy cần xác minh. Tách biệt Gemini Web tab Tầng 2. |
+| GitHub Copilot | Coding agent dự phòng | Giữ làm fallback Tầng 4; entitlement/quota/quyền cần xác minh. |
 | Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
 | Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn, không phải AI Conversation Manager. |
 | Gemini Web | Candidate từng được ưu tiên thử cho Web peer | Ghi nhận lịch sử đánh giá trước MEM-013. Gemini hiện nằm trong provider pool Web-tab first; các tiêu chí khả dụng, quota, context và connector vẫn cần thử nghiệm. GitHub repository import dạng snapshot không tự đồng bộ và không cung cấp commit history/PR/write. |
@@ -103,7 +105,7 @@ Các tiêu chí dưới đây được giữ lại từ yêu cầu Web peer trư
  
 ## 3. Provider/service candidates cần benchmark
 
-Các mục dưới đây là ứng viên bổ sung hoặc công cụ/API cho các tầng khác; không phải channel mặc định của Tầng 1. Tầng 1 đã chốt Web-tab first với ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mọi API connector phải qua đánh giá/approval riêng.
+Các mục dưới đây là ứng viên bổ sung hoặc công cụ/API cho các tầng khác; không phải channel mặc định của Tầng 2. Tầng 2 đã chốt Web-tab first với ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mọi API connector phải qua đánh giá/approval riêng.
 
 | Provider/service | Vai trò thử nghiệm hợp lý | Điều phải xác minh |
 |---|---|---|
@@ -130,7 +132,7 @@ Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Th
 
 | Công nghệ | Nhóm / bài toán chính | Cách Factory nên đánh giá | Trạng thái |
 |---|---|---|---|
-| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên đánh giá cho Orchestrator Tầng 4; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
+| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên đánh giá cho Orchestrator Tầng 5; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
 | **Temporal** | Durable workflow engine, event history, retry và worker recovery | So sánh khi cần workflow dài hạn, retry bền vững và recovery; đánh giá hạ tầng vận hành, idempotency và độ phức tạp | Ứng viên so sánh; chưa chọn/cài |
 | **Microsoft AutoGen** | Framework phối hợp hội thoại nhiều agent | Đánh giá khả năng phân vai, message flow, human-in-the-loop, tool execution và khả năng kiểm soát vòng lặp agent | Ứng viên nghiên cứu; chưa chọn/cài |
 | **CrewAI** | Role/task-oriented multi-agent orchestration | Đánh giá độ đơn giản khi mô hình hóa team/flow, state, observability, approval và khả năng thay provider/runtime | Ứng viên nghiên cứu; chưa chọn/cài |
@@ -204,6 +206,6 @@ Không giả định công cụ đã cài, có entitlement miễn phí, credenti
 
 ## 8. Phạm vi và lịch sử
 
-Thiết kế Tầng 1 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 3 với Gemini Web tab Tầng 1.
+Thiết kế Tầng 2 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](../../TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 4 với Gemini Web tab Tầng 2.
 
 Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

@@ -36,46 +36,45 @@
 - Gemini Free phải qua kiểm tra model ID, quota, terms và data policy; mặc định PoC dùng synthetic/public data. Không tạo API key/billing hoặc gửi private data khi chưa có approval phù hợp.
 - Cline và Roo Code benchmark trên workspace riêng; không để hai agent cùng ghi một worktree. Copilot chỉ là fallback.
 
-## 2. Tài nguyên AI đã có hoặc từng thử
+## 2. Tầng 1 — AI Conversation Web-tab provider pool
 
-| Tài nguyên | Vai trò dự kiến | Trạng thái cần hiểu đúng |
+Năm provider khởi đầu do Product Owner chốt cho Tầng 1: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. **Mặc định kết nối bằng tab Web do người dùng tự mở và đăng nhập.**
+
+| Provider | Web participant | Điều kiện / trạng thái |
 |---|---|---|
-| ChatGPT Web / Advisor 01 | Cố vấn chính | Đã sử dụng thủ công; không phải API endpoint. |
-| YandexGPT Independent API Reviewer | Blind independent review rồi debate/counter-review qua GitHub | Thiết kế MEM-009 được duyệt; account, model, API, billing, quota và workflow chưa xác minh. Đây không phải Web chat peer AI 02. |
-| Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới cho PoC hiện tại đã có. |
-| Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
-| Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
-| Gemini Free | Model source ưu tiên cho Cline/Roo Code | Đã chọn định hướng; chưa tạo API key; quota/terms/data policy cần xác minh. |
-| GitHub Copilot | Coding agent dự phòng | Giữ làm fallback; entitlement/quota/quyền cần xác minh. |
-| Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
-| Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn. |
-| Gemini Web | Ứng viên ưu tiên thử thực tế cho AI Advisor 02 dạng Web peer | Người dùng đánh giá trải nghiệm chat văn bản rộng; cần xác minh usage policy thực tế. GitHub repository import là snapshot tại thời điểm import, không tự đồng bộ và không cung cấp commit history/PR/write; chưa đáp ứng một mình toàn bộ tiêu chí. |
-| Claude Web | Ứng viên so sánh cho AI Advisor 02 dạng Web peer | Cần kiểm tra quota, GitHub integration, context sharing và khả năng đồng thời trên tài khoản thực tế; không giả định gói Free không giới hạn. |
+| ChatGPT | ChatGPT Web tab | Đã sử dụng thủ công; chưa có tab manager/connector được kiểm chứng |
+| Gemini | Gemini Web tab | Được chọn vào pool; Web tab/automation cần thử nghiệm |
+| DeepSeek | DeepSeek Web tab | Được chọn vào pool; Web tab/automation cần thử nghiệm |
+| Qwen | Qwen Web tab | Được chọn vào pool; Web tab/automation cần thử nghiệm |
+| Kimi | Kimi Web tab | Được chọn vào pool; Web tab/automation cần thử nghiệm |
 
-Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định miễn phí là vô hạn. Không gửi code private/sensitive tới Gemini Free trước khi xác minh điều khoản dữ liệu và có approval phù hợp.
+Một tab được người dùng bind và còn khả dụng tương ứng một participant Web active. Vì vậy số AI thực tế trong room phụ thuộc số tab đang mở/bind; không có giới hạn kiến trúc cứng là 3 hoặc 5. Nhiều tab cùng account không nhân quota.
 
-## 2A. AI Advisor 02 — tiêu chí chọn Web peer
+**API Mode không phải mặc định Tầng 1.** Có thể nghiên cứu API connector bổ sung sau này khi có use case và approval riêng; API participant phải được hiển thị là channel API với quota/billing riêng. ChatGPT Web subscription không bao gồm OpenAI API usage.
 
-Đây là vai trò hội thoại riêng, không đồng nhất với Provider API hay coding agent. Theo transcript ChatGPT (17), yêu cầu gồm:
-- Chất lượng suy luận và trải nghiệm chat tương đương hoặc tốt hơn ChatGPT Web.
-- Usage limit không thường xuyên chặn cuộc trao đổi; chấp nhận chuyển chat khi đầy context nhưng không xem việc bị khóa quota là điều mong muốn.
-- GitHub integration chính thức; mục tiêu cuối cùng là đọc project và có thể thực hiện thao tác GitHub sau approval.
-- Ba lớp context: Project Context, Live Discussion và Work State.
-- Hai luồng AI có thể hoạt động độc lập/song song; người dùng chủ động chọn AI trả lời, không phải chờ agent khác hoàn tất.
-- Ưu tiên miễn phí/hạn mức rộng hợp lệ; không tuyên bố dịch vụ nào vô hạn và không tìm cách né quota.
+### 2.1 Web-tab operation và Web Peer
 
-**Trạng thái:** chưa có provider được xác nhận đáp ứng đầy đủ. Gemini Web là ứng viên ưu tiên thử thực tế; import repository là snapshot, không thay thế GitHub connector/coding-agent có quyền và không tự đồng bộ PR/commit/write. Claude Web là ứng viên so sánh. YandexGPT API reviewer là một capability riêng.
+- Người dùng tự mở tab, tự đăng nhập, chủ động bind/unbind participant.
+- Browser connector chỉ thao tác trên tab được chọn; quyền trình duyệt phải giới hạn và có thể thu hồi.
+- Web Peer là capability/role của participant Web độc lập, không gắn cứng với provider cụ thể.
+- Các tab không tự chia sẻ hội thoại; Manager chuyển context và câu trả lời được chọn qua prompt tiếp theo.
+- Browser automation có thể gãy khi UI thay đổi hoặc provider yêu cầu xác minh; nếu không thể thao tác hợp lệ/ổn định thì chuyển sang human-mediated copy/paste.
+- Không lấy cookie/password/session token, không dùng private endpoint, không bypass CAPTCHA/anti-bot/rate limit hoặc né quota.
+
+### 2.2 Quota, status và fallback
+
+Quota thuộc tài khoản/provider, không thuộc tab. Nhiều tab trong cùng account vẫn chia sẻ hạn mức và chịu rate limit chung. Manager chỉ ghi quota chính xác nếu provider hiển thị/cung cấp; nếu không phải ghi UNKNOWN.
+
+Status tối thiểu: AVAILABLE, BUSY, NEEDS_USER_ACTION, RATE_LIMITED, DISCONNECTED, ERROR và UNKNOWN. Khi một tab lỗi/hết hạn mức, giữ lịch sử room, đánh dấu participant unavailable và cho người dùng chọn tab khác, chờ hoặc dùng human-mediated flow. Không tự xoay account, mở tab để né giới hạn hay bật billing.
 
 ## 3. Provider/service candidates cần benchmark
 
-Các mục dưới đây là **ứng viên nghiên cứu**, không phải dịch vụ đã kết nối, lựa chọn mặc định hoặc được phê duyệt billing.
+Các mục dưới đây là ứng viên bổ sung hoặc công cụ/API cho các tầng khác; không phải channel mặc định của Tầng 1. Tầng 1 đã chốt Web-tab first với ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Mọi API connector phải qua đánh giá/approval riêng.
 
 | Provider/service | Vai trò thử nghiệm hợp lý | Điều phải xác minh |
 |---|---|---|
-| DeepSeek API | Reasoning, coding, review tùy model | Phân biệt API với DeepSeek Web; model, giá, quota, data policy và tool calling. |
 | Groq Cloud | Hosted inference nhanh cho model có trong catalog | Groq là inference provider, không phải một model duy nhất; kiểm tra catalog, rate limit và context. |
 | Z.ai / GLM Flash | Tác vụ ngắn/nhanh, coding hoặc reasoning tùy model | Model ID hiện hành, API compatibility, quota và benchmark. |
-| Alibaba Qwen | Coding, reasoning và multilingual tùy model | Model/endpoint, tool use, quota và license. |
 | Mistral | General reasoning, coding và document tasks tùy model | Model cụ thể, API terms và free/trial availability. |
 | Cerebras | Inference tốc độ cao cho model được hỗ trợ | Catalog, rate limit, context và availability. |
 | Cloudflare Workers AI | Hosted inference và tác vụ phụ trợ | Neurons quota, catalog, account requirements và pricing. |
@@ -170,5 +169,7 @@ Không giả định công cụ đã cài, có entitlement miễn phí, credenti
 - Ghi lại model/provider cụ thể, nguồn xác minh, ngày kiểm tra, quota, chi phí, data terms, region và kết quả benchmark trước khi dùng làm dependency.
 
 ## 8. Phạm vi và lịch sử
+
+Thiết kế Tầng 1 Web-tab first nằm tại [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md). Không gộp Gemini Free model source của PoC Cline/Roo Code ở Tầng 3 với Gemini Web tab Tầng 1.
 
 Đây là landscape và shortlist, không phải benchmark hoàn chỉnh, security approval hay quyết định cài đặt. Khi thay đổi baseline hoặc có kết quả PoC, cập nhật trạng thái tại đây và cập nhật snapshot ngắn trong `FACTORY_STATE.md`; không sao chép toàn bộ danh mục provider vào các tài liệu khác.

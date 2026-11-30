@@ -32,3 +32,12 @@
 - Giữ MEM-004/MEM-005 như lịch sử quyết định, đồng thời ghi rõ hiệu lực hiện tại đã được MEM-010 làm rõ.
 - Chuẩn hóa quy trình brief/handoff theo hướng tool-agnostic; Advisor 02 vẫn ở trạng thái thiết kế, chưa kết nối.
 - Không cài công cụ, tạo credential, bật workflow, phát sinh chi phí hoặc thay đổi code sản phẩm trong đợt tài liệu này.
+
+
+## 2026-11-30 — Orchestrator và công cụ baseline
+- Ghi nhận MEM-011: Copilot trong IntelliJ là coding agent ban đầu; ưu tiên JetBrains Air để quản lý session; GitHub Issues/Projects làm task source of truth; GitHub Actions làm automation/quality gates; Orchestrator khởi đầu mỏng; không API billing ngoài phê duyệt.
+- Thêm blueprint Orchestrator và phòng ban chức năng theo mô hình Functional Departments + Project Squads.
+- Bổ sung cloud-first Provider Pool, phân biệt provider/model/runtime/agent role; ghi rõ Gehihi 01 từng thử Gemini API thành công và các provider khác chỉ là ứng viên nghiên cứu.
+- Bổ sung NotebookLM/Gemini Notebook như công cụ nghiên cứu nguồn; GitHub vẫn là nguồn chuẩn.
+- Làm rõ Level 0 GitHub + Air + Copilot; Level 1 configuration; Level 2 thin CLI/script khi có bottleneck đo được; Level 3 framework chỉ sau PoC.
+- Giữ nguyên MEM-007 Gateway-only; chưa cho phép Copilot/Air bypass Gateway. Chưa cài công cụ, tạo credential, bật billing/workflow hoặc thay đổi Windows.

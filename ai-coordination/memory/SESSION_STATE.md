@@ -1,67 +1,72 @@
-# Trạng thái phiên AI Team — AI Software Factory
+# Trạng thái vận hành AI Team — AI Software Factory
 
+**Mục đích:** Snapshot ngắn để khôi phục bối cảnh vận hành giữa các phiên. Đây không phải sổ quyết định hoặc bản sao toàn bộ Factory State.  
 **Cập nhật:** 2026-11-30  
-**Repository:** `IamLongLou/AI-Software-Factory` (Public, Factory monorepo)  
+**Repository:** `IamLongLou/AI-Software-Factory` — Public monorepo  
 **Product Owner:** Người dùng  
-**Trạng thái triển khai:** Orchestrator, Execution Gateway và tích hợp YandexGPT chưa được triển khai.
+**Nguồn trạng thái toàn Factory:** [`FACTORY_STATE.md`](../../FACTORY_STATE.md)  
+**Nguồn quyết định đã duyệt:** [`APPROVED_DECISIONS.md`](APPROVED_DECISIONS.md)
 
-## 1. Baseline hiện tại
+## 1. Mục tiêu và triết lý
 
-Factory là workbench phát triển phần mềm đa AI do con người chỉ huy, không phải hệ thống AI tự trị. Product Owner giữ quyền quyết định cuối cùng.
+AI Software Factory là workbench phát triển phần mềm đa AI do con người chỉ huy, phục vụ nhiều project. Hai đầu ra là Product Output và Learning Output; **học hỏi là ưu tiên tối thượng**.
 
-Mục tiêu kép:
-- **Learning Output:** học hỏi kỹ thuật, phương pháp luận, quyết định, trade-off, cách kiểm chứng và bài học — ưu tiên tối thượng.
-- **Product Output:** sản phẩm, code, test, prototype, tài liệu và artifact có thể kiểm chứng.
+Nguyên tắc tối thượng: **Adopt → Adapt → Build → Own**. Ưu tiên dùng giải pháp có sẵn, tích hợp mỏng, chỉ tự xây phần thiếu đã được chứng minh và từng bước làm chủ dữ liệu, task state, policy, interface cùng khả năng thay thế.
 
-Nguyên tắc tối thượng: **Adopt → Adapt → Build → Own**. Tận dụng công cụ có sẵn trước, tích hợp mỏng, chỉ tự xây phần thiếu và từng bước làm chủ những phần cốt lõi.
+## 2. Quyền quyết định và ranh giới
 
-## 2. Vai trò
+- Product Owner giữ quyền cuối cùng về mục tiêu, phạm vi, ưu tiên, ngân sách, quyền thực thi, merge, release và deploy.
+- Không coi AI tự báo cáo là bằng chứng; xác minh bằng diff, commit, test và artifact.
+- Free-first nhưng tuân thủ quota, fair-use và terms; phân biệt Chat AI Web, coding CLI/subscription và Provider API.
+- Ưu tiên cloud inference, local-light; không giả định free tier là vô hạn hoặc phát sinh billing ngoài phê duyệt.
+- Không auto-merge, auto-release hoặc auto-deploy.
+- MEM-007 giữ hiệu lực: Workspace isolation, Gateway-only execution và Restricted GUI. **Execution Gateway chưa được triển khai**; không cho agent có đường shell/filesystem/Git/package/GUI bypass.
 
-- **Commander / Product Owner:** người dùng.
-- **Advisor 01:** ChatGPT Web trong hoạt động tư vấn hiện tại.
-- **Advisor 02:** YandexGPT; thiết kế independent review trước, debate/counter-review sau đã được chấp thuận, nhưng chưa tích hợp.
-- **Execution Agents:** coding/research/test/review/security/documentation theo yêu cầu từng task.
-- **Orchestrator:** chưa chọn công cụ hoặc triển khai.
-- **Builder:** Google AI Studio Build là lựa chọn tùy tình huống, không bắt buộc.
-- **GitHub:** lưu mã nguồn, quyết định, branch, PR và bằng chứng đã được phép công khai.
+## 3. Baseline công cụ được chọn
 
-## 3. Quyết định và quy tắc đã được chấp thuận
+| Lớp | Baseline | Trạng thái thực tế |
+|---|---|---|
+| Coding agent | IntelliJ IDEA + GitHub Copilot | Đã chọn hướng khởi đầu; cần PoC/quota/permission verification |
+| Session/worktree | JetBrains Air | Ưu tiên đánh giá; chưa xác nhận cài đặt, entitlement hoặc Gateway compatibility |
+| Task/portfolio | GitHub Issues + Projects + PR | Đã chọn làm nguồn chuẩn; cần cấu hình workflow |
+| Automation/quality | GitHub Actions | Đã chọn lớp công cụ; workflow cụ thể chưa được xác minh |
+| Builder | Google AI Studio Build | Tùy chọn, không bắt buộc |
+| Research knowledge | NotebookLM/Gemini Notebook | Công cụ hỗ trợ; GitHub vẫn là source of truth |
+| Orchestrator | Level 0 manual, Level 1 configuration-first | Chưa có Orchestrator riêng |
 
-- Human-led; không AI nào tự quyết scope, ngân sách, quyền thực thi, merge hoặc release.
-- Product Output + Learning Output; học hỏi là ưu tiên tối thượng.
-- Free-first phân biệt Chat AI Web, CLI/subscription và Provider API; quota tách biệt, tuân thủ điều khoản.
-- Adopt → Adapt → Build → Own; ưu tiên reuse và tránh tự xây quá mức.
-- Task Continuity là tiêu chí kỹ thuật ưu tiên hàng đầu.
-- Có thể chạy song song task độc lập trên worktree riêng; một workspace/branch chỉ có một writer.
-- Ưu tiên cloud inference và local-light.
-- Ba ranh giới Execution Gateway đã được xác nhận ở cấp kiến trúc: Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai.
-- Không auto-merge/deploy; mọi thay đổi vào main qua PR và Product Owner duyệt.
+### Lộ trình
 
-Các quyết định được tham chiếu trong `APPROVED_DECISIONS.md`, đặc biệt MEM-007 đến MEM-010. MEM-004 và MEM-005 có ghi chú làm rõ hiệu lực bởi MEM-010.
+1. **Level 0:** điều phối thủ công bằng GitHub Issues/Projects/PR và IntelliJ + Copilot; đánh giá Air cho session/worktree.
+2. **Level 1:** Issue templates, labels, Project fields, AGENTS.md, Actions quality gates và registry Markdown/YAML.
+3. **Level 2:** chỉ tạo thin PowerShell/Node.js script/CLI khi có bottleneck lặp lại, đo được.
+4. **Level 3:** chỉ đánh giá framework/control plane/durable workflow sau PoC. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute hiện là ứng viên nghiên cứu, không phải stack đã chọn/cài.
 
-## 4. Công cụ và trạng thái xác minh
+Không tự xây coding agent, task database, CI server hoặc multi-agent platform ngay từ đầu.
 
-- ChatGPT Web: đã sử dụng làm cố vấn chính.
-- Google AI Studio Build: đã sử dụng cho scaffold/prototype, nhưng chỉ là builder tùy chọn.
-- Codex CLI: đã được dùng trong các phiên trước; cần xác minh auth/runtime hiện tại trước khi tự động hóa.
-- Gemini API: đã ghi nhận thử nghiệm gọi REST trực tiếp; phải xác minh lại model/quota trước khi phụ thuộc.
-- YandexGPT: chưa xác minh account, billing, model, endpoint, quota, API key hoặc kết nối GitHub.
-- Paperclip, Armada, OpenHands SDK, MetaGPT, ChatDev, LangGraph, Temporal, LiteLLM và OmniRoute: ứng viên nghiên cứu, chưa lựa chọn/cài đặt.
-- PowerShell Orchestrator, provider routing, AI Agent Registry và Execution Gateway: chưa triển khai.
+## 4. Advisors và provider pool
 
-## 5. Repository và project
+- ChatGPT Web / Advisor 01: cố vấn chính, đã sử dụng thủ công; không phải API endpoint.
+- YandexGPT / Advisor 02: vai trò blind independent review rồi debate đã được chấp thuận ở cấp thiết kế; API/account/billing/quota/workflow chưa xác minh. Đây là luồng độc lập, không phải điều kiện chặn Level 0–1.
+- Gemini API / Gehihi 01: đã từng gọi REST thành công; phải xác minh lại model ID, key storage, quota và terms trước khi phụ thuộc.
+- Codex CLI: đã dùng trước đây; cần xác minh auth/quota/runtime hiện tại.
+- DeepSeek API, Groq, Z.ai/GLM, Qwen, Mistral, Cerebras, Cloudflare Workers AI, Cohere Trial, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow và Ollama Cloud: ứng viên nghiên cứu.
 
-- Quy tắc Factory và bộ nhớ AI Team: root và `ai-coordination/`.
-- Mỗi sản phẩm/thử nghiệm nằm dưới `projects/<project-id>/`.
-- Telegram Auto Backup – Desktop Edition là project thử nghiệm đầu tiên tại `projects/telegram-auto-backup/`.
-- Technical Spike của Telegram vẫn chờ Product Owner phê duyệt; việc thiết kế Factory không tự động cấp phép bắt đầu spike.
+Không xoay tài khoản né quota; không tự tạo API key, secret hoặc pay-as-you-go.
 
-## 6. Việc tiếp theo
+## 5. Cấu trúc Factory và project
 
-1. Đồng bộ và review tài liệu cấp Factory cùng bộ nhớ riêng; các thay đổi hiện tại phải đi qua PR.
-2. Sau khi baseline tài liệu được chấp thuận, bắt đầu kiểm chứng Advisor 02 theo hướng manual-first: account, API/model, billing, quota và chi phí.
-3. Thử independent review và debate bằng vấn đề thực tế; đánh giá chất lượng trước khi bật tự động.
-4. Sau đó mới quay lại PoC chọn Orchestrator theo Task Continuity.
-5. Không tạo credential, phát sinh chi phí, bật workflow, cài công cụ hoặc thay đổi Windows nếu chưa có phê duyệt riêng.
+- Root + `ai-coordination/`: chính sách, workflow, quyết định, registry và tài liệu dùng chung.
+- `projects/<project-id>/`: source, yêu cầu, kiến trúc, task, test và trạng thái riêng của từng project.
+- Telegram Auto Backup là project thử nghiệm đầu tiên; Technical Spike vẫn chờ Product Owner phê duyệt riêng.
+- [`FILE_MAP.md`](../../FILE_MAP.md) là danh mục chức năng file Markdown; dùng để xác định đúng file cần đọc/sửa.
+- File này chỉ là snapshot nhanh; không thay `FACTORY_STATE.md`, `APPROVED_DECISIONS.md` hoặc `PROJECT_STATE.md`.
 
-**Chưa làm trong lần cập nhật trạng thái này:** không triển khai YandexGPT, Orchestrator, Gateway hoặc thay đổi code sản phẩm.
+## 6. Bước tiếp theo
+
+1. PoC giới hạn cho IntelliJ + Copilot + Air: kiểm tra session/resume/worktree, feature parity, entitlement/quota và Gateway compliance.
+2. Chuẩn hóa GitHub Issues/Projects, templates, labels, AGENTS.md và quality gates (Level 1).
+3. Kiểm chứng Task Continuity trên workflow nhỏ; chỉ viết thin script nếu có bottleneck cụ thể.
+4. Kiểm chứng Advisor 02 manual-first, tách biệt khỏi lộ trình Level 0–1.
+5. Chỉ triển khai Gateway, credential, workflow, công cụ hoặc thay đổi Windows sau khi có phạm vi và phê duyệt tương ứng.
+
+**Không được suy diễn rằng công cụ đã được cài, API đã kết nối, Gateway đã hoạt động hoặc Telegram Technical Spike đã được duyệt.**

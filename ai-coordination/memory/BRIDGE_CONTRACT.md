@@ -4,6 +4,16 @@
 
 Quy ước này xác định cách đưa yêu cầu, quyết định và kết quả vào hồ sơ vận hành công khai của AI Software Factory. Mục tiêu là bảo đảm thông tin chính xác, có nguồn gốc, đúng trạng thái phê duyệt và không chứa dữ liệu nhạy cảm.
 
+## Nguồn context hội thoại riêng
+
+Kho context hội thoại ChatGPT do Product Owner chỉ định là repository Private:
+
+- Repository: `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT`
+- Chuỗi hiện được lưu: `conversations/chatgpt/telegram-backup/05.md` đến `20.md`, cùng `INDEX.md`.
+- Repository này giữ transcript và bối cảnh thảo luận; nó không tự động trở thành nguồn quyết định đã duyệt cho Factory.
+- Không giả định mọi AI/agent trong repository Public có quyền đọc kho Private. Chỉ dùng transcript/context pack khi Product Owner cung cấp hoặc cấp quyền cụ thể.
+- Khi cần chuyển tri thức sang Factory Public, chỉ chuyển phần tóm tắt, yêu cầu hoặc quyết định đã được chọn lọc, làm sạch và được Product Owner cho phép công bố. Không sao chép nguyên văn transcript riêng tư.
+
 ## Nguyên tắc
 
 - Product Owner là người quyết định cuối cùng về phạm vi và nội dung được phép công bố.

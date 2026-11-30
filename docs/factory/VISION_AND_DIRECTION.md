@@ -40,7 +40,9 @@ Tự chủ không có nghĩa tự viết lại mọi framework, tự huấn luy�
 ## 3. Con người, AI và quyền quyết định
 
 - **Product Owner / Commander (con người):** đặt mục tiêu, chọn ưu tiên, duyệt phạm vi, rủi ro, chi phí, quyền thực thi và kết quả; quyết định merge/release/deploy.
-- **AI Advisors:** nghiên cứu, phân tích, đề xuất, tìm giả định yếu và phản biện. Advisor 02 được định hướng đánh giá độc lập trước rồi mới tranh biện; vai trò được duyệt không có nghĩa tích hợp đã hoạt động.
+- **AI Advisor 01:** ChatGPT Web là cố vấn chính trong bối cảnh hiện tại.
+- **AI Advisor 02 — Web peer:** mục tiêu là một AI Web độc lập có thể tham gia cùng bối cảnh, hiểu Project Context + Live Discussion + Work State, hoạt động song song và có GitHub integration đủ sâu. Provider chưa được chọn; Gemini Web là ứng viên ưu tiên thử thực tế theo transcript mới hơn, nhưng còn các giới hạn về snapshot GitHub và usage policy cần kiểm chứng.
+- **Independent API Reviewer:** YandexGPT theo MEM-009 có thiết kế blind review rồi debate/counter-review qua GitHub. Đây là reviewer API riêng, không thay thế yêu cầu Web peer và chưa được tích hợp.
 - **Coding / Execution Agents:** làm việc trong task và workspace được giao; có thể đọc/sửa code, chạy build/test theo quyền đã cấp.
 - **Reviewers / Testers / Security reviewers:** kiểm tra độc lập và đưa ra bằng chứng/finding; không tự cấp quyền hoặc phê duyệt thay Product Owner.
 - **Orchestrator:** khi cần, điều phối task, dependency, agent, workspace, trạng thái, handoff, quota và quality gates. Nó thi hành policy đã duyệt, không phải “sếp AI” thay con người.
@@ -61,14 +63,14 @@ Factory là lớp dùng chung cho nhiều dự án:
 
 Không bắt đầu bằng cách tự viết một multi-agent platform lớn. Lộ trình được chọn:
 
-- **Level 0 — Dùng công cụ sẵn có:** GitHub Issues/Projects/PR làm nơi quản lý task và bằng chứng; IntelliJ IDEA + GitHub Copilot là coding-agent hướng ban đầu; ưu tiên thử JetBrains Air để quản lý session/worktree nếu phù hợp. Điều phối thủ công, con người kiểm soát.
+- **Level 0 — Dùng công cụ sẵn có:** GitHub Issues/Projects/PR làm nơi quản lý task và bằng chứng; PoC Tầng 3 dùng IntelliJ IDEA + Cline + Roo Code với Gemini Free, GitHub Copilot là fallback. Điều phối thủ công, con người kiểm soát; JetBrains Air không còn là baseline bắt buộc.
 - **Level 1 — Chuẩn hóa:** Issue templates, labels, Project fields, `AGENTS.md`, GitHub Actions cho quality gates và registry YAML/Markdown.
 - **Level 2 — Tự động hóa mỏng:** chỉ viết script/CLI nhỏ khi có điểm nghẽn lặp lại, đo được như handoff, routing, quota, worktree hoặc recovery.
 - **Level 3 — Nền tảng nâng cao:** chỉ đánh giá framework/control plane/durable workflow khi PoC chứng minh Level 0–2 không đáp ứng.
 
-Không tự xây coding agent, task database, CI server hoặc multi-agent platform ngay từ đầu. Không cài Paperclip, Armada, LangGraph, Temporal hay công cụ tương tự chỉ vì chúng nằm trong danh sách nghiên cứu.
+Không tự xây coding agent, task database, CI server hoặc multi-agent platform ngay từ đầu. LangGraph hiện là một ứng viên đáng nghiên cứu cho orchestration có state/checkpoint/human-in-the-loop, nhưng chỉ ở shortlist Level 3: chưa được chọn, cài đặt hoặc phê duyệt triển khai. Không cài Paperclip, Armada, LangGraph, Temporal hay công cụ tương tự chỉ vì chúng nằm trong danh sách nghiên cứu.
 
-**Lưu ý quan trọng về an toàn:** MEM-007 yêu cầu Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai. Vì vậy, việc Copilot/Air có khả năng thao tác terminal, filesystem hoặc GUI không đồng nghĩa được phép cho agent tự do thực thi; mọi PoC phải nằm trong ranh giới thực thi đã được duyệt. Không được bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập/xóa dữ liệu ngoài workspace.
+**Lưu ý quan trọng về an toàn:** MEM-007 yêu cầu Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa được triển khai. Vì vậy, việc Cline, Roo Code hoặc Copilot có khả năng thao tác terminal, filesystem hoặc GUI không đồng nghĩa được phép cho agent tự do thực thi; mọi PoC phải nằm trong ranh giới thực thi đã được duyệt. Không được bypass Gateway, tắt Defender/Firewall/antivirus, tự nâng quyền hoặc truy cập/xóa dữ liệu ngoài workspace.
 
 ## 6. Quản lý task và tính liên tục
 
@@ -88,7 +90,7 @@ Phân biệt ba loại tài nguyên: Chat AI trên web, coding CLI/agent dùng s
 
 Ưu tiên miễn phí hoặc quota rộng **trong giới hạn hợp lệ**; không giả định miễn phí vô hạn, không xoay tài khoản để né quota và không phát sinh API billing/chi phí ngoài phê duyệt. Ưu tiên cloud inference để giảm tải CPU/GPU/RAM máy người dùng; cloud inference không đồng nghĩa cloud execution.
 
-Không đưa secret, credential, dữ liệu cá nhân hoặc nội dung private conversation vào public repository hay provider bên ngoài khi chưa được phép. Private ChatGPT memory repository không phải context mặc định cho agent khác.
+Không đưa secret, credential, dữ liệu cá nhân hoặc nội dung private conversation vào public repository hay provider bên ngoài khi chưa được phép. Repository Private `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT` hiện lưu transcript ChatGPT trong `conversations/chatgpt/telegram-backup/05.md` đến `20.md`; đây là nguồn context tham chiếu theo yêu cầu của Product Owner, không phải bộ nhớ tự động mà mọi agent được quyền đọc. Chỉ dùng context pack/tài liệu đã được cấp quyền rõ ràng và chỉ chuyển nội dung đã làm sạch, được duyệt sang Factory Public.
 
 ## 8. Thế nào là thành công?
 

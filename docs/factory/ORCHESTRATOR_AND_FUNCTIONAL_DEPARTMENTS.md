@@ -12,7 +12,7 @@ Kiến trúc chuẩn bốn tầng và Orchestrator ngang được mô tả tại
 
 | Tầng / lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
-| Tầng 1 — Human Command & AI Advisory | Product Owner + ChatGPT Advisor 01 + YandexGPT Advisor 02 theo thiết kế | Quyết định, brief, scope, risk, quyền và approval | Human-led đã duyệt; Advisor 02 chưa tích hợp |
+| Tầng 1 — Human Command & AI Advisory | Product Owner + ChatGPT Advisor 01 + AI Advisor 02 Web peer (provider selection open); YandexGPT Independent API Reviewer riêng | Quyết định, brief, scope, risk, quyền và approval | Human-led đã duyệt; Web peer chưa chọn; Yandex API chưa tích hợp |
 | Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Scaffold/prototype; intake riêng, branch và commit | Tùy chọn |
 | Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; Copilot dự phòng | Agent inspect, setup, code, chạy lệnh, build/test và debug trong quyền được cấp | PoC đã chốt; chưa cài/xác minh; Gateway chưa triển khai |
 | Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + PR + Actions | Task, trạng thái, review, quality gates và evidence | Nguồn chuẩn đã chọn |
@@ -96,10 +96,19 @@ Một agent có thể đảm nhiệm nhiều vai trò nếu đủ năng lực v�
 
 Security reviewer có thể tạo finding nhưng không cấp quyền thực thi thay cho Policy/Gateway/Product Owner. Không tắt Defender, Firewall, antivirus; không tự nâng quyền; không đưa secret vào prompt, Git hoặc log.
 
-### 3.9 Platform, DevOps & SRE — Nền tảng, triển khai và độ tin cậy
-**Vai trò:** Build Engineer; CI Engineer; Release Engineer; Infrastructure/Cloud Engineer; SRE/Observability Engineer.
+### 3.9 Local Environment & System Operations, Platform, DevOps & SRE
 
-**Artifact:** reproducible build, CI workflow, environment config, deployment/runbook, release checklist, rollback plan, logs/metrics/alerts khi phù hợp.
+**Mục tiêu:** giúp coding agent làm việc được với môi trường phát triển thực tế trên Windows/IDE một cách có kiểm soát; giảm việc người dùng phải tự cài từng SDK, tự dò lỗi build và tự sửa cấu hình thủ công.
+
+**Vai trò:** Local Environment Engineer; Developer Experience/Toolchain Engineer; Windows System Operations Engineer; Build Engineer; CI Engineer; Release Engineer; Infrastructure/Cloud Engineer; SRE/Observability Engineer.
+
+**Công việc:** inventory JDK/Node/Python/Git/Maven/SDK và phiên bản; kiểm tra IntelliJ/VS Code/plugin; tạo setup plan; cài hoặc cấu hình dependency/SDK/IDE tool trong scope được duyệt; kiểm tra PATH/JAVA_HOME; chạy build/test; đọc log, chẩn đoán dependency/configuration error và đề xuất/sửa trong workspace; xác minh đến khi đạt acceptance criteria; ghi báo cáo mọi thay đổi.
+
+**Artifact:** environment inventory; setup/install plan; nguồn tải, version và checksum khi phù hợp; dependency manifest; configuration diff; command/audit log đã lọc secret; build/test evidence; rollback plan; environment runbook.
+
+**Ranh giới quyền:** L0 inspect; L1 workspace write; L2 allowlisted command execution; L3 system change. Cài JDK/IDE/plugin, sửa PATH/JAVA_HOME hoặc cài service phải có approval riêng theo từng scope. Không chạy Administrator mặc định, không tự gọi UAC, không tắt Defender/Firewall/antivirus, không truy cập/xóa dữ liệu ngoài workspace. Mọi local filesystem/CLI/Git/package manager/GUI action phải đi qua Gateway theo MEM-007; Gateway chưa triển khai nên L1–L3 trên máy thật vẫn đóng.
+
+**Phối hợp:** Security/Privacy & Compliance kiểm tra rủi ro và policy; QA xác minh kết quả build/test; Product Owner phê duyệt thay đổi hệ thống. Đây là một nhóm năng lực thuộc blueprint chức năng, không phải chỉ thị tạo một service hoặc một Agent riêng cho từng vai trò.
 
 **Công cụ ưu tiên:** GitHub Actions và dịch vụ hiện có; không dựng CI/CD server riêng khi GitHub Actions đáp ứng.
 
@@ -134,7 +143,7 @@ Squad tối thiểu cho feature thông thường:
 - Security/DevOps/Documentation được gọi theo mức rủi ro và loại thay đổi.
 - Product Owner phê duyệt phạm vi và kết quả.
 
-Project lớn có thể tách Frontend, Backend, Data, Integration, QA thành workstream. Không tách khi khối lượng nhỏ vì overhead phối hợp có thể lớn hơn lợi ích.
+Project lớn có thể tách Frontend, Backend, Data, Integration, QA thành workstream. Không tách khi khối lượng nhỏ vì overhead phối hợp có thể lớn hơn lợi ích. Với AI Advisor 02, reviewer độc lập và Security Reviewer, ưu tiên dùng 1–2 AI/model/provider khác biệt khi mức rủi ro yêu cầu; không gọi tất cả cho mọi task và không dùng biểu quyết đa số thay quyết định của Product Owner.
 
 AI đề xuất và thực hiện trong quyền được cấp; người dùng phê duyệt scope, budget, quyền nhạy cảm, merge/release/deploy. Reviewer tạo finding; không tự bỏ qua policy gate.
 
@@ -150,7 +159,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 5. **Agent Registry:** vai trò, capability, runtime, tool permissions, readiness, lịch sử chất lượng.
 6. **Provider/Model Registry:** endpoint/model, modality, context, tool calling, quota, rate limit, terms, price, status, last-verified date.
 7. **Router/Policy Engine:** chọn runtime/provider theo capability, data classification, quota, availability và cost policy; mặc định deny khi chưa rõ.
-8. **Context & Handoff Manager:** cấp đúng context đã duyệt; handoff có mục tiêu, quyết định, file, diff, lỗi và next step. Không cấp private ChatGPT memory cho agent khác.
+8. **Context & Handoff Manager:** cấp đúng context đã duyệt; handoff có mục tiêu, quyết định, file, diff, lỗi và next step. Context Hub cần tách (a) Project Context, (b) Live Discussion giữa người dùng và các AI, (c) Work State trên GitHub/runtime; hỗ trợ hai luồng AI độc lập/song song và user-directed turn-taking, không mặc định xếp hàng sau một agent dài. Private ChatGPT transcript repository là nguồn riêng; không cấp tự động cho agent khác.
 9. **Workspace/Worktree Manager:** tạo/cô lập worktree, base SHA, file scope, single-writer và cleanup có phê duyệt.
 10. **Execution Adapter / Gateway:** chuyển lệnh tới runtime được hỗ trợ; mọi local filesystem/CLI/Git/package/GUI action tuân thủ MEM-007.
 11. **Quality Gate Manager:** thu kết quả Actions, test report, review findings và evidence.
@@ -158,7 +167,7 @@ Orchestrator không phải một “siêu AI” tự làm mọi việc. Nó là 
 13. **State & Recovery Manager:** lưu trạng thái task, attempt, checkpoint, lease/fencing và reconcile Git/process/filesystem sau gián đoạn.
 14. **Audit & Observability:** log sự kiện, quyết định routing, tool calls, trạng thái và lỗi; redaction secret.
 15. **Approval & Emergency Control:** xin duyệt, pause, stop, revoke; không tự cấp quyền admin.
-16. **Knowledge/Artifact Publisher:** lưu ADR, research note, test report, release note và lessons vào đúng nơi public/private.
+16. **Knowledge/Artifact Publisher:** lưu ADR, research note, test report, release note và lessons vào đúng nơi public/private. Transcript ChatGPT gốc thuộc repository Private; Factory Public chỉ nhận quyết định/tóm tắt đã làm sạch và được Product Owner cho phép.
 17. **Reporting:** báo cáo trạng thái, blocker, quota/chi phí, evidence và quyết định cần Product Owner.
 
 Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Ưu tiên dùng GitHub, IntelliJ, Cline/Roo Code, Gemini Free, Copilot dự phòng, Actions và cấu hình trước.

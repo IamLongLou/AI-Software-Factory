@@ -41,7 +41,7 @@
 | Tài nguyên | Vai trò dự kiến | Trạng thái cần hiểu đúng |
 |---|---|---|
 | ChatGPT Web / Advisor 01 | Cố vấn chính | Đã sử dụng thủ công; không phải API endpoint. |
-| YandexGPT / Advisor 02 | Blind independent review rồi debate/counter-review | Vai trò được duyệt ở cấp thiết kế; account, model, API, billing, quota và workflow chưa xác minh. |
+| YandexGPT Independent API Reviewer | Blind independent review rồi debate/counter-review qua GitHub | Thiết kế MEM-009 được duyệt; account, model, API, billing, quota và workflow chưa xác minh. Đây không phải Web chat peer AI 02. |
 | Gemini API / Gehihi 01 | Thử nghiệm API trước đây | Đã từng gọi REST thành công; không đồng nghĩa credential mới cho PoC hiện tại đã có. |
 | Cline | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
 | Roo Code | Coding agent Tầng 3 | Đã chọn cho PoC; cài đặt/provenance/permission/Gateway compliance chờ kiểm chứng. |
@@ -49,8 +49,22 @@
 | GitHub Copilot | Coding agent dự phòng | Giữ làm fallback; entitlement/quota/quyền cần xác minh. |
 | Codex CLI profiles 01/02/08 | Coding/review trước đây | Đã từng sử dụng; phải xác minh lại auth/quota/runtime trước khi phụ thuộc. |
 | Google AI Studio Build | Scaffold/prototype | Đã sử dụng; Builder tùy chọn. |
+| Gemini Web | Ứng viên ưu tiên thử thực tế cho AI Advisor 02 dạng Web peer | Người dùng đánh giá trải nghiệm chat văn bản rộng; cần xác minh usage policy thực tế. GitHub repository import là snapshot tại thời điểm import, không tự đồng bộ và không cung cấp commit history/PR/write; chưa đáp ứng một mình toàn bộ tiêu chí. |
+| Claude Web | Ứng viên so sánh cho AI Advisor 02 dạng Web peer | Cần kiểm tra quota, GitHub integration, context sharing và khả năng đồng thời trên tài khoản thực tế; không giả định gói Free không giới hạn. |
 
 Không tạo credential mới, không xoay tài khoản né quota, không bật pay-as-you-go và không giả định miễn phí là vô hạn. Không gửi code private/sensitive tới Gemini Free trước khi xác minh điều khoản dữ liệu và có approval phù hợp.
+
+## 2A. AI Advisor 02 — tiêu chí chọn Web peer
+
+Đây là vai trò hội thoại riêng, không đồng nhất với Provider API hay coding agent. Theo transcript ChatGPT (17), yêu cầu gồm:
+- Chất lượng suy luận và trải nghiệm chat tương đương hoặc tốt hơn ChatGPT Web.
+- Usage limit không thường xuyên chặn cuộc trao đổi; chấp nhận chuyển chat khi đầy context nhưng không xem việc bị khóa quota là điều mong muốn.
+- GitHub integration chính thức; mục tiêu cuối cùng là đọc project và có thể thực hiện thao tác GitHub sau approval.
+- Ba lớp context: Project Context, Live Discussion và Work State.
+- Hai luồng AI có thể hoạt động độc lập/song song; người dùng chủ động chọn AI trả lời, không phải chờ agent khác hoàn tất.
+- Ưu tiên miễn phí/hạn mức rộng hợp lệ; không tuyên bố dịch vụ nào vô hạn và không tìm cách né quota.
+
+**Trạng thái:** chưa có provider được xác nhận đáp ứng đầy đủ. Gemini Web là ứng viên ưu tiên thử thực tế; import repository là snapshot, không thay thế GitHub connector/coding-agent có quyền và không tự đồng bộ PR/commit/write. Claude Web là ứng viên so sánh. YandexGPT API reviewer là một capability riêng.
 
 ## 3. Provider/service candidates cần benchmark
 
@@ -77,7 +91,22 @@ Tên provider không đủ để kết luận năng lực. Mỗi model/runtime p
 
 ## 4. Framework và nền tảng nghiên cứu cho giai đoạn sau
 
-Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Không cài đồng loạt và không đưa vào PoC Level 0–1. Chỉ đánh giá sau khi có bottleneck đo được mà công cụ hiện tại không xử lý tốt.
+Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Theo định hướng ở transcript (20), Factory phải **Discover → Evaluate trước**, không đợi tự thiết kế xong mới khảo sát công nghệ. Vì vậy, cần lập shortlist và so sánh vai trò, mức phù hợp, chi phí, giấy phép, bảo mật, tích hợp và khả năng thay thế ngay từ giai đoạn kiến trúc. Tuy nhiên, khảo sát không đồng nghĩa cài đặt: chỉ Adopt/Adapt hoặc triển khai PoC khi có use case, acceptance criteria, bằng chứng và approval; không cài đồng loạt.
+
+### 4.1. Shortlist Orchestration, Multi-agent và Automation
+
+| Công nghệ | Nhóm / bài toán chính | Cách Factory nên đánh giá | Trạng thái |
+|---|---|---|---|
+| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên mạnh cho Orchestrator ngang; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
+| **Temporal** | Durable workflow engine, event history, retry và worker recovery | So sánh khi cần workflow dài hạn, retry bền vững và recovery; đánh giá hạ tầng vận hành, idempotency và độ phức tạp | Ứng viên so sánh; chưa chọn/cài |
+| **Microsoft AutoGen** | Framework phối hợp hội thoại nhiều agent | Đánh giá khả năng phân vai, message flow, human-in-the-loop, tool execution và khả năng kiểm soát vòng lặp agent | Ứng viên nghiên cứu; chưa chọn/cài |
+| **CrewAI** | Role/task-oriented multi-agent orchestration | Đánh giá độ đơn giản khi mô hình hóa team/flow, state, observability, approval và khả năng thay provider/runtime | Ứng viên nghiên cứu; chưa chọn/cài |
+| **n8n** | Workflow automation và tích hợp dịch vụ | Đánh giá cho trigger, webhook, notification và quy trình tích hợp ít cần reasoning; không mặc định dùng làm coding-agent orchestrator | Ứng viên automation; chưa chọn/cài |
+| **OpenHands** | Coding-agent runtime / software engineering agent | Đánh giá khả năng thực thi coding task, sandbox, workspace, provider, Windows/cloud runtime và Gateway-only compatibility; phân biệt runtime với workflow orchestrator | Ứng viên coding runtime; chưa chọn/cài |
+
+Các nhóm này **không thay thế hoàn toàn cho nhau**: LangGraph/AutoGen/CrewAI thiên về orchestration hoặc multi-agent; Temporal thiên về durable workflow; n8n thiên về tích hợp/automation; OpenHands là coding-agent runtime. Không chọn công nghệ chỉ vì có nhiều agent hoặc sơ đồ workflow đẹp. Phải chứng minh nó giải quyết bottleneck cụ thể và vẫn giữ GitHub làm nguồn chuẩn cho code/task/approved decisions, Memory repository làm context/session handoff và Execution Gateway làm ranh giới bảo mật độc lập.
+
+
 
 | Công cụ | Nhóm | Vai trò có thể phù hợp | Trạng thái / lưu ý |
 |---|---|---|---|

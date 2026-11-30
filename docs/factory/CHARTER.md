@@ -46,9 +46,10 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 
 - **Human Commander / Product Owner:** xác định mục tiêu, duyệt brief/phạm vi, phân xử bất đồng, kiểm soát quyền và chi phí, duyệt PR và quyết định cuối cùng.
 - **Advisor 01:** cố vấn chính; hỗ trợ nghiên cứu, phân tích, kiến trúc, lập kế hoạch và giải thích.
-- **Advisor 02:** cố vấn độc lập; đánh giá riêng, tìm giả định yếu/rủi ro và tranh biện sau khi đã hoàn thành lượt độc lập. YandexGPT đã được chọn cho vai trò này ở cấp thiết kế nhưng chưa tích hợp runtime.
+- **AI Advisor 02 — Web peer:** vai trò hội thoại độc lập mà Product Owner mong muốn có chất lượng/trải nghiệm ít nhất tương đương ChatGPT Web, context chung gồm Project Context + Live Discussion + Work State, có thể hoạt động song song và có GitHub integration đủ sâu. Lựa chọn provider vẫn mở; Gemini Web là ứng viên ưu tiên thử thực tế, chưa được chọn.
+- **Independent API Reviewer:** YandexGPT theo MEM-009 đã được chấp thuận ở cấp thiết kế cho blind independent review và debate/counter-review qua GitHub. Đây là luồng API review riêng, không chứng minh YandexGPT đáp ứng vai trò Web peer nói trên; chưa tích hợp runtime.
 - **Execution Agents:** các vai trò logic như Researcher, Planner, Developer, Tester/QA, Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho mỗi vai trò.
-- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Lộ trình khởi đầu đã chọn là Level 0 manual với GitHub Issues/Projects/PR + IntelliJ Copilot, ưu tiên PoC JetBrains Air; Level 1 chuẩn hóa cấu hình/Actions. Chưa triển khai Orchestrator riêng; framework nâng cao chưa được chọn.
+- **Orchestrator / Control Plane:** quản lý task, dependency, runtime, workspace, quyền, trạng thái, checkpoint, handoff và báo cáo. Lộ trình Level 0–1 đã chọn: GitHub Issues/Projects/PR, IntelliJ IDEA + Cline/Roo Code + Gemini Free cho PoC Tầng 3, Copilot dự phòng; Orchestrator riêng chưa triển khai. JetBrains Air không còn là baseline bắt buộc. LangGraph hiện là ứng viên nghiên cứu Level 3, chưa được chọn/cài.
 - **Builder tùy chọn:** Google AI Studio Build hoặc công cụ phù hợp có thể tạo scaffold/prototype khi thực sự tiết kiệm thời gian; không phải bước bắt buộc.
 - **GitHub:** nơi lưu mã nguồn, issue, branch, PR, quyết định, bằng chứng và artifact được phép chia sẻ.
 
@@ -92,6 +93,6 @@ Mọi hành động trên máy phải tuân theo các ranh giới đã được 
 
 ## 8. Trạng thái công nghệ
 
-IntelliJ IDEA + GitHub Copilot là coding-agent hướng khởi đầu đã chọn; JetBrains Air là hướng PoC ưu tiên để đánh giá session/worktree, chưa xác nhận cài đặt hoặc phù hợp. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal và các workflow engine khác vẫn là ứng viên nghiên cứu Level 3, chưa chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
+Baseline Tầng 3 đã được làm rõ bởi MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Đây là PoC đã được chọn về mặt định hướng, chưa xác nhận cài đặt, provenance, entitlement, quota hay Gateway compliance. JetBrains Air không phải baseline bắt buộc. GitHub Issues/Projects là task source of truth giai đoạn đầu và GitHub Actions là quality/automation layer. LangGraph là ứng viên được đưa vào shortlist Orchestrator Level 3 sau thảo luận mới hơn; cùng Paperclip, Armada, OpenHands SDK và Temporal, nó chưa được chọn/cài. Không coi định hướng hoặc tài liệu thiết kế là bằng chứng tích hợp đã hoạt động.
 
 Ưu tiên đánh giá công cụ có sẵn theo Task Continuity, human control, dễ cài/vận hành, bảo mật, quota/chi phí, khả năng thay thế và giá trị học hỏi trước khi quyết định tự xây.

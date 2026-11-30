@@ -24,11 +24,12 @@ Mỗi task phải xác định `project_id` và giới hạn đường dẫn tro
 |---|---|---|---|
 | Product Owner / Tổng chỉ huy | Người dùng | Phê duyệt | Ra mục tiêu, duyệt phạm vi, quyết định sản phẩm, duyệt merge/deploy |
 | Cố vấn chính / Advisor 01 | ChatGPT Web hoặc runtime được duyệt | Tư vấn, tạo brief | Phân tích, kiến trúc, giải thích kỹ thuật và chuẩn bị Product/Experiment Brief |
-| Cố vấn độc lập / Advisor 02 | YandexGPT theo thiết kế đã duyệt | Chỉ đọc đầu vào; xuất báo cáo | Đánh giá độc lập, tìm giả định yếu/rủi ro, sau đó tranh biện khi cần |
+| AI Advisor 02 — shared-context web peer | Nhà cung cấp Web AI cần đánh giá; Gemini Web là ứng viên ưu tiên kiểm tra thực tế theo transcript mới | Chat độc lập, có context chung được cấp; quyền GitHub theo mức đã duyệt | Trao đổi song song với Advisor 01, hiểu Project Context + Live Discussion + Work State; yêu cầu chất lượng/trải nghiệm và mức gián đoạn không kém ChatGPT Web |
+| Independent API Reviewer | YandexGPT theo thiết kế MEM-009 | Chỉ đọc context được cấp; xuất report/debate packet | Review độc lập, phản biện và đối chiếu diff/kiến trúc; không thay thế AI Advisor 02 chat peer |
 | Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Ghi vào intake destination đã cô lập | Tạo scaffold/prototype khi hữu ích; không bắt buộc mọi task |
-| Orchestrator / Control Plane | Level 0 manual: GitHub Issues/Projects/PR + IntelliJ Copilot; ưu tiên PoC JetBrains Air | Điều phối thủ công; chưa có Orchestrator riêng | Chỉ bổ sung cấu hình Level 1 và thin scripts khi có nhu cầu đo được |
+| Orchestrator / Control Plane | Level 0 manual: GitHub Issues/Projects/PR + IntelliJ + Cline/Roo Code; Gemini Free là model source PoC, Copilot fallback | Điều phối thủ công; chưa có Orchestrator riêng | Chỉ bổ sung cấu hình Level 1 và thin scripts khi có nhu cầu đo được |
 | AI Planner | Provider/model được cấu hình | Đề xuất kế hoạch có cấu trúc | Chia mục tiêu thành task; không có quyền tự merge hoặc đổi product scope |
-| Coding Agents | IntelliJ IDEA + GitHub Copilot là hướng khởi đầu; runtime khác chỉ sau xác minh | Quyền thực thi theo MEM-007; không có đường bypass Gateway | Đọc/sửa code và chạy test chỉ trong phạm vi thực thi đã được phê duyệt |
+| Coding Agents | IntelliJ IDEA + Cline và Roo Code trong PoC; Gemini Free là model source ưu tiên; Copilot dự phòng | Quyền thực thi theo MEM-007; không có đường bypass Gateway | Inspect/setup/code/build/test/debug trong workspace được giao; L1–L3 chỉ mở sau Gateway và approval được kiểm chứng |
 | Independent QA | Model reviewer được lựa chọn | Mặc định chỉ đọc | Review diff, phát hiện lỗi, ghi finding và yêu cầu bằng chứng |
 | Senior Architecture Review | Model/chuyên gia được lựa chọn | Mặc định chỉ đọc | Tham vấn cho quyết định kiến trúc hoặc vấn đề khó |
 | Trợ lý nghiên cứu/API | Gemini API và provider khác sau khi kiểm chứng | Theo từng task | Nghiên cứu, phản biện, tìm kiếm, phân loại hoặc xử lý nội dung phụ trợ |
@@ -41,8 +42,9 @@ Các vai trò là chính sách điều phối, không phải quyền kỹ thuậ
 - Google AI Studio Build đã được sử dụng cho việc dựng scaffold/prototype ban đầu.
 - Codex CLI đã được dùng làm công cụ hỗ trợ coding/review; không công khai mã profile hoặc thông tin tài khoản.
 - Gemini API gọi REST trực tiếp đã được kiểm thử; một lần kiểm tra ghi nhận model `gemini-3.6-flash`.
-- YandexGPT đã được chấp thuận về vai trò và kiến trúc cố vấn số 2; chưa có API/account/workflow nào được xác minh hoặc triển khai.
-- GitHub Copilot trong IntelliJ là coding-agent hướng khởi đầu đã chọn; JetBrains Air là hướng PoC ưu tiên, chưa xác nhận cài đặt hoặc đáp ứng. Orchestrator riêng chưa triển khai; Gateway theo MEM-007 cũng chưa triển khai.
+- YandexGPT đã được chấp thuận theo MEM-009 cho luồng **independent API review + debate/counter-review**; chưa có API/account/workflow nào được xác minh hoặc triển khai. Không đồng nhất luồng này với AI Advisor 02 dạng Web chat peer có shared context.
+- AI Advisor 02 dạng Web chat peer vẫn là yêu cầu/candidate-selection đang mở. Transcript mới hơn yêu cầu ba lớp context (Project Context, Live Discussion, Work State), hai luồng AI hoạt động độc lập và tương tác song song. Gemini Web là ứng viên ưu tiên để thử thực tế, nhưng chưa được chọn; GitHub import hiện chỉ là snapshot và không tương đương đọc PR/commit hay ghi lên repository.
+- Tầng 3 theo MEM-012: IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback. Chưa xác minh cài đặt/provenance/quota/Gateway compliance; JetBrains Air không còn là baseline bắt buộc. Orchestrator riêng và Execution Gateway chưa triển khai.
 - DeepSeek, Groq, Z.ai/GLM, Alibaba Qwen, Mistral, Cerebras, Cohere, Cloudflare Workers AI, OpenRouter và Ollama Cloud vẫn là ứng viên nghiên cứu cho đến khi được kết nối và kiểm chứng.
 
 Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có thể cần coding-agent runtime riêng để đọc/ghi tệp, chạy terminal và kiểm thử.
@@ -153,9 +155,9 @@ Mỗi task cần có một phiếu giao việc với các trường sau:
 - Google AI Studio Build có thể không hiểu thư mục project lồng nhau là working root. Dùng intake repository riêng hoặc branch bàn giao cô lập; Orchestrator xác minh rồi ánh xạ tệp vào đúng thư mục project.
 
 
-## 12. Thiết kế YandexGPT Advisor
+## 12. YandexGPT — Independent API Review Design
 
-YandexGPT được chấp thuận làm Cố vấn AI số 2 với hai lượt: đánh giá độc lập trước (không xem quan điểm ChatGPT), sau đó tranh biện dựa trên quan điểm ChatGPT và báo cáo ban đầu. Kích hoạt thủ công và tự động qua GitHub được định hướng; chưa có workflow, secret, API key hoặc tài khoản nào được triển khai/xác minh.
+Theo MEM-009, YandexGPT được chấp thuận cho luồng **Independent API Review**: đánh giá độc lập trước (không xem quan điểm ChatGPT), sau đó debate/counter-review dựa trên quan điểm ChatGPT và báo cáo ban đầu. Đây là một reviewer dựa trên Provider API, không phải cam kết rằng YandexGPT đáp ứng vai trò AI Advisor 02 dạng Web chat peer có shared context, khả năng trò chuyện song song và tích hợp GitHub sâu. Luồng Yandex vẫn chưa có workflow, secret, API key hoặc tài khoản nào được triển khai/xác minh.
 
 Giai đoạn đầu:
 - GitHub Actions gọi Yandex Cloud AI Studio cho independent review khi được kích hoạt thủ công hoặc theo sự kiện Pull Request đã cấu hình.

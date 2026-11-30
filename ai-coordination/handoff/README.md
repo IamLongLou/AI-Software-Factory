@@ -7,7 +7,7 @@ Tài liệu này thay thế cách hiểu cũ rằng mọi công việc đều ph
 
 ## 1. Mục đích
 
-Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat. Ở Level 0, GitHub Issues/Projects/PR là nơi ghi task và handoff; IntelliJ + Copilot là coding-agent hướng khởi đầu, Air là lựa chọn PoC cho session/worktree. Quy trình vẫn do con người điều phối.
+Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat. Ở Level 0, GitHub Issues/Projects/PR là nơi ghi task và handoff; PoC Tầng 3 dùng IntelliJ IDEA + Cline/Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Quy trình vẫn do con người điều phối và mọi local action vẫn phải qua MEM-007/Gateway.
 
 Mỗi task có ý nghĩa cần làm rõ:
 - Mục tiêu, phạm vi và phần nằm ngoài phạm vi.
@@ -20,7 +20,7 @@ Mỗi task có ý nghĩa cần làm rõ:
 ## 2. Luồng tham chiếu
 
 1. **Intake:** Product Owner nêu vấn đề, ý tưởng, lỗi hoặc mục tiêu.
-2. **Advisory:** Advisor 01 phân tích. Advisor 02 có thể thực hiện blind review độc lập trước khi thấy quan điểm Advisor 01; sau đó có thể tranh biện. Không bắt buộc dùng Advisor 02 cho mọi task.
+2. **Advisory:** Advisor 01 phân tích. AI Advisor 02 dạng Web peer là lựa chọn đang nghiên cứu, cần shared Project Context + Live Discussion + Work State và hoạt động song song. Gemini Web là ứng viên ưu tiên thử, chưa được chọn. YandexGPT theo MEM-009 là luồng Independent API Review riêng: blind review trước, debate/counter-review sau. Không bắt buộc gọi reviewer cho mọi task.
 3. **Approval:** Product Owner chọn hướng, duyệt phạm vi, kiến trúc quan trọng và tiêu chí nghiệm thu.
 4. **Preparation:** tạo Product/Experiment Brief, Research Brief hoặc Task Spec. Builder như Google AI Studio Build chỉ được dùng khi thật sự hữu ích.
 5. **Execution:** giao coding/research/test task cho agent/runtime phù hợp. Task độc lập có thể chạy song song trên worktree riêng; một workspace/branch chỉ có một writer.

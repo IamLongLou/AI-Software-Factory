@@ -34,15 +34,16 @@ Product Owner đặt mục tiêu, quyết định ưu tiên, duyệt brief/phạ
 
 ### Advisory Council
 - **Advisor 01:** cố vấn chính, phân tích vấn đề, yêu cầu, kiến trúc và kế hoạch.
-- **Advisor 02:** cố vấn độc lập, tìm giả định yếu, rủi ro và phương án đối lập; có thể tranh biện sau lượt đánh giá độc lập.
+- **AI Advisor 02 — Web peer:** vai trò hội thoại độc lập, cần chia sẻ Project Context + Live Discussion + Work State, hoạt động song song với Advisor 01 và có GitHub integration đủ sâu. Provider selection còn mở; Gemini Web là ứng viên ưu tiên thử thực tế, chưa được chọn.
+- **Independent API Reviewer:** YandexGPT theo MEM-009 đã có thiết kế blind independent review rồi debate/counter-review qua GitHub; đây là luồng API review riêng, chưa tích hợp.
 - Cố vấn chuyên môn bổ sung chỉ được gọi khi task cần.
 
-Khi cần đánh giá độc lập, lượt đầu nên là blind review: Advisor 02 chưa xem kết luận Advisor 01. Sau đó mới mở vòng tranh biện. AI không biểu quyết thay con người. YandexGPT Advisor 02 có tài liệu thiết kế riêng; tài liệu thiết kế không chứng minh tích hợp đã hoạt động.
+Khi cần đánh giá độc lập bằng API, lượt đầu nên là blind review: YandexGPT reviewer chưa xem kết luận Advisor 01; sau đó mới mở vòng tranh biện. Với Web peer, yêu cầu chính là cùng bối cảnh và tương tác song song, không phải tự động debate. AI không biểu quyết thay con người. Tài liệu YandexGPT chỉ mô tả luồng API review; không chứng minh đã tích hợp và không thay thế việc chọn Web peer.
 
 ### Orchestration / Control Plane
 Orchestrator quản lý intake, task, dependency, phân công, runtime/provider, workspace, concurrency, trạng thái, checkpoint, handoff, retry, log và báo cáo. Nó áp dụng chính sách đã duyệt, không tự quyết định product scope.
 
-**Kiến trúc bốn tầng:** xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md). Baseline Tầng 3 là IntelliJ IDEA + Cline + Roo Code + Gemini Free, với GitHub Copilot dự phòng. Agent được kỳ vọng trực tiếp inspect, setup, code, chạy lệnh, build/test và xử lý lỗi trong quyền được cấp; Product Owner giám sát và quyết định. JetBrains Air không phải thành phần bắt buộc. Orchestrator là lớp điều phối mỏng; GitHub Issues/Projects/PR và Actions giữ vai trò nguồn task/quality. Execution Gateway chưa triển khai.
+**Kiến trúc bốn tầng:** xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md). Baseline PoC Tầng 3 theo MEM-012 là IntelliJ IDEA + Cline + Roo Code + Gemini Free, với GitHub Copilot dự phòng. Agent được kỳ vọng trực tiếp inspect, setup, code, chạy lệnh, build/test và xử lý lỗi trong quyền được cấp; Product Owner giám sát và quyết định. JetBrains Air không phải thành phần bắt buộc. Orchestrator là lớp điều phối mỏng; GitHub Issues/Projects/PR và Actions giữ vai trò nguồn task/quality. Execution Gateway chưa triển khai.
 
 ### Execution Agents và Quality
 Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/backend/database/integration), Tester/QA, Code Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho từng vai trò; phân công theo năng lực được kiểm chứng, runtime, quyền và quota. Reviewer/Tester xác minh kết quả; không agent nào tự cấp phép, tự merge hoặc tự release ngoài quyền được duyệt.
@@ -86,7 +87,7 @@ Quy tắc:
 - Không hứa exactly-once cho mọi API hoặc thao tác file.
 - Checkpoint lưu kết quả có thể xác minh, không chỉ lưu bản tóm tắt do AI tự báo.
 
-Chưa chọn Temporal, LangGraph hay custom task engine. Lộ trình hiện tại là GitHub + IntelliJ/Cline/Roo Code, Gemini Free và Copilot dự phòng; Orchestrator mỏng/configuration-first. Chỉ quyết định framework sau PoC có thử worker bị kill, quota 429, mất kết nối, context đầy, gián đoạn khi ghi file và hai worker tranh quyền.
+LangGraph hiện là ứng viên được đưa vào shortlist Orchestrator Level 3 để đánh giá stateful workflow, checkpoint/recovery và human-in-the-loop; chưa được chọn hoặc cài đặt. Chưa chọn Temporal hay custom task engine. Lộ trình hiện tại là GitHub + IntelliJ/Cline/Roo Code, Gemini Free và Copilot dự phòng; Orchestrator mỏng/configuration-first. Chỉ quyết định framework sau PoC có thử worker bị kill, quota 429, mất kết nối, context đầy, gián đoạn khi ghi file và hai worker tranh quyền.
 
 ## 7. Engineering Learning Loop
 

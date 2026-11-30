@@ -32,7 +32,7 @@ Kiến trúc chuẩn nằm tại [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_
 
 | Tầng / lớp | Lựa chọn hiện tại | Trạng thái |
 |---|---|---|
-| Tầng 1 — Human Command & AI Advisory | Người dùng/Commander + ChatGPT Advisor 01 + YandexGPT Advisor 02 theo thiết kế | Human-led đã duyệt; Advisor 02 chưa xác minh/tích hợp |
+| Tầng 1 — Human Command & AI Advisory | Product Owner + ChatGPT Advisor 01 + AI Advisor 02 Web peer (provider selection open); YandexGPT Independent API Reviewer theo MEM-009 là luồng riêng | Human-led đã duyệt; Web peer chưa chọn; Yandex API reviewer chưa tích hợp |
 | Tầng 2 — Builder (optional) | Google AI Studio Build hoặc tương đương | Tùy chọn; đầu ra qua intake riêng, branch/commit và review |
 | Tầng 3 — Local Engineering Execution | IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot dự phòng | Hướng PoC đã chốt; chưa cài/xác minh hoàn tất, chưa tạo API key |
 | Tầng 4 — Work Management, CI & Quality | GitHub Issues + Projects + Pull Requests + Actions | Đã chọn làm nguồn chuẩn; cần tiếp tục cấu hình/kiểm chứng |
@@ -56,14 +56,15 @@ GitHub Issues/Projects vẫn là nguồn chuẩn cho task/portfolio. Google AI S
 
 Task Continuity giữ cho công việc có thể tiếp tục sau gián đoạn bằng trạng thái và bằng chứng, không phải chuyển hidden reasoning. Tối thiểu phải theo dõi task ID, mục tiêu, acceptance criteria, dependency, repo/branch/worktree, base commit, diff, trạng thái, test evidence, attempt, lỗi, side effect và handoff.
 
-PoC sau này phải kiểm tra worker crash, mất mạng, quota/rate limit, retry, takeover, single-writer và khả năng pause/stop. Không hứa exactly-once cho mọi side effect.
+PoC sau này phải kiểm tra worker crash, mất mạng, quota/rate limit, retry, takeover, single-writer và khả năng pause/stop. Không hứa exactly-once cho mọi side effect. Với AI Advisor 02 Web peer, phải kiểm tra riêng khả năng dùng chung Project Context + Live Discussion + Work State, trả lời song song, tiếp tục khi đổi phiên chat và GitHub read/write permissions theo approval.
 
 ## 6. Provider pool
 
 Factory đang có một số tài nguyên đã dùng/thử và danh sách ứng viên cần benchmark. Trạng thái xác minh, model cụ thể, quota, terms, data policy và chi phí được quản lý tập trung trong [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md), không lặp danh sách provider tại đây.
 
 - ChatGPT Web / Advisor 01: cố vấn thủ công; không phải API endpoint.
-- YandexGPT / Advisor 02: vai trò đã duyệt ở cấp thiết kế; chưa xác minh tài khoản, model, API, billing, quota hoặc workflow.
+- YandexGPT Independent API Reviewer: thiết kế MEM-009 đã được duyệt; chưa xác minh account, model, API, billing, quota hoặc workflow. Không đại diện cho vai trò AI Advisor 02 Web peer.
+- AI Advisor 02 Web peer: lựa chọn nhà cung cấp còn mở; Gemini Web là ứng viên ưu tiên thử thực tế theo transcript mới hơn, nhưng còn phải xác minh usage limits, context continuity, concurrent interaction và độ sâu GitHub integration.
 - Gemini API / Gehihi 01: đã từng gọi REST thành công; cần xác minh lại model ID, key storage, quota và terms.
 - Cline + Roo Code / IntelliJ: hai coding agent được chọn cho PoC; cần xác minh plugin, quyền, tương thích Gateway và benchmark.
 - Gemini Free: nguồn model ưu tiên cho PoC; model ID, quota, terms và data policy cần xác minh; chưa tạo API key.
@@ -93,6 +94,7 @@ Không provider/model nào được coi là đã tích hợp hoặc được duy
 4. Xác minh Gemini Free: model ID, quota, terms và data policy; chỉ tạo API key sau phê duyệt riêng.
 5. Benchmark Cline/Roo Code trên synthetic project; Copilot được đánh giá làm fallback khi cần.
 6. Chuẩn hóa GitHub Issues/Projects, templates, labels, `AGENTS.md` và Actions quality gates.
-7. Telegram Technical Spike vẫn cần phê duyệt riêng.
+7. Đánh giá AI Advisor 02 Web peer theo bộ tiêu chí ở transcript 17: chất lượng/trải nghiệm, usage limit, context rollover, GitHub read/write và concurrent interaction; chưa chọn provider.
+8. Telegram Technical Spike vẫn cần phê duyệt riêng.
 
 **Không có công cụ, credential, workflow, Gateway, Orchestrator hoặc thay đổi Windows nào được triển khai chỉ bởi việc cập nhật tài liệu này.**

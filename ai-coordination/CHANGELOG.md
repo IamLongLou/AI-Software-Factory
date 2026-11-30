@@ -110,3 +110,14 @@
 - Bổ sung thiết kế tab binding, context ba lớp, event log, status, queue/concurrency, approval và giới hạn quyền trình duyệt.
 - Bổ sung MEM-013; cập nhật kiến trúc, charter, operating model, tooling landscape, vision, blueprint phòng ban, AI_CONTEXT, FACTORY_STATE, FILE_MAP, AI_WORKFLOW và README.
 - Chỉ cập nhật tài liệu. Không cài extension/framework, không kết nối tài khoản/API, không tạo credential, không bật billing, không triển khai Gateway hoặc thay đổi Windows.
+
+
+## 2026-11-30 — Điều chỉnh ranh giới Orchestrator: Human-led Tầng 1–3, Orchestrated Tầng 4
+
+- Ghi nhận MEM-014: Product Owner trực tiếp quản lý Tầng 1 (Ban tham mưu AI), Tầng 2 (Builder) và Tầng 3 (Local Engineering).
+- Chuyển Orchestrator từ cách mô tả cross-layer sang bộ điều phối của riêng Tầng 4.
+- Xác định Tầng 4 là Orchestrated Product Factory: tiếp nhận Product Handover Package từ Tầng 3, kiểm tra DoR, gọi các agent/phòng ban chức năng và điều phối Project Squad để hoàn thiện sản phẩm.
+- Làm rõ GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record, task management, source control, automation và quality evidence; không đồng nhất GitHub với Orchestrator.
+- Bổ sung cổng bàn giao và danh mục Product Handover Package; giữ Product Owner là người duyệt thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy.
+- Đồng bộ FACTORY_ARCHITECTURE, OPERATING_MODEL, ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS, FACTORY_STATE và AI_CONTEXT.
+- Chỉ cập nhật tài liệu/định hướng. Không triển khai Orchestrator, agent/phòng ban, Gateway, workflow tự động, credential, billing hoặc thay đổi source code sản phẩm.

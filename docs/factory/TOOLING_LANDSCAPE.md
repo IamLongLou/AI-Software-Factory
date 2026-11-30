@@ -130,7 +130,7 @@ Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Th
 
 | Công nghệ | Nhóm / bài toán chính | Cách Factory nên đánh giá | Trạng thái |
 |---|---|---|---|
-| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên mạnh cho Orchestrator ngang; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
+| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên đánh giá cho Orchestrator Tầng 4; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
 | **Temporal** | Durable workflow engine, event history, retry và worker recovery | So sánh khi cần workflow dài hạn, retry bền vững và recovery; đánh giá hạ tầng vận hành, idempotency và độ phức tạp | Ứng viên so sánh; chưa chọn/cài |
 | **Microsoft AutoGen** | Framework phối hợp hội thoại nhiều agent | Đánh giá khả năng phân vai, message flow, human-in-the-loop, tool execution và khả năng kiểm soát vòng lặp agent | Ứng viên nghiên cứu; chưa chọn/cài |
 | **CrewAI** | Role/task-oriented multi-agent orchestration | Đánh giá độ đơn giản khi mô hình hóa team/flow, state, observability, approval và khả năng thay provider/runtime | Ứng viên nghiên cứu; chưa chọn/cài |

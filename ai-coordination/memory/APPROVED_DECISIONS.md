@@ -202,3 +202,26 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Tài liệu thiết kế chuẩn:** TIER_1_AI_CONVERSATION.md  
 **Kiến trúc tổng thể:** docs/factory/FACTORY_ARCHITECTURE.md  
 **Danh mục công cụ/provider:** docs/factory/TOOLING_LANDSCAPE.md
+
+
+## MEM-014 — Human-led Tầng 1–3 và Orchestrated Product Factory tại Tầng 4
+
+**Trạng thái:** ĐÃ CHẤP THUẬN ĐỊNH HƯỚNG KIẾN TRÚC; ORCHESTRATOR VÀ CÁC PHÒNG BAN TẦNG 4 CHƯA TRIỂN KHAI  
+**Ngày:** 2026-11-30
+
+**Quyết định của Product Owner:**
+
+1. Factory vận hành theo mô hình bốn tầng tuần tự với ranh giới điều hành rõ ràng: Product Owner trực tiếp quản lý Tầng 1, Tầng 2 và Tầng 3; Orchestrator điều hành quy trình ở Tầng 4.
+2. **Tầng 1 — Ban tham mưu AI:** Product Owner trực tiếp nêu vấn đề, điều hành AI Conversation, tổ chức phản biện, xem xét kết luận và phê duyệt brief/decision.
+3. **Tầng 2 — Builder (optional):** Product Owner chủ động sử dụng Google AI Studio Build hoặc công cụ tương đương để tạo scaffold/prototype khi cần; tự kiểm tra và quyết định bàn giao.
+4. **Tầng 3 — Local Engineering Execution:** Product Owner trực tiếp quản lý IDE/coding agents, scope, workspace và approval; chuẩn bị mã nguồn/nền tảng kỹ thuật để bàn giao.
+5. **Cổng chuyển giao:** Tầng 3 tạo Product Handover Package gồm brief/scope đã duyệt, repository/branch/commit, source và hướng dẫn build/run, trạng thái chức năng, kiến trúc/contract, backlog, acceptance criteria, test/evidence, known issues, rủi ro và câu hỏi mở. Orchestrator kiểm tra Definition of Ready; nếu chưa đạt thì yêu cầu bổ sung, không tự suy diễn.
+6. **Tầng 4 — Orchestrated Product Factory:** Orchestrator tiếp nhận handover đạt DoR, phân tích gap, lập kế hoạch hoàn thiện sản phẩm, gọi các agent/phòng ban chức năng, tạo Project Squad theo nhu cầu, điều phối engineering, QA, security, DevOps/SRE, documentation, integration và release readiness.
+7. Orchestrator chỉ điều phối trong scope, policy, quyền và ngân sách đã được duyệt. Product Owner vẫn quyết định thay đổi scope/kiến trúc trọng yếu, quyền nhạy cảm, chi phí ngoài kế hoạch, merge/release/deploy và ngoại lệ rủi ro.
+8. GitHub Issues/Projects/Git/PR/Actions là nền tảng system-of-record, task management, source control, automation và quality evidence của Tầng 4; GitHub không đồng nghĩa với Orchestrator.
+9. Execution Security theo MEM-007 tiếp tục là ràng buộc xuyên suốt mọi hoạt động thực thi; Gateway chưa triển khai và không được mở quyền L1–L3 trên máy thật trước khi có đường thực thi tuân thủ hoặc sandbox được kiểm chứng.
+10. MEM-014 làm rõ và thay thế cách diễn giải trước đây rằng Orchestrator là lớp điều phối ngang điều khiển Tầng 1–4. Các module Orchestrator trong blueprint được hiểu là năng lực phục vụ Tầng 4; AI Conversation Tầng 1 và công cụ Tầng 2–3 không phải worker do Orchestrator tiếp quản trước handover.
+
+**Không phê duyệt:** triển khai Orchestrator, agent registry, phòng ban/agent, workflow tự động, framework cụ thể, cấp quyền thực thi mới, billing/subscription, auto-merge, auto-release hoặc auto-deploy.
+
+**Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).

@@ -54,7 +54,7 @@ Free-first phải phân biệt Chat AI Web, coding CLI/agent dùng account hoặ
 - **API participants:** chỉ là channel bổ sung tùy chọn trong tương lai, được phân biệt rõ với Web tab và có quota/billing riêng; không phải mặc định Tầng 2.
 - **Independent API Reviewer:** YandexGPT theo MEM-009 vẫn là thiết kế review API riêng, không phải AI Conversation Manager và không thay Web Peer.
 - **Execution Agents:** thực thi task trong runtime/workspace được cấp; AI chat participant không mặc nhiên có quyền filesystem, CLI hoặc GitHub write.
-- **Orchestrator / Control Plane:** điều phối quy trình hoàn thiện sản phẩm tại Tầng 5 sau khi nhận handover đạt DoR từ Tầng 4; không điều hành Tầng 2–3, không thay Product Owner.
+- **Orchestrator / Control Plane:** điều phối quy trình hoàn thiện sản phẩm tại Tầng 5 sau khi nhận handover đạt DoR từ Tầng 4; không điều hành Tầng 1–4, không thay Product Owner.
 - **GitHub:** nguồn chuẩn cho source, issue, branch, commit, PR, quyết định và bằng chứng được phép công bố.
 
 Provider, model, participant role, connector/channel và coding runtime là các lớp riêng.

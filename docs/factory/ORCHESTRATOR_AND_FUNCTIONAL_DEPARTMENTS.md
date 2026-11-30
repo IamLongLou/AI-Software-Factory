@@ -272,7 +272,7 @@ Goal/scope rõ; acceptance criteria kiểm chứng được; dependency và base
 ### 9.4 Definition of Done
 Thay đổi đúng scope; diff/commit reviewable; build/test phù hợp đã chạy; finding nghiêm trọng được xử lý hoặc chấp thuận rủi ro; docs/ADR/migration cập nhật khi cần; không lộ secret; PR được review; merge/release chỉ do người có quyền; handoff và learning note cập nhật.
 
-## 10. Khi nào GitHub + Air đã đủ, khi nào cần Orchestrator script/CLI?
+## 10. Khi nào GitHub + Tầng 3 agents đã đủ, khi nào cần Orchestrator script/CLI?
 
 ### Level 0 — Manual orchestration (điểm bắt đầu)
 GitHub Issues/Projects/PR + IntelliJ, Cline/Roo Code và Copilot dự phòng; Product Owner điều phối/phê duyệt.

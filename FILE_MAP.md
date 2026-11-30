@@ -25,7 +25,7 @@
 | Task và portfolio cấp Factory | GitHub Issues / Projects (theo baseline Level 0–1) | Tạo task database riêng hoặc bản Markdown trùng lặp |
 | Task board thủ công hiện có của Telegram | [TASK_BOARD.md](projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md) | Trạng thái của toàn Factory |
 | Kiến trúc tổng thể bốn tầng và Orchestrator ngang | [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) | Blueprint phòng ban hoặc tool shortlist |
-| Đặc tả Tầng 1 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md) | Kiến trúc tổng thể hoặc danh mục provider |
+| Đặc tả Tầng 1 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md) | Kiến trúc tổng thể hoặc danh mục provider |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](ai-coordination/AI_WORKFLOW.md) | Transcript chat |
@@ -44,6 +44,7 @@
 | [FACTORY_STATE.md](FACTORY_STATE.md) | Ảnh chụp trạng thái vận hành hiện tại: baseline được duyệt, stack, mức sẵn sàng, rủi ro và công việc tiếp theo. Đây là trang trạng thái ngắn gọn của Factory. | Sau quyết định, PoC, merge hoặc thay đổi trạng thái quan trọng. |
 | [PROJECTS.md](PROJECTS.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [MIGRATION_MAP.md](MIGRATION_MAP.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
+| [TIER_1_AI_CONVERSATION.md](TIER_1_AI_CONVERSATION.md) | Đặc tả chuẩn Tầng 1 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 1 hoặc có kết quả PoC. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
 
@@ -56,7 +57,6 @@
 | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md) | Blueprint 12 phòng ban chức năng và Project Squad; 17 logical modules; trong đó năng lực Local Environment & System Operations được nêu rõ trong nhóm Platform/DevOps/SRE. Bao gồm Provider Pool, nguồn dữ liệu chuẩn, DoR/DoD và lộ trình Level 0–3. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
 | [TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) | Phân biệt công cụ đã chọn làm baseline, công cụ đang thử nghiệm và ứng viên nghiên cứu; ghi điều kiện, trade-off và link nguồn. | Khi xác minh/cập nhật phiên bản, quota, license, bảo mật hoặc kết quả PoC. |
 | [AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md](docs/factory/AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md) | Hồ sơ lịch sử yêu cầu roundtable nhiều AI và đánh giá OpenTeam, gồm kết luận NO-GO và tiêu chí lựa chọn thay thế. Không phải blueprint hiện hành của Tầng 1. | Khi có đánh giá hồi cứu hoặc ứng viên liên quan; không thay thế TIER_1_AI_CONVERSATION.md. |
-| [TIER_1_AI_CONVERSATION.md](docs/factory/TIER_1_AI_CONVERSATION.md) | Đặc tả chuẩn Tầng 1 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 1 hoặc có kết quả PoC. |
 
 ## 5. Điều phối AI dùng chung — workflow, handoff và mẫu biểu
 

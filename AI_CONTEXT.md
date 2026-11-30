@@ -61,8 +61,8 @@ Vì repository này là Public:
 - Giới hạn retry, concurrency, thời gian thực thi và tài nguyên máy.
 - Không ghi credential hoặc payload có chứa secret vào log.
 
-### AI Conversation — Tầng 1 (Web-tab first)
-- Tầng 1 sử dụng AI Conversation; người dùng tự mở/đăng nhập và bind các tab Web AI làm participant.
+### AI Conversation — Tầng 2 (Web-tab first)
+- Tầng 2 sử dụng AI Conversation; người dùng tự mở/đăng nhập và bind các tab Web AI làm participant.
 - Provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Một tab hợp lệ đã bind tương ứng một Web participant active; số participant thực tế phụ thuộc số tab đang mở/bind và còn khả dụng, không phải con số cố định.
 - Nhiều tab cùng account không nhân quota. Không dùng tab để né rate limit, quota, CAPTCHA hoặc anti-abuse.
 - API không phải channel mặc định; chỉ là bổ sung tùy chọn sau khi có approval, credential và xác minh quota/billing/data policy.
@@ -70,7 +70,7 @@ Vì repository này là Public:
 - Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
 - Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
 - AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
-- AI participant Tầng 1 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
+- AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
 ## 7. Kỹ thuật và bằng chứng
 
@@ -83,9 +83,9 @@ Vì repository này là Public:
 
 ## 8. Quyền thực thi
 
-Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 3: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
+Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation, Gateway-only execution và Restricted GUI**. Local Environment & System Operations là năng lực vận hành quan trọng của Tầng 4: inventory môi trường, kiểm tra phiên bản, thiết lập IDE/SDK/dependency, đọc log, chẩn đoán lỗi, build/test và khắc phục trong phạm vi được cấp. Thay đổi hệ thống (cài JDK/IDE/plugin, PATH/JAVA_HOME, service hoặc cấu hình Windows) thuộc L3 và cần approval riêng, có nguồn/phiên bản, tác động, backup/rollback và log. Không chạy Administrator mặc định; không tắt Defender/Firewall/antivirus; không cho agent tự cấp quyền hoặc truy cập toàn bộ ổ đĩa.
 
-Baseline PoC Tầng 3 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
+Baseline PoC Tầng 4 theo MEM-012 là **IntelliJ IDEA + Cline + Roo Code + Gemini Free; GitHub Copilot là fallback**. Đây là lựa chọn để kiểm chứng, không phải xác nhận đã cài, có entitlement, quota, API key hoặc Gateway. JetBrains Air không còn là thành phần mặc định. Execution Gateway chưa triển khai; chưa mở L1–L3 trên máy thật trước khi kiểm chứng đường thực thi Gateway-only. Nếu agent không thể bị buộc đi qua Gateway, phải tắt tool trực tiếp hoặc dùng disposable sandbox có ranh giới kỹ thuật đã kiểm tra.
 
 ## 9. Kỷ luật thay đổi
 

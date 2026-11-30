@@ -306,10 +306,10 @@ Không cài đặt, tạo credential/API key, bật billing, mở quyền thực
 
 ## 13. Tài liệu liên quan
 
-- [Kiến trúc tổng thể năm tầng](FACTORY_ARCHITECTURE.md)
-- [Mô hình vận hành](OPERATING_MODEL.md)
-- [Blueprint phòng ban và Project Squad](ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md)
-- [Danh mục công cụ/provider và trạng thái xác minh](TOOLING_LANDSCAPE.md)
-- [Quyết định được Product Owner duyệt](../../ai-coordination/memory/APPROVED_DECISIONS.md)
+- [Kiến trúc tổng thể năm tầng](../../factory-architecture.md)
+- [Mô hình vận hành](../../../operations/operating-model.md)
+- [Blueprint phòng ban và Project Squad](organization-and-departments.md)
+- [Danh mục công cụ/provider và trạng thái xác minh](../../../research/tooling-landscape.md)
+- [Quyết định được Product Owner duyệt](../../../../ai-coordination/memory/APPROVED_DECISIONS.md)
 
 **Ranh giới:** kiến trúc này đủ để chuyển sang thiết kế chi tiết nhưng không phải xác nhận cài đặt, tích hợp hoặc vận hành. Những bước đó cần kế hoạch, PoC, approval và evidence tương ứng.

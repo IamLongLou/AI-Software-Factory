@@ -11,7 +11,7 @@
 
 ## 1. Tóm tắt kiến trúc được chọn
 
-Ranh giới năm tầng được định nghĩa tại [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md). Chi tiết Paperclip + LangGraph tại [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md).
+Ranh giới năm tầng được định nghĩa tại [FACTORY_ARCHITECTURE.md](../../factory-architecture.md). Chi tiết Paperclip + LangGraph tại [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](architecture.md).
 
 | Tầng / lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
@@ -217,7 +217,7 @@ Planner đề xuất kế hoạch và dependency; Router/Policy quyết định 
 
 Ưu tiên inference trên cloud để bảo vệ CPU/GPU/RAM; không mặc định self-host model. Cloud inference không đồng nghĩa cloud execution: coding agent vẫn cần workspace/runtime riêng và phải tuân thủ MEM-007.
 
-**Nguồn chuẩn cho danh mục cụ thể:** [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) ghi provider/runtime đã từng dùng, ứng viên, trạng thái xác minh, quota/chi phí cần kiểm tra và nguồn tham khảo. Không duy trì một shortlist provider thứ hai trong blueprint này.
+**Nguồn chuẩn cho danh mục cụ thể:** [TOOLING_LANDSCAPE.md](../../../research/tooling-landscape.md) ghi provider/runtime đã từng dùng, ứng viên, trạng thái xác minh, quota/chi phí cần kiểm tra và nguồn tham khảo. Không duy trì một shortlist provider thứ hai trong blueprint này.
 
 ### 6.1 Vai trò trong provider pool
 
@@ -262,7 +262,7 @@ GitHub lưu bản có version, review và truy vết. Notebook hỗ trợ nghiê
 - **Work/code/evidence:** GitHub Issues/Projects/PR/Actions theo source-of-record và mapping sẽ được chốt bằng PoC.
 - **Builder/Knowledge:** Google AI Studio Build và NotebookLM là công cụ hỗ trợ ở tầng tương ứng.
 
-Chi tiết xác minh/version/license/quota xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) và [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md).
+Chi tiết xác minh/version/license/quota xem [TOOLING_LANDSCAPE.md](../../../research/tooling-landscape.md) và [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](architecture.md).
 
 ### 8.2 Phạm vi Tầng 4 — Factory Platform Enablement
 

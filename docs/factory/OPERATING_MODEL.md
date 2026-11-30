@@ -1,6 +1,6 @@
 # Mô hình vận hành Human-led Multi-Agent
 
-**Trạng thái:** Nguyên tắc Human-led đã được chấp thuận; lộ trình công cụ khởi đầu Level 0–1 đã được chọn; chưa triển khai Orchestrator riêng.  
+**Trạng thái:** Kiến trúc bốn tầng và baseline PoC Tầng 3 theo MEM-012 đã được chấp thuận; Execution Gateway và Orchestrator riêng chưa triển khai.  
 **Ngày:** 2026-11-30
 
 ## 1. Định vị
@@ -42,7 +42,7 @@ Khi cần đánh giá độc lập, lượt đầu nên là blind review: Adviso
 ### Orchestration / Control Plane
 Orchestrator quản lý intake, task, dependency, phân công, runtime/provider, workspace, concurrency, trạng thái, checkpoint, handoff, retry, log và báo cáo. Nó áp dụng chính sách đã duyệt, không tự quyết định product scope.
 
-**Lộ trình khởi đầu đã chọn:** Level 0 dùng GitHub Issues/Projects/PR + IntelliJ IDEA/GitHub Copilot, ưu tiên đánh giá JetBrains Air để quản lý session/worktree; Level 1 chuẩn hóa cấu hình và GitHub Actions. Chỉ dùng script/CLI mỏng khi có bottleneck đo được. Chưa có Orchestrator riêng và chưa chọn framework nâng cao. PowerShell/Node.js chỉ là lựa chọn cho automation nhỏ nếu cần, không mặc định là toàn bộ nền tảng.
+**Kiến trúc bốn tầng:** xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md). Baseline Tầng 3 là IntelliJ IDEA + Cline + Roo Code + Gemini Free, với GitHub Copilot dự phòng. Agent được kỳ vọng trực tiếp inspect, setup, code, chạy lệnh, build/test và xử lý lỗi trong quyền được cấp; Product Owner giám sát và quyết định. JetBrains Air không phải thành phần bắt buộc. Orchestrator là lớp điều phối mỏng; GitHub Issues/Projects/PR và Actions giữ vai trò nguồn task/quality. Execution Gateway chưa triển khai.
 
 ### Execution Agents và Quality
 Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/backend/database/integration), Tester/QA, Code Reviewer, Security Reviewer và Technical Writer. Không cần một model riêng cho từng vai trò; phân công theo năng lực được kiểm chứng, runtime, quyền và quota. Reviewer/Tester xác minh kết quả; không agent nào tự cấp phép, tự merge hoặc tự release ngoài quyền được duyệt.
@@ -54,8 +54,8 @@ Các vai trò logic có thể gồm Planner, Researcher, Developer (frontend/bac
 3. Product Owner chọn hướng và duyệt brief, phạm vi, acceptance criteria.
 4. Google AI Studio Build hoặc builder khác có thể tạo scaffold/prototype **khi hữu ích**; không bắt buộc mọi task.
 5. Planner/Orchestrator chia thành task có ID, dependency, phạm vi file, đầu ra và tiêu chí hoàn thành.
-6. Giao task cho agent phù hợp; task độc lập có thể chạy song song ở worktree/branch riêng.
-7. Agent thực thi, cập nhật trạng thái và cung cấp artifact/bằng chứng.
+6. Giao task cho agent phù hợp; task độc lập có thể chạy song song ở worktree/branch riêng, mỗi workspace chỉ có một writer.
+7. Agent kiểm tra môi trường, cài/cấu hình, sửa code, chạy PowerShell/terminal, build/test và xử lý lỗi trong mức quyền được duyệt; cập nhật trạng thái và cung cấp diff/log/evidence.
 8. Reviewer/Tester xác minh; agent xử lý finding.
 9. Product Owner xem xét PR và quyết định merge/release.
 10. Factory lưu quyết định kỹ thuật, kết quả thử nghiệm và bài học.
@@ -86,7 +86,7 @@ Quy tắc:
 - Không hứa exactly-once cho mọi API hoặc thao tác file.
 - Checkpoint lưu kết quả có thể xác minh, không chỉ lưu bản tóm tắt do AI tự báo.
 
-Chưa chọn Temporal, LangGraph hay custom task engine. Lộ trình hiện tại là GitHub + Copilot + Air (nếu PoC đạt) và configuration-first; chỉ quyết định framework sau PoC có thử worker bị kill, quota 429, mất kết nối, context đầy, gián đoạn khi ghi file và hai worker tranh quyền.
+Chưa chọn Temporal, LangGraph hay custom task engine. Lộ trình hiện tại là GitHub + IntelliJ/Cline/Roo Code, Gemini Free và Copilot dự phòng; Orchestrator mỏng/configuration-first. Chỉ quyết định framework sau PoC có thử worker bị kill, quota 429, mất kết nối, context đầy, gián đoạn khi ghi file và hai worker tranh quyền.
 
 ## 7. Engineering Learning Loop
 
@@ -124,46 +124,18 @@ Mỗi giai đoạn phải tạo giá trị thực tế. Không xây trước nh�
 
 ## 11. Trạng thái định hướng
 
-**Đã làm rõ:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first tuân thủ; Reuse-first; AI Studio là builder tùy chọn; Task Continuity là tiêu chí ưu tiên hàng đầu.
+**Đã chấp thuận:** Human-led Multi-Agent; Product Output + Learning Output; học hỏi là ưu tiên tối thượng; Free-first; Reuse-first; Builder tùy chọn; Task Continuity; kiến trúc bốn tầng; Tầng 3 gồm IntelliJ IDEA + Cline + Roo Code + Gemini Free, Copilot dự phòng; agent hướng tới controlled execution dưới sự giám sát và approval của con người.
 
-**Đã chọn cho giai đoạn khởi đầu:** IntelliJ + GitHub Copilot; ưu tiên PoC JetBrains Air; GitHub Issues/Projects; GitHub Actions; Orchestrator mỏng, manual-first.
+**Chưa triển khai/kiểm chứng:** cài đặt plugin/công cụ; Gemini API key; model ID/quota/terms; Execution Gateway; đường thực thi bắt buộc qua Gateway; Orchestrator riêng; workflow tự động.
 
-**Chưa quyết định:** công cụ nâng cao Level 3; provider/model mapping; concurrency limit; cloud/local worker topology; thiết kế và triển khai Execution Gateway.
+**Chưa quyết định:** Orchestrator nâng cao Level 3; concurrency limit; worker topology; chi tiết Gateway implementation. Xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md), [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md) và [APPROVED_DECISIONS.md](../../ai-coordination/memory/APPROVED_DECISIONS.md).
 
-Xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md). Các công cụ trong đó chỉ là ứng viên nghiên cứu.
+## 12. Orchestrator và phòng ban chức năng — blueprint
 
+Dùng mô hình Functional Departments + Project Squads. Phòng ban định nghĩa năng lực, tiêu chuẩn và artifact; Project Squad tập hợp vai trò phù hợp theo từng task/project. Orchestrator điều phối, không thay Product Owner, không tự cấp quyền và không quyết định scope thay con người.
 
-## 12. Orchestrator và phòng ban chức năng — baseline thiết kế 2026-11-30
+Các logical modules gồm Intake/Project Resolver; Requirements/DoR Gate; Planner; Task Scheduler; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting. Đây là module logic, không phải chỉ thị tạo 17 service hoặc 17 agent.
 
-Các quyết định công cụ đã được Product Owner chấp thuận:
-- Tầng thực thi ban đầu: GitHub Copilot trong IntelliJ; không tự xây coding agent.
-- Ưu tiên JetBrains Air và công cụ sẵn có để quản lý phiên agent; chỉ xây thêm khi thiếu khả năng điều phối đã được kiểm chứng.
-- GitHub Issues/Projects là nguồn chuẩn task/trạng thái; không tạo task database riêng ngay từ đầu.
-- GitHub Actions đảm nhiệm automation và quality gates; không dựng CI/CD server riêng khi chưa cần.
-- Orchestrator ban đầu là lớp điều phối mỏng; không dựng multi-agent platform phức tạp ngay.
-- Không phát sinh API billing/chi phí ngoài phê duyệt.
+**Ranh giới thực thi:** MEM-007 bắt buộc Workspace isolation, Gateway-only execution và Restricted GUI. Gateway chưa triển khai; mọi L1–L3 phải chờ đường thực thi tuân thủ Gateway hoặc sandbox được kiểm chứng. Không cho agent bypass bằng terminal/filesystem/Git/package manager/GUI riêng.
 
-### Mô hình tổ chức
-Dùng mô hình ma trận Functional Departments + Project Squads. Phòng ban định nghĩa năng lực, tiêu chuẩn và artifact; Project Squad tập hợp các vai trò cần thiết theo từng task/project. Vai trò logic không đồng nghĩa một model hoặc một process thường trực.
-
-Các phòng ban chức năng: Product Strategy & Discovery; Requirements & Business Analysis; UX/UI & Interaction Design; System Architecture & Technical Design; Data & Database Engineering; Software Engineering (Frontend/Backend/Database/Integration/Desktop-Mobile/Refactoring/Build); Quality Engineering & Testing; Security/Privacy/Compliance; Platform/DevOps/SRE; Technical Writing/Research/Knowledge; Project/Delivery Management; AI Platform Operations.
-
-Orchestrator điều phối các năng lực trên; không thay Product Owner, không cấp quyền bảo mật và không quyết định scope thay con người.
-
-### Các module Orchestrator mục tiêu
-Intake/Project Resolver; Requirements/DoR Gate; Planner; Task Scheduler; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting.
-
-Đây là logical modules; không phải chỉ thị tạo 17 service hoặc 17 agent. Ưu tiên dùng GitHub, Air, Copilot, Actions và cấu hình trước. Xem ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md để biết vai trò, artifact, DoR/DoD, provider pool và lộ trình Level 0–3.
-
-### Ranh giới công cụ và bảo mật
-Air/Copilot được chọn làm hướng PoC nhưng không được bypass MEM-007 (Workspace isolation, Gateway-only execution, Restricted GUI). Git worktree chỉ cô lập thay đổi Git, không tự tạo sandbox OS. Cho tới khi Gateway tương thích được triển khai/kiểm chứng, PoC giới hạn ở plan/read-only hoặc workspace thử nghiệm và không chạy agent tự trị trên project thật.
-
-NotebookLM/Gemini Notebook là công cụ nghiên cứu tài liệu bổ trợ; GitHub vẫn là nguồn chuẩn cho quyết định, source, task state và artifact đã duyệt.
-
-### Phân biệt mức độ quyết định
-- Đã chấp thuận: sáu quyết định công cụ/chi phí; cloud inference/local-light; reuse-first; Gateway-only.
-- Đã chọn hướng ban đầu nhưng cần PoC: IntelliJ + Copilot + Air.
-- Đề xuất thiết kế: bản đồ phòng ban, ma trận vai trò, logical modules Orchestrator, DoR/DoD và KPI.
-- Ứng viên nghiên cứu: Gehihi/Gemini API, DeepSeek, Groq, Z.ai/GLM Flash, Cloudflare Workers AI, Cohere Trial, Qwen, Mistral, Cerebras, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow, Ollama Cloud và NotebookLM/Gemini Notebook.
-- Chưa chọn/cài: Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM, OmniRoute.
-- Chưa được duyệt: API billing, credential mới, cài công cụ, thay đổi Windows, Gateway implementation và auto-merge/deploy.
+**Baseline hiện hành:** MEM-011 là lịch sử; MEM-012 ghi nhận Tầng 3 hiện hành là IntelliJ + Cline + Roo Code + Gemini Free, Copilot dự phòng. Kiến trúc tầng xem [FACTORY_ARCHITECTURE.md](FACTORY_ARCHITECTURE.md); công cụ/provider xem [TOOLING_LANDSCAPE.md](TOOLING_LANDSCAPE.md).

@@ -14,7 +14,7 @@
 - **Chất lượng và bằng chứng:** Không tuyên bố hoàn thành nếu chưa có bằng chứng; tách rõ đề xuất, quyết định đã duyệt và kết quả đã kiểm chứng.
 - **Không tự ý thay đổi:** Không tự ý đổi phạm vi, kiến trúc, bảo mật, merge hoặc deploy.
 
-Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
+Bắt đầu với [VISION_AND_DIRECTION.md](docs/factory/VISION_AND_DIRECTION.md) để hiểu ý đồ, mục đích và hướng phát triển; xem [FACTORY_ARCHITECTURE.md](docs/factory/FACTORY_ARCHITECTURE.md) về kiến trúc bốn tầng và Orchestrator; [docs/factory/CHARTER.md](docs/factory/CHARTER.md) về sứ mệnh; [docs/factory/OPERATING_MODEL.md](docs/factory/OPERATING_MODEL.md) về mô hình Human-led Multi-Agent; [docs/factory/TOOLING_LANDSCAPE.md](docs/factory/TOOLING_LANDSCAPE.md) về công cụ đang đánh giá.
 
 ## Cấu trúc repository
 

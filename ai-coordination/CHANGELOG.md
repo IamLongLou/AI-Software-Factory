@@ -68,3 +68,14 @@
 - Điều chỉnh thiết kế YandexGPT: không mặc định PowerShell Orchestrator; chỉ đánh giá lớp orchestration khi nhu cầu Level 2–3 được chứng minh.
 - Kiểm tra liên kết Markdown tương đối ở 17 tài liệu Markdown thay đổi; không phát hiện liên kết nội bộ hỏng.
 - Không thay đổi logic ứng dụng, không cài công cụ, không tạo credential, không bật billing/workflow và không chạy build/runtime test.
+
+
+## 2026-11-30 — Kiến trúc bốn tầng và Tầng 3 Controlled Execution
+
+- Bổ sung `docs/factory/FACTORY_ARCHITECTURE.md` làm tài liệu kiến trúc tổng thể chuẩn: bốn tầng và Orchestrator chạy ngang.
+- Ghi nhận MEM-012: Tầng 3 chuyển sang IntelliJ IDEA + Cline + Roo Code + Gemini Free, GitHub Copilot dự phòng; JetBrains Air không còn bắt buộc.
+- Làm rõ mục tiêu coding agents trực tiếp inspect/setup/code/run/build/test/debug và sửa lỗi dưới sự giám sát, quản lý và approval của Product Owner.
+- Bổ sung mô hình quyền L0 Inspect, L1 Workspace, L2 Execute, L3 System; cài đặt hệ thống (ví dụ JDK 21) thuộc L3 và cần approval theo phạm vi.
+- Giữ nguyên MEM-007: thao tác local phải qua Execution Gateway, workspace isolation và Restricted GUI. Gateway chưa triển khai; chưa mở quyền L1–L3.
+- Đồng bộ FACTORY_STATE, TOOLING_LANDSCAPE, OPERATING_MODEL, blueprint Orchestrator, README và FILE_MAP; giữ MEM-011 là lịch sử.
+- Không cài công cụ, tạo API key, bật billing, triển khai Gateway/Orchestrator, thay đổi Windows, bắt đầu Telegram Technical Spike hoặc thay đổi application code.

@@ -114,3 +114,25 @@ Thứ tự ưu tiên áp dụng là **Adopt → Adapt → Build → Own**:
 - Từng bước làm chủ dữ liệu, task state, policy, interface và khả năng thay thế/tự vận hành thành phần cốt lõi.
 
 Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luyện model nền hoặc self-host tất cả. Không xây trước những gì chưa cần; ưu tiên thời gian cho sản phẩm, nghiên cứu và học hỏi.
+
+
+## MEM-011 — Baseline công cụ ban đầu và Orchestrator mỏng
+
+**Trạng thái:** ĐÃ CHẤP THUẬN CÁC QUYẾT ĐỊNH NỀN TẢNG; CHI TIẾT TỔ CHỨC/ORCHESTRATOR LÀ BLUEPRINT CẦN PoC  
+**Ngày:** 2026-11-30
+
+**Các quyết định được Product Owner chấp thuận:**
+1. Tầng thực thi ban đầu sử dụng GitHub Copilot trong IntelliJ; không tự xây coding agent riêng.
+2. Ưu tiên JetBrains Air và công cụ có sẵn để quản lý phiên agent; chỉ xây thêm khi thiếu khả năng điều phối đã được kiểm chứng.
+3. GitHub Issues/Projects là nguồn chuẩn quản lý công việc và trạng thái; không tạo task database riêng ngay từ đầu.
+4. GitHub Actions đảm nhiệm automation và quality gates; không dựng CI/CD server riêng khi chưa cần.
+5. Orchestrator ban đầu là lớp điều phối mỏng; không xây multi-agent platform phức tạp ngay.
+6. Không phát sinh API billing hoặc chi phí ngoài phê duyệt; mặc định chặn khoản chi ngoài kế hoạch.
+
+**Định hướng triển khai:** bắt đầu bằng GitHub + Air + Copilot + Actions; orchestration thủ công/configuration-first. Chỉ xây thin CLI/script khi có bottleneck lặp lại, đo được: handoff, routing, quota, worktree, recovery hoặc reporting. NotebookLM/Gemini Notebook là công cụ nghiên cứu bổ trợ; GitHub vẫn là nguồn chuẩn. Gehihi 01/Gemini API đã từng thử gọi REST thành công; DeepSeek, Groq, Z.ai/GLM Flash, Cloudflare Workers AI, Cohere Trial, Qwen, Mistral, Cerebras, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow và Ollama Cloud chỉ là ứng viên đánh giá. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute vẫn là ứng viên nghiên cứu, chưa cài.
+
+**Giới hạn quan trọng:** MEM-007 (Workspace isolation, Gateway-only execution, Restricted GUI) vẫn có hiệu lực. Chọn Copilot/Air không cho phép agent bypass Execution Gateway. Air local run/worktree không tự tạo sandbox bảo mật OS; PoC chỉ plan/read-only hoặc workspace thử nghiệm giới hạn cho tới khi Gateway tương thích được triển khai và kiểm chứng. Air cloud run và tính năng theo gói không được coi là miễn phí nếu chưa xác minh entitlement/chi phí.
+
+**Không phê duyệt:** cài công cụ, tạo API key, bật billing, thay đổi Windows, triển khai Gateway, auto-merge/release/deploy.
+
+**Blueprint:** docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md. Phòng ban, logical modules, DoR/DoD, KPI và provider-role mapping trong blueprint là đề xuất thiết kế; cần PoC và Product Owner review trước triển khai.

@@ -145,7 +145,7 @@ Orchestrator kết nối các tầng, không thay Product Owner và không cần
 
 Năng lực logic: Intake/Project Resolver; Requirements/DoR Gate; Planner; Task Scheduler; Agent Registry; Provider/Model Registry; Router/Policy Engine; Context/Handoff Manager; Workspace/Worktree Manager; Execution Adapter/Gateway; Quality Gate Manager; Quota/Cost Guard; State/Recovery Manager; Audit/Observability; Approval/Emergency Control; Knowledge/Artifact Publisher; Reporting.
 
-Lộ trình: **Level 0** manual orchestration; **Level 1** configuration-first (templates, labels, Project fields, `AGENTS.md`, registry và Actions); **Level 2** thin script/CLI khi có bottleneck lặp lại; **Level 3** framework/control plane nâng cao chỉ sau PoC chứng minh nhu cầu.
+Lộ trình: **Level 0** manual orchestration; **Level 1** configuration-first (templates, labels, Project fields, `AGENTS.md`, registry và Actions); **Level 2** thin script/CLI khi có bottleneck lặp lại; **Level 3** khảo sát và so sánh từ sớm theo nguyên tắc Discover → Evaluate; shortlist gồm LangGraph, Temporal, Microsoft AutoGen, CrewAI, n8n, OpenHands SDK, Paperclip, Armada và các giải pháp phù hợp khác. Chỉ Adopt/Adapt hoặc triển khai PoC khi có use case, acceptance criteria, đánh giá bảo mật/chi phí và bằng chứng cho thấy công cụ phù hợp; không cài đồng loạt.
 
 Planner có thể dùng AI đề xuất phân rã task; Router/Policy Engine phải kiểm tra quyền bằng policy/config/code xác định. Không để LLM tự cấp quyền, bật billing hoặc sửa policy.
 

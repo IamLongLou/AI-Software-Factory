@@ -90,3 +90,11 @@
 - Ghi nhận LangGraph là ứng viên nghiên cứu Orchestrator Level 3 theo hội thoại (20), chưa được chọn/cài; GitHub vẫn là nguồn chuẩn cho code, task và quyết định đã duyệt.
 - Làm rõ ranh giới dữ liệu: transcript gốc nằm trong repository Private; Factory Public chỉ nhận context/decision đã làm sạch và được Product Owner cho phép.
 - Đây là đồng bộ tài liệu/định nghĩa vai trò. Không cài công cụ, không tạo API key/secret, không bật billing, không triển khai Gateway/Orchestrator, không thay đổi Windows hoặc application code.
+
+
+## 2026-11-30 — Hoàn thiện phương pháp Discover/Evaluate công nghệ có sẵn
+
+- Đối chiếu lại phiên (20): bổ sung yêu cầu khảo sát công nghệ có sẵn trước khi tự thiết kế hoặc tự xây, thay vì chỉ đưa framework vào shortlist sau khi đã phát sinh bottleneck.
+- Mở rộng shortlist Orchestrator/Multi-agent/Automation gồm LangGraph, Temporal, Microsoft AutoGen, CrewAI, n8n và OpenHands; phân biệt rõ workflow orchestration, durable workflow, multi-agent coordination, automation và coding-agent runtime.
+- Làm rõ LangGraph là ứng viên ưu tiên nghiên cứu, không phải quyết định cài đặt; GitHub, Private Memory repository và Execution Gateway giữ các trách nhiệm độc lập.
+- Cập nhật kiến trúc Level 3 theo quy trình Discover → Evaluate → Adopt/Adapt → Build → Own; không cài đồng loạt và không thay đổi baseline/triển khai thực tế.

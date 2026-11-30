@@ -53,7 +53,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 
 1. **Intake:** Product Owner nêu mục tiêu, vấn đề hoặc quyết định cần hỗ trợ.
 2. **Advisor 01:** cố vấn chính phân tích, nêu phương án, giả định, trade-off và câu hỏi mở.
-3. **Independent API Reviewer (YandexGPT theo MEM-009, khi phù hợp):** thực hiện blind independent review trước khi được xem kết luận Advisor 01; sau đó có thể debate/counter-review. Đây là luồng API reviewer riêng, chưa tích hợp. AI Advisor 02 dạng Web peer là capability chat dùng chung bối cảnh và hoạt động song song; provider selection vẫn mở.
+3. **Advisor 02 (khi phù hợp):** thực hiện blind independent review trước khi được xem kết luận Advisor 01; sau đó có thể debate/counter-review. Không bắt buộc gọi Advisor 02 cho mọi task. YandexGPT đã được chấp thuận về thiết kế nhưng chưa tích hợp API/workflow.
 4. **Product Owner approval:** chọn hướng, duyệt brief, phạm vi, acceptance criteria, quyền và ngân sách cần thiết.
 5. **Preparation:** tạo Product/Experiment Brief và Task Spec. Google AI Studio Build hoặc builder khác chỉ dùng khi hữu ích; nghiên cứu nhỏ, backend/CLI và bug fix có thể giao trực tiếp cho coding agent.
 6. **Planning:** ở Level 0, Product Owner/Advisor chuẩn bị task breakdown thủ công trên GitHub Issue với ID, dependency, phạm vi file, acceptance criteria và kế hoạch test. Planner/Orchestrator tự động chỉ xuất hiện sau khi có công cụ và policy được triển khai, không phải năng lực hiện tại.
@@ -62,7 +62,7 @@ Không nhầm provider/model với một AI Agent hoàn chỉnh. API model có t
 9. **Handoff and continuity:** đối chiếu task state với Git/filesystem/process/test evidence; ghi checkpoint, side effect, artifact, lỗi và next action để agent khác tiếp tục an toàn.
 10. **Review and integration:** Product Owner xem PR và quyết định merge/release/deploy. Không auto-merge.
 
-Trong giai đoạn Level 0, các thao tác điều phối được thực hiện thủ công bằng GitHub Issues/Projects/PR và công cụ đã được cho phép. JetBrains Air không phải baseline hiện hành; chỉ đánh giá lại khi có lợi ích đo được và phải tuân thủ MEM-007. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
+Trong giai đoạn Level 0, các thao tác điều phối được thực hiện thủ công bằng GitHub Issues/Projects/PR và công cụ đã được cho phép. JetBrains Air chỉ được dùng sau PoC và phải tuân thủ MEM-007. Không giả định AI Web có thể tự gọi provider khác hoặc đọc/ghi GitHub nếu chưa có tích hợp thực tế.
 
 ## 4. Quy tắc Git và cô lập builder/intake
 

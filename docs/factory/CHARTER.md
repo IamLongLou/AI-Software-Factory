@@ -59,7 +59,7 @@ Các vai trò là chức năng logic, không phải sơ đồ phòng ban cố đ
 
 1. Product Owner nêu vấn đề, mục tiêu hoặc quyết định cần hỗ trợ.
 2. Advisor 01 phân tích và trình bày phương án cùng giả định, bằng chứng và câu hỏi mở.
-3. Khi có giá trị hoặc được yêu cầu, **Independent API Reviewer (YandexGPT theo MEM-009)** thực hiện blind review trước khi xem kết luận Advisor 01; sau đó có thể mở debate/counter-review. AI Advisor 02 dạng Web peer là luồng hội thoại shared-context và tương tác song song, không mặc định thực hiện vòng blind review tự động.
+3. Khi có giá trị hoặc được yêu cầu, Advisor 02 thực hiện blind review độc lập trước khi xem kết luận Advisor 01; sau đó có thể mở vòng debate/counter-review.
 4. Product Owner xem xét các ý kiến và quyết định hướng đi, phạm vi, acceptance criteria.
 5. Tạo Product/Experiment Brief và kế hoạch task. Builder có thể được dùng để scaffold khi hữu ích; task nghiên cứu, backend, CLI hoặc sửa lỗi có thể giao trực tiếp cho coding agent.
 6. Giao task theo năng lực, quyền và quota đã được duyệt. Task độc lập có thể chạy song song trên workspace riêng.

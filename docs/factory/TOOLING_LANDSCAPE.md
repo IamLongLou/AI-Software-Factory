@@ -91,7 +91,22 @@ Tên provider không đủ để kết luận năng lực. Mỗi model/runtime p
 
 ## 4. Framework và nền tảng nghiên cứu cho giai đoạn sau
 
-Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Không cài đồng loạt và không đưa vào PoC Level 0–1. Chỉ đánh giá sau khi có bottleneck đo được mà công cụ hiện tại không xử lý tốt.
+Các lựa chọn dưới đây **không nằm trong baseline hiện tại**. Theo định hướng ở transcript (20), Factory phải **Discover → Evaluate trước**, không đợi tự thiết kế xong mới khảo sát công nghệ. Vì vậy, cần lập shortlist và so sánh vai trò, mức phù hợp, chi phí, giấy phép, bảo mật, tích hợp và khả năng thay thế ngay từ giai đoạn kiến trúc. Tuy nhiên, khảo sát không đồng nghĩa cài đặt: chỉ Adopt/Adapt hoặc triển khai PoC khi có use case, acceptance criteria, bằng chứng và approval; không cài đồng loạt.
+
+### 4.1. Shortlist Orchestration, Multi-agent và Automation
+
+| Công nghệ | Nhóm / bài toán chính | Cách Factory nên đánh giá | Trạng thái |
+|---|---|---|---|
+| **LangGraph** | Stateful agent/workflow graph, checkpoint, persistence và human-in-the-loop | Ứng viên mạnh cho Orchestrator ngang; kiểm tra state model, resume, interrupt/approval, provider/tool integration và ranh giới side effect | Ưu tiên nghiên cứu Level 3; chưa chọn/cài |
+| **Temporal** | Durable workflow engine, event history, retry và worker recovery | So sánh khi cần workflow dài hạn, retry bền vững và recovery; đánh giá hạ tầng vận hành, idempotency và độ phức tạp | Ứng viên so sánh; chưa chọn/cài |
+| **Microsoft AutoGen** | Framework phối hợp hội thoại nhiều agent | Đánh giá khả năng phân vai, message flow, human-in-the-loop, tool execution và khả năng kiểm soát vòng lặp agent | Ứng viên nghiên cứu; chưa chọn/cài |
+| **CrewAI** | Role/task-oriented multi-agent orchestration | Đánh giá độ đơn giản khi mô hình hóa team/flow, state, observability, approval và khả năng thay provider/runtime | Ứng viên nghiên cứu; chưa chọn/cài |
+| **n8n** | Workflow automation và tích hợp dịch vụ | Đánh giá cho trigger, webhook, notification và quy trình tích hợp ít cần reasoning; không mặc định dùng làm coding-agent orchestrator | Ứng viên automation; chưa chọn/cài |
+| **OpenHands** | Coding-agent runtime / software engineering agent | Đánh giá khả năng thực thi coding task, sandbox, workspace, provider, Windows/cloud runtime và Gateway-only compatibility; phân biệt runtime với workflow orchestrator | Ứng viên coding runtime; chưa chọn/cài |
+
+Các nhóm này **không thay thế hoàn toàn cho nhau**: LangGraph/AutoGen/CrewAI thiên về orchestration hoặc multi-agent; Temporal thiên về durable workflow; n8n thiên về tích hợp/automation; OpenHands là coding-agent runtime. Không chọn công nghệ chỉ vì có nhiều agent hoặc sơ đồ workflow đẹp. Phải chứng minh nó giải quyết bottleneck cụ thể và vẫn giữ GitHub làm nguồn chuẩn cho code/task/approved decisions, Memory repository làm context/session handoff và Execution Gateway làm ranh giới bảo mật độc lập.
+
+
 
 | Công cụ | Nhóm | Vai trò có thể phù hợp | Trạng thái / lưu ý |
 |---|---|---|---|

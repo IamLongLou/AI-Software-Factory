@@ -1,32 +1,25 @@
-# Trạng thái phiên và bàn giao vận hành AI Team
+# AI Team — Session State
 
-**Mục đích:** Snapshot ngắn để một phiên AI/người cộng tác tiếp theo khôi phục điểm làm việc. File này không phải nguồn trạng thái Factory, sổ quyết định, nhật ký đầy đủ hay bản sao của project state.
+**Cập nhật:** 2026-12-01 · **Repository:** `IamLongLou/AI-Software-Factory` (Public).  
+Snapshot này hỗ trợ resume; không thay Factory State, Approved Decisions, PROJECT_STATE hoặc trạng thái Git thực tế.
 
-**Cập nhật:** 2026-11-30  
-**Repository:** `IamLongLou/AI-Software-Factory` — Public monorepo  
-**Nguồn trạng thái toàn Factory:** [`FACTORY_STATE.md`](../../FACTORY_STATE.md)  
-**Nguồn quyết định đã duyệt:** [`APPROVED_DECISIONS.md`](APPROVED_DECISIONS.md)  
-**Nguồn quy tắc thực thi:** [`AI_CONTEXT.md`](../../AI_CONTEXT.md) và [`AI_WORKFLOW.md`](../AI_WORKFLOW.md)
+Nguồn chuẩn: [Factory State](../../factory-state.md) · [Approved Decisions](APPROVED_DECISIONS.md) · [AI Context](../../../AI_CONTEXT.md) · [AI Workflow](../AI_WORKFLOW.md).
 
-## 1. Điểm bàn giao hiện tại
+## 1. Điểm bàn giao
 
-- Định hướng Factory đã được thống nhất theo nguyên tắc **Adopt → Adapt → Build → Own**, Human-led và Learning Output là ưu tiên tối thượng.
-- Baseline công cụ và lộ trình Orchestrator hiện hành được ghi trong `FACTORY_STATE.md`; không chép lại danh sách provider, quota hoặc các quyết định ở đây.
-- PR tài liệu hiện tại tập trung làm rõ mục đích/chức năng file, comment trong source và quyền sở hữu nội dung giữa các tài liệu.
-- Đợt rà soát giữ nguyên ranh giới MEM-007: Workspace isolation, Gateway-only execution và Restricted GUI. Execution Gateway chưa được triển khai.
+- Đang biên tập Markdown theo **Triết lý Tinh-gọn-mạnh** trên branch `docs/concise-markdown`; các thay đổi chưa merge.
+- Phạm vi: BLUF, phân tầng thông tin, bỏ filler/repetition, chủ động, đoạn ngắn, bảng khi hữu ích; giữ đầy đủ decision, constraint, ID, ngày/version, URL, risk, dissent và evidence.
+- Tài liệu cốt lõi, kiến trúc, workflow, README, template và provider design đang được tinh gọn; historical/evidence files (changelog, ADR, test report, QA corrections, transcript, bridge records) được bảo toàn.
+- MEM-007 vẫn hiệu lực: Workspace Isolation, Gateway-only Execution, Restricted GUI. Execution Gateway chưa triển khai.
 
-## 2. Quy trình khôi phục một phiên mới
+## 2. Resume
 
-1. Đọc `FACTORY_STATE.md` để lấy trạng thái chuẩn và bước tiếp theo của Factory.
-2. Đọc `APPROVED_DECISIONS.md` để xác định quyết định còn hiệu lực; không suy diễn nội dung từ tài liệu đề xuất.
-3. Đọc `AI_CONTEXT.md` và `AI_WORKFLOW.md` trước khi thao tác trên repository.
-4. Xác định project/task đang được giao; đọc README, AI_CONTEXT và PROJECT_STATE của chính project đó.
-5. Kiểm tra GitHub branch, commit, issue và PR hiện tại trước khi tiếp tục; không dựa vào snapshot này để suy đoán trạng thái Git mới nhất.
-6. Chỉ cập nhật file này khi có điểm dừng/bàn giao mới có ích cho phiên tiếp theo.
+1. Kiểm tra trạng thái branch/commit/PR thực tế trên GitHub; không suy ra từ snapshot.
+2. Đọc [AI_CONTEXT](../../../AI_CONTEXT.md) và [File Map](../../../reference/file-map.md).
+3. Tiếp tục rà các Markdown chưa xử lý; kiểm tra relative links, duplicate source-of-truth và trạng thái/claim.
+4. Append changelog cho đợt biên tập; không viết lại lịch sử cũ.
+5. Tạo PR để PO review; không merge nếu chưa được yêu cầu.
 
 ## 3. Quy tắc duy trì
 
-- Chỉ ghi: mục tiêu phiên gần nhất, kết quả đã xác minh, điểm dừng, rủi ro đang mở và bước resume.
-- Không sao chép nguyên tắc, tool/provider matrix, danh sách quyết định hoặc trạng thái project từ nguồn chuẩn.
-- Khi thông tin trong file này khác nguồn chuẩn, luôn ưu tiên `FACTORY_STATE.md`, `APPROVED_DECISIONS.md`, `PROJECT_STATE.md` và trạng thái GitHub thực tế.
-- Không lưu secret, credential, private transcript hoặc dữ liệu người dùng thật trong repository Public.
+Chỉ ghi mốc, kết quả xác minh, blocker, risk và next action. Không chép lại provider matrix/decision/project state từ nguồn chuẩn. Không lưu secret, credential, private transcript hoặc dữ liệu người dùng thật.

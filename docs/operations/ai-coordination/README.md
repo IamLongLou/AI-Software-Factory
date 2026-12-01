@@ -14,16 +14,17 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-1. Product Owner gửi một yêu cầu nghiên cứu cho chatbot ở Khu vực/Tab 1.
-2. Chatbot trả về hai phần riêng: NotebookLM Research Prompt và AI Advisory Council Brief.
-3. Product Owner tự sao chép phần Research Prompt sang NotebookLM; chọn/thêm SRC và yêu cầu nghiên cứu.
-4. Product Owner tự sao chép Council Brief sang AI Conversation ở Khu vực/Tab 2 để chủ trì Ban tham mưu.
-5. Hai luồng có thể được tiến hành song song. Khi cần, Product Owner chuyển Research Notes/SRC sang AI Conversation.
-6. Sau thảo luận, Product Owner chuyển transcript sang NotebookLM để đối chiếu với SRC gốc.
-7. Nếu còn điểm thiếu căn cứ/mâu thuẫn/chưa rõ, Product Owner chuyển finding cụ thể trở lại AI Conversation; bổ sung SRC khi thiếu nguồn.
-8. Product Owner xem xét kết quả đối chiếu và duyệt brief/decision. Chỉ nội dung đã duyệt, làm sạch và được phép công khai mới được đưa lên GitHub.
+Luồng chuẩn hiện được đề xuất theo thứ tự **NotebookLM trước → ba AI phản biện độc lập song song → ChatGPT tổng hợp → Product Owner phê duyệt**.
 
-Đây là quy trình **thủ công/bán tự động ở mức thao tác của Product Owner**. NotebookLM và AI Conversation chưa tích hợp trực tiếp; không có cơ chế tự đồng bộ, tự chuyển prompt hoặc tự lặp vòng thảo luận. Xem [đặc tả luồng](../../architecture/tiers/tier-1-2-research-council-workflow.md) và [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+1. Product Owner đưa câu hỏi và SRC phù hợp vào NotebookLM.
+2. NotebookLM trả lời trước, nêu căn cứ/giới hạn/câu hỏi cần phản biện và đặt Council Handoff ngắn ở đầu câu trả lời.
+3. Product Owner ưu tiên sao chép Council Handoff, rồi ghép với câu hỏi ban đầu và câu hỏi NotebookLM thành một Council Brief.
+4. Gửi cùng brief tới ChatGPT, Gemini và DeepSeek để đánh giá độc lập, song song.
+5. Khi đủ ba báo cáo, chuyển hai báo cáo Gemini/DeepSeek vào ChatGPT sau khi ChatGPT đã hoàn tất quan điểm độc lập; ChatGPT đối chiếu và viết kết luận/summary.
+6. Product Owner xem xét, yêu cầu làm rõ nếu cần và phê duyệt kết quả.
+7. Chỉ đưa claim trở lại NotebookLM khi cần kiểm tra bổ sung bằng SRC; không cần chuyển toàn bộ transcript.
+
+Đây là quy trình manual-first. NotebookLM và AI Conversation chưa tích hợp trực tiếp; không giả định có tự động đồng bộ, broadcast hoặc gọi chéo giữa các tab. Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
 
 ## Bộ nhớ vận hành AI Team
 
@@ -49,7 +50,8 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt để thao tác thủ công giữa chatbot chuẩn bị, NotebookLM và AI Conversation.
+- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt theo thứ tự NotebookLM trước, sau đó mở Council.
+- [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook vai trò, vòng phản biện độc lập song song và tổng hợp cuối của ChatGPT.
 - [Đặc tả luồng nghiên cứu Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) — nguồn chuẩn về hai đầu ra, trình tự chuyển nội dung và vòng đối chiếu.
 - [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.

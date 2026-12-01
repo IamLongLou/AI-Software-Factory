@@ -21,9 +21,9 @@ Paperclip quản trị tổ chức/Agent; LangGraph điều phối workflow. Age
 flowchart TB
   PO["PRODUCT OWNER — khởi tạo, điều hành, phê duyệt"]
   PREP["TẦNG 1 — CHATBOT: tạo đồng thời P1 + P2"]
-  P1["P1 — NBLM SRC Evidence Discovery"]
+  P1["P1 — NotebookLM SRC Evidence Discovery"]
   P2["P2 — Council Debate & Evidence Review"]
-  N["GEMINI NOTEBOOK / NBLM — SRC Evidence Pack"]
+  N["GEMINI NOTEBOOK / NotebookLM — SRC Evidence Pack"]
   C["TẦNG 2 — AI CONVERSATION"]
   MSG["Message to agents — delivery Round 3"]
   SUM["Gemini Web — Final Summary only"]
@@ -53,10 +53,10 @@ Hai luồng hội tụ ở Tầng 5:
 ## 3. Tầng 1 — Idea & SRC Research
 
 PO cung cấp vấn đề/context. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract:
-- **P1 — NBLM SRC Evidence Discovery:** chạy trước; tìm SRC, trích xuất bằng chứng, lập Claim–Source Map và Conflicts & Gaps.
+- **P1 — NotebookLM SRC Evidence Discovery:** chạy trước; tìm SRC, trích xuất bằng chứng, lập Claim–Source Map và Conflicts & Gaps.
 - **P2 — AI Council Debate & Evidence Review:** tạo cùng P1; dùng làm Conversation Topic.
 
-NBLM chỉ tạo SRC Evidence Pack, không viết proposal/kết luận/khuyến nghị kiến trúc. PO kiểm tra pack trước khi dùng. Đặt P1 vào NotebookLM/Gemini Notebook; sau đó đặt P2 vào Conversation Topic và SRC Evidence Pack vào Message to agents, delivery Round 3.
+NotebookLM chỉ tạo SRC Evidence Pack, không viết proposal/kết luận/khuyến nghị kiến trúc. PO kiểm tra pack trước khi dùng. Đặt P1 vào NotebookLM; sau đó đặt P2 vào Conversation Topic và SRC Evidence Pack vào Message to agents, delivery Round 3.
 
 P1 mục tiêu 2.500–2.700 ký tự, ngưỡng nội bộ 3.200; không phải giới hạn chính thức Google. P2 tuân AI Rulebook, không có hard limit được xác minh.
 
@@ -71,7 +71,7 @@ AI Conversation dùng cấu hình 4 Rounds (mỗi AI một lượt/round) cộng
 - **Round 4:** rebuttal/revision, cập nhật hoặc bảo vệ lập trường.
 - **Final Summary:** Gemini Web tổng hợp; không tham gia debate.
 
-Participants hiện tại: ChatGPT (Lead Analyst), DeepSeek (Critical Reviewer), Grok (Independent Challenger), Qwen (Technical Reviewer). Gemini Web chỉ là Summarizer; Gemini Notebook/NBLM là công cụ P1 riêng. Lưu transcript/evidence/dissent; PO duyệt cuối. Delivery/history/payload vẫn cần PoC; không coi UI label là bằng chứng E2E.
+Participants hiện tại: ChatGPT (Lead Analyst), DeepSeek (Critical Reviewer), Grok (Independent Challenger), Qwen (Technical Reviewer). Gemini Web chỉ là Summarizer; NotebookLM là công cụ P1 riêng. Lưu transcript/evidence/dissent; PO duyệt cuối. Delivery/history/payload vẫn cần PoC; không coi UI label là bằng chứng E2E.
 
 [Chi tiết AI Conversation](tiers/tier-2-ai-conversation.md).
 

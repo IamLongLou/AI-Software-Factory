@@ -353,9 +353,10 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 - Không dùng câu chờ SRC ở cuối Prompt 2; không tạo prompt thứ ba, Research Command hoặc Council Handoff.
 
 
-## 17. Chuẩn hai prompt cô đọng (2026-12-01)
+## 17. Triết lý Tinh-gọn-mạnh — chuẩn hai prompt (2026-12-01)
 
-- Chỉ lưu và sử dụng đúng hai prompt; không thêm khối đầu ra phụ.
-- Prompt 1 NBLM: tối đa 3.200 ký tự theo ngưỡng vận hành nội bộ, mục tiêu 2.500–2.700 để chừa khoảng an toàn.
-- Prompt 2 AI Conversation: không có trần kỹ thuật nhưng phải ngắn, giàu thông tin; bỏ lặp ý, lời dẫn và câu không giúp giải quyết vấn đề.
-- Mọi câu trong hai prompt phải mang dữ kiện, hành động, ràng buộc, tiêu chí hoặc đầu ra cần thiết.
+- Mỗi vấn đề chỉ có đúng hai prompt: P1 cho NBLM, P2 cho AI Conversation; không có khối đầu ra phụ.
+- **P1:** tối đa 3.200 ký tự theo ngưỡng nội bộ; mục tiêu 2.500–2.700.
+- **P2:** không có trần kỹ thuật nhưng phải ngắn, giàu thông tin; BLUF, bỏ lời dẫn/lặp/filler, gộp yêu cầu liên quan.
+- Mỗi câu phải mang dữ kiện, hành động, ràng buộc, tiêu chí hoặc đầu ra.
+- **Không áp dụng rút gọn cho raw evidence:** giữ nguyên câu trả lời AI, SRC, transcript, bảng, URL, code block, cảnh báo và dissent; ghi chú PO phải tách riêng.

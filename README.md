@@ -9,13 +9,14 @@
 - Ưu tiên cloud inference, quota hợp lệ và provider có thể thay thế.
 - Least privilege; không tự đổi scope, cấp quyền, merge hoặc deploy.
 - Chỉ báo hoàn thành khi có evidence.
-- Mọi câu trả lời và artifact AI tuân thủ [Global Writing Standard](docs/governance/writing-standard.md): Tinh-gọn-mạnh, không mất nghĩa hoặc evidence.
+- Mọi AI tuân thủ [AI Rulebook](docs/governance/AI_RULEBOOK.md): viết ít, hiểu nhanh, giải quyết nhiều; không mất nghĩa, safety hoặc evidence. [Writing Standard](docs/governance/writing-standard.md) hướng dẫn trình bày chi tiết.
 
 ## Cấu trúc repository
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `AI_CONTEXT.md` | Quy tắc bắt buộc cho AI/Agent |
+| `docs/governance/AI_RULEBOOK.md` | Bộ quy tắc gốc cho mọi AI trong Factory |
+| `AI_CONTEXT.md` | Bối cảnh, quyền hạn và quy trình của Factory |
 | `docs/` | Vision, architecture, operations, governance, research |
 | `projects/<id>/` | Source, dependency, tài liệu, test và state riêng |
 | `platform/` | Chỉ thêm khi có thành phần platform triển khai thực tế |

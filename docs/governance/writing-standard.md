@@ -6,8 +6,6 @@
 
 Tuân thủ AI Rulebook: viết ít, hiểu nhanh, giải quyết nhiều. Tài liệu này cụ thể hóa cách trình bày; khi có khác biệt, AI Rulebook được ưu tiên.
 
-
-
 Mọi câu trả lời và artifact phải **ngắn nhất có thể nhưng đầy đủ để hiểu, quyết định, thực thi và kiểm chứng**. Ưu tiên giá trị thông tin, tính đúng và khả năng truy vết; không tối ưu số chữ bằng cách làm mất nghĩa.
 
 ## 2. Chuẩn trình bày

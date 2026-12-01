@@ -1,6 +1,6 @@
-# Đặc tả Prompt 2 — AI Advisory Council Continuation
+# LEGACY — Đặc tả Prompt 2 Continuation (đã superseded)
 
-**Phạm vi:** nội dung P2. Quy tắc cả hai prompt: [TWO_PROMPT_GENERATION_SPEC.md](TWO_PROMPT_GENERATION_SPEC.md).
+**Trạng thái:** Chỉ giữ để truy vết thiết kế cũ. Không dùng để sinh prompt hiện hành. P2 hiện tại là **AI Council Debate & Evidence Review**, được định nghĩa tại [TWO_PROMPT_GENERATION_SPEC.md](TWO_PROMPT_GENERATION_SPEC.md).
 
 ## 1. Thời điểm và contract
 

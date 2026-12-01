@@ -71,7 +71,7 @@ Council Handoff cần ngắn, tự đủ ngữ cảnh, gồm:
 5. Các câu hỏi NotebookLM đề xuất Council phản biện.
 6. Giới hạn và điều không được suy diễn vượt quá SRC.
 
-Mục tiêu khoảng 400–700 từ nếu chủ đề cho phép; câu hỏi đơn giản cần ngắn hơn. Handoff phải xuất hiện trước phần phân tích dài để Product Owner ưu tiên sao chép. Phần phân tích chi tiết vẫn có thể nằm phía sau để tra cứu khi cần.
+Mục tiêu khoảng 250–400 từ nếu chủ đề cho phép; câu hỏi đơn giản cần ngắn hơn. Handoff phải xuất hiện trước phần phân tích dài để Product Owner ưu tiên sao chép. Phần phân tích chi tiết vẫn có thể nằm phía sau để tra cứu khi cần.
 
 ### 3.3. AI Advisory Council Brief
 

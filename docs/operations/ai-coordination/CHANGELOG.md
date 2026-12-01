@@ -263,3 +263,11 @@
 - Ghi nhận ràng buộc PO cho phép OSS và yêu cầu PoC đối chiếu Gemini CLI với OpenHands; chưa chọn runtime.
 - Bổ sung các điều kiện PoC: feature-branch-only, checkpoint recovery, budget revoke, runtime halt thực sự khi interrupt(), Gateway-only execution.
 - Chỉ lưu kết quả nghiên cứu trong working note; không sửa kiến trúc chuẩn, APPROVED_DECISIONS hoặc trạng thái triển khai. Mọi mục tiêu kiến trúc ở phiên này vẫn PROPOSED.
+
+## 2026-12-01 — Lưu kết quả AI Advisory Council về Cloud AI Product Builder Tầng 3
+
+- Ghi Research ID `ASF-T3-CLOUD-BUILDER-20261201`: Google AI Studio Build là candidate PoC chính; Bolt.new là backup có điều kiện; shortlist hiện tại chưa phải quyết định chọn công cụ.
+- Làm rõ ranh giới Tầng 3 tạo initial product và handoff; Tầng 5 sở hữu production SDLC, có thể sửa/thay Builder Artifact; Builder là tùy chọn.
+- Định nghĩa PoC công bằng trên cùng synthetic Product Brief/acceptance criteria nhưng không ép stack; đo functionality, source quality, build/test, effort, quota, export/handoff và T5 residual effort.
+- Ghi nhận các claim free-tier/quota/export/GitHub chưa có nguồn/date/account conditions đủ để xác nhận; benchmark chưa chạy, không tuyên bố AI Studio thắng Bolt.
+- Cập nhật Note-thao-luan, File Map và tooling shortlist; không sửa baseline kiến trúc, Factory State hoặc APPROVED_DECISIONS; không tạo API key, bật billing hay dùng paid trial.

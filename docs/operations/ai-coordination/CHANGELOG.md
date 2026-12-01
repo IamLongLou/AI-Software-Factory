@@ -1,3 +1,13 @@
+## 2026-12-01 — Chuẩn hóa tiếp nhận Prompt 2 và SRC theo nhiều phần
+
+- Giữ nguyên Prompt 1 — NotebookLM SRC Discovery hiện có; không thay đổi nội dung hoặc cấu trúc Prompt 1.
+- Giữ đúng mô hình hai prompt. Prompt 2 vẫn kết thúc phần chỉ dẫn bằng câu “Và đây là nghiên cứu của NotebookLM:”.
+- Cho phép gửi Prompt 2 và kết quả SRC Discovery bằng nhiều tin nhắn có đánh số; SRC được gửi riêng sau Prompt 2, không bắt buộc dán trong cùng tin nhắn.
+- Quy định AI chỉ xác nhận tiếp nhận từng phần; chỉ nghiên cứu sau tín hiệu “ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU” của PO.
+- Ghi nhận heuristic 5.000–8.000 ký tự/tin nhắn là mức khởi đầu thận trọng, không phải giới hạn kỹ thuật Atlas/Extension đã xác minh; ngưỡng 3.200 ký tự chỉ áp dụng NotebookLM.
+- Tạo Prompt 2 mới cho nghiên cứu tái thiết kế Tầng 3; loại câu trả lời participant từ phiên gửi lỗi trước khỏi dữ liệu lập trường độc lập.
+- Đồng bộ đặc tả, runbook, hướng dẫn, AI_CONTEXT, README, Note-thao-luan và file-map.
+
 ## 2026-12-01 — Chuẩn hóa câu kết Prompt 2 cho AI Advisory Council
 
 - Quy định mọi AI khi tạo Prompt 2 phải giữ nguyên câu **“Và đây là nghiên cứu của NotebookLM:”** làm dòng cuối của phần chỉ dẫn.

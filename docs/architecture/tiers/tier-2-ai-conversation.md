@@ -70,15 +70,18 @@ Không đặt giới hạn cứng ở mức kiến trúc là 3 hoặc 5 AI. Vớ
 
 Người dùng có thể tham gia, ngắt lời, pause, stop hoặc kết thúc room bất cứ lúc nào. Không bắt buộc mọi AI trả lời mọi tin nhắn. Không dùng đa số phiếu làm bằng chứng đúng; Product Owner quyết định cuối cùng.
 
-### 3.4 Thành phần Hội đồng theo từng phiên và Lead Synthesizer
+### 3.4 Membership linh hoạt, phân tích sâu và tổng hợp cuối
 
-- Product Owner chọn số lượng và danh sách AI participant cho từng phiên; không hard-code Hội đồng có đúng ba thành viên.
-- Với một phiên cần phản biện đa AI, nên có ít nhất hai participant độc lập. ChatGPT thường là một participant trong vòng đánh giá độc lập và đồng thời đảm nhiệm vai trò **Lead Synthesizer**.
-- ChatGPT phải hoàn tất đánh giá độc lập của mình trước khi được xem báo cáo của các participant khác. Sau đó ChatGPT mới đối chiếu toàn bộ kết quả và tạo kết luận/summary.
-- Nếu Product Owner cấu hình ChatGPT chỉ làm synthesizer, phải ghi rõ ngoại lệ đó; khi ấy ChatGPT không được tính là một báo cáo phản biện độc lập.
-- Membership, role và trạng thái availability phải được ghi nhận theo từng room/session. Việc một provider nằm trong provider pool không có nghĩa provider đó là participant của phiên.
-- Không dùng đa số phiếu để xác định đúng/sai. ChatGPT phải giữ lại các bất đồng có căn cứ và nêu lý do đánh giá từng lập luận.
-- Runbook cho trình tự ChatGPT Web chuẩn bị prompt → NotebookLM nghiên cứu → AI Conversation phản biện được quy định tại [QUY_TRINH_BAN_THAM_MUU.md](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
+- Product Owner chọn số lượng và danh sách AI participant cho từng room/session; không hard-code Hội đồng có đúng ba thành viên.
+- **ChatGPT — Lead Deep Analyst:** khi được chọn làm participant, ChatGPT tham gia vòng độc lập và các vòng tranh biện như các AI khác, đồng thời được giao một lượt phân tích chuyên sâu hơn về logic, giả định, phản ví dụ, trường hợp biên, trade-off và hệ quả/rủi ro bậc hai.
+- **DeepSeek — Lead Synthesizer:** DeepSeek cũng tham gia phân tích và phản biện; sau các vòng tranh biện, DeepSeek nhận toàn bộ nội dung được phép của phiên và viết báo cáo tổng hợp/Summary cuối.
+- Các AI participant khác vẫn phản biện bình đẳng, đọc và trả lời lập luận của nhau. Không chỉ thu ba báo cáo độc lập rồi ghép lại; cần có các lượt Cross-Review và Rebuttal có giới hạn.
+- ChatGPT Web ở bước chuẩn bị prompt không tự động là participant; Product Owner phải chọn/bind ChatGPT vào room nếu muốn nó tham gia phân tích sâu.
+- DeepSeek là đầu mối tổng hợp mặc định để phiên không phụ thuộc vào việc ChatGPT còn phiên. Nếu ChatGPT không khả dụng, DeepSeek vẫn có thể tổng hợp nhưng phải nêu rõ thiếu phần phân tích sâu của ChatGPT. Nếu DeepSeek không khả dụng, Product Owner chọn người thay thế.
+- Phân công “ChatGPT phân tích sâu hơn” là yêu cầu về độ sâu/đầu ra và một lượt xem xét bổ sung; không bảo đảm khả năng cấp compute/token nội bộ của provider.
+- Không dùng đa số phiếu để xác định đúng/sai. DeepSeek phải giữ lại bất đồng có căn cứ, không ưu tiên quan điểm của chính mình và không coi tổng hợp là quyết định được phê duyệt.
+- Membership, role, status và kết quả từng participant phải được ghi nhận theo phiên.
+- Runbook chi tiết: [QUY_TRINH_BAN_THAM_MUU.md](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
 
 
 ## 4. Context chung và chuyển tiếp giữa các tab

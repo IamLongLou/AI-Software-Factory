@@ -23,8 +23,9 @@ Mỗi tài liệu chuyên sâu là nguồn chuẩn cho phạm vi của nó; tran
 ## Research
 - [Two-prompt Council Pipeline](research/ai-coordination/two-prompt-council-pipeline.md)
 - [Two-prompt Generation Spec](research/prompts/TWO_PROMPT_GENERATION_SPEC.md)
-- [Prompt 2 Continuation Spec](research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
-- [Scheduled Prompt 2 PoC](research/ai-coordination/scheduled-message-phase2-poc.md)
+- [Prompt 2 Continuation Spec — legacy](research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
+- [Scheduled Prompt 2 PoC — legacy](research/ai-coordination/scheduled-message-phase2-poc.md)
+- [Scheduled SRC Evidence Pack PoC](research/ai-coordination/scheduled-src-evidence-message-poc.md)
 - [Tooling Landscape](research/tooling-landscape.md)
 - [AI Roundtable / OpenTeam Audit](research/audits/ai-roundtable-requirements-and-openteam-audit.md)
 

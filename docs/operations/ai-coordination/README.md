@@ -14,11 +14,12 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng manual-first được đề xuất: **ChatGPT Web chuẩn bị hai prompt → NotebookLM trả lời → AI Conversation tranh biện với membership do Product Owner chọn → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → Product Owner phê duyệt**.
+Luồng manual-first: **ChatGPT Web chuẩn bị SRC Discovery & Research Prompt + Council Prompt → NotebookLM/PO tìm, chọn và thêm SRC → NotebookLM nghiên cứu grounded → AI Conversation tranh biện với membership do PO chọn → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → PO phê duyệt**. Nếu Notebook trống, phải discovery nguồn trước; không yêu cầu báo cáo grounded khi chưa có SRC. Council Handoff mặc định 120–200 từ.
 
 1. ChatGPT Web tạo NotebookLM Research Prompt và AI Advisory Council Prompt.
-2. Product Owner gửi Research Prompt và SRC vào NotebookLM; NotebookLM trả lời, nêu căn cứ/giới hạn/câu hỏi phản biện và đặt Council Handoff ngắn ở đầu.
-3. Product Owner ghép Council Handoff với Council Prompt và đưa vào AI Conversation.
+2. Nếu Notebook chưa có SRC, Product Owner dùng Discover sources/Web research nếu có hoặc Search Brief để tìm ứng viên; PO kiểm tra và tự thêm nguồn được chọn.
+3. Sau khi có SRC, Product Owner chạy Research Command; NotebookLM trả lời grounded, nêu căn cứ/giới hạn/câu hỏi phản biện và đặt Council Handoff 120–200 từ ở đầu.
+4. Product Owner ghép Council Handoff với Council Prompt và đưa vào AI Conversation.
 4. Product Owner chọn số lượng và danh sách AI participant cho từng phiên; các AI cùng đọc và phản biện lập luận của nhau qua các vòng có giới hạn.
 5. ChatGPT được giao lượt phân tích chuyên sâu hơn; DeepSeek vẫn tham gia tranh biện và đảm nhiệm Summary cuối.
 6. Product Owner xem xét, yêu cầu làm rõ nếu cần và phê duyệt.

@@ -26,7 +26,8 @@ Với mỗi task:
 3. Đọc `docs/operations/ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `docs/operations/ai-coordination/memory/`.
 4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
 5. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
-6. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
+6. Đọc [Global Writing Standard](docs/governance/writing-standard.md) và file chỉ dẫn agent ở root; áp dụng cho mọi câu trả lời và artifact.
+7. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
 
 Nếu chưa có project được giao, không tự giả định project và không sửa tệp project.
 
@@ -168,7 +169,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR, Issues/Projects và evidence.
 - **Execution Security:** policy xuyên tầng theo MEM-007; Gateway chưa triển khai. Paperclip approval/LangGraph interrupt không thay thế OS isolation.
 
-## 13. Triết lý Tinh-gọn-mạnh — chuẩn viết Markdown
+## 13. Triết lý Tinh-gọn-mạnh — chuẩn đầu ra toàn Factory
 
 **Mục tiêu:** tối đa hóa thông tin và giá trị trong từng câu; người đọc nắm kết luận trong vài giây nhưng vẫn đủ dữ kiện để hiểu, quyết định và kiểm chứng.
 
@@ -181,5 +182,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 7. **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới nguồn chi tiết thay vì sao chép.
 8. **Bảo toàn hồ sơ:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn làm mất khả năng truy vết. Changelog/archive là lịch sử; chỉ đính chính có ghi nhận.
 
-Áp dụng mặc định cho README, hướng dẫn, overview, architecture, workflow, policy và báo cáo. Với tài liệu kỹ thuật/kiểm chứng, ưu tiên tính chính xác và khả năng tái hiện; không ép giảm dung lượng nếu chi tiết là cần thiết.
+Áp dụng bắt buộc cho **mọi câu trả lời của AI và mọi artifact do AI tạo/sửa** trong Factory: prompt, chat, giải thích, phân tích, báo cáo, Markdown, tài liệu, code comments, UI copy, email, slide và nội dung bàn giao. Đây không còn là chuẩn riêng cho Markdown. Quy tắc chi tiết, ngoại lệ theo định dạng, checklist và Global Instruction dùng cho chatbot độc lập nằm tại [Global Writing Standard](docs/governance/writing-standard.md).
+
+Với code, JSON/YAML/XML, schema, protocol, command, log, transcript, raw evidence và dữ liệu máy đọc: giữ đúng grammar, contract, nguyên văn và khả năng tái hiện; không ép văn phong hoặc rút gọn làm sai cấu trúc/mất dữ kiện. Khi xung đột, ưu tiên tính đúng, an toàn, đầy đủ và khả năng kiểm chứng.
 

@@ -254,3 +254,12 @@
 - Ghi rõ Message phải được điền trước khi bắt đầu; delivery/history/payload/partial input cần PoC. Không khẳng định giới hạn ký tự hoặc delivery integrity chưa kiểm chứng.
 - Đồng bộ AI_CONTEXT, AI_RULEBOOK, prompt spec, tier1-2 workflow, tier2 architecture, pipeline, runbook, hướng dẫn PO, factory architecture, operating model, File Map và MEM-018.
 - Chỉ cập nhật tài liệu/quy trình; không thay đổi extension, browser automation, API, credential, billing, runtime hoặc source code sản phẩm.
+
+
+## 2026-12-01 — Lưu kết luận AI Advisory Council về điều phối SDLC sau Tầng 2
+
+- Bổ sung Session 18 vào `Note-thao-luan.md`: hội đồng hội tụ về kiến trúc mục tiêu PROPOSED Paperclip + Integration Bridge + LangGraph + Execution Gateway + isolated Agent Runtime + GitHub + PO approval.
+- Ghi nhận loại Web-AI Task Manager tự động khỏi critical path SDLC; Web AI chỉ tham vấn ở Tầng 2 hoặc review ad-hoc ngoài luồng.
+- Ghi nhận ràng buộc PO cho phép OSS và yêu cầu PoC đối chiếu Gemini CLI với OpenHands; chưa chọn runtime.
+- Bổ sung các điều kiện PoC: feature-branch-only, checkpoint recovery, budget revoke, runtime halt thực sự khi interrupt(), Gateway-only execution.
+- Chỉ lưu kết quả nghiên cứu trong working note; không sửa kiến trúc chuẩn, APPROVED_DECISIONS hoặc trạng thái triển khai. Mọi mục tiêu kiến trúc ở phiên này vẫn PROPOSED.

@@ -34,7 +34,11 @@ Nếu ChatGPT hết phiên hoặc không khả dụng, Hội đồng không mặ
 
 Đây là một prompt hai giai đoạn, không giả định Notebook đã có nguồn:
 
-- **Giai đoạn SRC Discovery:** yêu cầu NotebookLM tìm/đề xuất nguồn sơ cấp và tài liệu kỹ thuật liên quan. Nếu có Discover sources/Web research, hướng dẫn PO dùng tính năng đó với truy vấn và phạm vi cụ thể. Nếu không có, tạo Search Brief gồm truy vấn tìm kiếm, website/tổ chức ưu tiên và tiêu chí chọn nguồn để PO tìm thủ công.
+- **Giai đoạn SRC Discovery:** tạo yêu cầu tìm/đề xuất nguồn sơ cấp và tài liệu kỹ thuật liên quan. Nếu NotebookLM có Discover sources/Web research, PO dùng chức năng đó; nếu không, NotebookLM phải tạo Search Brief gồm truy vấn, domain/tổ chức ưu tiên và tiêu chí để PO tìm thủ công. Search Brief cần yêu cầu khoảng 8–12 ứng viên, ưu tiên tài liệu chính thức, tài liệu gốc, tiêu chuẩn và paper nghiên cứu; không bịa URL hoặc thông tin thư mục.
+
+Mẫu yêu cầu discovery ngắn:
+
+> Hãy thực hiện SRC Discovery cho chủ đề/câu hỏi: **[RESEARCH QUESTION]**. Tìm 8–12 nguồn đáng tin cậy, ưu tiên tài liệu chính thức/sơ cấp, documentation/specification, tiêu chuẩn và nghiên cứu gốc. Với mỗi nguồn, nêu tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn, nội dung liên quan và lý do nên thêm vào Notebook. Phân loại nguồn sơ cấp/thứ cấp và đánh dấu nguồn cần kiểm tra. Nếu có Discover sources/Web research, hãy dùng nó; nếu không, trả về các truy vấn và domain để Product Owner tự tìm. Đây chỉ là danh sách ứng viên; không khẳng định các nguồn đã được thêm vào Notebook.
 - **PO Source Gate:** PO xem xét tên tài liệu, tác giả/tổ chức, ngày, URL, tính sơ cấp, mức liên quan và khả năng truy cập; chỉ PO mới quyết định nguồn nào được thêm vào Notebook. Không coi kết quả tìm kiếm hoặc danh sách gợi ý là nguồn đã được NotebookLM đọc.
 - **Giai đoạn Research:** chỉ sau khi PO đã thêm SRC, dùng một Research Command ngắn để phân tích các nguồn hiện có. Nếu vẫn chưa có nguồn, NotebookLM phải dừng phân tích grounded, nêu rõ chưa có SRC và tiếp tục hỗ trợ tìm nguồn; không bịa phát hiện hoặc trích dẫn.
 

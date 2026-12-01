@@ -1,6 +1,6 @@
 # Product Brief
 
-> Tài liệu được chuẩn bị qua ChatGPT Web. Đây là hợp đồng về phạm vi sản phẩm và kiến trúc đã được duyệt cho lần dựng nền tảng ban đầu bằng Google AI Studio.
+> **BLUF:** nêu vấn đề, người dùng, kết quả và quyết định cần PO duyệt ngay đầu brief. Áp dụng **Tinh-gọn-mạnh**: câu ngắn, chủ động, không lặp; giữ đủ requirement, acceptance, constraint và evidence. Đây là hợp đồng scope/architecture cho lần dựng ban đầu bằng Google AI Studio.
 
 ## Thông tin bàn giao
 
@@ -16,11 +16,11 @@
 
 ## 1. Mục tiêu sản phẩm
 
-Mô tả vấn đề, người dùng mục tiêu và kết quả mong muốn bằng ngôn ngữ dễ hiểu.
+Mở đầu bằng một câu nêu vấn đề và kết quả cần đạt; sau đó ghi người dùng, tác động và tiêu chí thành công.
 
 ## 2. Hành trình người dùng và yêu cầu cốt lõi
 
-Liệt kê tập hợp nhỏ nhất nhưng đầy đủ các hành trình cần có cho nền tảng ban đầu. Mỗi yêu cầu cần mã ID ổn định, ví dụ `REQ-001`.
+Chỉ liệt kê hành trình cần thiết cho lần bàn giao. Mỗi requirement có ID ổn định, mô tả kiểm chứng được và acceptance criteria; không lặp cùng một ý ở nhiều dòng.
 
 | ID | Yêu cầu | Ưu tiên | Tiêu chí chấp nhận |
 |---|---|---|---|
@@ -45,11 +45,11 @@ Chỉ đánh dấu **đã duyệt** nếu Product Owner đã chấp thuận rõ.
 
 ## 5. Cấu trúc project ban đầu bắt buộc
 
-Mô tả thư mục, entry point, module, interface và quy ước đặt tên cần có. Có thể kèm cây thư mục đề xuất.
+Mô tả path, entry point, module, interface và naming cần thiết; dùng cây thư mục khi giúp loại bỏ mơ hồ.
 
 ## 6. Hợp đồng tích hợp
 
-Mô tả ranh giới module, API/IPC contract, luồng dữ liệu, xử lý lỗi và quyền sở hữu. Không tự tạo credential hoặc giới hạn dịch vụ chưa được tài liệu hóa.
+Nêu module owner, API/IPC contract, data flow, error handling và permission. Không tự tạo credential hoặc khẳng định limit chưa có nguồn.
 
 ## 7. Ràng buộc bảo mật và quyền riêng tư
 

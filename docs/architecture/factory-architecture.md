@@ -1,265 +1,180 @@
-# Kiến trúc tổng thể AI Software Factory — mô hình năm tầng
+# Kiến trúc AI Software Factory — năm tầng
 
-**Ngày cập nhật:** 2026-12-01  
-**Trạng thái:** Ranh giới năm tầng và lựa chọn kiến trúc Tầng 5 (Paperclip + LangGraph) đã được Product Owner chấp thuận. Tầng 4 và Tầng 5 chưa được triển khai đầy đủ; cài đặt, kết nối, quota, Gateway và quyền thực thi phải được kiểm chứng riêng.  
-**Phạm vi:** Kiến trúc dùng chung cho toàn Factory, không gắn riêng với Telegram Auto Backup.
+**Cập nhật:** 2026-12-01 · **Phạm vi:** Factory-wide, không gắn riêng project.  
+**Trạng thái:** Ranh giới năm tầng và Paperclip + LangGraph đã được PO chấp thuận về kiến trúc; Tầng 4–5 chưa được triển khai đầy đủ. Cài đặt, tích hợp, quota, Gateway và quyền phải xác minh riêng.
 
-## 1. Nguyên tắc tổng thể
+## 1. Nguyên tắc
 
-Factory vận hành theo năm tầng có ranh giới trách nhiệm riêng. Tầng 1–3 tạo và duyệt ý tưởng/đầu vào sản phẩm; Tầng 4 chuẩn bị nền tảng kỹ thuật để Tầng 5 hoạt động; Tầng 5 quản lý tổ chức AI và vận hành quy trình phát triển/hoàn thiện sản phẩm.
-
-- Product Owner giữ quyền quyết định về mục tiêu, scope, quyết định sản phẩm, quyền thực thi, dữ liệu, rủi ro, chi phí, kiến trúc trọng yếu, merge/release/deploy.
-- AI chỉ tư vấn hoặc thực thi trong phạm vi được giao; không tự đổi mục tiêu, scope, policy, cấp quyền hay vượt approval gate.
-- Paperclip + LangGraph là lựa chọn kiến trúc Tầng 5: Paperclip quản lý tổ chức/nhân sự AI và hoạt động điều hành; LangGraph điều phối workflow/agent execution.
-- Paperclip không thay thế LangGraph; LangGraph không thay thế chức năng quản trị tổ chức của Paperclip.
-- Agent role, Agent instance, Provider, Model, Runtime và Tool là các lớp khác nhau; không đồng nhất chức danh với model hoặc runtime.
-- Free-first, quota-resilient; tuân thủ quota, fair-use, rate limit và điều khoản provider; không tự tạo API key, bật billing hoặc dùng API trả phí khi chưa được duyệt.
-- Adopt → Adapt → Build → Own; ưu tiên tận dụng sản phẩm có sẵn, chỉ xây cầu nối/phần còn thiếu khi cần.
-- Evidence-based: xác minh bằng nguồn, tài liệu, diff, commit, test và artifact; không xem lời tự báo cáo của AI là bằng chứng.
+- **Human-led:** PO duyệt mục tiêu, scope, dữ liệu, quyền, rủi ro, chi phí, kiến trúc trọng yếu, acceptance, merge/release/deploy.
+- **Adopt → Adapt → Build → Own:** ưu tiên công cụ có sẵn; chỉ xây phần thiếu đã chứng minh.
+- **Evidence-based:** kết luận dựa trên nguồn, diff, commit, test và artifact, không dựa lời tự báo cáo.
+- **Security-first:** least privilege, workspace isolation, approval, audit, pause/stop/revoke.
+- **Quota-resilient:** tuân terms/fair-use/rate limit; không né quota hoặc tự bật billing.
+- **Single-writer:** mỗi workspace/branch một writer; task độc lập chạy riêng.
 - Không auto-merge, auto-release hoặc auto-deploy.
 
-## 2. Sơ đồ luồng tổng thể
+Paperclip quản trị tổ chức/Agent; LangGraph điều phối workflow. Agent role, Agent instance, Provider, Model, Runtime và Tool là các lớp riêng.
+
+## 2. Sơ đồ tổng thể
 
 ~~~mermaid
 flowchart TB
   PO["PRODUCT OWNER — khởi tạo, điều hành, phê duyệt"]
-  PREP["KHU VỰC / TAB 1 — Chatbot chuẩn bị<br/>Một yêu cầu nghiên cứu"]
-  A["Prompt 1 — NBLM SRC Discovery"]
-  B["Prompt 2 — AI Conversation Continuation (để sẵn)"]
-  N["NOTEBOOKLM<br/>SRC · Research Notes · Evidence Review"]
-  C["KHU VỰC / TAB 2 — AI ADVISORY COUNCIL<br/>AI Conversation"]
-  T["Council Transcript — nội dung cần kiểm định"]
-  V{"Product Owner xem xét<br/>kết quả đối chiếu"}
-  G["GITHUB — System of Record<br/>Approved brief/decisions · source · issues/PR · evidence"]
-  L3["TẦNG 3 — BUILDER (tùy chọn)<br/>Google AI Studio Build → scaffold/prototype/initial source"]
-  L4["TẦNG 4 — LOCAL AI ENGINEERING<br/>Chuẩn bị môi trường và nền tảng Tầng 5"]
-  R["OPERATIONAL READINESS HANDOVER<br/>Environment · runtimes · tools · security · evidence"]
-  L5["TẦNG 5 — AI AGENT ORGANIZATION & SDLC EXECUTION<br/>Paperclip · LangGraph · Agent Workforce<br/>Runtime/AI Access · QA/Quality Gates · Product Delivery"]
-  OUT["Sản phẩm được phát triển, kiểm thử<br/>và chuẩn bị Release Readiness"]
+  PREP["TẦNG 1 — CHATBOT PREPARATION"]
+  P1["Prompt 1 — NBLM SRC Discovery"]
+  P2["Prompt 2 — AI Conversation Continuation"]
+  N["GEMINI NOTEBOOK / NBLM"]
+  C["TẦNG 2 — AI CONVERSATION"]
+  DEC["PO REVIEW / APPROVAL"]
+  GH["GITHUB — source, decisions, issues, PR, evidence"]
+  L3["TẦNG 3 — BUILDER (optional)"]
+  L4["TẦNG 4 — PLATFORM ENABLEMENT"]
+  ORH["OPERATIONAL READINESS HANDOVER"]
+  L5["TẦNG 5 — PAPERCLIP + LANGGRAPH + AGENT WORKFORCE"]
   PO --> PREP
-  PREP --> A
-  PREP --> B
-  A -->|"PO chạy trước"| N
-  N -->|"PO đưa vấn đề + SRC mở Giai đoạn 1"| C
-  B -->|"PO chỉ gửi sau khi Giai đoạn 1 kết thúc"| C
-  C --> T
-  T -->|"PO sao chép/dán"| N
-  N --> V
-  V -- "Cần làm rõ" --> C
-  V -- "Cần bổ sung SRC" --> N
-  V -- "PO duyệt" --> G
-  G --> L3
-  L3 --> G
-  L3 -. "Builder output nếu có" .-> L5
-  G --> L5
-  L4 --> R --> L5
-  L5 --> OUT
+  PREP --> P1
+  PREP --> P2
+  P1 --> N
+  N -->|"PO chọn SRC + mở Phase 1"| C
+  P2 -->|"Chỉ gửi sau Phase 1"| C
+  C --> DEC --> GH
+  GH --> L3 --> GH
+  GH --> L5
+  L4 --> ORH --> L5
 ~~~
 
-Luồng sản phẩm và luồng chuẩn bị nền tảng là hai luồng hội tụ tại Tầng 5:
+Hai luồng hội tụ ở Tầng 5:
+- **Product:** Tầng 1 → Tầng 2/PO approval → GitHub → Tầng 3 nếu cần → Product Intake.
+- **Platform:** Tầng 4 → Operational Readiness → Tầng 5.
 
-- **Luồng sản phẩm:** Tầng 1 → Tầng 2 → GitHub → Tầng 3 (nếu cần) → Tầng 5.
-- **Luồng nền tảng:** Tầng 4 chuẩn bị và kiểm chứng môi trường, sau đó bàn giao Operational Readiness cho Tầng 5.
+## 3. Tầng 1 — Idea & SRC Research
 
-Trong luồng Tầng 1–2, chatbot tạo đúng hai prompt cùng lúc. PO chạy Prompt 1 để tìm SRC; dùng vấn đề + SRC mở Giai đoạn 1 trên AI Conversation; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. Hai prompt phải cô đọng: Prompt 1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700), Prompt 2 không có trần kỹ thuật nhưng không được dài dòng. Không tạo command, handoff hoặc prompt thứ ba. Xem [đặc tả sinh hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [đặc tả luồng](tiers/tier-1-2-research-council-workflow.md) và [hướng dẫn sử dụng](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+PO đưa vấn đề/context cho chatbot. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract:
+- **P1 — NBLM SRC Discovery:** chạy trước, tìm/đề xuất nguồn.
+- **P2 — AI Conversation Continuation:** tạo sẵn, chỉ gửi sau Giai đoạn 1.
 
-**Thứ tự bắt đầu là Tầng 1 — chatbot chuẩn bị, không phải NotebookLM.** NotebookLM và GitHub là dịch vụ hỗ trợ xuyên tầng, không phải tầng riêng. Product Owner giữ quyền phê duyệt cuối cùng.
+PO kiểm tra nguồn, chọn SRC và đưa vấn đề + SRC vào Conversation Topic/context. Không gửi P2 trước. P1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700); P2 không có trần kỹ thuật nhưng phải theo **Triết lý Tinh-gọn-mạnh**. Không tạo command/handoff/prompt thứ ba.
 
-## 3. Tầng 1 — Khởi tạo ý tưởng và nghiên cứu nguồn SRC
+[Đặc tả hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) · [Workflow Tầng 1–2](tiers/tier-1-2-research-council-workflow.md) · [Hướng dẫn PO](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
-**Công cụ:** Chatbot Web do PO chọn và Gemini Notebook (NBLM).
+## 4. Tầng 2 — AI Advisory Council
 
-1. PO nêu vấn đề, mục tiêu và context cần thiết.
-2. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract: Prompt 1 tìm SRC; Prompt 2 điều phối Hội đồng tiếp tục sau Giai đoạn 1.
-3. PO chạy Prompt 1, kiểm tra metadata/URL và chọn SRC.
-4. PO đưa vấn đề + context + SRC vào Conversation Topic để mở Giai đoạn 1 trên AI Conversation; chưa gửi Prompt 2.
-5. Sau khi Giai đoạn 1 kết thúc, PO gửi Prompt 2 đã tạo sẵn để Hội đồng tiếp tục từ history thật, không reset.
+AI Conversation điều phối participant Web do PO chọn. Hai giai đoạn:
+1. **Phase 1:** vấn đề + SRC; các AI nêu lập trường, kiểm tra nguồn và phản biện.
+2. **Phase 2:** sau khi Phase 1 kết thúc, PO gửi P2; AI đọc history thực tế, lập Continuity Map và xử lý phần còn mở.
 
-Prompt 1 có ngưỡng nội bộ 3.200 ký tự, mục tiêu 2.500–2.700; Prompt 2 không có trần kỹ thuật nhưng vẫn phải cô đọng. Chỉ xuất hai prompt, không có command/handoff/khối thứ ba. [Đặc tả sinh hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+Profile PO hiện dùng: ChatGPT (Lead Deep Analyst), Gemini/Gehihi (Challenger), DeepSeek (participant + Lead Synthesizer). Membership do PO chọn. Lưu transcript/evidence/dissent; chỉ brief/decision đã duyệt và làm sạch mới đưa lên GitHub Public.
 
-**Đầu ra:** Prompt 1 + Prompt 2; bộ SRC do PO chọn; transcript và kết quả Hội đồng. Nguồn AI đề xuất chưa được xem là đã xác minh.
-
-## 4. Tầng 2 — Ban tham mưu AI
-
-**Công cụ:** AI Conversation với các AI Web participant do PO mở/chọn.
-
-1. **Giai đoạn 1:** Hội đồng phân tích vấn đề dựa trên SRC, kiểm tra nguồn, nêu lập trường và phản biện chéo.
-2. **Giai đoạn 2:** chỉ sau khi Giai đoạn 1 kết thúc, PO gửi Prompt 2; AI đọc history thực tế, lập Continuity Map và xử lý điểm còn mở.
-3. ChatGPT phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia debate rồi tổng hợp cuối.
-4. PO lưu transcript, nguồn, bất đồng và Summary; yêu cầu kiểm chứng claim trọng yếu trước khi duyệt.
-5. Chỉ brief/decision đã được PO duyệt và làm sạch mới được đưa lên GitHub Public.
-
-**Đầu ra:** Advisory Report, bằng chứng, bất đồng còn lại và Approved Brief/Decision sau khi PO duyệt.
+[Chi tiết AI Conversation](tiers/tier-2-ai-conversation.md).
 
 ## 5. Tầng 3 — Builder (tùy chọn)
 
-**Công cụ ưu tiên:** Google AI Studio Build hoặc công cụ tương đương đã được Product Owner chấp thuận.
+Dùng Google AI Studio Build hoặc công cụ được duyệt để tạo scaffold/prototype/initial source khi hữu ích. Có thể bỏ qua. PO review source, cấu trúc, dependency, license, secret, architecture và build/test; chỉ nhận artifact qua branch/commit, không ghi thẳng `main`.
 
-- Đọc brief và quyết định đã được phê duyệt.
-- Tạo scaffold, prototype, initial source hoặc minh họa kỹ thuật khi hữu ích.
-- Không bắt buộc dùng Builder nếu dự án không cần.
-- Product Owner review source, cấu trúc, dependency, license, secret, kiến trúc và khả năng build/test.
-- Đưa đầu ra đã review lên GitHub theo branch/commit; không ghi thẳng vào main.
+Đầu ra là Builder Artifact tùy chọn, không phải sản phẩm hoàn thiện.
 
-**Đầu ra:** Builder Artifact (có thể là scaffold/prototype/source ban đầu) hoặc không có artifact nếu dự án bỏ qua Builder. Đây là đầu vào tùy chọn cho Tầng 5, không phải sản phẩm đã hoàn thiện.
+## 6. Tầng 4 — Factory Platform Enablement
 
-## 6. Tầng 4 — Local AI Engineering / Factory Platform Enablement
+**Mục tiêu:** chuẩn bị và kiểm chứng môi trường/công cụ để Tầng 5 hoạt động; không phát triển tính năng, sửa bug hoặc hoàn thiện sản phẩm.
 
-**Mục tiêu duy nhất:** chuẩn bị, cài đặt, cấu hình và kiểm chứng môi trường/công cụ/hạ tầng cần thiết để Tầng 5 hoạt động. Tầng 4 **không chịu trách nhiệm phát triển hoặc hoàn thiện sản phẩm**.
+Baseline định hướng/PoC: IntelliJ IDEA ưu tiên; VS Code khi phù hợp; Cline/Roo Code; Gemini Free nếu entitlement/terms/quota/data policy được xác minh; Copilot dự phòng. Không đồng nghĩa đã cài hoặc cấp quyền.
 
-**Công cụ và môi trường định hướng:** IntelliJ IDEA ưu tiên; VS Code có thể dùng khi phù hợp; Cline/Roo Code và các công cụ local được đánh giá để hỗ trợ thao tác setup có kiểm soát. Gemini Free ưu tiên nếu xác minh được entitlement, model, quota, terms và data policy; GitHub Copilot dự phòng. Đây là baseline định hướng/PoC, không phải xác nhận đã cài hoặc có quyền thực thi.
+Phạm vi:
+1. Inventory host/OS/IDE/JDK/SDK/Git/build/container/workspace/dependency.
+2. Lập setup plan có nguồn tải, version, quyền, side effect và rollback.
+3. Cài/configure Paperclip, LangGraph, Bridge, Runtime, Provider/Model, tools và GitHub integration theo thiết kế duyệt.
+4. Thiết lập workspace isolation, Gateway-only execution, Restricted GUI, least privilege, allowlist, approval, audit và pause/stop/revoke.
+5. Kiểm thử readiness bằng synthetic/public workload; lập inventory, manifest không chứa secret, test evidence, runbook, recovery/rollback và known limitations.
 
-**Phạm vi công việc:**
-1. Kiểm kê máy, OS, IDE, JDK/SDK, Git, package/build tools, container/VM và dependency.
-2. Lập setup plan, nêu nguồn tải, phiên bản, checksum khi phù hợp, quyền cần dùng, side effect và rollback.
-3. Cài/configure Paperclip, LangGraph, Integration Bridge và dependency phục vụ Tầng 5 theo thiết kế được duyệt.
-4. Cài/configure Agent Runtime, Provider/Model access, tool adapters và các công cụ phát triển cần thiết.
-5. Cấu hình tích hợp GitHub, workspace/project locations, log/audit và lưu trữ state theo kiến trúc được duyệt.
-6. Thiết lập workspace isolation, Gateway-only execution, Restricted GUI, least privilege, approval, pause/stop/revoke.
-7. Kiểm thử kết nối và readiness bằng synthetic/public test workload; xác minh gọi workflow → runtime → tool trong giới hạn an toàn.
-8. Bàn giao inventory, configuration (không có secret), test evidence, runbook, giới hạn và vấn đề còn mở.
+**Không thuộc Tầng 4:** backlog sản phẩm, BA/architecture/development/QA/release của sản phẩm, mở quyền hoặc billing ngoài approval.
 
-**Không thuộc Tầng 4:**
-- Không nhận backlog sản phẩm để viết tính năng, sửa bug hoặc hoàn thiện code sản phẩm.
-- Không tự làm BA, architecture, development, QA hay release cho từng sản phẩm.
-- Không tạo Product Handover Package như thể một sản phẩm đã được chuẩn bị xong.
-- Không mở rộng quyền, bật billing hoặc thay đổi hệ thống ngoài phạm vi được Product Owner duyệt.
+MEM-007 yêu cầu Workspace Isolation, Gateway-only Execution và Restricted GUI. Execution Gateway chưa triển khai; Git worktree không phải OS sandbox. Không tự nâng quyền/UAC/admin, tắt Defender/Firewall/antivirus, xóa dữ liệu hoặc sửa hệ thống ngoài scope. Chỉ mở quyền ghi/chạy sau khi Gateway/sandbox được kiểm chứng và PO duyệt.
 
-**Human oversight và bảo vệ máy:** không tự nâng quyền/UAC/admin; không tắt/gỡ Defender, antivirus hoặc Firewall; không xóa dữ liệu; thao tác thay đổi PATH/JAVA_HOME, registry, service, driver hoặc cấu hình bảo mật cần approval riêng, tác động và rollback rõ ràng. Quota hết thì dừng hoặc chuyển sang provider đã được phép; không tự bật billing hoặc né giới hạn.
+### Operational Readiness Handover
 
-**Execution Security:** MEM-007 yêu cầu Workspace Isolation, Gateway-only Execution và Restricted GUI. Gateway chưa triển khai; mô tả này là mục tiêu, không phải xác nhận agents đã có quyền thao tác an toàn trên máy thật. Chỉ mở quyền ghi/chạy sau khi có Gateway hoặc sandbox được kiểm chứng và approval tương ứng. Git worktree không tự nó là sandbox hệ điều hành.
+Gói bàn giao nền tảng gồm:
+- OS/host/runtime inventory và version.
+- Trạng thái Paperclip/LangGraph/Bridge/Runtime/adapter.
+- Provider/Model ID, access mode, quota/terms và ngày xác minh; không lưu secret.
+- Workspace/GitHub/storage/logging configuration đã redacted.
+- Gateway/sandbox status, permission matrix, allowlist/approval policy.
+- Smoke/failure/recovery tests, audit evidence, runbook, rollback và known limitations.
+- Thành phần chưa triển khai/duyệt phải ghi NOT_READY hoặc UNVERIFIED.
 
-**Đầu ra:** **Factory Operational Readiness Package** gồm environment inventory, installed/configured component manifest, runtime/provider capability matrix, connection checks, security posture, test evidence, runbook, recovery/rollback notes, known limitations và open issues. Không bao gồm code sản phẩm hoặc tuyên bố sản phẩm hoàn thiện.
+Tầng 5 chỉ thực thi khi readiness gates phù hợp đạt; nếu Gateway/runtime chưa an toàn, giữ quyền thực thi đóng.
 
-## 7. Cổng bàn giao Tầng 4 → Tầng 5 — Operational Readiness Handover
+## 7. Tầng 5 — AI Agent Organization & SDLC Execution
 
-Đây là bàn giao **năng lực vận hành nền tảng**, không phải bàn giao sản phẩm.
+**Đầu vào:** Product Intake đã duyệt (brief, scope, decisions, acceptance, SRC refs, GitHub repo; Builder Artifact nếu có) + Operational Readiness từ Tầng 4.
 
-Gói bàn giao tối thiểu:
-- OS/host/runtime inventory và phiên bản đã xác minh.
-- Paperclip, LangGraph, Bridge, Agent Runtime và tool adapter đã cài/cấu hình ở trạng thái nào.
-- Provider/Model authentication mode, model IDs và quota/terms verification date; không lưu token/secret.
-- Workspace, GitHub integration, storage và logging configuration không chứa secret.
-- Gateway/sandbox status, permission matrix, allowlist và approval policy.
-- Kết quả integration smoke test, failure/recovery test, audit evidence.
-- Runbook start/stop/backup/recovery/upgrade, rollback và known limitations.
-- Những thành phần chưa cài, chưa kết nối hoặc chưa được phê duyệt phải ghi NOT_READY/UNVERIFIED.
-
-Tầng 5 chỉ được kích hoạt cho công việc thực thi khi các readiness gate cần thiết đạt yêu cầu. Nếu Gateway/sandbox hoặc runtime chưa an toàn, giữ quyền thực thi đóng; chỉ cho phép nghiên cứu/cấu hình không có side effect theo phạm vi được duyệt.
-
-## 8. Tầng 5 — AI Agent Organization & SDLC Execution
-
-**Trạng thái:** Kiến trúc tổng thể đã hình thành đủ để chuyển sang thiết kế chi tiết. Paperclip và LangGraph đã được chọn làm hai nền tảng lõi với trách nhiệm riêng; Agent cụ thể, Runtime, Provider/Model, Gateway/Router implementation, quota, Integration Bridge và SDLC workflow chi tiết vẫn cần khảo sát/PoC. Chưa có xác nhận cài đặt hoặc tích hợp.
-
-Tầng 5 nhận hai nhóm đầu vào:
-- **Product Intake:** approved Product Brief, scope, decisions, acceptance criteria, SRC references và GitHub project/repository; kèm Builder Artifact của Tầng 3 nếu có.
-- **Operational Readiness:** Factory Operational Readiness Package từ Tầng 4.
-
-### 8.1 Paperclip — AI Company Management
-
-**AI Organization Control Plane** quản lý company, mục tiêu, CEO/Executive, Manager, phòng ban, Agent profile, chức danh/trách nhiệm, reporting hierarchy, project/task assignment, delegation, budget, approval và audit.
-
-Paperclip quản lý tổ chức và điều hành. Tạo Agent profile không tự tạo model, runtime hoặc năng lực thực thi; từng Agent phải được gắn với Runtime/Provider/Tool và quyền đã xác minh.
-
-### 8.2 LangGraph — SDLC Orchestration
-
-**Workflow & Agent Orchestration** quản lý graph/state, node/Agent calls, dependency, branching/parallel execution, checkpoint/resume, retry có giới hạn, quality gates, rework loop, escalation và human-in-the-loop interrupt.
-
-LangGraph là nền tảng thực thi workflow; không tự cung cấp tổ chức nhân sự AI của Paperclip. SDLC cụ thể — phase, artifact, gate, DoR/DoD, dependency và release flow — vẫn chờ Product Owner nghiên cứu/phê duyệt riêng.
-
-### 8.3 Agent Workforce — nhân sự AI chuyên môn
-
-Agent Workforce là pool các Agent instance được cấu hình theo vai trò/năng lực và quản lý qua Paperclip. Nhóm chuyên môn gồm Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery. Vai trò/chức danh không đồng nghĩa một Agent cố định; Project Squad được lập theo nhu cầu. QA/Security reviewer cần độc lập đủ với Agent tạo đầu ra.
-
-### 8.4 Runtime & AI Access
-
-- **Agent Runtime:** CLI, SDK, adapter, harness/process và session thực thi.
-- **Model Providers:** Gemini, Qwen, DeepSeek, Kimi và nguồn khác là pool khảo sát; model/provider cụ thể, access mode, terms, quota và data policy phải xác minh.
-- **Tools:** GitHub, workspace/filesystem, shell, build/test và connector.
-- **AI Gateway/Router capability:** nhu cầu định tuyến theo capability/policy, allowlist, fallback, concurrency, quota/usage signal và cost guard đã được xác định về mặt kiến trúc; giải pháp cụ thể chưa được chọn.
-
-Không đồng nhất quota Web account, CLI/account subscription và Provider API. Gateway có thể route/đo API khi được provider hỗ trợ; không giả định có thể đọc hoặc hợp nhất quota của mọi Web/CLI account. Khi usage signal không đáng tin cậy, áp dụng giới hạn thủ công và hard-stop an toàn.
-
-### 8.5 QA + Quality Gates
-
-Quality Assurance là năng lực xuyên suốt SDLC: review yêu cầu/kiến trúc/code, test, security/privacy/dependency checks, defect triage, evidence, DoR/DoD, rework và escalation. Gate có thể được thực hiện qua LangGraph, Paperclip review/approval, GitHub Actions/checks và reviewer độc lập. Tiêu chí PASS/FAIL chi tiết chờ SDLC design.
-
-### 8.6 Product Delivery
-
-Product Delivery tổng hợp integrated build/release candidate, kiểm tra acceptance và evidence, chuẩn bị package, release notes, tài liệu/runbook, deployment/handover instructions, rollback và release readiness. Product Owner/người có thẩm quyền duyệt nghiệm thu, merge, release, deploy và bàn giao production; không auto-release/deploy.
-
-### 8.7 Ba năng lực xuyên suốt
-
-- **Human-in-the-loop:** Product Owner duyệt Product Intake/DoR, scope/architecture change, permission/provider/budget, risk exception, acceptance, merge/release/deploy; có quyền pause/stop/reject/resume.
-- **Governance & Observability:** identity/role/permission, policy, audit, logs/metrics/traces, correlation ID xuyên Paperclip → LangGraph → Runtime/Tool → GitHub, dashboard, redaction và incident/recovery.
-- **Quota & Resource Management:** usage/quota registry theo provider/model/runtime/access mode, budget caps, concurrency/rate limits, fallback allowlist, hard-stop, CPU/RAM/disk/process monitoring và cost accounting.
-
-Các năng lực QA/Governance/Resource Management không bắt buộc là một service riêng; chúng có thể được ghép từ control plane, workflow, runtime, GitHub checks và policy.
-
-### 8.8 Integration Bridge và nguồn trạng thái
-
-Integration Bridge cần thiết kế/PoC để ánh xạ Paperclip company/project/Agent/task sang LangGraph workflow/thread/run; đồng bộ event, state, approval, result, evidence và lỗi với idempotency, timeout, retry, reconciliation và audit correlation. Không giả định có Paperclip–LangGraph adapter native.
-
-- Paperclip: tổ chức, Agent profile, assignment/delegation, budget và trạng thái điều hành.
-- LangGraph: workflow definition/version, run/thread, node state, checkpoint và execution history.
-- GitHub: approved brief/decision, source, branch/commit, PR và evidence chính thức.
-- Runtime: process/session và tool execution result.
-- Gateway/Router: routing decision và usage signal quan sát được.
-- Bridge: ID mapping/correlation/delivery state tối thiểu; không tạo business database song song.
-
-Task mapping Paperclip ↔ GitHub Issue và state sync chi tiết cần được chốt trong PoC/ADR.
-
-### 8.9 Trạng thái và nội dung còn mở
-
-| Nội dung | Trạng thái |
+| Thành phần | Trách nhiệm |
 |---|---|
-| Khung kiến trúc tổng thể Tầng 5 | Đã hình thành; đủ để chuyển sang thiết kế chi tiết |
-| Paperclip và LangGraph | Vai trò đã phân định; đã chọn về kiến trúc |
-| Agent Workforce | Mô hình role/department đã xác định; Agent instance cụ thể chưa chọn hết |
-| Runtime, Provider/Model, AI Access | Hướng kiến trúc đã xác định; runtime/provider/quota chưa chốt |
-| Gateway/Router | Nhu cầu đã xác định; giải pháp và mức quản lý quota thực tế chưa kiểm chứng |
-| QA + Quality Gates | Năng lực xuyên SDLC đã xác định; gate/test criteria cụ thể chưa chốt |
-| Product Delivery | Năng lực acceptance/release/handover đã xác định; workflow cụ thể chưa chốt |
-| Human-in-the-loop, Governance, Observability, Resource Management | Năng lực xuyên suốt đã xác định; policy/schema/dashboard chi tiết cần thiết kế |
-| Integration kỹ thuật | Chưa thực hiện; cần PoC Bridge, runtime wiring và GitHub mapping |
-| SDLC cụ thể | Chờ nghiên cứu và quyết định riêng của Product Owner |
+| **Paperclip** | AI Company Management: company/org chart, CEO/Manager, departments, Agent profile, reporting, project/task, delegation, budget, approval, audit |
+| **LangGraph** | Workflow/Agent orchestration: graph/state, node calls, dependency, branch/parallelism, checkpoint/resume, retry, quality gates, rework, human interrupt |
+| **Agent Workforce** | Product/BA, Architecture, Development, QA, Security, DevOps/SRE, Documentation/Delivery; Project Squad theo nhu cầu |
+| **Runtime & AI Access** | CLI/SDK/adapter/tool, Provider/Model, access mode, routing/fallback và usage signal khi hỗ trợ |
+| **QA + Quality Gates** | Review, test, security/privacy/dependency checks, evidence, defect/rework, DoR/DoD |
+| **Product Delivery** | Acceptance, release readiness, package, docs/runbook, rollback, release/handover |
+| **Integration Bridge** | Mapping Paperclip–LangGraph–GitHub, event/state/approval/evidence, idempotency, retry, reconciliation, audit correlation |
 
-Không cần tiếp tục tìm một phần mềm quản lý trung tâm khác chỉ để lấp chỗ trống trong mô hình hiện tại. Agent, model, quota, Gateway/Router implementation và SDLC sẽ được quyết định bên trong khung kiến trúc này; không tự động làm thay đổi vai trò Paperclip và LangGraph.
+Paperclip không tự tạo model/runtime khi tạo Agent profile. LangGraph không thay thế quản trị tổ chức của Paperclip. Bridge cần thiết kế/PoC; không giả định adapter native.
 
-Chi tiết xem [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](tiers/tier-5/architecture.md).
+### Năng lực xuyên suốt
 
-## 9. NotebookLM và GitHub — dịch vụ/nền tảng hỗ trợ, không phải tầng
+- **Human-in-the-loop:** PO duyệt Product Intake/DoR, scope/architecture change, permission/budget, risk exception, acceptance, merge/release/deploy; có quyền pause/stop/reject/resume.
+- **Governance & Observability:** identity/permission/policy, audit, logs/metrics/traces, correlation, dashboard, redaction, incident/recovery.
+- **Quota & Resource Management:** usage/quota registry theo provider/model/runtime/access mode, budget caps, concurrency/rate limits, fallback allowlist, hard-stop, CPU/RAM/disk/process monitoring.
 
-### NotebookLM — Knowledge & Memory Service
-- Nghiên cứu SRC ở Tầng 1.
-- Đối chiếu kết luận sau Ban tham mưu Tầng 2.
-- Tra cứu tài liệu/tri thức được phép chia sẻ ở các tầng sau.
-- Không phê duyệt, không tự sửa source of truth, không mặc định tự đồng bộ GitHub.
+QA/governance/resource capabilities có thể tổ hợp từ Paperclip, LangGraph, Runtime, GitHub checks và policy; không bắt buộc là service riêng.
 
-### GitHub — System of Record
-- Lưu approved brief/decisions, source, branch, commit, PR, Issues/Projects, Actions và evidence được phép công khai.
-- Nhận tài liệu chính thức sau Tầng 2 và Builder Artifact sau Tầng 3.
-- Là nguồn chuẩn cho code, quyết định được duyệt và bằng chứng phát triển sản phẩm. Paperclip có thể giữ trạng thái điều hành/assignment của tổ chức; việc đồng bộ task identity với GitHub phải được thiết kế để không tạo hai nguồn trạng thái xung đột.
-- Repository Factory là Public: chỉ commit nội dung Product Owner cho phép công khai. Không đưa raw transcript riêng, secrets, credentials hoặc dữ liệu cá nhân lên repo.
+### Nguồn trạng thái
 
-## 10. Execution Security xuyên suốt
+| Nguồn | System of record |
+|---|---|
+| GitHub | Approved brief/decision, source, branch/commit, PR, Issues/Projects, evidence |
+| Paperclip | Organization, Agent profiles, assignment, delegation, budget, approval |
+| LangGraph | Workflow version, run/thread, node state, checkpoint, execution history |
+| Runtime | Process/session, tool calls và execution result |
+| Gateway/Router | Routing decision và usage signal quan sát được |
+| Bridge | ID mapping, correlation, delivery state tối thiểu |
+| NotebookLM | Knowledge service; không phải source of truth |
 
-- Workspace isolation: giới hạn dữ liệu và file agent được truy cập.
-- Gateway-only execution: mọi filesystem, CLI/PowerShell, Git, package manager và GUI execution đi qua lớp thực thi kiểm soát.
-- Restricted GUI: không điều khiển toàn Desktop mặc định.
-- Least privilege, command allowlist, approval theo rủi ro, audit, pause/stop/revoke và rollback.
-- Không tắt Defender/Firewall/antivirus, không tự nâng quyền, không xóa dữ liệu ngoài scope.
-- Paperclip approval hoặc LangGraph interrupt không thay thế OS-level sandbox/Gateway.
+Task mapping Paperclip ↔ GitHub Issue và state sync phải chốt trong PoC/ADR để tránh hai nguồn trạng thái xung đột.
 
-## 11. Lộ trình tiếp theo
+## 8. Trạng thái kiến trúc
 
-1. Chốt chi tiết hợp đồng Product Intake và Operational Readiness Handover.
-2. Tầng 4: kiểm kê môi trường, kiểm chứng cài đặt và readiness của Paperclip, LangGraph, runtime/provider, GitHub integration và Gateway/sandbox.
-3. PoC Paperclip riêng: org chart, Agent profile, task/delegation, project, budget/approval, pause/stop, audit.
-4. PoC LangGraph riêng: graph có state/checkpoint, conditional branch, parallel step, rework loop và human approval; dùng synthetic workload.
-5. PoC Integration Bridge: mapping ID, idempotency, trạng thái, lỗi, retry, pause/stop và đồng bộ evidence.
-6. Chọn và phê duyệt SDLC workflow trước khi lập trình workflow sản phẩm.
-7. Chạy một project pilot end-to-end, sau đó mới mở rộng department/agent/runtime.
-8. Chỉ bổ sung Temporal hoặc framework khác nếu có bottleneck/đòi hỏi durable workflow không được Paperclip + LangGraph đáp ứng sau PoC; không thêm thành phần chồng lấn theo mặc định.
+| Hạng mục | Trạng thái |
+|---|---|
+| Khung Tầng 5 | Đã hình thành; đủ chuyển sang thiết kế chi tiết |
+| Paperclip + LangGraph | Đã chọn; vai trò đã phân định; chưa cài/PoC |
+| Agent Workforce | Role model đã xác định; instance cần khảo sát |
+| Runtime/Provider/Model/quota | Hướng đã xác định; lựa chọn cụ thể chưa chốt |
+| Gateway/Router | Nhu cầu xác định; giải pháp/usage telemetry chưa kiểm chứng |
+| QA/Quality Gates, Product Delivery | Năng lực xác định; workflow/criteria chưa chốt |
+| Integration Bridge | Chưa triển khai; cần PoC |
+| SDLC | Chờ nghiên cứu và PO phê duyệt |
 
-**Tài liệu này là blueprint Tầng 5, không phải xác nhận triển khai.** Không cài đặt, tạo credential/API key, bật billing, cấp quyền mới hoặc thay đổi hệ thống chỉ bởi nội dung tài liệu này.
+Không cần tìm thêm control plane khác chỉ để lấp chỗ trống. Agent, Runtime, Provider, Gateway implementation, quota và SDLC sẽ được quyết định trong khung hiện tại.
+
+## 9. Dịch vụ xuyên tầng và Security
+
+- **NotebookLM:** Knowledge & Memory Service để nghiên cứu SRC/đối chiếu; không phê duyệt, không tự sửa GitHub.
+- **GitHub:** System of Record cho approved brief/decision, source, branch, commit, PR, task và evidence; chỉ chứa nội dung được phép công khai.
+- **Execution Security:** Workspace Isolation, Gateway-only Execution, Restricted GUI, least privilege, allowlist, approval, audit, pause/stop/revoke và rollback.
+
+Không dùng Paperclip approval/LangGraph interrupt để thay OS-level sandbox/Gateway. Không gửi private transcript, secret hoặc dữ liệu cá nhân lên repo Public/provider chưa được duyệt.
+
+## 10. Lộ trình
+
+1. Chốt Product Intake và Operational Readiness contracts.
+2. Inventory và security readiness Tầng 4.
+3. PoC Paperclip: org, Agent, task/delegation, budget/approval, audit, pause/stop.
+4. PoC LangGraph: state/checkpoint, branch/parallel, interrupt/resume, retry/rework.
+5. Thiết kế Workforce, Runtime/Provider, QA gates và Product Delivery.
+6. PoC Bridge: mapping, idempotency, event/state sync, recovery/audit.
+7. PO duyệt SDLC rồi mới chạy pilot với synthetic/public data.
+8. Chỉ thêm framework thứ ba khi PoC chứng minh có gap Paperclip + LangGraph không đáp ứng.
+
+Tài liệu này là blueprint, không xác nhận triển khai. Không cài công cụ, tạo credential/API key, bật billing, cấp quyền mới hoặc thay đổi hệ thống chỉ bởi tài liệu này.
+
+**Tài liệu liên quan:** [Factory State](../operations/factory-state.md) · [Operating Model](../operations/operating-model.md) · [Tier 2](tiers/tier-2-ai-conversation.md) · [Tier 5 detail](tiers/tier-5/architecture.md) · [Tooling Landscape](../research/tooling-landscape.md) · [AI Context](../../AI_CONTEXT.md).

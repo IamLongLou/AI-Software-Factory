@@ -76,9 +76,10 @@ Vì repository này là Public:
 ## Quy ước thực thi prompt NotebookLM
 
 - Khối A là master research brief/checklist, không dán nguyên khối vào ô chat NotebookLM. Chỉ dán B (SRC Discovery) hoặc C (Research Command); D dành cho AI Advisory Council.
-- Google không công bố giới hạn ký tự cố định cho ô chat prompt thông thường. Factory dùng ngưỡng bảo thủ: B/C mục tiêu tối đa 700 ký tự mỗi lượt; nếu bị từ chối, rút còn 300–450 ký tự và chia thành các lượt nhỏ.
-- Đây là quy ước vận hành nội bộ, không phải giới hạn chính thức của Google. Không nhầm giới hạn Custom chat style với ô chat prompt.
-- Chia nghiên cứu thành phát hiện/so sánh, tình huống/trách nhiệm và khuyến nghị/rủi ro; giữ đủ deliverables bằng checklist thay vì nhồi một prompt dài.
+- **Chỉ nội dung thực sự gửi vào ô chat NotebookLM** có giới hạn nội bộ tối đa **3.200 ký tự mỗi lượt**, tính cả dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng. Mức này được suy ra từ mẫu thử khoảng 3.919 ký tự mà PO xác nhận NotebookLM chấp nhận; 3.200 ký tự thấp hơn khoảng 18,35% để chừa khoảng an toàn 15–20%.
+- Đây là quy ước vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức của Google.
+- **Không áp dụng giới hạn này cho ChatGPT, Gemini, DeepSeek hoặc AI khác**; không áp dụng cho prompt do các AI đó tạo/nhận, cho master research brief khối A hoặc AI Advisory Council Prompt. Các AI vẫn phải giữ đủ cấu trúc và deliverables.
+- Khi nội dung gửi NotebookLM vượt 3.200 ký tự, chia thành nhiều lượt liên tiếp; không cắt bỏ tiêu chí hoặc đầu ra nghiên cứu. Nếu vẫn bị từ chối, chia nhỏ hơn theo phản hồi thực tế.
 
 ## 7. Kỹ thuật và bằng chứng
 

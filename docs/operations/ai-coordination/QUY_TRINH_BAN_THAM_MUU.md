@@ -29,6 +29,8 @@ Chatbot trả đúng hai prompt trong một lần:
 
 Cả hai phải dùng chung Research ID và cùng problem/scope/goal. Prompt 2 phải tự chứa phần context đã biết và được viết theo điều kiện: khi được gửi ở giai đoạn sau, AI phải đọc history thật, lập Continuity Map và tiếp tục. Không có dữ liệu tương lai trong Prompt 2.
 
+**Chuẩn viết:** chỉ xuất hai khối prompt, không tạo Contract/command/handoff riêng. Prompt 1 tối đa 3.200 ký tự, nên ở mức 2.500–2.700; Prompt 2 không có trần kỹ thuật nhưng phải cô đọng, bỏ mọi câu lặp/lời dẫn. Mỗi câu phải mang dữ kiện, hành động, ràng buộc hoặc đầu ra. [Đặc tả chuẩn](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+
 ## 3. Giai đoạn A — SRC Discovery
 
 ### Bước 3 — Chạy Prompt 1

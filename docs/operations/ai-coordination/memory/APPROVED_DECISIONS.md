@@ -310,3 +310,25 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** chọn Agent instance cụ thể, chọn Runtime/Provider/Model cuối cùng, tạo API key, bật billing, chốt quota, chọn Gateway/Router implementation, xây Integration Bridge, tự chọn SDLC workflow, triển khai production, mở quyền thực thi hoặc thay đổi Windows. Các nội dung này cần thiết kế/PoC/approval riêng.
 
 **Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../../docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).
+
+
+## MEM-018 — NBLM SRC Evidence Pack được giao cho AI Council ở Round 3
+
+**Trạng thái:** ĐÃ ĐƯỢC PRODUCT OWNER CHẤP THUẬN LUỒNG VẬN HÀNH; EXTENSION END-TO-END CÒN CẦN PoC  
+**Ngày:** 2026-12-01  
+**Phạm vi:** Hai prompt Tầng 1–2 và cách sử dụng AI Conversation.
+
+**Quyết định của Product Owner:**
+
+1. Chatbot tạo đồng thời đúng hai prompt từ một Research Contract/Research ID: **P1 — NBLM SRC Evidence Discovery** và **P2 — AI Council Debate & Evidence Review**.
+2. PO chạy P1 trước. NBLM/Gemini Notebook đóng vai trò Research Evidence Assistant: tìm SRC, trích xuất evidence, lập Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NBLM không viết proposal, chọn kiến trúc, xếp hạng hoặc đưa kết luận/khuyến nghị cuối thay hội đồng.
+3. P2 được đặt trong **Conversation Topic**. SRC Evidence Pack do P1 tạo, sau khi PO kiểm tra, được đặt toàn bộ vào **Message to agents during the conversation**. Message được chuẩn bị trước khi bắt đầu session và cấu hình delivery ở Round 3.
+4. AI Conversation cấu hình **Rounds = 4**; mỗi AI trả lời một lượt trong mỗi round, sau đó có **Final Summary Round riêng**. Round 1–2 hình thành nhận định và cross-review trước khi nhận SRC; Round 3 kiểm chứng Evidence Pack; Round 4 rebuttal/revision.
+5. Participants hiện tại: **ChatGPT** (Lead Analyst), **DeepSeek** (Critical Reviewer), **Grok** (Independent Challenger), **Qwen** (Technical Reviewer). **Gemini Web** là Summarizer-only, không tham gia debate. **Gemini Notebook/NBLM** là công cụ P1, không đồng nhất với Gemini Web.
+6. Final Summary do Gemini Web tổng hợp, phải giữ evidence, đóng góp, consensus/dissent, claim đã thay đổi, trade-off, confidence, risk, open issues và quyết định cần PO. PO là người quyết định cuối; majority vote không thay evidence.
+7. Các giới hạn delivery, history visibility, payload, partial input và semantics của extension vẫn cần PoC. UI mô tả Message gửi ở đầu round đã chọn, nhưng không coi nhãn UI là bằng chứng end-to-end. Phải kiểm tra nội dung Message đã nhập đầy đủ trước khi start; lỗi mismatch/partial thì dừng.
+8. Quyết định này thay thế baseline workflow P1 → phase 1 → P2 continuation và profile ChatGPT/Gemini/DeepSeek tại các tài liệu vận hành hiện hành; không xóa hồ sơ lịch sử các quyết định trước. Không thay đổi ranh giới Tầng 3–5.
+
+**Không phê duyệt:** sửa/triển khai extension, browser automation, API, credential, billing, runtime hoặc quyền thực thi. Các nội dung này cần approval riêng.
+
+**Tài liệu chuẩn:** [AI_CONTEXT.md](../../../../AI_CONTEXT.md), [AI Rulebook](../../../governance/AI_RULEBOOK.md), [Two-prompt Spec](../../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [Tier 1–2 Workflow](../../../architecture/tiers/tier-1-2-research-council-workflow.md), [Tier 2 AI Conversation](../../../architecture/tiers/tier-2-ai-conversation.md), [Runbook](../QUY_TRINH_BAN_THAM_MUU.md).

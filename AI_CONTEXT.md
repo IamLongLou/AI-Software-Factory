@@ -71,26 +71,22 @@ Vì repository này là Public:
 - Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
 - Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
 - AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
-- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract; Prompt 1 cho Gemini Notebook (NotebookLM) SRC Discovery, Prompt 2 cho AI Advisory Council Continuation. PO chạy Prompt 1, đưa vấn đề/Research Contract cùng kết quả SRC vào AI Conversation để thảo luận Giai đoạn 1; chỉ sau khi giai đoạn này kết thúc mới gửi Prompt 2 để tiếp tục từ history thực tế. ChatGPT là Lead Deep Researcher, Gemini là Independent Researcher/Challenger, DeepSeek vừa tham gia vừa tổng hợp cuối; membership có thể thay đổi theo PO. Nếu extension không giữ history, dùng continuation packet có transcript + SRC + Prompt 2. Manual-first; chưa khẳng định extension hỗ trợ resume tự động.
+- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract; P1 cho NotebookLM/Gemini Notebook tìm SRC và tạo SRC Evidence Pack, P2 cho AI Conversation mở hội đồng. PO chạy P1 trước; sau khi kiểm tra kết quả, đưa P2 vào Conversation Topic và SRC Evidence Pack vào Message to agents trước khi bắt đầu phiên. Hội đồng hiện dùng ChatGPT, DeepSeek, Grok, Qwen; Gemini Web chỉ làm Summarizer, không tham gia debate. Gemini Notebook dùng cho SRC Discovery là vai trò/sản phẩm riêng. Manual-first; không giả định extension đã được PoC đầy đủ.
 - AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
 ## Quy ước thực thi hai prompt và AI Conversation
 
-- Chatbot phải tạo đúng hai prompt cùng một lúc từ cùng Research Contract: Prompt 1 cho Gemini Notebook (tên cũ NotebookLM/NBLM) SRC Discovery; Prompt 2 cho AI Advisory Council Continuation.
-- Prompt 2 được tạo sẵn nhưng chỉ được gửi sau khi kết thúc thảo luận Giai đoạn 1; không được giả định trước kết quả SRC hay transcript. Khi nhận, AI đọc history thực tế, lập Continuity Map và tiếp tục, không reset.
-- Giai đoạn 1 khởi tạo bằng vấn đề PO/Research Contract và toàn bộ kết quả SRC trong Conversation Topic/ngữ cảnh của AI Conversation. **Không gửi Prompt 2 trước Giai đoạn 1.**
-- Không tạo prompt thứ ba, Research Command thứ hai hoặc Council Handoff. Không dùng câu kết cũ “Và đây là nghiên cứu của NotebookLM:” để chờ SRC vì SRC được gửi trước Prompt 2.
-- Mỗi vấn đề chỉ xuất đúng hai khối prompt: Prompt 1 cho NBLM và Prompt 2 cho AI Conversation. Không xuất Research Contract, command, handoff, prompt trung gian hoặc phần phụ thành đầu ra riêng; Contract chỉ tích hợp gọn vào hai prompt.
-- Cả hai tuân [AI Rulebook](docs/governance/AI_RULEBOOK.md): viết ít, hiểu nhanh, giải quyết nhiều; mỗi câu phải tạo giá trị, ý liên quan được gộp, bỏ lời dẫn/lặp/diễn giải thừa nhưng không mất dữ kiện, ràng buộc, kiểm chứng hay đầu ra.
-- Prompt 1 theo ngưỡng vận hành nội bộ 3.200 ký tự; mục tiêu 2.500–2.700 ký tự để chừa 15–20% an toàn. Đây là ngưỡng thử nghiệm của PO, không phải giới hạn chính thức của Google; phải đếm ký tự trước khi xuất.
-- Prompt 2 không có trần ký tự kỹ thuật nhưng tuyệt đối không đồng nghĩa viết dài: cô đọng tối đa, chỉ mở rộng phần thực sự cần cho phân tích, phản biện, kiểm chứng và continuation; không kéo dài bằng checklist, lặp role hoặc văn giải thích. Tuân theo [TWO_PROMPT_GENERATION_SPEC.md](docs/research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
-- Profile hiện tại của PO: ChatGPT + Gemini (Gehihi) + DeepSeek. ChatGPT thực hiện phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia toàn bộ debate rồi viết Summary cuối. AI khác tùy lựa chọn PO.
-- Nếu chọn Cassiopeia (chat.deepseek.com) ở Summarizer, phải thêm DeepSeek làm participant riêng; Summarizer-only không phải bằng chứng DeepSeek đã tranh luận.
-- Nếu extension không nhận thêm Prompt 2 sau final summary hoặc không truyền đủ history, dùng continuation session với Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1, Summary và Prompt 2 nguyên văn.
-- Theo giao diện hiện quan sát: Rounds là số lượt mỗi AI trả lời trong từng vòng rồi final summary; Message to agents có round delivery và chỉ có khi Rounds từ 3 trở lên. Không coi field này là kênh gửi Prompt 2 hậu phiên. Cần PoC để xác minh.
-- Mục tiêu 5.000–8.000 ký tự/tin nhắn là heuristic gửi nội dung dài, không phải giới hạn kỹ thuật chính thức của AI Conversation/Atlas. Log partial input 32.777/36.399 không đủ chứng minh hard limit 32.777.
-- Ngưỡng nội bộ 3.200 ký tự cho mỗi nội dung gửi vào Gemini Notebook vẫn chỉ là quy ước từ thử nghiệm PO, không phải giới hạn chính thức của Google; không áp dụng cho AI Conversation.
-
+- Chatbot tạo đúng hai prompt cùng lúc từ một Research Contract và cùng Research ID: **P1 — NBLM SRC Evidence Discovery**; **P2 — AI Council Debate & Evidence Review**. Chỉ xuất hai khối prompt; không tạo P3, command hoặc handoff riêng.
+- **P1 chạy trước:** NotebookLM/Gemini Notebook là Research Evidence Assistant, chuyên tìm SRC, trích xuất bằng chứng, lập Claim–Source Map và phát hiện mâu thuẫn/khoảng trống. Đầu ra là SRC Evidence Pack, không phải proposal/kết luận/khuyến nghị kiến trúc.
+- **P2 dùng cho Conversation Topic:** chứa vấn đề, context, scope, vai trò và quy tắc tranh luận; không chứa trước SRC chưa có.
+- Sau khi PO kiểm tra SRC Evidence Pack, khởi tạo AI Conversation: Conversation Topic = P2; Message to agents = SRC Evidence Pack. Message được chuẩn bị trước khi bắt đầu và gửi cho tất cả agents ở đầu Round 3; không coi đây là cơ chế sửa nội dung giữa phiên.
+- Cấu hình vận hành đã chọn: Rounds = 4 (mỗi AI trả lời một lượt trong mỗi round) **cộng một Final Summary Round riêng**; Message delivery = Round 3. Round 1–2: nhận định/tranh luận chưa có SRC; Round 3: kiểm chứng Evidence Pack; Round 4: rebuttal/revision; Final Summary: Gemini tổng hợp.
+- Participants: **ChatGPT** (Lead Analyst), **DeepSeek** (Critical Reviewer), **Grok** (Independent Challenger), **Qwen** (Technical Reviewer). **Gemini Web** là Summarizer-only; không tính là participant. Gemini Notebook/NBLM là công cụ SRC, không phải participant trong vai trò này.
+- NBLM phải phân biệt SOURCE SAYS, EXTRACTED EVIDENCE và NOTE; ghi URL, tác giả/tổ chức, ngày/version/status, vị trí bằng chứng và giới hạn. Không bịa nguồn, không chọn kiến trúc, xếp hạng hay kết luận thay hội đồng.
+- Hội đồng tự đánh giá từng nguồn; không mặc định NBLM đúng, không bỏ qua nguồn trái chiều và không ép đồng thuận. Phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; giữ dissent có căn cứ.
+- PO duyệt nội dung trước khi gửi. Xác minh Message đã được nhập đầy đủ trước khi bắt đầu; khi partial input/mismatch/timeout thì dừng, không coi là đã gửi. Không khẳng định hard limit chưa được xác minh.
+- P1 theo ngưỡng vận hành nội bộ 3.200 ký tự, mục tiêu 2.500–2.700; đây không phải giới hạn chính thức của Google. P2 không có trần kỹ thuật nhưng phải cô đọng theo AI Rulebook.
+- Extension/UI semantics ngoài phần nhãn đã quan sát vẫn cần PoC; không tuyên bố automation, delivery integrity hoặc history visibility đã được xác minh.
 
 ## 7. Kỹ thuật và bằng chứng
 
@@ -160,8 +156,8 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới năm tầng và dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC:** chatbot tạo đúng hai prompt; Prompt 1 cho NBLM tìm SRC, Prompt 2 cho AI Conversation và chỉ gửi sau Giai đoạn 1.
-- **Tầng 2 — AI Advisory Council:** PO chủ trì; ChatGPT phân tích sâu, Gemini phản biện, DeepSeek tham gia và tổng hợp. Membership do PO chọn.
+- **Tầng 1 — Idea & SRC:** chatbot tạo đồng thời P1 NBLM SRC Evidence Discovery và P2 AI Council Debate & Evidence Review; P1 chạy trước, P2 đặt ở Conversation Topic.
+- **Tầng 2 — AI Advisory Council:** Message to agents nhận SRC Evidence Pack ở Round 3; 4 rounds + Final Summary Round. ChatGPT, DeepSeek, Grok, Qwen tranh luận; Gemini Web tổng hợp cuối.
 - **Tầng 3 — Builder:** AI Studio Build tạo scaffold/prototype khi cần; PO review artifact.
 - **Tầng 4 — Platform Enablement:** chuẩn bị và kiểm chứng nền tảng cho Tầng 5; không làm backlog hoặc hoàn thiện sản phẩm.
 - **Tầng 5 — AI Organization & SDLC:** Paperclip quản trị organization/Agent; LangGraph điều phối workflow; Workforce thực thi; Runtime/AI Access kết nối model/tool; QA gates kiểm soát; Product Delivery bàn giao.

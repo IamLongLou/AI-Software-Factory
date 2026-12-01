@@ -20,11 +20,13 @@ Paperclip quản trị tổ chức/Agent; LangGraph điều phối workflow. Age
 ~~~mermaid
 flowchart TB
   PO["PRODUCT OWNER — khởi tạo, điều hành, phê duyệt"]
-  PREP["TẦNG 1 — CHATBOT PREPARATION"]
-  P1["Prompt 1 — NBLM SRC Discovery"]
-  P2["Prompt 2 — AI Conversation Continuation"]
-  N["GEMINI NOTEBOOK / NBLM"]
+  PREP["TẦNG 1 — CHATBOT: tạo đồng thời P1 + P2"]
+  P1["P1 — NBLM SRC Evidence Discovery"]
+  P2["P2 — Council Debate & Evidence Review"]
+  N["GEMINI NOTEBOOK / NBLM — SRC Evidence Pack"]
   C["TẦNG 2 — AI CONVERSATION"]
+  MSG["Message to agents — delivery Round 3"]
+  SUM["Gemini Web — Final Summary only"]
   DEC["PO REVIEW / APPROVAL"]
   GH["GITHUB — source, decisions, issues, PR, evidence"]
   L3["TẦNG 3 — BUILDER (optional)"]
@@ -35,9 +37,10 @@ flowchart TB
   PREP --> P1
   PREP --> P2
   P1 --> N
-  N -->|"PO chọn SRC + mở Phase 1"| C
-  P2 -->|"Chỉ gửi sau Phase 1"| C
-  C --> DEC --> GH
+  N -->|"PO kiểm tra; đặt vào Message to agents"| MSG
+  P2 -->|"Conversation Topic"| C
+  MSG -->|"Đầu Round 3"| C
+  C --> SUM --> DEC --> GH
   GH --> L3 --> GH
   GH --> L5
   L4 --> ORH --> L5
@@ -49,21 +52,26 @@ Hai luồng hội tụ ở Tầng 5:
 
 ## 3. Tầng 1 — Idea & SRC Research
 
-PO đưa vấn đề/context cho chatbot. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract:
-- **P1 — NBLM SRC Discovery:** chạy trước, tìm/đề xuất nguồn.
-- **P2 — AI Conversation Continuation:** tạo sẵn, chỉ gửi sau Giai đoạn 1.
+PO cung cấp vấn đề/context. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract:
+- **P1 — NBLM SRC Evidence Discovery:** chạy trước; tìm SRC, trích xuất bằng chứng, lập Claim–Source Map và Conflicts & Gaps.
+- **P2 — AI Council Debate & Evidence Review:** tạo cùng P1; dùng làm Conversation Topic.
 
-PO kiểm tra nguồn, chọn SRC và đưa vấn đề + SRC vào Conversation Topic/context. Không gửi P2 trước. P1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700); P2 không có trần kỹ thuật nhưng phải theo **Triết lý Tinh-gọn-mạnh**. Không tạo command/handoff/prompt thứ ba.
+NBLM chỉ tạo SRC Evidence Pack, không viết proposal/kết luận/khuyến nghị kiến trúc. PO kiểm tra pack trước khi dùng. Đặt P1 vào NotebookLM/Gemini Notebook; sau đó đặt P2 vào Conversation Topic và SRC Evidence Pack vào Message to agents, delivery Round 3.
+
+P1 mục tiêu 2.500–2.700 ký tự, ngưỡng nội bộ 3.200; không phải giới hạn chính thức Google. P2 tuân AI Rulebook, không có hard limit được xác minh.
 
 [Đặc tả hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) · [Workflow Tầng 1–2](tiers/tier-1-2-research-council-workflow.md) · [Hướng dẫn PO](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
 ## 4. Tầng 2 — AI Advisory Council
 
-AI Conversation điều phối participant Web do PO chọn. Hai giai đoạn:
-1. **Phase 1:** vấn đề + SRC; các AI nêu lập trường, kiểm tra nguồn và phản biện.
-2. **Phase 2:** sau khi Phase 1 kết thúc, PO gửi P2; AI đọc history thực tế, lập Continuity Map và xử lý phần còn mở.
+AI Conversation dùng cấu hình 4 Rounds (mỗi AI một lượt/round) cộng Final Summary Round riêng. Message to agents chứa SRC Evidence Pack và được lên lịch ở đầu Round 3.
 
-Profile PO hiện dùng: ChatGPT (Lead Deep Analyst), Gemini/Gehihi (Challenger), DeepSeek (participant + Lead Synthesizer). Membership do PO chọn. Lưu transcript/evidence/dissent; chỉ brief/decision đã duyệt và làm sạch mới đưa lên GitHub Public.
+- **Round 1–2:** independent position và cross-review trước khi nhận SRC.
+- **Round 3:** evidence review, đối chiếu claim/source.
+- **Round 4:** rebuttal/revision, cập nhật hoặc bảo vệ lập trường.
+- **Final Summary:** Gemini Web tổng hợp; không tham gia debate.
+
+Participants hiện tại: ChatGPT (Lead Analyst), DeepSeek (Critical Reviewer), Grok (Independent Challenger), Qwen (Technical Reviewer). Gemini Web chỉ là Summarizer; Gemini Notebook/NBLM là công cụ P1 riêng. Lưu transcript/evidence/dissent; PO duyệt cuối. Delivery/history/payload vẫn cần PoC; không coi UI label là bằng chứng E2E.
 
 [Chi tiết AI Conversation](tiers/tier-2-ai-conversation.md).
 

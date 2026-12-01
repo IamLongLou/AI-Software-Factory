@@ -237,3 +237,15 @@
 - Prompt 2 không có trần kỹ thuật nhưng bắt buộc cô đọng, mật độ thông tin cao; giữ vai trò, continuation từ history thật, evidence, dissent và Summary cuối, bỏ lặp/lời dẫn/văn thừa.
 - Đồng bộ AI_CONTEXT, File Map, kiến trúc, operating model, runbook, hướng dẫn PO và Note-thao-luan; sửa chỉ dẫn cũ yêu cầu dán SRC sau Prompt 2.
 - Chỉ cập nhật tài liệu; không thay đổi runtime, extension, API, credential, billing hoặc source code sản phẩm.
+
+
+## 2026-12-01 — Chốt luồng NBLM SRC Evidence Pack → AI Council Round 3
+
+- Thay Prompt 2 continuation bằng Council Debate & Evidence Review; vẫn tạo đúng hai prompt cùng Research Contract.
+- P1 chạy trước: NBLM là Research Evidence Assistant, tạo Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes; không viết proposal/kết luận/khuyến nghị kiến trúc.
+- P2 đặt ở Conversation Topic; SRC Evidence Pack đã được PO kiểm tra đặt ở Message to agents, delivery Round 3.
+- Chốt cấu hình UI: Rounds = 4 (mỗi AI một lượt/round) cộng Final Summary Round riêng; Round 1–2 debate, Round 3 evidence review, Round 4 rebuttal/revision.
+- Cập nhật membership: ChatGPT, DeepSeek, Grok, Qwen là participants; Gemini Web là Summarizer-only. Gemini Notebook/NBLM làm P1, là vai trò riêng.
+- Ghi rõ Message phải được điền trước khi bắt đầu; delivery/history/payload/partial input cần PoC. Không khẳng định giới hạn ký tự hoặc delivery integrity chưa kiểm chứng.
+- Đồng bộ AI_CONTEXT, AI_RULEBOOK, prompt spec, tier1-2 workflow, tier2 architecture, pipeline, runbook, hướng dẫn PO, factory architecture, operating model, File Map và MEM-018.
+- Chỉ cập nhật tài liệu/quy trình; không thay đổi extension, browser automation, API, credential, billing, runtime hoặc source code sản phẩm.

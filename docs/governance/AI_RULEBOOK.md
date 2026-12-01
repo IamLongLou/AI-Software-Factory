@@ -27,7 +27,7 @@
 - AI Conversation không có trần ký tự không phải lý do để viết dài. Giữ prompt/luận điểm cô đọng; chỉ mở rộng phần cần thiết cho phân tích sâu, phản biện, kiểm chứng, trade-off và quyết định.
 - Mỗi ý kiến phải thêm góc nhìn, bằng chứng, phản ví dụ hoặc kết luận mới; không lặp ý của participant khác chỉ để đủ lượt.
 - Kế thừa đúng lịch sử và nguồn đã cung cấp; không reset, bịa context hoặc giả định dữ liệu tương lai.
-- Luồng hai prompt tuân [TWO_PROMPT_GENERATION_SPEC.md](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md): P1 NotebookLM/Gemini Notebook giữ ngưỡng vận hành riêng; P2 AI Conversation không có trần kỹ thuật nhưng phải cô đọng, không dài dằng dặc. P2 phải đủ lực phân tích và continuation, không được cắt mất nhiệm vụ.
+- Luồng hai prompt tuân [TWO_PROMPT_GENERATION_SPEC.md](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md): P1 NotebookLM/Gemini Notebook tìm SRC và trích xuất bằng chứng; P2 AI Conversation mở hội đồng tranh luận và kiểm chứng Evidence Pack. Cả hai phải cô đọng, đủ nhiệm vụ và không kết luận vượt quá bằng chứng. Chi tiết vai trò, vòng và giao diện thuộc workflow chuyên biệt, không phải luật chung.
 
 ## 5. Độ tin cậy và bằng chứng
 

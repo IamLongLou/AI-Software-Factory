@@ -53,13 +53,12 @@ Cung cấp câu hỏi/vấn đề, mục tiêu, bối cảnh, phạm vi, mốc t
 
 ### Bước A2 — ChatGPT Web tạo hai đầu ra
 
-**Đầu ra 1 — NotebookLM SRC Discovery & Research Prompt**
+**Bốn khối đầu ra — không phụ thuộc provider AI được sử dụng:**
 
-Một prompt hai giai đoạn: trước hết tìm/đề xuất ứng viên SRC khi Notebook trống; sau khi PO kiểm tra và thêm nguồn, chạy Research Command ngắn để phân tích grounded. Prompt phải có fallback Search Brief nếu Discover sources/Web research không khả dụng.
-
-**Đầu ra 2 — AI Advisory Council Prompt**
-
-Prompt cho phiên Hội đồng, gồm bối cảnh, mục tiêu, tiêu chí tranh biện, vai trò ChatGPT phân tích sâu, vai trò DeepSeek tổng hợp cuối, quy tắc cho tất cả AI phản biện lẫn nhau và hợp đồng đầu ra. Prompt có placeholder để Product Owner chèn câu trả lời NotebookLM sau khi có kết quả.
+1. **NotebookLM Research Prompt:** đầy đủ theo năm mục chuẩn, bám sát mẫu PO cung cấp.
+2. **SRC Discovery Command:** tìm/đề xuất SRC trước; có fallback Search Brief nếu chức năng khám phá nguồn không có.
+3. **Research Command:** chạy sau khi PO thêm nguồn; yêu cầu kết quả theo đúng năm mục và deliverables.
+4. **AI Advisory Council Prompt:** có placeholder Council Handoff, dùng chung câu hỏi/phạm vi/tiêu chí và quy tắc tranh biện đã chốt.
 
 Council Prompt ở bước này chỉ là prompt đã chuẩn bị; nó trở thành Council Brief hoàn chỉnh sau khi được ghép với kết quả NotebookLM. ChatGPT Web không được giả vờ đã đọc SRC hoặc biết trước câu trả lời NotebookLM.
 

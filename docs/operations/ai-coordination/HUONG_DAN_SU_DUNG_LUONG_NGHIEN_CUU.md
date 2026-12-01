@@ -7,7 +7,7 @@
 Đưa câu hỏi, chủ đề, mục tiêu, bối cảnh và ràng buộc cho ChatGPT/Gemini/DeepSeek hoặc chatbot đang dùng. Yêu cầu chatbot trả đúng hai prompt hoàn chỉnh:
 
 1. **Prompt 1 — NotebookLM SRC Discovery:** chỉ dùng để tìm và đề xuất nguồn SRC đáng tin cậy cho chủ đề.
-2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation; có chỗ chèn nguyên kết quả SRC Discovery từ NotebookLM.
+2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation; phần chỉ dẫn phải kết thúc bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**. PO dán nguyên văn kết quả SRC Discovery ngay bên dưới câu này.
 
 Không tạo Research Command, Council Handoff, prompt trung gian hoặc các khối phụ.
 
@@ -28,7 +28,7 @@ PO kiểm tra danh sách và loại nguồn không phù hợp. **Không có bư�
 
 ## 3. Đưa kết quả vào AI Conversation
 
-Sao chép kết quả SRC Discovery của NotebookLM, dán vào vị trí **[DÁN KẾT QUẢ SRC DISCOVERY TỪ NOTEBOOKLM VÀO ĐÂY]** trong Prompt 2. Gửi cùng một nội dung cho các AI participant do PO chọn.
+Sao chép toàn bộ kết quả SRC Discovery của NotebookLM, dán nguyên văn ngay bên dưới câu kết cố định **“Và đây là nghiên cứu của NotebookLM:”** ở cuối phần chỉ dẫn Prompt 2. Không rút gọn, thay thế bằng placeholder hoặc đặt thêm chỉ dẫn prompt sau câu này. Gửi cùng một nội dung hoàn chỉnh cho các AI participant do PO chọn.
 
 Prompt 2 yêu cầu các AI:
 - Kiểm tra trực tiếp các URL/tài liệu nguồn khi có khả năng truy cập.

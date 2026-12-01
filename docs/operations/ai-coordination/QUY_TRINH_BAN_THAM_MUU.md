@@ -3,7 +3,7 @@
 **Ngày soạn:** 2026-12-01  
 **Trạng thái:** ĐỀ XUẤT — chờ Product Owner xem xét qua Pull Request  
 **Phạm vi:** Quy trình nghiên cứu Tầng 1 và Ban tham mưu Tầng 2  
-**Luồng:** ChatGPT Web chuẩn bị → NotebookLM trả lời → AI Conversation tranh biện → DeepSeek tổng hợp → Product Owner phê duyệt  
+**Luồng:** Chatbot tạo 2 prompt → NotebookLM tìm SRC → AI Conversation nghiên cứu và tranh biện → DeepSeek tổng hợp → Product Owner phê duyệt  
 **Membership:** Product Owner quyết định số lượng và danh sách participant theo từng phiên.
 
 ## 1. Mục tiêu và luồng tổng thể
@@ -31,7 +31,7 @@ ChatGPT Web ở bước chuẩn bị không tự động trở thành participan
 | Thành phần | Vai trò | Trách nhiệm |
 |---|---|---|
 | Product Owner | Commander / Chair | Đặt yêu cầu, chọn SRC, chọn membership, kiểm soát dữ liệu chia sẻ, điều phối phiên và phê duyệt kết quả. |
-| ChatGPT Web — Preparation | Prompt Designer | Phân tích yêu cầu; tạo NotebookLM Research Prompt và Council Prompt có chỗ chèn kết quả NotebookLM. |
+| Chatbot — Preparation | Prompt Designer | Phân tích yêu cầu; tạo Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council. |
 | NotebookLM | SRC Discovery Assistant | Tìm và đề xuất nguồn SRC, cung cấp metadata/URL và Search Brief khi không có chức năng tìm nguồn. |
 | AI Conversation | Shared Discussion Space | Cung cấp ngữ cảnh chung và điều phối participant/lượt phản biện theo khả năng thực tế đã được xác minh. |
 | ChatGPT trong Hội đồng | Lead Deep Analyst | Tham gia độc lập, phân tích sâu hơn các AI khác, kiểm tra giả định, trường hợp biên, trade-off, phản biện và hệ quả bậc hai. |

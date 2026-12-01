@@ -10,6 +10,8 @@ Yêu cầu chatbot tạo đúng hai prompt cùng lúc:
 - Prompt 1 — SRC Discovery cho Gemini Notebook (tên cũ NotebookLM/NBLM).
 - Prompt 2 — AI Advisory Council Continuation cho Hội đồng.
 
+Chỉ xuất hai prompt, không thêm command/handoff/khối phụ. Prompt 1 nên 2.500–2.700 ký tự và không vượt ngưỡng nội bộ 3.200; Prompt 2 không bị trần kỹ thuật nhưng vẫn phải viết ít, đủ ý, bỏ lặp và lời dẫn. [Quy tắc chi tiết](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+
 Hai prompt phải dùng chung một Research Contract/Research ID. Prompt 2 được tạo sẵn nhưng chưa gửi và không được đoán trước kết quả NotebookLM hay thảo luận của AI Conversation.
 
 ## 2. Chạy Prompt 1

@@ -4,6 +4,8 @@
 **Trạng thái:** Định hướng vận hành được PO chấp thuận; manual-first; các hành vi phụ thuộc AI Conversation extension còn phải PoC.  
 **Phạm vi:** Từ vấn đề PO đưa ra, SRC Discovery bằng Gemini Notebook (tên cũ NotebookLM), hai giai đoạn thảo luận AI Conversation và kết luận của Hội đồng.
 
+**Nguồn chuẩn về cách viết prompt:** [TWO_PROMPT_GENERATION_SPEC.md](../prompts/TWO_PROMPT_GENERATION_SPEC.md) quy định đầu ra đúng hai prompt, độ cô đọng và ngưỡng ký tự. Tài liệu này mô tả luồng, trạng thái và trách nhiệm; không tạo thêm prompt/command/handoff.
+
 ## 1. Kết luận thiết kế
 
 Hệ thống tạo **đúng hai prompt cùng một thời điểm**, từ cùng một Research Contract:

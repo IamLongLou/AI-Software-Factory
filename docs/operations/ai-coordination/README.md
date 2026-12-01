@@ -20,6 +20,8 @@ Luồng chuẩn: **PO Problem → chatbot tạo đồng thời Prompt 1 + Prompt
 - Prompt 2 dành cho AI Advisory Council Continuation; được tạo ngay từ đầu nhưng chỉ gửi sau khi Giai đoạn 1 đã hoàn tất.
 - Giai đoạn 1 nhận vấn đề/Research Contract và toàn bộ SRC trong Conversation Topic/ngữ cảnh khởi tạo. Không gửi Prompt 2 trước.
 - Prompt 2 không giả định biết SRC hoặc transcript; khi nhận, AI phải đọc history thực tế, lập Continuity Map và tiếp tục, không reset.
+- Chuẩn độ dài: Prompt 1 NBLM tối đa 3.200 ký tự, mục tiêu 2.500–2.700; Prompt 2 AI Conversation không có trần kỹ thuật nhưng phải cô đọng, bỏ lặp và văn thừa.
+- Chỉ xuất đúng hai khối prompt; không kèm Research Contract, command, handoff hoặc prompt thứ ba. Xem [đặc tả sinh hai prompt](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 - Nếu extension không cho gửi tiếp sau final summary hoặc không cấp đủ history, dùng Continuation Packet có Research Contract, SRC, transcript giai đoạn 1, summary và Prompt 2 nguyên văn.
 - Hội đồng hiện tại PO muốn dùng: ChatGPT (Lead Deep Researcher), Gemini/Gehihi (Independent Researcher/Challenger), DeepSeek (participant + Lead Synthesizer). Các user khác có thể chọn membership khác.
 - DeepSeek phải vừa là participant vừa là Summarizer nếu muốn nó tranh luận và viết kết luận.

@@ -27,6 +27,8 @@ Chatbot tạo một Research Contract duy nhất từ dữ liệu PO và dùng n
 
 Prompt 1 và Prompt 2 phải giữ cùng Research ID, câu hỏi, phạm vi và mục tiêu. Chỉ khác nhiệm vụ: Prompt 1 tìm nguồn; Prompt 2 điều khiển tiếp tục tranh biện. Prompt 2 không biết và không được giả định trước SRC/Transcript giai đoạn 1.
 
+**Chuẩn sinh prompt:** chỉ xuất đúng hai khối Prompt 1 + Prompt 2, không thêm command/handoff/khối phụ. Viết theo mật độ thông tin cao, bỏ câu lặp và lời dẫn. Prompt 1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700); Prompt 2 không có trần kỹ thuật nhưng vẫn phải ngắn, chỉ giữ chỉ dẫn tạo giá trị. Xem [đặc tả sinh hai prompt](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+
 ## 3. Vai trò
 
 - **Chatbot chuẩn bị:** tạo đúng 2 prompt cùng lúc; kiểm tra hai prompt dùng cùng Contract.

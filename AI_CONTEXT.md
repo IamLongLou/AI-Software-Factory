@@ -79,6 +79,10 @@ Vì repository này là Public:
 - Prompt 2 được tạo sẵn nhưng chỉ được gửi sau khi kết thúc thảo luận Giai đoạn 1; không được giả định trước kết quả SRC hay transcript. Khi nhận, AI đọc history thực tế, lập Continuity Map và tiếp tục, không reset.
 - Giai đoạn 1 khởi tạo bằng vấn đề PO/Research Contract và toàn bộ kết quả SRC trong Conversation Topic/ngữ cảnh của AI Conversation. **Không gửi Prompt 2 trước Giai đoạn 1.**
 - Không tạo prompt thứ ba, Research Command thứ hai hoặc Council Handoff. Không dùng câu kết cũ “Và đây là nghiên cứu của NotebookLM:” để chờ SRC vì SRC được gửi trước Prompt 2.
+- Mỗi vấn đề chỉ xuất đúng hai khối prompt: Prompt 1 cho NBLM và Prompt 2 cho AI Conversation. Không xuất Research Contract, command, handoff, prompt trung gian hoặc phần phụ thành đầu ra riêng; Contract chỉ tích hợp gọn vào hai prompt.
+- Cả hai phải viết theo mật độ thông tin cao: bỏ lời dẫn, lặp ý, định nghĩa hiển nhiên và diễn giải thừa; giữ đủ dữ kiện, ràng buộc, kiểm chứng và đầu ra cần thiết. Mỗi câu phải tạo giá trị.
+- Prompt 1 theo ngưỡng vận hành nội bộ 3.200 ký tự; mục tiêu 2.500–2.700 ký tự để chừa 15–20% an toàn. Đây là ngưỡng thử nghiệm của PO, không phải giới hạn chính thức của Google; phải đếm ký tự trước khi xuất.
+- Prompt 2 không có trần ký tự kỹ thuật nhưng vẫn phải cô đọng; chỉ dài thêm khi nội dung chuyên biệt thực sự cần, không dùng checklist/văn giải thích để kéo dài. Tuân theo [TWO_PROMPT_GENERATION_SPEC.md](docs/research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 - Profile hiện tại của PO: ChatGPT + Gemini (Gehihi) + DeepSeek. ChatGPT thực hiện phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia toàn bộ debate rồi viết Summary cuối. AI khác tùy lựa chọn PO.
 - Nếu chọn Cassiopeia (chat.deepseek.com) ở Summarizer, phải thêm DeepSeek làm participant riêng; Summarizer-only không phải bằng chứng DeepSeek đã tranh luận.
 - Nếu extension không nhận thêm Prompt 2 sau final summary hoặc không truyền đủ history, dùng continuation session với Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1, Summary và Prompt 2 nguyên văn.
@@ -155,7 +159,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC Research:** Product Owner đưa yêu cầu cho chatbot; chatbot tạo hai prompt; Prompt 1 yêu cầu NotebookLM tìm SRC; PO kiểm tra và chuyển kết quả SRC sang AI Conversation cùng Prompt 2.
+- **Tầng 1 — Idea & SRC Research:** Product Owner đưa yêu cầu cho chatbot; chatbot tạo đúng hai prompt; Prompt 1 yêu cầu NBLM tìm SRC; PO kiểm tra và chuyển vấn đề + SRC vào AI Conversation để mở Giai đoạn 1; chỉ sau khi Giai đoạn 1 kết thúc mới gửi Prompt 2.
 - **Tầng 2 — AI Advisory Council:** Product Owner chủ trì AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; các AI kiểm tra trực tiếp SRC được chuyển từ NotebookLM, phân tích, phản biện và đánh giá kết luận; approved brief/decision được ghi vào GitHub.
 - **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa artifact lên GitHub.
 - **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chỉ chuẩn bị, cài/configure, bảo mật và kiểm chứng môi trường/nền tảng để Tầng 5 hoạt động. Không hoàn thiện sản phẩm hoặc sửa backlog sản phẩm.

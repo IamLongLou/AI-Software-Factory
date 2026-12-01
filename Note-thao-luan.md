@@ -62,7 +62,7 @@
 
 ### 4.3. Prompt 2 — AI Advisory Council
 
-[Dán nguyên văn Prompt 2 dưới dạng một tài liệu logic. Phần chỉ dẫn phải kết thúc bằng đúng câu “Và đây là nghiên cứu của NotebookLM:”. Ghi rõ các phần đã gửi nếu Prompt 2 được chia nhiều tin nhắn. Kết quả SRC Discovery được lưu ở mục 6 và gửi thành các tin nhắn riêng sau Prompt 2.]
+[Dán nguyên văn Prompt 2 đã được tạo cùng Prompt 1. Chỉ gửi sau khi Giai đoạn 1 trên AI Conversation kết thúc; không nối câu chờ SRC. SRC đã được chuyển vào Conversation Topic/context trước Giai đoạn 1.]
 
 ---
 
@@ -127,14 +127,14 @@
 
 ### 7.2. Brief / prompt gửi chung
 
-[Dán Prompt 2 nguyên văn. Dòng cuối phần chỉ dẫn phải là “Và đây là nghiên cứu của NotebookLM:”. Không ghép kết quả SRC Discovery vào cùng một tin nhắn nếu phải chia phần; lưu kết quả ở mục 6 và dùng nhật ký mục 7.3 để đối chiếu các phần đã chuyển.]
+[Dán Prompt 2 nguyên văn để lưu sẵn. Chỉ gửi sau khi Giai đoạn 1 kết thúc; SRC Discovery đã được chuyển trước đó để mở Giai đoạn 1.]
 
 ### 7.3. Nhật ký chuyển tải nhiều phần
 
 | Loại nội dung | Phần x/N | Ký tự dự kiến | Đã gửi | AI xác nhận nhận đủ | Ghi chú / lỗi |
 |---|---:|---:|---|---|---|
-| Prompt 2 | | | | | |
-| SRC Discovery | | | | | |
+| SRC Discovery — mở Giai đoạn 1 | | | | | |
+| Prompt 2 — gửi sau Giai đoạn 1 | | | | | |
 
 - Ghi từng phần theo đúng thứ tự gửi; không bỏ qua phần lỗi hoặc phần được gửi lại.
 - Nếu Extension báo partial input, mismatch hoặc timeout, ghi lại phần liên quan, kiểm tra lịch sử chat để tránh gửi trùng và chỉ gửi lại đúng phần lỗi.
@@ -347,8 +347,15 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 
 ## 16. Lịch sử bổ sung — tiếp nhận AI Conversation nhiều phần (2026-12-01)
 
-- Giữ nguyên Prompt 1 — NotebookLM SRC Discovery đang có.
-- Prompt 2 vẫn là Prompt 2 duy nhất cho AI Advisory Council; có thể chia thành các tin nhắn đánh số nhưng không thay đổi nội dung và thứ tự.
-- SRC Discovery được gửi riêng sau Prompt 2, giữ nguyên văn và đánh số phần.
-- AI chỉ xác nhận tiếp nhận; PO gửi tín hiệu “ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU” sau khi tất cả phần đã được nhận.
-- Các quy trình cũ có chỉ dẫn dán toàn bộ SRC trong cùng một tin nhắn với Prompt 2 được thay thế về cách truyền tải; nội dung và vai trò nghiên cứu vẫn giữ nguyên.
+- Mỗi vấn đề chỉ có đúng hai prompt: Prompt 1 cho NBLM và Prompt 2 cho AI Conversation.
+- Chuyển vấn đề + SRC vào AI Conversation để chạy Giai đoạn 1; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc.
+- Nếu phải chia payload để tránh partial input, giữ nguyên nội dung và đánh số phần; không biến việc chia phần thành prompt/command mới.
+- Không dùng câu chờ SRC ở cuối Prompt 2; không tạo prompt thứ ba, Research Command hoặc Council Handoff.
+
+
+## 17. Chuẩn hai prompt cô đọng (2026-12-01)
+
+- Chỉ lưu và sử dụng đúng hai prompt; không thêm khối đầu ra phụ.
+- Prompt 1 NBLM: tối đa 3.200 ký tự theo ngưỡng vận hành nội bộ, mục tiêu 2.500–2.700 để chừa khoảng an toàn.
+- Prompt 2 AI Conversation: không có trần kỹ thuật nhưng phải ngắn, giàu thông tin; bỏ lặp ý, lời dẫn và câu không giúp giải quyết vấn đề.
+- Mọi câu trong hai prompt phải mang dữ kiện, hành động, ràng buộc, tiêu chí hoặc đầu ra cần thiết.

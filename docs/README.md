@@ -9,6 +9,7 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 - [Factory Architecture](architecture/factory-architecture.md)
 - [Đặc tả luồng nghiên cứu và tham mưu Tầng 1–2](architecture/tiers/tier-1-2-research-council-workflow.md)
 - [Nghiên cứu thiết kế luồng hai prompt và Hội đồng hai giai đoạn](research/ai-coordination/two-prompt-council-pipeline.md)
+- [Đặc tả sinh đúng hai prompt — NBLM + AI Conversation](research/prompts/TWO_PROMPT_GENERATION_SPEC.md)
 - [Đặc tả chatbot tạo Prompt 2 Continuation](research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
 - [Runbook Ban tham mưu AI — ChatGPT chuẩn bị, NotebookLM nghiên cứu, AI Conversation phản biện](operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)
 - [Tier 2 — AI Conversation](architecture/tiers/tier-2-ai-conversation.md)

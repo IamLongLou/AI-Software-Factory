@@ -3,6 +3,8 @@
 
 **Phiên bản:** Làm mới từ đầu — 2026-12-01  
 **Phạm vi:** Nghiên cứu kiến trúc và phản biện; không triển khai code hoặc sửa repository.  
+> **Tài liệu lịch sử/task-specific — không dùng làm mẫu vận hành hiện hành.** Prompt này được soạn theo luồng cũ (gửi Prompt 2 rồi mới chuyển SRC). Quy trình hiện tại yêu cầu chuyển vấn đề + SRC để chạy Giai đoạn 1 trước, chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. Prompt cho vấn đề mới phải tuân theo [TWO_PROMPT_GENERATION_SPEC.md](TWO_PROMPT_GENERATION_SPEC.md); giữ file này để truy vết nội dung phiên cũ.
+
 **Lưu ý:** Prompt 1 dành cho NotebookLM SRC Discovery đã có sẵn. Giữ nguyên Prompt 1, không viết lại, rút gọn, mở rộng hay thay đổi cấu trúc của Prompt 1. Tài liệu này chỉ là Prompt 2.
 
 ## 0. Quy tắc tiếp nhận nội dung nhiều phần — bắt buộc

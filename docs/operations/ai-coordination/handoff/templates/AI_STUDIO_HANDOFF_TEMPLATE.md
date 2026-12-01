@@ -1,5 +1,7 @@
 # Mẫu báo cáo bàn giao AI Studio
 
+> **BLUF:** nêu COMPLETE/PARTIAL/BLOCKED, phần đã tạo, phần chưa hoàn tất và blocker; sau đó liệt kê diff, build/test và evidence. Không coi preview là runtime test.
+
 ## Thông tin chung
 
 - Handoff ID: `<handoff-id>`
@@ -14,11 +16,11 @@
 
 ## 1. Tóm tắt
 
-Mô tả phần nào thực sự đã được tạo và phần nào vẫn chỉ là prototype.
+Nêu kết quả thực tế, giới hạn và phần còn là prototype; mỗi claim hoàn thành phải trỏ tới artifact/evidence.
 
 ## 2. Cấu trúc project
 
-Liệt kê thư mục và entry point quan trọng. Đính kèm cây thư mục khi hữu ích.
+Liệt kê path/entry point ảnh hưởng tới bàn giao; chỉ đính kèm cây thư mục khi giúp review.
 
 ## 3. Thay đổi tệp
 

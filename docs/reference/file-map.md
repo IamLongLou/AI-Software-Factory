@@ -51,7 +51,7 @@
 | [docs/operations/projects-index.md](../operations/projects-index.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [docs/archive/migrations/migration-map.md](../archive/migrations/migration-map.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
 | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Đặc tả chuẩn Tầng 2 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
-| [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả luồng manual-first: chatbot tạo 2 prompt; NotebookLM tìm SRC; kết quả SRC được chuyển cùng Prompt 2 vào AI Conversation để các AI kiểm tra và tranh biện. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
+| [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả luồng manual-first: tạo đúng 2 prompt; SRC mở Giai đoạn 1 trên AI Conversation; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
 

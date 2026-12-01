@@ -93,6 +93,12 @@ Các diễn giải dưới đây dựa trên nhãn giao diện PO đã cung cấ
 - **Message to the agents during the conversation:** có chọn vòng nhận và chỉ hiện khi Rounds từ 3 trở lên theo UI. Không dùng trường này như cách gửi Prompt 2 sau khi phiên kết thúc hoặc nạp hàng loạt SRC.
 - Không khẳng định extension hỗ trợ resume sau final summary nếu chưa thử trực tiếp.
 
+## 7A. Scheduled Phase Transition — phương án PoC
+
+Một phương án giảm thao tác thủ công là đặt Prompt 2 sẵn trong trường **Message to the agents during the conversation** và chọn vòng giao. Ví dụ thử nghiệm: 6 rounds; Rounds 1–3 cho Phase 1; giao Prompt 2 ở Round 4; Rounds 4–6 cho Phase 2.
+
+Đây chưa phải năng lực đã được xác minh. Cần PoC về thời điểm giao, delivery tới từng participant, history visibility, thứ tự xử lý trong vòng và final-summary timing. Trước khi PoC đạt, luồng chuẩn vẫn là gửi Prompt 2 thủ công sau Phase 1. [Chi tiết PoC](../../research/ai-coordination/scheduled-message-phase2-poc.md).
+
 ## 8. Evidence, quyết định và quyền hạn
 
 - Mọi claim quan trọng phải có nguồn/URL hoặc được đánh dấu là suy luận/chưa kiểm chứng.

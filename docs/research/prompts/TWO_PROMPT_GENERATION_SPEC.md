@@ -1,6 +1,10 @@
 # Chuẩn sinh đúng hai prompt — NBLM + AI Conversation
 
-**Nguồn chuẩn:** chatbot Tầng 1–2 · **Triết lý:** Tinh-gọn-mạnh.
+**Nguồn chuẩn:** chatbot Tầng 1–2 · **Quy tắc:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Writing Standard](../../governance/writing-standard.md).
+
+## 0. Chuẩn toàn cục
+
+Mọi prompt phải truyền AI Rulebook cho chatbot nhận prompt bằng Global Instruction hoặc nội dung tương đương; không chỉ nêu tên triết lý. Không giả định AI đã đọc GitHub/history nếu chưa xác minh.
 
 ## 1. Đầu ra bắt buộc
 
@@ -12,7 +16,7 @@ Chỉ xuất hai khối theo thứ tự P1 → P2. Không thêm Research Contrac
 
 ## 2. Triết lý Tinh-gọn-mạnh
 
-**Tối đa hóa giá trị thông tin trên từng câu; ngắn nhưng không mất nghĩa.**
+**Viết ít, hiểu nhanh, giải quyết nhiều:** tối đa hóa vấn đề được giải quyết trên mỗi câu/dòng; không tối đa hóa độ dài. Nếu 10 dòng chỉ cần 1–2 dòng để truyền đủ ý thì dùng 1–2 dòng. Ngắn nhưng không mất nghĩa.
 
 - **BLUF:** kết luận/nhiệm vụ lên đầu; sau đó mới nêu lý do, ràng buộc, dữ liệu và đầu ra.
 - **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → chi tiết cần thiết.
@@ -46,7 +50,7 @@ Không có trần kỹ thuật; vẫn phải viết theo Tinh-gọn-mạnh. Tíc
 - **Output:** kết luận/khuyến nghị + confidence, evidence, options/trade-offs, consensus/dissent, risk/open issues và quyết định cần PO.
 - **Missing context:** nêu chính xác phần thiếu, yêu cầu Continuation Packet; không giả vờ đã đọc.
 
-P2 được dài hơn P1 chỉ khi nội dung chuyên biệt đòi hỏi. Không thêm checklist, diễn giải hoặc mục trang trí chỉ để tạo cảm giác đầy đủ.
+P2 không có trần kỹ thuật, nhưng phải cô đọng như P1: không viết dài chỉ vì có chỗ; gộp yêu cầu liên quan, bỏ lời dẫn/lặp/checklist hình thức. Chỉ giữ độ dài cần thiết để AI hiểu vai trò, tiếp tục đúng history, phân tích sâu, phản biện và kiểm chứng; mỗi câu phải đóng góp trực tiếp vào kết quả.
 
 ## 5. Kiểm tra trước khi xuất
 
@@ -55,6 +59,6 @@ P2 được dài hơn P1 chỉ khi nội dung chuyên biệt đòi hỏi. Không
 - P1 ≤ 3.200 ký tự; mục tiêu 2.500–2.700.
 - P2 không dự đoán SRC/history; chỉ gửi sau Giai đoạn 1.
 - P2 yêu cầu đọc history và continuation, không reset.
-- Hai prompt không có câu lặp, lời dẫn hoặc nội dung không phục vụ quyết định.
+- Hai prompt không có câu lặp, lời dẫn hoặc nội dung không phục vụ quyết định; P2 không được biến thành bài diễn giải dài.
 
 **Format:** tiêu đề P1 + nội dung; tiêu đề P2 + nội dung. Không thêm phần giải thích.

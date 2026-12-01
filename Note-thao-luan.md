@@ -27,7 +27,7 @@
 
 | Session ID | Ngày | Chủ đề | Trạng thái | Liên kết / ghi chú |
 |---|---|---|---|---|
-| ASF-RESEARCH-YYYYMMDD-01 | YYYY-MM-DD | | Đang nghiên cứu | |
+| ASF-RESEARCH-20261201-01 | 2026-12-01 | Kiến trúc điều phối AI hoàn thiện SDLC sau Tầng 2 | Hội đồng kết thúc — PROPOSED, chờ PO quyết định | Mục 18 bên dưới |
 
 > Mỗi phiên mới nên có Session ID riêng. Sao chép mẫu từ mục 3 trở đi để tạo phiên mới; không ghi đè phiên đã hoàn thành.
 
@@ -360,3 +360,124 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 - **P2:** không có trần kỹ thuật nhưng phải ngắn, giàu thông tin; BLUF, bỏ lời dẫn/lặp/filler, gộp yêu cầu liên quan.
 - Mỗi câu phải mang dữ kiện, hành động, ràng buộc, tiêu chí hoặc đầu ra.
 - **Không áp dụng rút gọn cho raw evidence:** giữ nguyên câu trả lời AI, SRC, transcript, bảng, URL, code block, cảnh báo và dissent; ghi chú PO phải tách riêng.
+
+
+## 18. AI Advisory Council — Kiến trúc điều phối AI hoàn thiện SDLC sau Tầng 2 (2026-12-01)
+
+### 18.1. Thông tin và trạng thái phiên
+
+| Trường | Nội dung |
+|---|---|
+| Session ID | ASF-RESEARCH-20261201-01 |
+| Ngày | 2026-12-01 |
+| Chủ đề | Kiến trúc điều phối AI hoàn thiện toàn bộ SDLC sau Tầng 2 |
+| Nguồn | Prompt 2, SRC Evidence Pack, transcript AI Conversation và phản hồi PO được cung cấp trong phiên ChatGPT |
+| Có nội dung | Atlas, Polaris; Cassiopeia gửi tổng hợp cuối |
+| Không tham gia được | Orion và Sirius rời cuộc thảo luận/không gửi được nội dung |
+| Trạng thái | Hội đồng đã kết thúc; kiến trúc mục tiêu PROPOSED; chưa phê duyệt triển khai |
+
+> Đây là bản ghi kết luận/tổng hợp từ transcript PO cung cấp, không phải transcript nguyên văn của từng AI. Không dùng bản ghi này thay cho raw transcript.
+
+### 18.2. Kết luận chính — chọn hướng Tầng 5, không xây Web-AI Task Manager độc lập
+
+**Hướng đi là hoàn thiện Tầng 5 bằng cách tích hợp các công cụ phù hợp; không xây một Web-AI Task Manager độc lập rồi biến nó thành một orchestrator SDLC thứ hai.**
+
+Phân biệt cấp độ:
+- **Tầng 5** là kiến trúc/năng lực AI Agent Organization & SDLC Execution: quản lý workforce, điều phối workflow, thực thi, kiểm thử, bảo mật, QA và product delivery.
+- **Tool** là thành phần được dùng để hiện thực hóa Tầng 5: Paperclip, LangGraph, Integration Bridge, Execution Gateway, Agent Runtime, GitHub và giao diện vận hành khi thật sự cần.
+- Một console/UI tùy chỉnh có thể được xem xét sau, nhưng chỉ là human-facing control surface; không tạo task/state database hoặc orchestration engine thứ ba.
+- **Tầng 2** tiếp tục dùng AI Conversation cho nghiên cứu, tranh luận và quyết định. Không đưa Web-AI automation vào critical path SDLC.
+- **Tầng 3** tiếp tục là Builder tùy chọn; không mở rộng thành một SDLC orchestrator riêng.
+- **Tầng 4** chuẩn bị, bảo mật và kiểm chứng nền tảng; không phát triển sản phẩm.
+- **Tầng 5** là nơi duy nhất sở hữu SDLC execution.
+
+### 18.3. Kiến trúc mục tiêu PROPOSED
+
+Dùng mô hình **Hybrid có kiểm soát (Phương án B)**: Paperclip + LangGraph + Integration Bridge + Execution Gateway + Agent Runtime cô lập. Web AI chỉ tham vấn ở Tầng 2 hoặc review thủ công ngoài luồng nếu PO chủ động yêu cầu.
+
+```mermaid
+flowchart TD
+    T2["Tầng 2: AI Advisory Council"] -->|"Product Brief / Decision"| P["Paperclip: Organization Control Plane"]
+    T3["Tầng 3: Builder tùy chọn"] -.->|"Builder Artifact"| P
+    T4["Tầng 4: Operational Readiness"] --> P
+    P -->|"Task Intent + Budget"| B["Integration Bridge"]
+    B --> L["LangGraph: Workflow + Execution State"]
+    L --> G["Execution Gateway — MEM-007"]
+    G --> R["Agent Runtime cô lập"]
+    R --> GH["GitHub: Branch / PR / Evidence"]
+    GH --> PO["Product Owner Approval"]
+    L -->|"Execution Result + Audit Log"| B
+    B --> P
+```
+
+### 18.4. Ownership và nguồn trạng thái
+
+| Thành phần | Ownership / trách nhiệm |
+|---|---|
+| Tầng 2 | Nghiên cứu, tranh luận, phản biện và tạo Product Brief/decision; không thực thi SDLC |
+| Tầng 3 | Builder tùy chọn, tạo scaffold/prototype/initial source |
+| Tầng 4 | Chuẩn bị, bảo mật, kiểm chứng và bàn giao Operational Readiness |
+| Paperclip | Organizational State: tổ chức, Agent profile, task/delegation, budget, approval và audit |
+| LangGraph | Execution State: workflow/graph run, checkpoint, interrupt, resume, retry và điều phối |
+| Integration Bridge | Mapping ID, Task Intent/Budget, trạng thái, approval, kết quả và audit giữa các hệ thống |
+| Execution Gateway | Workspace isolation, least privilege, allowlist, audit, pause/stop/revoke theo MEM-007 |
+| Agent Runtime | Thực thi code/tool/test trong sandbox; không vượt Gateway |
+| GitHub | System of Record cho brief/decision đã duyệt, source, branch/commit, PR và evidence |
+| PO | Duyệt scope/architecture, quyền, ngân sách, acceptance, merge/release/deploy và ngoại lệ rủi ro |
+
+Paperclip giữ Organizational State; LangGraph giữ Execution State. Không để hai hệ thống cùng ghi một nguồn trạng thái. Integration Bridge phải được thiết kế/PoC để bảo đảm mapping, idempotency, correlation, retry/reconciliation và audit.
+
+### 18.5. Các kết luận từ tranh luận
+
+- **Loại Web-AI Task Manager tự động khỏi critical path SDLC.** SRC Evidence Pack và hội đồng nêu các rủi ro: phụ thuộc DOM/UI, anti-bot/CAPTCHA, session continuity, ToS/provider policy, thiếu sandbox thực thi code và khó tích hợp CI/CD. Điều này không loại bỏ Web AI khỏi vai trò Advisory ở Tầng 2.
+- **Giữ Paperclip + LangGraph làm baseline Tầng 5.** Paperclip quản trị tổ chức/task; LangGraph điều phối workflow/execution state. Không thêm control plane/orchestrator thứ ba nếu PoC chưa chứng minh có gap.
+- **Bắt buộc có Execution Gateway và sandbox cô lập theo MEM-007.** Mọi shell, workspace/file và Git/GitHub operation của Runtime phải qua lớp kiểm soát này. Git worktree đơn thuần không thay thế OS-level isolation.
+- **GitHub và human approval:** Agent chỉ tạo/push feature branch và PR/evidence; không auto-merge, release hoặc deploy. PO giữ quyền cuối cùng.
+- **Runtime chưa được chọn:** benchmark song song Gemini CLI và OpenHands. Không mặc định OpenHands tốt nhất; Gemini CLI cũng chưa chứng minh isolation nếu thiếu wrapper/sandbox và Gateway.
+
+### 18.6. Ràng buộc PO đã xác nhận về OSS
+
+PO xác nhận Agent Runtime được phép dùng giải pháp mã nguồn mở, không bắt buộc tự phát triển hoàn toàn. Áp dụng **Adopt → Adapt → Build → Own**:
+1. Ưu tiên đánh giá và sử dụng runtime có sẵn.
+2. Tùy chỉnh hoặc xây adapter mỏng để tích hợp Paperclip, LangGraph và Execution Gateway.
+3. Chỉ tự xây runtime khi PoC chứng minh giải pháp hiện có không đáp ứng.
+
+OpenHands là ứng viên đánh giá, không mặc định được chọn; phải so sánh với Gemini CLI. Sáu tiêu chí bắt buộc:
+1. Tích hợp LangGraph và Agent Workforce.
+2. Workspace isolation và Gateway-only execution theo MEM-007.
+3. Least privilege, approval, audit, pause/stop/revoke.
+4. Session continuity, checkpoint/recovery.
+5. License, provenance, dependency và maintainability.
+6. Windows, provider/model, quota và ngân sách.
+
+Không triển khai hoặc cấp quyền thực thi thật chỉ vì runtime là OSS. Mọi lựa chọn phải qua PoC và PO phê duyệt.
+
+### 18.7. PoC Stage 1 — điều kiện cần kiểm chứng
+
+| Hạng mục | Kiểm thử / bằng chứng yêu cầu |
+|---|---|
+| Runtime benchmark | So sánh Gemini CLI và OpenHands trên cùng workload, Windows host và acceptance criteria |
+| Isolation / Gateway | Chứng minh Runtime chỉ thao tác trong sandbox/workspace được cấp; shell, filesystem và Git/GitHub đi qua Gateway |
+| GitHub permissions | Chỉ push feature branch; chặn merge trực tiếp và thao tác release/deploy |
+| Checkpoint / recovery | Mô phỏng lỗi; LangGraph resume từ Postgres checkpoint đúng bước, không mất hoặc chạy lặp side effect |
+| Interrupt / halt | Khi LangGraph/PO yêu cầu pause, Runtime thực sự dừng process, giải phóng tài nguyên và không tiếp tục tiêu tốn token |
+| Budget / revoke | Vượt budget phải dừng/revoke theo policy; Paperclip ghi nhận budget/approval/audit |
+| State sync | Kiểm chứng Paperclip ↔ Bridge ↔ LangGraph: đúng trạng thái, idempotency, retry, reconciliation và độ trễ |
+| Evidence | Log đã redacted, process/resource telemetry, checkpoint, PR, test output và kết quả PASS/FAIL |
+
+Ngưỡng latency, recovery time, resource cleanup và tỷ lệ lỗi chưa được xác định; phải chốt trong PoC Specification trước khi chạy, không tự chấm PASS bằng nhận xét định tính.
+
+### 18.8. Điểm còn mở và bước tiếp theo
+
+1. Chọn Runtime chính thức sau benchmark và PO approval.
+2. Thiết kế Integration Bridge/thin adapter, đặc biệt state mapping, event delivery, idempotency, retry và reconciliation.
+3. Chứng minh Runtime halt thật khi interrupt/pause; xử lý nguy cơ nested agent state của OpenHands và yêu cầu wrapper/sandbox cho Gemini CLI.
+4. Chốt workload synthetic/public, threat model, metrics, ngưỡng PASS/FAIL, Windows/Docker constraints và evidence format.
+5. Thiết kế SDLC workflow đầy đủ, QA gates, independent review và RACI/owner–reviewer–approver. Hội đồng chưa cung cấp workflow SDLC hoặc ma trận RACI đủ chi tiết để coi là đã chốt.
+
+**Bước tiếp theo đề xuất:** lập Research/PoC Specification cho Tầng 5 Stage 1; chưa xây tool điều phối Web AI độc lập, chưa chọn Runtime cuối cùng và chưa cấp quyền thực thi thật.
+
+**Trạng thái phê duyệt:** Paperclip + LangGraph và các ranh giới Tầng 2–5 là baseline đã được PO duyệt từ trước. Kiến trúc Hybrid chi tiết và PoC plan trong phiên này vẫn là **PROPOSED**, chưa phải quyết định kiến trúc mới đã được PO phê duyệt. Không triển khai, tạo credential/API key, bật billing, sửa GitHub hoặc auto-merge/release/deploy từ nội dung này.
+
+**Nguồn đối chiếu nội bộ:** [AI_CONTEXT.md](AI_CONTEXT.md) · [Factory State](docs/operations/factory-state.md) · [Factory Architecture](docs/architecture/factory-architecture.md) · [Tooling Landscape](docs/research/tooling-landscape.md) · [AI Workflow](docs/operations/ai-coordination/AI_WORKFLOW.md) · [Approved Decisions / MEM-007](docs/operations/ai-coordination/memory/APPROVED_DECISIONS.md).
+

@@ -14,7 +14,7 @@ Product Owner chọn số lượng và danh sách AI participant cho mỗi phiê
 
 ## 2. Bước 1 — Đưa yêu cầu lên ChatGPT Web
 
-Cung cấp câu hỏi, mục tiêu, bối cảnh, phạm vi, mốc thời gian và ràng buộc. Yêu cầu ChatGPT tạo hai prompt:
+Cung cấp câu hỏi, mục tiêu, bối cảnh, phạm vi, mốc thời gian và ràng buộc. Yêu cầu ChatGPT tạo hai đầu ra: NotebookLM SRC Discovery & Research Prompt (xử lý cả Notebook trống) và AI Advisory Council Prompt:
 
 ~~~text
 Tôi cần nghiên cứu vấn đề sau:
@@ -26,13 +26,12 @@ Bối cảnh và mục tiêu:
 
 Hãy tạo hai prompt riêng biệt, hoàn chỉnh và có thể copy/paste:
 
-A. NOTEBOOKLM RESEARCH PROMPT
-- Hướng dẫn NotebookLM trả lời câu hỏi dựa trên SRC trong Notebook.
-- Yêu cầu trích dẫn nguồn cho nhận định quan trọng.
-- Phân biệt dữ kiện, suy luận, giả định và đề xuất.
-- Nêu nguồn mâu thuẫn, lỗi thời, thiếu bằng chứng và điểm chưa chắc chắn.
-- Đề xuất câu hỏi cần đưa ra Hội đồng phản biện.
-- Đặt COUNCIL HANDOFF ngắn ở đầu câu trả lời để dễ sao chép.
+A. NOTEBOOKLM SRC DISCOVERY & RESEARCH PROMPT
+- Trước tiên kiểm tra Notebook đã có SRC chưa.
+- Nếu chưa có: không viết báo cáo grounded. Hãy tạo yêu cầu tìm SRC qua Discover sources/Web research nếu tính năng có sẵn; nếu không, tạo Search Brief gồm truy vấn, domain/tổ chức ưu tiên và tiêu chí chọn nguồn để PO tìm thủ công.
+- Đề xuất nguồn ứng viên với tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn và lý do liên quan. Không coi ứng viên là SRC đã được thêm.
+- PO tự kiểm tra và thêm nguồn. Sau đó dùng Research Command ngắn để phân tích các SRC đã thêm, trích dẫn, phân biệt dữ kiện/suy luận và nêu khoảng trống.
+- Chỉ tạo COUNCIL HANDOFF sau khi có nghiên cứu grounded; mục tiêu 120–200 từ.
 
 B. AI ADVISORY COUNCIL PROMPT
 - Chuẩn bị cho phiên AI Conversation sau khi NotebookLM đã trả lời.
@@ -48,11 +47,20 @@ Trình bày hai prompt tách biệt. Council Prompt chỉ chuẩn bị trước,
 Không giả vờ đã đọc SRC hoặc xác minh dữ kiện chưa được cung cấp.
 ~~~
 
-## 3. Bước 2 — Gửi Research Prompt vào NotebookLM
+## 3. Bước 2 — Tìm SRC khi NotebookLM chưa có nguồn
 
-Mở NotebookLM chứa SRC phù hợp, thêm/chọn nguồn nếu cần, rồi dán Research Prompt. Yêu cầu NotebookLM trả lời dựa trên SRC, trích dẫn nguồn, phân biệt dữ kiện/suy luận, nêu mâu thuẫn và đặt câu hỏi cần Hội đồng làm rõ.
+Nếu NotebookLM báo sổ tay chưa có SRC, đừng yêu cầu nó tiếp tục viết báo cáo grounded. Dùng phần SRC Discovery trong prompt:
 
-## 4. Bước 3 — Sao chép Council Handoff từ NotebookLM trước
+1. Nếu có **Discover sources/Web research**, dán yêu cầu khám phá nguồn vào chức năng đó.
+2. Nếu không có, dùng Search Brief và các truy vấn tìm kiếm mà prompt yêu cầu NotebookLM tạo ra để PO tự tìm nguồn.
+3. Xem danh sách ứng viên, kiểm tra tổ chức/tác giả, ngày, URL, tính sơ cấp, độ liên quan và khả năng truy cập.
+4. PO chọn nguồn và tự thêm chúng vào NotebookLM. Không cần thêm tất cả kết quả.
+
+## 4. Bước 3 — Nghiên cứu sau khi đã thêm SRC
+
+Sau khi NotebookLM hiển thị các nguồn đã được thêm, chạy Research Command ngắn trong prompt. Chỉ lúc này mới yêu cầu NotebookLM tổng hợp grounded, trích dẫn SRC, phân biệt dữ kiện/suy luận, nêu mâu thuẫn và câu hỏi cần Hội đồng làm rõ.
+
+## 5. Bước 4 — Sao chép Council Handoff từ NotebookLM trước
 
 Yêu cầu NotebookLM đặt phần **COUNCIL HANDOFF — COPY THIS SECTION** ở đầu câu trả lời. Nội dung nên ngắn, gồm:
 
@@ -63,13 +71,13 @@ Yêu cầu NotebookLM đặt phần **COUNCIL HANDOFF — COPY THIS SECTION** �
 - Câu hỏi NotebookLM đề xuất Hội đồng phản biện.
 - Giới hạn không được suy diễn.
 
-Mục tiêu khoảng 250–400 từ nếu phù hợp. Sao chép phần này trước; không cần lấy toàn bộ phân tích dài.
+Mục tiêu khoảng **120–200 từ** (tối đa 250 từ nếu thực sự cần). Chỉ sao chép sau khi NotebookLM đã nghiên cứu trên SRC được PO thêm; không dùng handoff giả định khi Notebook còn trống.
 
-## 5. Bước 4 — Ghép Council Prompt
+## 6. Bước 5 — Ghép Council Prompt
 
 Lấy AI Advisory Council Prompt ChatGPT đã tạo ở Bước 1, chèn Council Handoff NotebookLM vào placeholder. Kết quả là một Council Brief duy nhất. Có thể bổ sung câu hỏi riêng của anh nhưng cần phân biệt rõ câu hỏi của PO với kết quả nghiên cứu NotebookLM.
 
-## 6. Bước 5 — Chọn thành viên và đưa vào AI Conversation
+## 7. Bước 6 — Chọn thành viên và đưa vào AI Conversation
 
 Product Owner quyết định số lượng và danh sách AI participant cho phiên. Không cố định ba thành viên. Cấu hình hiện tại mong muốn:
 
@@ -79,7 +87,7 @@ Product Owner quyết định số lượng và danh sách AI participant cho ph
 
 Đưa Council Brief vào AI Conversation. Tất cả participant cần nhận cùng nội dung cốt lõi. Nếu chưa có broadcast/parallel orchestration đã được xác minh, anh gửi cùng nội dung tới từng tab thủ công.
 
-## 7. Bước 6 — Tranh biện qua lại
+## 8. Bước 7 — Tranh biện qua lại
 
 Quy trình khuyến nghị:
 
@@ -107,13 +115,13 @@ DeepSeek phải đọc toàn bộ Council Brief và lịch sử tranh luận, r�
 
 DeepSeek không được ưu tiên kết luận của chính mình hoặc dùng đa số phiếu. Nếu ChatGPT không khả dụng, Summary phải nêu rõ phần phân tích sâu của ChatGPT bị thiếu; anh quyết định có cần mở phiên khác để bổ sung hay không.
 
-## 9. Bước 8 — Kiểm tra bổ sung và phê duyệt
+## 10. Bước 9 — Kiểm tra bổ sung và phê duyệt
 
 Nếu còn claim cần SRC xác minh, chỉ đưa claim đó trở lại NotebookLM, không cần chuyển toàn bộ transcript. DeepSeek cập nhật Summary nếu kết quả kiểm tra làm thay đổi kết luận.
 
 Summary của DeepSeek là **PROPOSED**, chưa phải quyết định chính thức. Product Owner quyết định APPROVED, REJECTED hoặc DEFERRED.
 
-## 10. Lưu ý
+## 11. Lưu ý
 
 - ChatGPT Web ở bước đầu không tự động trở thành participant Hội đồng.
 - Số lượng participant do PO chọn theo từng phiên.

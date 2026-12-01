@@ -73,6 +73,13 @@ Vì repository này là Public:
 - Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): mọi AI provider phải tuân theo cùng hợp đồng cấu trúc NotebookLM Research Prompt gồm năm mục (Bối cảnh hiện tại, Vấn đề cần nghiên cứu, Yêu cầu nghiên cứu, Tiêu chí lựa chọn, Kết quả cần trả về). AI chuẩn bị bốn khối: NotebookLM Research Prompt, SRC Discovery Command, Research Command sau khi PO thêm nguồn và AI Advisory Council Prompt. Luồng nguồn là SRC Discovery → PO kiểm tra/chọn/thêm SRC → NotebookLM Research grounded → Council Handoff → AI Conversation. Membership do PO quyết định; các AI tranh biện qua lại; ChatGPT được giao phân tích sâu hơn và DeepSeek đảm nhiệm Summary cuối. Đây là runbook manual-first, không hàm ý tích hợp tự động đã triển khai. Product Owner vẫn phê duyệt kết quả.
 - AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
+## Quy ước thực thi prompt NotebookLM
+
+- Khối A là master research brief/checklist, không dán nguyên khối vào ô chat NotebookLM. Chỉ dán B (SRC Discovery) hoặc C (Research Command); D dành cho AI Advisory Council.
+- Google không công bố giới hạn ký tự cố định cho ô chat prompt thông thường. Factory dùng ngưỡng bảo thủ: B/C mục tiêu tối đa 700 ký tự mỗi lượt; nếu bị từ chối, rút còn 300–450 ký tự và chia thành các lượt nhỏ.
+- Đây là quy ước vận hành nội bộ, không phải giới hạn chính thức của Google. Không nhầm giới hạn Custom chat style với ô chat prompt.
+- Chia nghiên cứu thành phát hiện/so sánh, tình huống/trách nhiệm và khuyến nghị/rủi ro; giữ đủ deliverables bằng checklist thay vì nhồi một prompt dài.
+
 ## 7. Kỹ thuật và bằng chứng
 
 - Tuân theo kiến trúc và ADR của project được giao.

@@ -62,7 +62,7 @@
 
 ### 4.3. Prompt 2 — AI Advisory Council
 
-[Dán nguyên văn Prompt 2. Phần chỉ dẫn phải kết thúc bằng đúng câu “Và đây là nghiên cứu của NotebookLM:”; dán toàn bộ kết quả SRC Discovery nguyên văn ngay bên dưới câu này.]
+[Dán nguyên văn Prompt 2 dưới dạng một tài liệu logic. Phần chỉ dẫn phải kết thúc bằng đúng câu “Và đây là nghiên cứu của NotebookLM:”. Ghi rõ các phần đã gửi nếu Prompt 2 được chia nhiều tin nhắn. Kết quả SRC Discovery được lưu ở mục 6 và gửi thành các tin nhắn riêng sau Prompt 2.]
 
 ---
 
@@ -127,9 +127,21 @@
 
 ### 7.2. Brief / prompt gửi chung
 
-[Dán Prompt 2 hoàn chỉnh: dòng cuối phần chỉ dẫn là “Và đây là nghiên cứu của NotebookLM:”, tiếp theo là toàn bộ kết quả SRC Discovery được dán nguyên văn.]
+[Dán Prompt 2 nguyên văn. Dòng cuối phần chỉ dẫn phải là “Và đây là nghiên cứu của NotebookLM:”. Không ghép kết quả SRC Discovery vào cùng một tin nhắn nếu phải chia phần; lưu kết quả ở mục 6 và dùng nhật ký mục 7.3 để đối chiếu các phần đã chuyển.]
 
-### 7.3. Nguyên tắc vận hành
+### 7.3. Nhật ký chuyển tải nhiều phần
+
+| Loại nội dung | Phần x/N | Ký tự dự kiến | Đã gửi | AI xác nhận nhận đủ | Ghi chú / lỗi |
+|---|---:|---:|---|---|---|
+| Prompt 2 | | | | | |
+| SRC Discovery | | | | | |
+
+- Ghi từng phần theo đúng thứ tự gửi; không bỏ qua phần lỗi hoặc phần được gửi lại.
+- Nếu Extension báo partial input, mismatch hoặc timeout, ghi lại phần liên quan, kiểm tra lịch sử chat để tránh gửi trùng và chỉ gửi lại đúng phần lỗi.
+- AI chỉ xác nhận tiếp nhận trong giai đoạn chuyển tải; chưa nghiên cứu, phản biện hoặc tổng hợp.
+- Chỉ bắt đầu sau tín hiệu của PO: **ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU**. Đây là tín hiệu điều khiển, không phải prompt thứ ba.
+
+### 7.4. Nguyên tắc vận hành
 
 - Vòng đầu: từng AI phân tích độc lập cùng một brief, không bị dẫn dắt bởi câu trả lời của AI khác.
 - Các vòng tiếp theo: AI phản biện chéo các luận điểm, nêu bằng chứng, phản ví dụ, giả định và rủi ro.
@@ -331,3 +343,12 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 ---
 
 **Nhắc lại:** Đây là kho thảo luận và tư liệu làm việc, không phải nguồn quyết định chính thức. Không tự ý đưa đề xuất của bất kỳ AI nào thành quyết định kiến trúc đã được phê duyệt.
+
+
+## 16. Lịch sử bổ sung — tiếp nhận AI Conversation nhiều phần (2026-12-01)
+
+- Giữ nguyên Prompt 1 — NotebookLM SRC Discovery đang có.
+- Prompt 2 vẫn là Prompt 2 duy nhất cho AI Advisory Council; có thể chia thành các tin nhắn đánh số nhưng không thay đổi nội dung và thứ tự.
+- SRC Discovery được gửi riêng sau Prompt 2, giữ nguyên văn và đánh số phần.
+- AI chỉ xác nhận tiếp nhận; PO gửi tín hiệu “ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU” sau khi tất cả phần đã được nhận.
+- Các quy trình cũ có chỉ dẫn dán toàn bộ SRC trong cùng một tin nhắn với Prompt 2 được thay thế về cách truyền tải; nội dung và vai trò nghiên cứu vẫn giữ nguyên.

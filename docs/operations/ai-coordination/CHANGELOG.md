@@ -1,3 +1,12 @@
+## 2026-12-01 — Technical Knowledge Retention và standing approval cho Research PR
+
+- PO chấp thuận bắt buộc lưu tri thức kỹ thuật mới/tồn đọng/đang nghiên cứu/đã giải quyết; lưu OPEN và RESOLVED, giữ status/evidence và kiểm tra trùng lặp.
+- Cấp standing approval cho AI/Bridge tạo branch, commit, push và PR với hồ sơ kỹ thuật đã redacted; PO review/merge, AI không tự merge.
+- Bổ sung MEM-012, AI Rulebook, AI_CONTEXT, AI Workflow và Bridge Contract.
+- Quyền GitHub write hẹp qua connector/Bridge; không cấp write mặc định cho mọi Web participant.
+- Ghi nhận metadata GitHub hiện báo Private, khác mô tả Public cũ; phải xác minh visibility trước công bố.
+- Đây là thay đổi policy/tài liệu; Research Sync/Bridge automation chưa được triển khai hoặc kiểm chứng.
+
 ## 2026-12-01 — Biên tập Markdown theo Triết lý Tinh-gọn-mạnh
 
 - Kiểm kê 70 file Markdown; áp dụng BLUF, phân tầng thông tin, cắt filler/lặp/danh từ hóa, câu chủ động và bố cục dễ quét cho tài liệu hướng dẫn, kiến trúc, vận hành, governance, research, README và template.

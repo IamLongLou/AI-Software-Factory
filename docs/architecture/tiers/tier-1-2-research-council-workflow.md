@@ -1,168 +1,165 @@
 # Đặc tả luồng nghiên cứu và tham mưu thủ công (Tầng 1–2)
 
 **Ngày cập nhật:** 2026-12-01  
-**Trạng thái:** Đặc tả quy trình vận hành thủ công do Product Owner mô tả và đang thử nghiệm; chưa phải thiết kế tự động hóa.  
-**Phạm vi:** Luồng chuẩn bị nghiên cứu ở Tầng 1, thảo luận tại Tầng 2 và chuyển kết quả giữa NotebookLM với AI Conversation.
+**Trạng thái:** Quy trình thủ công theo định hướng Product Owner; thay đổi lần này được đề xuất để xem xét qua Pull Request, chưa phải quyết định đã duyệt về tự động hóa.  
+**Phạm vi:** Từ câu hỏi nghiên cứu và SRC ở Tầng 1, qua NotebookLM, đến phản biện ba AI và tổng hợp ở Tầng 2.
 
-## 1. Mục tiêu
+## 1. Mục tiêu và thứ tự chuẩn
 
-Với một yêu cầu nghiên cứu, chatbot chuẩn bị tạo ra ngay trong một lượt trả lời hai đầu ra có liên kết:
+Với một vấn đề cần nghiên cứu, quy trình chuẩn là:
 
-1. **NotebookLM Research Prompt:** prompt để tìm kiếm, lựa chọn và nghiên cứu nguồn tài liệu (SRC) trong NotebookLM.
-2. **AI Advisory Council Brief:** nội dung, câu hỏi và các vấn đề cần đưa ra thảo luận trong AI Advisory Council.
+1. Product Owner nêu câu hỏi, mục tiêu và bối cảnh.
+2. Product Owner chọn/thêm SRC phù hợp vào NotebookLM.
+3. NotebookLM trả lời trước dựa trên SRC, chỉ ra bằng chứng, giới hạn, điểm chưa chắc chắn và câu hỏi cần làm rõ.
+4. Product Owner ưu tiên sao chép phần Council Handoff ngắn do NotebookLM đặt ở đầu câu trả lời; sau đó ghép với câu hỏi ban đầu và mục tiêu của mình thành Council Brief.
+5. ChatGPT, Gemini và DeepSeek nhận cùng brief và phản biện độc lập, song song.
+6. Sau khi có đủ ba báo cáo, ChatGPT đối chiếu ba quan điểm, xử lý bất đồng và viết kết luận cùng summary.
+7. Product Owner xem xét và phê duyệt, yêu cầu làm rõ hoặc hoãn quyết định.
 
-Product Owner sử dụng hai đầu ra này để khởi động hai công việc, có thể tiến hành song song khi phù hợp. Sau khi Ban tham mưu thảo luận, Product Owner chuyển transcript sang NotebookLM để đối chiếu với SRC. Nếu còn điểm chưa ổn, Product Owner đưa đúng các điểm đó trở lại Ban tham mưu để làm rõ.
+NotebookLM là bước nghiên cứu và tạo đầu vào có căn cứ. AI Advisory Council là bước thẩm định/phản biện. ChatGPT là đầu mối tổng hợp. Product Owner giữ quyền quyết định cuối cùng.
 
-Mục tiêu là giảm việc chuẩn bị lặp lại, không phải xây thêm một hệ thống điều phối.
+Đây là quy trình thủ công/bán thủ công để giảm thao tác sao chép và tránh yêu cầu các AI tự nghiên cứu lại từ đầu. Không phải thiết kế tự động hóa giữa NotebookLM và AI Conversation.
 
-## 2. Mô hình sử dụng: hai khu vực làm việc
+## 2. Mô hình khu vực làm việc
 
-### Khu vực / Tab 1 — Chuẩn bị nghiên cứu
+### Khu vực 1 — Nghiên cứu SRC
 
-Gồm hai công cụ do Product Owner tự sử dụng:
+- Chatbot chuẩn bị (nếu cần) giúp Product Owner chuyển câu hỏi thành NotebookLM Research Prompt.
+- NotebookLM quản lý bộ SRC, trả lời câu hỏi và tạo Council Handoff.
+- Product Owner tự chọn/thêm nguồn và kiểm tra mức phù hợp của nguồn.
 
-- **Chatbot chuẩn bị:** ChatGPT Web hoặc chatbot khác do Product Owner lựa chọn. Nhận yêu cầu nghiên cứu và tạo hai đầu ra ở mục 3.
-- **NotebookLM:** tiếp nhận prompt nghiên cứu, nguồn SRC do Product Owner tìm/chọn/tải, ghi chú nghiên cứu và transcript cần đối chiếu.
+### Khu vực 2 — AI Advisory Council
 
-Tên “Tab 1” chỉ khu vực làm việc logic; không bắt buộc chatbot và NotebookLM nằm trong cùng một tab trình duyệt.
+- Product Owner mở và đăng nhập các tab AI Web được chọn.
+- Cấu hình vận hành hiện tại của quy trình này gồm ChatGPT, Gemini và DeepSeek.
+- Ba AI nhận cùng một Council Brief, phản biện độc lập, song song.
+- ChatGPT tiếp nhận hai báo cáo Gemini và DeepSeek sau khi đã hoàn tất đánh giá độc lập của chính mình để tổng hợp và đưa ra kết luận.
 
-### Khu vực / Tab 2 — AI Advisory Council
+Provider pool tổng thể và kiến trúc AI Conversation vẫn được mô tả trong [Đặc tả Tầng 2 — AI Conversation](tier-2-ai-conversation.md). Việc chọn ba participant ở trên là cấu hình của quy trình hiện tại, không loại bỏ provider khác khỏi kiến trúc.
 
-- Sử dụng AI Conversation làm nơi Product Owner chủ trì thảo luận với các chatbot/AI participant đã mở và lựa chọn.
-- AI Conversation là không gian thảo luận của Tầng 2; không phải thành phần tích hợp sẵn với NotebookLM.
-- Product Owner quyết định participant, cung cấp bối cảnh, điều phối trao đổi, yêu cầu phản biện và kết thúc thảo luận.
+### Ranh giới thao tác
 
-### Ranh giới thao tác hiện tại
+NotebookLM và AI Conversation không tự chia sẻ context. Product Owner tự chuyển Council Handoff, Council Brief và các báo cáo bằng thao tác sao chép/dán hoặc tải tài liệu phù hợp.
 
-NotebookLM và AI Conversation đang hoạt động độc lập. Product Owner là người chuyển nội dung giữa chúng bằng thao tác sao chép/dán hoặc tải tài liệu phù hợp.
+Không giả định có API, extension, connector, bot, broadcast tự động hoặc browser automation đã hoạt động. Không chuyển toàn bộ transcript riêng tư giữa các công cụ theo mặc định.
 
-Không giả định có:
-- Đồng bộ nguồn, hội thoại hoặc lịch sử tự động giữa hai công cụ.
-- API, extension, connector hoặc bot tự chuyển nội dung.
-- Tự động mở tab, gửi prompt, đọc kết quả hoặc chạy vòng lặp.
-- Một Master Prompt bắt buộc phải được cài cố định. Prompt mẫu theo từng yêu cầu ở tài liệu hướng dẫn chỉ là cách nhắn thuận tiện cho Product Owner.
-
-## 3. Hai đầu ra bắt buộc từ chatbot chuẩn bị
+## 3. Các đầu ra của quy trình
 
 ### 3.1. NotebookLM Research Prompt
 
-Đây là prompt hoàn chỉnh, có thể sao chép trực tiếp vào NotebookLM. Nội dung cần được điều chỉnh theo chủ đề cụ thể, tối thiểu gồm:
+Nếu cần chatbot chuẩn bị, chatbot tạo prompt dành cho NotebookLM, gồm:
 
-1. Mục tiêu nghiên cứu và câu hỏi nghiên cứu chính.
-2. Phạm vi, đối tượng, thị trường/địa lý và mốc thời gian.
-3. Các nhóm chủ đề cần tìm tài liệu; từ khóa và truy vấn gợi ý.
-4. Loại nguồn cần ưu tiên: nguồn sơ cấp, tài liệu chính thức, báo cáo nghiên cứu, tiêu chuẩn, tài liệu kỹ thuật và công trình học thuật phù hợp.
-5. Tiêu chí đánh giá nguồn: nguồn gốc, tác giả/tổ chức, ngày công bố/cập nhật, tính liên quan, độ tin cậy và khả năng kiểm chứng.
-6. Những điểm cần NotebookLM tổng hợp, so sánh hoặc xác định còn thiếu sau khi có nguồn.
-7. Định dạng kết quả mong muốn, ưu tiên trích dẫn có thể truy ngược về tài liệu nguồn.
+1. Câu hỏi nghiên cứu và mục tiêu.
+2. Phạm vi, đối tượng và mốc thời gian.
+3. Các khía cạnh cần kiểm tra.
+4. Yêu cầu dựa trên SRC có trong Notebook.
+5. Tiêu chí trích dẫn, nhận diện nguồn cũ/mâu thuẫn và thiếu bằng chứng.
+6. Yêu cầu nêu câu hỏi tiếp theo cần Council phản biện.
 
-Chatbot chỉ soạn prompt và đề xuất hướng tìm nguồn. Nó không được tuyên bố đã tìm thấy hoặc xác minh nguồn nếu chưa thực sự có kết quả để kiểm tra. Product Owner vẫn là người lựa chọn nguồn và đưa nguồn phù hợp vào NotebookLM.
+Chatbot chỉ soạn prompt; không được tuyên bố đã xác minh nguồn nếu chưa thực sự kiểm tra.
 
-### 3.2. AI Advisory Council Brief
+### 3.2. NotebookLM Research Answer và Council Handoff
 
-Đây là brief hoàn chỉnh, có thể sao chép trực tiếp vào AI Conversation. Nội dung cần có:
+NotebookLM cần trả lời câu hỏi dựa trên SRC và đặt phần **COUNCIL HANDOFF — COPY THIS SECTION FIRST** ở đầu câu trả lời.
 
-1. Vấn đề trung tâm cần Ban tham mưu làm rõ.
-2. Mục tiêu và câu hỏi cần đạt được sau thảo luận.
-3. Các khía cạnh hoặc chủ đề cần bàn.
-4. Giả thuyết, nhận định sơ bộ cần kiểm chứng; phải ghi rõ đó là giả thuyết, không phải sự thật đã xác minh.
-5. Các góc nhìn đối lập, trade-off và phản biện cần được xem xét.
-6. Rủi ro, giả định và điểm mù có thể bị bỏ qua.
-7. Những câu hỏi cụ thể để các AI participant trao đổi và phản biện lẫn nhau.
-8. Kết quả Ban tham mưu cần bàn giao: kết luận, lý do, căn cứ/nguồn được viện dẫn, bất đồng còn lại, mức độ chắc chắn và câu hỏi chưa giải quyết.
+Council Handoff cần ngắn, tự đủ ngữ cảnh, gồm:
 
-Brief không được áp đặt kết luận từ trước hoặc ép các AI phải đồng thuận.
+1. Câu hỏi nghiên cứu.
+2. Câu trả lời/kết luận sơ bộ của NotebookLM.
+3. Các phát hiện quan trọng kèm tên nguồn/trích dẫn ngắn.
+4. Điểm chưa chắc chắn, mâu thuẫn hoặc chưa có bằng chứng.
+5. Các câu hỏi NotebookLM đề xuất Council phản biện.
+6. Giới hạn và điều không được suy diễn vượt quá SRC.
 
-### 3.3. Liên kết giữa hai đầu ra
+Mục tiêu khoảng 400–700 từ nếu chủ đề cho phép; câu hỏi đơn giản cần ngắn hơn. Handoff phải xuất hiện trước phần phân tích dài để Product Owner ưu tiên sao chép. Phần phân tích chi tiết vẫn có thể nằm phía sau để tra cứu khi cần.
 
-Hai đầu ra phải xuất phát từ cùng một yêu cầu, dùng cùng phạm vi và mốc thời gian. Những câu hỏi Ban tham mưu cần thảo luận phải tương ứng với nội dung cần tìm bằng chứng trong NotebookLM.
+### 3.3. AI Advisory Council Brief
 
-Ví dụ: nếu Council cần bàn về mức độ khả thi của Agentic AI trong doanh nghiệp, Research Prompt cũng cần hướng NotebookLM tìm bằng chứng về triển khai thực tế, hiệu quả, chi phí, giới hạn, rủi ro và các trường hợp thất bại — không chỉ tìm bài viết dự báo xu hướng.
+Council Brief được tạo **sau khi NotebookLM trả lời**, bằng cách kết hợp:
 
-Chatbot phải trình bày tách biệt hai phần, đặt tiêu đề rõ để Product Owner chỉ sao chép phần cần dùng.
+- Câu hỏi, mục tiêu và góc nhìn ban đầu của Product Owner.
+- Council Handoff vừa sao chép từ NotebookLM.
+- Các câu hỏi NotebookLM đề xuất.
+- Bối cảnh/ràng buộc bổ sung cần thiết.
+
+Brief phải nói rõ câu trả lời NotebookLM là kết quả nghiên cứu sơ bộ cần phản biện, không phải kết luận bắt buộc phải bảo vệ. Cùng một brief được gửi tới ba AI.
+
+### 3.4. Ba báo cáo độc lập và ChatGPT Summary
+
+Mỗi AI trả lời độc lập theo cùng hợp đồng đầu ra: đánh giá câu hỏi, đánh giá câu trả lời/bằng chứng NotebookLM, trả lời các câu hỏi Council, điểm đồng ý/phản đối, góc nhìn khác, nguồn, giả định, rủi ro, khuyến nghị và mức độ chắc chắn.
+
+ChatGPT Summary sau đó đối chiếu ba báo cáo, nêu điểm đồng thuận/bất đồng, chất lượng bằng chứng, phương án, khuyến nghị cuối và các mục cần Product Owner quyết định.
 
 ## 4. Trình tự vận hành
 
-### Bước 1 — Product Owner nêu yêu cầu một lần
+### Bước 1 — Product Owner nêu câu hỏi
 
-Product Owner nhập chủ đề/mục tiêu nghiên cứu vào chatbot ở Khu vực Tab 1 và yêu cầu tạo hai đầu ra theo mục 3.
+Product Owner xác định vấn đề, mục tiêu, bối cảnh, phạm vi, mốc thời gian, ràng buộc và quyết định có thể phát sinh. Chọn dữ liệu nào được phép gửi tới NotebookLM và các provider.
 
-### Bước 2 — Chatbot tạo hai đầu ra
+### Bước 2 — Chuẩn bị SRC
 
-Chatbot trả về:
-- Phần A — NotebookLM Research Prompt.
-- Phần B — AI Advisory Council Brief.
+Product Owner chọn/thêm SRC phù hợp trong NotebookLM. Nếu dùng chức năng khám phá nguồn, cần kiểm tra nguồn thực sự được thêm và có liên quan. Không giả định NotebookLM tự có mọi nguồn cần thiết.
 
-Product Owner kiểm tra nhanh xem hai phần có cùng mục tiêu, phạm vi và mốc thời gian hay không trước khi sử dụng.
+### Bước 3 — NotebookLM nghiên cứu và trả lời trước
 
-### Bước 3 — Product Owner khởi động hai luồng
+NotebookLM trả lời câu hỏi dựa trên SRC, trích dẫn nguồn, phân biệt dữ kiện với suy luận, nêu mâu thuẫn/thiếu bằng chứng và đề xuất câu hỏi cho Council.
 
-- Sao chép Phần A sang NotebookLM. Product Owner dùng chức năng tìm nguồn hiện có của NotebookLM nếu phù hợp; nếu cần thì tự tìm, chọn, tải và thêm SRC vào Notebook. Không mặc định NotebookLM sẽ tự tìm được mọi nguồn chỉ từ prompt.
-- Sao chép Phần B sang AI Conversation để khởi động Ban tham mưu.
-- Hai công việc có thể tiến hành song song để tiết kiệm thời gian. Việc song song là do Product Owner thao tác giữa hai công cụ, không phải hai công cụ đang kết nối hoặc tự gọi nhau.
-- Khi đã có Research Notes/SRC phù hợp, Product Owner có thể chuyển những thông tin cần thiết sang AI Conversation để Ban tham mưu xem xét trong quá trình thảo luận.
+### Bước 4 — Sao chép Handoff trước
 
-### Bước 4 — Ban tham mưu thảo luận
+Product Owner sao chép Council Handoff ở đầu câu trả lời NotebookLM trước. Không cần sao chép toàn bộ phân tích dài nếu handoff đã đủ căn cứ để mở phiên phản biện.
 
-Product Owner chủ trì AI Conversation, điều phối các chatbot phân tích và phản biện. Product Owner có thể yêu cầu làm rõ từng luận điểm, bổ sung góc nhìn hoặc tiếp tục trao đổi cho đến khi có kết quả đủ dùng để kiểm tra.
+### Bước 5 — Tạo Council Brief
 
-Khi kết thúc một vòng thảo luận, Product Owner lưu hoặc sao chép transcript cần thiết, giữ lại nội dung, nguồn/link được viện dẫn và thứ tự trao đổi phù hợp.
+Product Owner ghép câu hỏi ban đầu, mục tiêu, Council Handoff và câu hỏi NotebookLM thành một brief duy nhất. Kiểm tra nội dung nhất quán và loại bỏ dữ liệu chưa được phép chia sẻ.
 
-### Bước 5 — Đưa transcript sang NotebookLM để đối chiếu
+### Bước 6 — Ba AI phản biện độc lập song song
 
-Product Owner đưa transcript của Ban tham mưu vào NotebookLM đang chứa bộ SRC của nghiên cứu. Transcript phải được nhận diện là **nội dung cần kiểm định**, không phải nguồn chứng cứ để tự xác nhận các kết luận trong chính transcript.
+Gửi cùng brief tới ChatGPT, Gemini và DeepSeek trong cùng một đợt. ChatGPT phải hoàn tất quan điểm độc lập trước khi nhận báo cáo của Gemini và DeepSeek. Không chia sẻ chéo báo cáo trong vòng độc lập.
 
-Product Owner yêu cầu NotebookLM:
-- Đối chiếu các kết luận/nhận định quan trọng với SRC đã có.
-- Chỉ ra kết luận được nguồn hỗ trợ, hỗ trợ một phần, bị nguồn phản bác hoặc chưa tìm thấy bằng chứng.
-- Trích dẫn đúng tài liệu SRC hỗ trợ từng nhận định; không viện dẫn transcript như bằng chứng.
-- Phát hiện nguồn mâu thuẫn, nguồn quá cũ, phạm vi không khớp hoặc suy luận vượt quá nội dung nguồn.
-- Liệt kê các điểm cần Ban tham mưu làm rõ tiếp.
+Nếu thiếu một participant, ghi nhận kết quả là một phần; không gọi là phiên phản biện đầy đủ của ba AI. Tuân thủ quota và giới hạn provider.
 
-### Bước 6 — Phản hồi có mục tiêu nếu chưa ổn
+### Bước 7 — ChatGPT đối chiếu, kết luận và summary
 
-Nếu NotebookLM phát hiện vấn đề, Product Owner chuyển các finding liên quan trở lại AI Conversation và yêu cầu Ban tham mưu thảo luận bổ sung.
+Sau khi đủ ba báo cáo, Product Owner đưa báo cáo Gemini và DeepSeek vào cuộc hội thoại ChatGPT đã có quan điểm độc lập. ChatGPT đối chiếu cả ba, không dùng đa số phiếu để xác định đúng/sai, không mặc định ý kiến của mình thắng và không xóa bất đồng có căn cứ.
 
-Ưu tiên chuyển đúng các điểm chưa ổn thay vì bắt Ban tham mưu lặp lại toàn bộ cuộc thảo luận. Khi vấn đề xuất phát từ thiếu SRC, Product Owner bổ sung nguồn phù hợp trước hoặc song song với việc yêu cầu Council làm rõ; không yêu cầu AI tự bịa bằng chứng.
+### Bước 8 — Làm rõ hoặc kiểm chứng bổ sung (tùy chọn)
 
-Sau vòng trao đổi bổ sung, Product Owner có thể đưa phần cập nhật của transcript trở lại NotebookLM để đối chiếu tiếp. Lặp lại khi cần, do Product Owner quyết định.
+Nếu còn bất đồng trọng yếu, có thể gửi câu hỏi có mục tiêu tới participant liên quan hoặc gửi cùng câu hỏi tới cả ba song song. Nếu có claim cần kiểm tra lại bằng SRC, Product Owner chỉ đưa claim đó trở lại NotebookLM; không cần đưa toàn bộ transcript ba AI.
 
-### Bước 7 — Product Owner duyệt và chuyển Tầng 3
+Mặc định tối đa một vòng bổ sung. Không lặp lại toàn bộ phiên khi chỉ cần giải quyết một vài điểm.
 
-Khi kết quả đối chiếu không còn vấn đề trọng yếu chưa được xử lý, Product Owner xem xét báo cáo, các nguồn được trích dẫn, bất đồng và giới hạn còn lại.
+### Bước 9 — Product Owner phê duyệt
 
-Nếu Product Owner chấp thuận, kết quả nghiên cứu/brief đã được làm sạch và duyệt có thể chuyển sang Tầng 3 — Builder — khi dự án cần scaffold, prototype hoặc initial source.
+Product Owner xem xét căn cứ, bất đồng, giới hạn, rủi ro và khuyến nghị. Chỉ kết quả được Product Owner chấp thuận rõ ràng mới được chuyển thành quyết định chính thức hoặc bàn giao sang Tầng 3 khi phù hợp.
 
-NotebookLM cung cấp đánh giá dựa trên SRC; **NotebookLM không phải người phê duyệt cuối cùng**. Quyết định chuyển bước thuộc Product Owner.
+## 5. Quy tắc bằng chứng
 
-## 5. Quy tắc đối chiếu bằng chứng
-
-Khi kiểm tra transcript, cần phân biệt ít nhất các trạng thái sau:
+Khi phân tích câu trả lời NotebookLM và báo cáo AI, phân biệt:
 
 | Trạng thái | Ý nghĩa |
 |---|---|
-| Được SRC hỗ trợ | Có một hoặc nhiều nguồn phù hợp trực tiếp hỗ trợ nhận định. |
-| Được hỗ trợ một phần | Nguồn chỉ hỗ trợ một phần, phạm vi hẹp hơn hoặc có điều kiện. |
-| Mâu thuẫn với SRC | Có nguồn đáng tin cậy đưa ra thông tin trái ngược hoặc làm suy yếu nhận định. |
-| Chưa tìm thấy bằng chứng | Bộ SRC hiện có chưa đủ căn cứ; không đồng nghĩa nhận định chắc chắn sai. |
-| Suy luận/quan điểm | Đây là phân tích, dự báo hoặc khuyến nghị; cần tách khỏi dữ kiện được nguồn xác nhận. |
+| Được SRC hỗ trợ | Có nguồn phù hợp trực tiếp hỗ trợ nhận định. |
+| Được hỗ trợ một phần | Nguồn chỉ hỗ trợ một phần hoặc có điều kiện. |
+| Mâu thuẫn với SRC | Có nguồn đáng tin cậy đưa ra thông tin trái ngược/làm suy yếu nhận định. |
+| Chưa tìm thấy bằng chứng | Bộ SRC chưa đủ căn cứ; không đồng nghĩa nhận định chắc chắn sai. |
+| Suy luận/quan điểm | Phân tích, dự báo hoặc khuyến nghị; không phải dữ kiện được nguồn xác nhận. |
 
-Khi các SRC mâu thuẫn nhau, phải giữ lại sự khác biệt, nêu nguồn và thời điểm công bố; không tự chọn một nguồn chỉ vì nó ủng hộ kết luận mong muốn.
+Không coi việc nhiều AI cùng đồng ý là bằng chứng. Khi các nguồn mâu thuẫn, giữ lại khác biệt, tên nguồn và thời điểm công bố.
 
-## 6. Nguyên tắc và giới hạn
+## 6. Giới hạn và an toàn
 
-- Product Owner là người vận hành và điều phối việc chuyển dữ liệu giữa công cụ.
-- Không yêu cầu hai luồng phải hoàn thành theo thứ tự cứng; có thể chạy song song khi thuận tiện.
-- AI Conversation và NotebookLM không tự chia sẻ context.
-- Không coi số lượng AI đồng ý là bằng chứng đúng.
-- Không ép đồng thuận nếu vấn đề còn bất định hoặc nguồn có mâu thuẫn.
-- Không đưa transcript riêng tư, dữ liệu cá nhân, source code private hoặc tài liệu không được phép vào NotebookLM hay repository Public.
-- Chỉ đưa brief/decision đã được Product Owner duyệt và làm sạch vào GitHub Public.
-- Không phát sinh tích hợp, API, extension, script hoặc automation trong phạm vi đặc tả này.
+- Product Owner là người chuyển nội dung giữa NotebookLM và AI Conversation.
+- Không giả định các công cụ tự đồng bộ, tự gọi nhau hoặc chia sẻ context.
+- Không đưa transcript riêng tư, dữ liệu cá nhân, secret hoặc source code private vào dịch vụ/repository không được phép.
+- Transcript AI là nội dung cần kiểm định, không phải nguồn chứng cứ để tự xác nhận kết luận.
+- Không ép đồng thuận khi bằng chứng bất định hoặc nguồn mâu thuẫn.
+- Không tạo API key, bật billing, cài extension hoặc cấp quyền browser chỉ vì quy trình này được mô tả.
+- Chỉ công bố brief/decision đã được Product Owner duyệt và làm sạch lên GitHub Public.
 
 ## 7. Tài liệu liên quan
 
+- [Quy trình vận hành Ban tham mưu AI](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
 - [Hướng dẫn sử dụng luồng nghiên cứu](../../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
-- [Kiến trúc tổng thể năm tầng](../factory-architecture.md).
 - [Đặc tả Tầng 2 — AI Conversation](tier-2-ai-conversation.md).
-- [Mô hình vận hành AI Software Factory](../../operations/operating-model.md).
+- [Kiến trúc tổng thể năm tầng](../factory-architecture.md).
+- [AI Workflow](../../operations/ai-coordination/AI_WORKFLOW.md).

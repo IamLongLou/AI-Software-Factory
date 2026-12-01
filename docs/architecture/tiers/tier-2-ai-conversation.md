@@ -70,6 +70,17 @@ Không đặt giới hạn cứng ở mức kiến trúc là 3 hoặc 5 AI. Vớ
 
 Người dùng có thể tham gia, ngắt lời, pause, stop hoặc kết thúc room bất cứ lúc nào. Không bắt buộc mọi AI trả lời mọi tin nhắn. Không dùng đa số phiếu làm bằng chứng đúng; Product Owner quyết định cuối cùng.
 
+### 3.4 Thành phần Hội đồng theo từng phiên và Lead Synthesizer
+
+- Product Owner chọn số lượng và danh sách AI participant cho từng phiên; không hard-code Hội đồng có đúng ba thành viên.
+- Với một phiên cần phản biện đa AI, nên có ít nhất hai participant độc lập. ChatGPT thường là một participant trong vòng đánh giá độc lập và đồng thời đảm nhiệm vai trò **Lead Synthesizer**.
+- ChatGPT phải hoàn tất đánh giá độc lập của mình trước khi được xem báo cáo của các participant khác. Sau đó ChatGPT mới đối chiếu toàn bộ kết quả và tạo kết luận/summary.
+- Nếu Product Owner cấu hình ChatGPT chỉ làm synthesizer, phải ghi rõ ngoại lệ đó; khi ấy ChatGPT không được tính là một báo cáo phản biện độc lập.
+- Membership, role và trạng thái availability phải được ghi nhận theo từng room/session. Việc một provider nằm trong provider pool không có nghĩa provider đó là participant của phiên.
+- Không dùng đa số phiếu để xác định đúng/sai. ChatGPT phải giữ lại các bất đồng có căn cứ và nêu lý do đánh giá từng lập luận.
+- Runbook cho trình tự ChatGPT Web chuẩn bị prompt → NotebookLM nghiên cứu → AI Conversation phản biện được quy định tại [QUY_TRINH_BAN_THAM_MUU.md](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
+
+
 ## 4. Context chung và chuyển tiếp giữa các tab
 
 Các tab Web không tự chia sẻ context. Manager tạo context packet và đưa vào từng tab theo phạm vi được phép:

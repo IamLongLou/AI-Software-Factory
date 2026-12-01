@@ -50,6 +50,14 @@ Sau khi cuộc thảo luận lần đầu kết thúc:
 
 Prompt 2 không được khiến Hội đồng làm lại từ đầu. Nó không chứa câu trả lời NotebookLM chưa biết; nó chỉ dùng nội dung thật đang có trong history.
 
+## 4A. Phương án thử nghiệm: nạp sẵn Prompt 2 và đặt lịch giao
+
+Nếu trường **Message to the agents during the conversation** cho phép chọn vòng giao, có thể thử cấu hình 6 rounds: đưa PO problem + SRC vào Conversation Topic; dán Prompt 2 vào trường Message; chọn giao ở Round 4. Dự kiến Rounds 1–3 là Phase 1 và Rounds 4–6 là Phase 2.
+
+Đây chưa phải cách vận hành đã xác minh. Trước khi dùng nghiên cứu thật, chạy PoC ngắn để xác nhận message được giao đúng vòng, participant nhận đủ, history Phase 1 còn truy cập được và vẫn có lượt cho Phase 2. Xem [hướng dẫn PoC](../../research/ai-coordination/scheduled-message-phase2-poc.md).
+
+Nếu PoC chưa đạt, tiếp tục dùng quy trình manual: đợi Phase 1 kết thúc rồi gửi Prompt 2 thủ công.
+
 ## 5. Nếu không thể tiếp tục trong cùng conversation
 
 Khả năng gửi thêm prompt sau final summary chưa được xác minh. Nếu extension không hỗ trợ hoặc AI không nhìn thấy lịch sử cũ, tạo phiên tiếp nối mới và chuyển đủ:

@@ -9,7 +9,7 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 - [Factory Architecture](architecture/factory-architecture.md)
 - [Đặc tả luồng nghiên cứu và tham mưu Tầng 1–2](architecture/tiers/tier-1-2-research-council-workflow.md)
 - [Quy trình Ban tham mưu AI](operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)
-- [Runbook Ban tham mưu AI — NotebookLM trước, ba AI phản biện song song](operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)
+- [Runbook Ban tham mưu AI — ChatGPT chuẩn bị, NotebookLM nghiên cứu, AI Conversation phản biện](operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)
 - [Tier 2 — AI Conversation](architecture/tiers/tier-2-ai-conversation.md)
 - [Tier 5 — Paperclip + LangGraph](architecture/tiers/tier-5/architecture.md)
 - [Tier 5 — Organization and Functional Departments](architecture/tiers/tier-5/organization-and-departments.md)

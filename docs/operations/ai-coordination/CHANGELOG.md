@@ -7,6 +7,13 @@
 - Cập nhật kiến trúc tổng thể, mô hình vận hành, trang điều hướng AI Coordination, Documentation Index và File Map.
 - Chỉ thay đổi tài liệu. Không triển khai tích hợp, API, extension, script, agent hoặc automation; không thay đổi source code sản phẩm.
 
+## 2026-12-01 — Đính chính luồng Tầng 1–2: chỉ 2 prompt, NotebookLM chỉ tìm SRC
+
+- Chuẩn hóa luồng đúng theo yêu cầu PO: chatbot tạo đúng 2 prompt — Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
+- NotebookLM chỉ tìm/đề xuất nguồn SRC; PO kiểm tra kết quả rồi dán kết quả SRC vào Prompt 2 để đưa sang AI Conversation.
+- Loại bỏ bước NotebookLM Research lần hai, Research Command riêng và Council Handoff. Các AI trong AI Conversation chịu trách nhiệm kiểm tra nguồn, nghiên cứu, phân tích và tranh biện.
+- Cập nhật hướng dẫn sử dụng, runbook, đặc tả Tầng 1–2, AI_CONTEXT và file-map để không còn chỉ dẫn mâu thuẫn.
+
 # Nhật ký thay đổi điều phối AI
 
 ## 2026-11-29

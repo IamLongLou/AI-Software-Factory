@@ -40,7 +40,7 @@ Council Handoff cần ngắn, tự đủ ngữ cảnh, bao gồm:
 - Các câu hỏi NotebookLM đề xuất Council phản biện.
 - Những giới hạn không được suy diễn vượt quá SRC.
 
-Mục tiêu khoảng 400–700 từ nếu phù hợp; chủ đề đơn giản thì ngắn hơn. Sau phần handoff, mới trình bày phân tích và bằng chứng chi tiết.
+Mục tiêu khoảng 250–400 từ nếu phù hợp; chủ đề đơn giản thì ngắn hơn. Sau phần handoff, mới trình bày phân tích và bằng chứng chi tiết.
 
 Không bịa nguồn hoặc khẳng định điều SRC không hỗ trợ. Nếu bộ SRC thiếu, hãy nói rõ.
 ~~~

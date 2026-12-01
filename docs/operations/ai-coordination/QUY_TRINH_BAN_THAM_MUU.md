@@ -120,6 +120,32 @@ Gồm:
 
 Mục tiêu mặc định **120–200 từ** (tối đa khoảng 250 từ khi vấn đề phức tạp). Handoff phải nằm trước phần phân tích dài để PO sao chép nhanh. Không cần chuyển toàn bộ phân tích NotebookLM sang mọi participant. Nếu chưa có SRC, không tạo Council Handoff dựa trên suy đoán.
 
+## Quy ước độ dài và cách gửi prompt cho NotebookLM
+
+**Không dán toàn bộ NotebookLM Research Prompt (khối A) vào ô chat.** Khối A là bản đặc tả nghiên cứu đầy đủ để ChatGPT/AI chuẩn bị và PO đối chiếu. Trong NotebookLM, chỉ gửi các lệnh vận hành ngắn ở khối B (SRC Discovery) và khối C (Research Command). Khối D chỉ gửi cho AI Advisory Council, không gửi NotebookLM.
+
+Google hiện không công bố một giới hạn ký tự cố định cho ô chat thông thường. Không được nhầm giới hạn của ô Custom chat style với ô chat prompt. Vì giới hạn thực tế có thể khác theo giao diện, tài khoản và trạng thái sử dụng, Factory áp dụng **ngưỡng vận hành nội bộ bảo thủ** (không phải giới hạn chính thức của Google):
+
+- SRC Discovery Command: mục tiêu tối đa **700 ký tự**.
+- Mỗi Research Command: mục tiêu tối đa **700 ký tự**.
+- Nếu giao diện báo quá dài hoặc không nhận lệnh: rút còn khoảng **300–450 ký tự**, chia nhiệm vụ thành nhiều lượt ngắn; không cố dán lại nguyên prompt dài.
+- Không yêu cầu NotebookLM tạo mọi deliverable trong một câu lệnh. Chia nghiên cứu thành các lượt: (1) phát hiện và so sánh; (2) tình huống, luồng và trách nhiệm; (3) khuyến nghị, rủi ro và Council Handoff.
+- Mỗi lượt phải nêu rõ đang tiếp tục cùng câu hỏi và chỉ dùng SRC trong Notebook. Giữ cùng notebook/chat context khi có thể.
+
+Nếu PO muốn NotebookLM tham chiếu toàn bộ brief dài, có thể lưu brief thành tài liệu riêng và thêm làm nguồn hướng dẫn; phải phân biệt tài liệu yêu cầu nghiên cứu này với SRC bằng chứng. Không coi brief hướng dẫn là bằng chứng xác thực cho các claim kỹ thuật.
+
+### Lệnh SRC Discovery rút gọn (để dán trực tiếp)
+
+> Tìm 8–12 SRC cho chủ đề tái cấu trúc AI Software Factory 5 tầng. Bao phủ Platform Engineering/IDP, SDLC orchestration, multi-agent/coding agents, Paperclip, LangGraph và Google AI Studio Build. Ưu tiên docs/repo chính thức, tiêu chuẩn và research papers; tìm cả bằng chứng ủng hộ lẫn phản bác mô hình 5 tầng. Mỗi nguồn ghi tên, tổ chức/tác giả, ngày, URL, primary/secondary và nội dung liên quan. Không bịa nguồn; chỉ trả danh sách ứng viên và khoảng trống nghiên cứu.
+
+### Lệnh Research rút gọn (sau khi PO thêm SRC)
+
+> Dựa trên SRC đã được PO thêm, đánh giá Builder và Platform Enablement nên là tầng riêng hay capability tùy chọn do Tầng 5 điều phối. So sánh A: giữ 5 tầng, B: capability độc lập, C: Tầng 5 điều phối và phương án khác. Trích dẫn SRC; phân biệt FACT, INFERENCE, ASSUMPTION. Nêu trade-off và điểm chưa đủ bằng chứng. Chưa quyết định thay PO.
+
+Sau lượt đầu, tiếp tục bằng các lệnh ngắn riêng cho scenario/RACI và recommendation; dùng đúng các deliverable của Research Prompt gốc làm checklist để không bỏ sót.
+
+---
+
 ## 5. Giai đoạn C — Ghép prompt và khởi động AI Conversation
 
 ### Bước C1 — Product Owner ghép đầu vào

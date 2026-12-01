@@ -1,15 +1,13 @@
-# Các Project
+# Projects
 
-Thư mục này là danh mục và ranh giới lưu trữ của các sản phẩm, prototype và thử nghiệm riêng trong AI Software Factory. Nó điều hướng tới từng project, không chứa trạng thái hay mã nguồn chi tiết của project.
-
-Mỗi thư mục con là một ranh giới project độc lập. Mã nguồn, manifest dependency, cấu hình build, scaffold AI Studio, yêu cầu, tài liệu kỹ thuật, bằng chứng kiểm thử và task tracking của project phải nằm trong thư mục đó.
-
-Quy tắc Factory, quy trình AI dùng chung, mẫu bàn giao và bộ nhớ vận hành AI Team nằm ở root repository và `docs/operations/ai-coordination/`. Bản đồ chức năng tất cả file Markdown nằm tại [FILE_MAP.md](../docs/reference/file-map.md).
+Mỗi thư mục con là một project độc lập; source, dependency, build, task, tài liệu và state không đặt ở root hoặc trộn giữa các project.
 
 ## Project hiện tại
+- [Telegram Auto Backup](telegram-auto-backup/README.md) — case study đầu tiên.
 
-- [telegram-auto-backup](telegram-auto-backup/README.md) — Telegram Auto Backup – Desktop Edition, project thử nghiệm đầu tiên.
-
-## Quy tắc đặt tên
-
-Dùng Project ID ổn định theo dạng chữ thường, ngăn cách bằng dấu gạch ngang, ví dụ `projects/telegram-auto-backup/` hoặc `projects/new-product-id/`. Không đặt tệp riêng của project trực tiếp trong thư mục này hoặc tại root repository.
+## Quy tắc
+- Project ID ổn định, chữ thường, dấu gạch ngang: `projects/<project-id>/`.
+- Mỗi project tự quản lý README, AI_CONTEXT, PROJECT_STATE, source, docs, test và task board.
+- Policy/workflow dùng chung ở root và `docs/operations/ai-coordination/`; project chỉ giữ ràng buộc riêng và link tới rule chung.
+- Không đặt file riêng của project trực tiếp trong `projects/` hoặc root.
+- Xem [File Map](../docs/reference/file-map.md) để xác định nguồn chuẩn.

@@ -11,8 +11,8 @@ PO quyết định mục tiêu, scope, ưu tiên, kiến trúc trọng yếu, qu
 
 | Tầng | Việc chính | Đầu ra / cổng |
 |---|---|---|
-| **1 — Idea & SRC Research** | Chatbot nhận vấn đề và tạo đúng 2 prompt: NBLM SRC Discovery + AI Conversation Continuation. PO chạy Prompt 1, kiểm tra/chọn SRC. | Prompt 1 + Prompt 2; bộ SRC đã chọn. |
-| **2 — AI Advisory Council** | PO đưa vấn đề + SRC vào AI Conversation để thảo luận Giai đoạn 1; chỉ sau đó mới gửi Prompt 2 để tiếp tục. ChatGPT phân tích sâu, Gemini phản biện, DeepSeek tham gia và tổng hợp cuối. | Advisory Report / đề xuất; PO duyệt brief/decision. |
+| **1 — Idea & SRC Research** | Chatbot tạo đồng thời P1 NBLM SRC Evidence Discovery + P2 AI Council Debate & Evidence Review. PO chạy P1 trước và kiểm tra SRC Evidence Pack. | Hai prompt + SRC Evidence Pack đã kiểm tra. |
+| **2 — AI Advisory Council** | Conversation Topic nhận P2; Message to agents nhận SRC Evidence Pack, delivery Round 3. 4 rounds + Final Summary Round; ChatGPT, DeepSeek, Grok, Qwen debate; Gemini Web tổng hợp cuối. | Advisory Report với evidence/dissent; PO duyệt brief/decision. |
 | **3 — Builder (tùy chọn)** | Tạo scaffold/prototype/initial source khi phù hợp; review source, dependency, license, secret và build/test. | Builder Artifact đã review hoặc bỏ qua. |
 | **4 — Platform Enablement** | Kiểm kê, cài/configure, bảo mật và kiểm chứng host, IDE, runtime, Paperclip, LangGraph, Bridge, Provider/Model, GitHub integration và Gateway. | Factory Operational Readiness Package; **không làm sản phẩm**. |
 | **5 — AI Organization & SDLC** | Paperclip quản trị organization/Agent/task; LangGraph điều phối workflow; Workforce thực thi qua Runtime/AI Access; QA gates kiểm soát; Product Delivery nghiệm thu/phát hành/bàn giao. | Sản phẩm và evidence theo SDLC được PO duyệt. |
@@ -28,7 +28,7 @@ Không đồng nhất Product Handover với Operational Readiness. Tầng 4 ch�
 
 ## 4. NotebookLM, GitHub và artifact
 
-**NotebookLM** hỗ trợ SRC research và evidence review; không phê duyệt, không tự sửa GitHub, không đồng bộ trực tiếp với AI Conversation. PO chuyển dữ liệu thủ công.
+**NotebookLM/Gemini Notebook** thực hiện SRC Evidence Discovery và tạo Evidence Pack; không viết kết luận thay hội đồng, không phê duyệt, không tự sửa GitHub hoặc đồng bộ trực tiếp với AI Conversation. PO chuyển pack thủ công vào Message to agents. **Gemini Web Summarizer** là vai trò riêng, chỉ tổng hợp cuối phiên.
 
 **GitHub** là System of Record cho approved brief/decision, source, branch, commit, PR, Issues/Projects, Actions và evidence.
 

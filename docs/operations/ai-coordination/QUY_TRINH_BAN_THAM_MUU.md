@@ -90,9 +90,19 @@ Kết quả NotebookLM ở bước này là **SRC Discovery Results** (danh sác
 
 ## 5. Giai đoạn C — Đưa SRC vào AI Conversation
 
-### Bước C1 — Ghép đúng hai đầu vào
+### Bước C1 — Gửi Prompt 2 và tiếp nhận theo nhiều phần
 
-PO lấy **toàn bộ kết quả SRC Discovery** sau khi kiểm tra và dán nguyên văn ngay bên dưới câu cuối phần chỉ dẫn Prompt 2: **“Và đây là nghiên cứu của NotebookLM:”**. Không rút gọn nội dung nguồn đã nhận và không đặt thêm chỉ dẫn prompt sau câu kết này. Đây là đầu vào cho AI Conversation; không cần NotebookLM tạo Council Handoff hoặc báo cáo trung gian khác.
+PO gửi Prompt 2 vào AI Conversation. Nếu Prompt 2 dài, chia thành các tin nhắn đánh số `PROMPT 2 — PHẦN x/N`, giữ nguyên thứ tự và nội dung. Prompt 2 vẫn là một tài liệu logic; việc chia tin nhắn không tạo thêm prompt.
+
+Phần chỉ dẫn Prompt 2 phải kết thúc bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**. Đây là dòng cuối của Prompt 2. Không đặt thêm chỉ dẫn nào sau câu kết này.
+
+Sau khi gửi đủ Prompt 2, PO gửi toàn bộ kết quả SRC Discovery nguyên văn thành các tin nhắn riêng có nhãn `SRC DISCOVERY — PHẦN x/N`. Không bắt buộc dán kết quả SRC trong cùng tin nhắn với Prompt 2. Không rút gọn, tóm tắt, viết lại hoặc bỏ metadata, URL, bảng và nội dung nguồn.
+
+**Quy tắc nhận:** AI chỉ xác nhận đã nhận đúng từng phần; không phân tích, tranh biện hay đưa kết luận trong lúc đang nhận dữ liệu. Nếu thiếu, trùng, sai thứ tự hoặc nội dung bị cắt, AI phải chỉ rõ phần lỗi và yêu cầu PO gửi lại. PO chỉ phát tín hiệu **“ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU”** sau khi tất cả phần đã được gửi và xác nhận. Tín hiệu này là điều khiển phiên, không phải prompt thứ ba.
+
+**Chia phần:** ưu tiên ranh giới mục/tiểu mục; mục tiêu khởi đầu 5.000–8.000 ký tự mỗi tin nhắn là heuristic thận trọng, không phải giới hạn kỹ thuật đã xác minh. Giảm kích thước khi có lỗi. Không áp dụng ngưỡng 3.200 ký tự NotebookLM cho AI Conversation.
+
+Nếu Extension báo partial input, mismatch hoặc timeout, dừng phần tiếp theo; kiểm tra lịch sử chat, gửi lại đúng phần lỗi và tránh gửi trùng. Không retry mù.
 
 ### Bước C2 — Chọn membership
 
@@ -103,9 +113,11 @@ PO quyết định số lượng và danh sách participant theo từng phiên:
 
 Không cố định số lượng. Nếu ChatGPT chỉ dùng để tạo prompt và không được chọn/bind vào AI Conversation, không giả định ChatGPT đang tham gia phân tích sâu.
 
-### Bước C3 — Gửi cùng Council Brief
+### Bước C3 — Xác nhận đủ dữ liệu và bắt đầu
 
-Gửi cùng Prompt 2 đã chèn SRC Discovery Results tới các AI participant. Nếu chưa có broadcast/parallel orchestration được xác minh, PO gửi thủ công cho từng AI.
+PO lặp lại thứ tự tiếp nhận trên cho từng AI participant nếu chưa có broadcast/parallel orchestration được xác minh. Chỉ sau khi đã gửi đủ Prompt 2 và SRC Discovery Results, PO mới gửi tín hiệu chính xác **“ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU”**.
+
+Participant chỉ bắt đầu vòng Independent First Position sau tín hiệu này. Nếu một AI không xác nhận đã nhận đủ, không giả định tab đó đã có toàn bộ context.
 
 Các AI phải kiểm tra URL/tài liệu gốc nếu có khả năng truy cập. Nếu không truy cập được, phải nêu rõ; không được giả vờ đã đọc hay dùng mô tả của NotebookLM như bằng chứng đã xác minh.
 

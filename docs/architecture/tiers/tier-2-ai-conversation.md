@@ -162,3 +162,4 @@ Chưa chọn hoặc cài extension/framework cụ thể. LangGraph, AutoGen, Cre
 - [TOOLING_LANDSCAPE.md](../../research/tooling-landscape.md)
 - [APPROVED_DECISIONS.md](../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md)
 - [AI_WORKFLOW.md](../../../operations/ai-coordination/AI_WORKFLOW.md)
+- [Quy trình vận hành Ban tham mưu AI](../../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)

@@ -75,6 +75,8 @@ Vì repository này là Public:
 
 ## Quy ước thực thi prompt NotebookLM
 
+- **Quy tắc kết thúc Prompt 2:** mọi AI khi tạo Prompt 2 — AI Advisory Council phải giữ nguyên câu sau làm dòng cuối của phần chỉ dẫn prompt: **“Và đây là nghiên cứu của NotebookLM:”**. Product Owner dán toàn bộ kết quả SRC Discovery từ NotebookLM ngay bên dưới câu này khi gửi vào AI Conversation. Không thay câu này bằng placeholder, không diễn đạt lại và không đặt thêm chỉ dẫn nào sau câu này.
+
 - Chỉ có hai prompt: Prompt 1 dành cho SRC Discovery trong NotebookLM; Prompt 2 dành cho AI Advisory Council. Prompt 1 không bao gồm một giai đoạn NotebookLM Research lần hai.
 - **Chỉ nội dung thực sự gửi vào ô chat NotebookLM** có giới hạn nội bộ tối đa **3.200 ký tự mỗi lượt**, tính cả dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng. Mức này được suy ra từ mẫu thử khoảng 3.919 ký tự mà PO xác nhận NotebookLM chấp nhận; 3.200 ký tự thấp hơn khoảng 18,35% để chừa khoảng an toàn 15–20%.
 - Đây là quy ước vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức của Google.

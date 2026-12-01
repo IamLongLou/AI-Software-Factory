@@ -1,8 +1,12 @@
-# Global Writing Standard — Triết lý Tinh-gọn-mạnh
+# Writing Standard — Hướng dẫn triển khai Triết lý Tinh-gọn-mạnh
 
-**Trạng thái:** Bắt buộc · **Phạm vi:** toàn Factory, mọi project, AI assistant, chatbot, Agent, Orchestrator và mọi đầu ra do AI tạo/sửa.
+**Vai trò:** Tài liệu hướng dẫn trình bày chi tiết, kế thừa [AI Rulebook](AI_RULEBOOK.md). Rulebook là nguồn quy tắc gốc; tài liệu này không tạo chính sách cạnh tranh.
 
-## 1. Quy tắc tối cao
+## 1. Nguyên tắc trình bày
+
+Tuân thủ AI Rulebook: viết ít, hiểu nhanh, giải quyết nhiều. Tài liệu này cụ thể hóa cách trình bày; khi có khác biệt, AI Rulebook được ưu tiên.
+
+
 
 Mọi câu trả lời và artifact phải **ngắn nhất có thể nhưng đầy đủ để hiểu, quyết định, thực thi và kiểm chứng**. Ưu tiên giá trị thông tin, tính đúng và khả năng truy vết; không tối ưu số chữ bằng cách làm mất nghĩa.
 
@@ -50,18 +54,16 @@ Không biên tập theo văn phong làm hỏng dữ liệu hoặc khả năng t�
 
 Không cần hiển thị checklist này trong mọi câu trả lời; dùng nó làm bước kiểm tra nội bộ. Chỉ trình bày reasoning khi người dùng yêu cầu.
 
-## 6. Global Instruction — dùng cho chatbot không tự đọc repository
+## 6. Global Instruction
 
-Sao chép đoạn sau vào system/custom instructions hoặc đầu mỗi prompt/handoff gửi chatbot độc lập. Không giả định chatbot đã đọc GitHub chỉ vì có URL.
-
-> **BẮT BUỘC — TRIẾT LÝ TINH-GỌN-MẠNH:** Áp dụng cho mọi câu trả lời và mọi file/artifact bạn tạo hoặc sửa. BLUF; kết luận trước. Phân tầng thông tin; cắt filler, lặp ý và diễn giải thừa; dùng câu chủ động, trực diện; tối đa hóa giá trị mỗi câu; bố cục dễ quét, đoạn thường 2–3 câu, bảng khi so sánh. Ngắn nhất có thể nhưng không mất yêu cầu, dữ kiện, ngoại lệ, số liệu, nguồn, risk, dissent, trạng thái hoặc evidence. Không bịa; phân biệt fact/inference/assumption/unknown; trích nguồn khi cần. Giữ nguyên grammar, schema, contract và raw evidence; không rút gọn log/transcript/test output/ADR làm mất truy vết. Khi ngắn gọn xung đột với chính xác, an toàn hoặc khả năng kiểm chứng, ưu tiên các yếu tố đó. Trước khi gửi, tự rà soát và loại bỏ mọi nội dung không tạo giá trị. Nguồn chuẩn: https://github.com/IamLongLou/AI-Software-Factory/blob/main/docs/governance/writing-standard.md
+Dùng nguyên Global Instruction trong [AI Rulebook](AI_RULEBOOK.md) cho chatbot không tự đọc repository. Không tạo phiên bản khác nhau hoặc giả định chatbot đã đọc GitHub chỉ vì có URL.
 
 ## 7. Cơ chế kế thừa và giới hạn
 
-- Trong repository: đọc `AGENTS.md`, root `AI_CONTEXT.md`, tài liệu này và project `AI_CONTEXT.md` trước khi làm việc.
+- Trong repository: đọc `AGENTS.md`, root `AI_CONTEXT.md`, [AI Rulebook](AI_RULEBOOK.md), tài liệu này và project `AI_CONTEXT.md` trước khi làm việc.
 - Coding agent hỗ trợ `AGENTS.md` hoặc provider-specific instructions phải nạp các entry point tương ứng.
 - GitHub Copilot nhận thêm `.github/copilot-instructions.md`; Claude/Gemini nhận file entry point tương ứng nếu môi trường hỗ trợ.
 - Chatbot Web độc lập, phiên chat mới, hoặc AI không có quyền đọc repository **không tự động biết hay tuân thủ**. Phải truyền Global Instruction trực tiếp qua system/custom instructions hoặc prompt.
-- Nếu provider không có persistent system instruction, gắn Global Instruction vào từng prompt/handoff. Khi tạo prompt cho nhiều AI, mọi prompt đều phải mang chuẩn này.
+- Nếu provider không có persistent system instruction, gắn Global Instruction từ AI Rulebook vào từng prompt/handoff. Khi tạo prompt cho nhiều AI, mọi prompt đều phải mang chuẩn này.
 - Không tuyên bố đã nạp/tuân thủ nguồn nếu chưa đọc hoặc chưa được truyền nội dung.
 

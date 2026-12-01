@@ -8,6 +8,8 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 ## Architecture
 - [Factory Architecture](architecture/factory-architecture.md)
 - [Đặc tả luồng nghiên cứu và tham mưu Tầng 1–2](architecture/tiers/tier-1-2-research-council-workflow.md)
+- [Nghiên cứu thiết kế luồng hai prompt và Hội đồng hai giai đoạn](research/ai-coordination/two-prompt-council-pipeline.md)
+- [Đặc tả chatbot tạo Prompt 2 Continuation](research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
 - [Runbook Ban tham mưu AI — ChatGPT chuẩn bị, NotebookLM nghiên cứu, AI Conversation phản biện](operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)
 - [Tier 2 — AI Conversation](architecture/tiers/tier-2-ai-conversation.md)
 - [Tier 5 — Paperclip + LangGraph](architecture/tiers/tier-5/architecture.md)
@@ -24,6 +26,8 @@ Tài liệu cấp Factory được tổ chức theo mục đích sử dụng. M�
 - [Factory Charter](governance/charter.md)
 
 ## Research
+- [Nghiên cứu luồng hai prompt và AI Council Continuation](research/ai-coordination/two-prompt-council-pipeline.md)
+- [Đặc tả Prompt 2 Continuation](research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
 - [Tooling Landscape](research/tooling-landscape.md)
 - [AI Roundtable Requirements and OpenTeam Audit](research/audits/ai-roundtable-requirements-and-openteam-audit.md)
 

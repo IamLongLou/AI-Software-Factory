@@ -7,7 +7,7 @@ Chỉ nội dung đã merge vào `main` mới là trạng thái chuẩn; branch/
 
 | Tầng | Chức năng | Baseline / trạng thái |
 |---|---|---|
-| 1 | Idea & SRC Research | Chatbot tạo đúng 2 prompt; NBLM tìm SRC; PO chọn nguồn. |
+| 1 | Idea & SRC Research | Chatbot tạo đúng 2 prompt; NotebookLM tìm SRC; PO chọn nguồn. |
 | 2 | AI Advisory Council | AI Conversation Web-tab first; PO chủ trì và quyết định. Extension/connector cần PoC. |
 | 3 | Builder (tùy chọn) | Google AI Studio Build tạo scaffold/prototype khi hữu ích; phải review artifact. |
 | 4 | Factory Platform Enablement | Chuẩn bị host, công cụ và security cho Tầng 5; **không phát triển sản phẩm**. Cài đặt/Gateway/quyền chưa xác minh đầy đủ. |

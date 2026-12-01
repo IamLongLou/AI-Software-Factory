@@ -1,34 +1,33 @@
 # AI Software Factory
 
-**AI Software Factory** là workbench phát triển phần mềm do con người chỉ huy, phối hợp AI cố vấn, Builder tùy chọn và AI Agent Organization để nghiên cứu, xây dựng, kiểm thử, nghiệm thu và hoàn thiện sản phẩm.
+**Workbench phát triển phần mềm do con người chỉ huy; ưu tiên tối thượng: học hỏi.** AI và công cụ phối hợp nghiên cứu, thiết kế, xây dựng, kiểm thử và cải tiến nhiều sản phẩm. Không phải mọi thử nghiệm đều phải tạo sản phẩm hoàn chỉnh.
 
-**Mục tiêu tối thượng: HỌC HỎI.** Prototype và sản phẩm là kết quả có thể đạt được khi khả thi và hữu ích, không phải nghĩa vụ của mọi thử nghiệm.
+## Nguyên tắc
 
-## Nguyên tắc cốt lõi
+- PO giữ quyền quyết định cuối cùng.
+- Adopt → Adapt → Build → Own; không tự xây khi giải pháp sẵn có đáp ứng.
+- Ưu tiên cloud inference, quota hợp lệ và provider có thể thay thế.
+- Least privilege; không tự đổi scope, cấp quyền, merge hoặc deploy.
+- Chỉ báo hoàn thành khi có evidence.
+- Tài liệu theo **Triết lý Tinh-gọn-mạnh**: BLUF, ít chữ, mật độ thông tin cao, không mất nghĩa hoặc evidence.
 
-- Con người giữ quyền quyết định cuối cùng.
-- Ưu tiên tận dụng công cụ, framework và Agent có sẵn trước khi tự xây.
-- Ưu tiên dịch vụ AI đám mây, quota hợp lệ và khả năng thay thế provider.
-- Phân quyền tối thiểu; không tự ý sửa phạm vi, merge hoặc deploy.
-- Chỉ tuyên bố hoàn thành khi có bằng chứng kiểm chứng.
+## Cấu trúc repository
 
-## Repository layout
+| Đường dẫn | Vai trò |
+|---|---|
+| `AI_CONTEXT.md` | Quy tắc bắt buộc cho AI/Agent |
+| `docs/` | Vision, architecture, operations, governance, research |
+| `projects/<id>/` | Source, dependency, tài liệu, test và state riêng |
+| `platform/` | Chỉ thêm khi có thành phần platform triển khai thực tế |
 
-- `docs/` — tài liệu, kiến trúc, vận hành, governance và nghiên cứu cấp Factory.
-- `platform/` — nền tảng thực thi Factory; chỉ bổ sung khi có thành phần triển khai thực tế.
-- `projects/` — source code, tài liệu và kiểm thử của từng sản phẩm độc lập.
-- `AI_CONTEXT.md` — quy tắc bắt buộc cho AI/Agent làm việc trong repository.
+Bắt đầu: [Documentation Index](docs/README.md) → [AI Context](AI_CONTEXT.md) → tài liệu project được giao.
 
-Bắt đầu tại [Documentation Index](docs/README.md), sau đó đọc [AI Context](AI_CONTEXT.md).
+## Project
 
-## Projects
+Xem [Projects Index](docs/operations/projects-index.md) hoặc [projects/](projects/README.md).
 
-Xem [danh mục project](docs/operations/projects-index.md) hoặc [thư mục projects](projects/README.md).
+## Thay đổi
 
-## Quy trình thay đổi
+Mọi thay đổi vào `main` qua PR và PO approval. Không commit secret, dữ liệu người dùng thật hoặc nội dung chưa được phép công khai.
 
-Mọi thay đổi vào `main` phải qua Pull Request và được Product Owner xem xét/phê duyệt. Không commit secret, token, dữ liệu người dùng thật hoặc nội dung chưa được phép công khai.
-
-**Repository:** `IamLongLou/AI-Software-Factory`  
-**Visibility:** Public  
-**Mô hình:** Factory monorepo — tài liệu và nền tảng dùng chung + các project độc lập
+**Repository:** `IamLongLou/AI-Software-Factory` · **Visibility:** Public · **Mô hình:** Factory monorepo.

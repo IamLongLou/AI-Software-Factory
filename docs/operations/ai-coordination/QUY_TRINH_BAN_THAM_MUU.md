@@ -1,158 +1,75 @@
-# Quy trình vận hành Ban tham mưu AI — hai prompt, hai giai đoạn
+# Runbook Ban tham mưu AI — hai prompt, hai giai đoạn
 
-**Ngày cập nhật:** 2026-12-01  
-**Chế độ:** Manual-first; PO điều khiển từng bước.
+**Chế độ:** Manual-first · **PO chủ trì và quyết định cuối.**
 
-## 1. Mục tiêu và nguyên tắc
+## Luồng chuẩn
 
-Chatbot nhận vấn đề PO và tạo **đúng hai prompt ngay từ đầu**:
-- Prompt 1 — SRC Discovery cho Gemini Notebook (NotebookLM).
-- Prompt 2 — AI Advisory Council Continuation cho Hội đồng AI.
+**PO Problem → tạo đồng thời đúng 2 prompt → chạy P1 NBLM → PO chọn SRC → đưa vấn đề + SRC vào AI Conversation → Giai đoạn 1 → gửi P2 → Giai đoạn 2 → DeepSeek Summary → PO quyết định.**
 
-Hai prompt được tạo đồng thời từ cùng một Research Contract. Prompt 2 được tạo sẵn nhưng chưa gửi; nó không thể biết trước SRC Discovery hoặc cuộc thảo luận đầu. Prompt 2 chỉ có quy tắc đọc history thực tế và tiếp tục, không chứa kết quả giả định.
+- **P1:** NBLM/Gemini Notebook tìm và đề xuất SRC.
+- **P2:** AI Conversation tiếp tục từ history thực tế; tạo sẵn nhưng chỉ gửi sau Giai đoạn 1.
+- Hai prompt dùng chung Research ID, mục tiêu và scope. Không tạo Contract/command/handoff riêng, Prompt 3 hoặc Research Command thứ hai.
+- **Triết lý Tinh-gọn-mạnh:** P1 mục tiêu 2.500–2.700 ký tự, không vượt ngưỡng nội bộ 3.200; P2 không có trần kỹ thuật nhưng phải cô đọng, bỏ ý lặp/lời dẫn. [Đặc tả](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
-**Luồng bắt buộc:** PO Problem → Prompt 1 + Prompt 2 được tạo → Prompt 1 chạy trong Gemini Notebook → đưa SRC + vấn đề PO vào AI Conversation → Hội đồng thảo luận Giai đoạn 1 → gửi Prompt 2 → Hội đồng tiếp tục Giai đoạn 2 → DeepSeek Summary → PO quyết định.
+## 1. Prompt 1 — SRC Discovery
 
-Không gửi Prompt 2 trước thảo luận đầu. Không dán SRC sau Prompt 2. Không tạo Prompt 3, Research Command thứ hai hoặc Council Handoff.
+PO chạy P1 trên Gemini Notebook. Ưu tiên nguồn chính thức/sơ cấp, documentation, specification, tiêu chuẩn, changelog, repository và nghiên cứu gốc; tìm cả bằng chứng ủng hộ/phản biện.
 
-## 2. Chuẩn bị hai prompt
+Mỗi nguồn cần: tên, tổ chức/tác giả, ngày/phiên bản, URL, loại nguồn, claim liên quan và giới hạn. Không tìm được nguồn thì xuất Search Brief có query/domain; không bịa nguồn.
 
-### Bước 1 — PO cung cấp Research Contract
+PO kiểm tra xuất xứ, tính liên quan, ngày/phiên bản và URL. Chỉ chuyển nguồn PO chọn; SRC Discovery Results là danh sách ứng viên, không phải kết luận đã xác minh.
 
-Đầu vào gồm: câu hỏi/vấn đề, project context, mục tiêu, phạm vi, câu hỏi nghiên cứu, ràng buộc, nguồn/tài liệu đã có, yêu cầu về độ mới và deliverables.
+## 2. Giai đoạn 1 — AI Conversation
 
-### Bước 2 — Chatbot tạo cả hai prompt
+Đưa vào Conversation Topic/context:
+1. Research ID và vấn đề PO.
+2. Project Context, mục tiêu và scope cần thiết.
+3. Toàn bộ SRC Discovery Results, metadata và URL.
 
-Chatbot trả đúng hai prompt trong một lần:
-- Prompt 1: Nghiên cứu SRC.
-- Prompt 2: Hội đồng tư vấn tiếp nối.
+**Chưa gửi P2.** Nếu chia SRC, đánh số PHẦN x/N, giữ nguyên nội dung và xác nhận participant nhận đủ trước rounds. Không giả định UI hỗ trợ multi-part khi chưa PoC.
 
-Cả hai phải dùng chung Research ID và cùng problem/scope/goal. Prompt 2 phải tự chứa phần context đã biết và được viết theo điều kiện: khi được gửi ở giai đoạn sau, AI phải đọc history thật, lập Continuity Map và tiếp tục. Không có dữ liệu tương lai trong Prompt 2.
+Membership PO hiện muốn dùng: **ChatGPT** (Lead Deep Researcher/Analyst), **Gemini/Gehihi** (Independent Researcher/Challenger), **DeepSeek** (participant + Lead Synthesizer); AI khác do PO chọn. Nếu chọn Cassiopeia/DeepSeek làm Summarizer, vẫn phải thêm DeepSeek làm participant.
 
-**Chuẩn viết:** chỉ xuất hai khối prompt, không tạo Contract/command/handoff riêng. Prompt 1 tối đa 3.200 ký tự, nên ở mức 2.500–2.700; Prompt 2 không có trần kỹ thuật nhưng phải cô đọng, bỏ mọi câu lặp/lời dẫn. Mỗi câu phải mang dữ kiện, hành động, ràng buộc hoặc đầu ra. [Đặc tả chuẩn](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+Khuyến nghị 3 rounds: Independent Position → Cross-Review → Rebuttal/Revision. Semantics rounds/final summary cần xác minh trên phiên thật. Lưu transcript + Summary Giai đoạn 1 trong kho phù hợp; không commit transcript riêng lên repository Public.
 
-## 3. Giai đoạn A — SRC Discovery
+## 3. Giai đoạn 2 — Prompt 2 Continuation
 
-### Bước 3 — Chạy Prompt 1
+Sau khi Giai đoạn 1 kết thúc, gửi nguyên văn P2 đã tạo từ đầu; không tạo lại hoặc đổi Research ID/scope.
 
-PO dùng Prompt 1 trên Gemini Notebook (tên cũ NotebookLM). Prompt 1 chỉ làm SRC Discovery:
-- Tìm nguồn chính thức/sơ cấp, documentation, specification, tiêu chuẩn, changelog, repository và nghiên cứu gốc.
-- Tìm cả nguồn ủng hộ và phản biện.
-- Ghi tên tài liệu, tác giả/tổ chức, ngày/phiên bản, URL trực tiếp, loại nguồn, nội dung liên quan, lý do đề xuất và giới hạn.
-- Nếu không thể tìm nguồn, xuất Search Brief gồm query/domain cụ thể; không bịa nguồn.
+Hội đồng đọc history thực tế, lập Continuity Map ngắn, xác định SRC/claims/evidence/consensus/dissent/việc còn mở; tập trung gap, nguồn mâu thuẫn và phản biện chưa giải quyết. Không reset hoặc lặp phần đã hoàn thành.
 
-### Bước 4 — PO kiểm tra SRC
+- **ChatGPT:** phân tích sâu; kiểm tra logic, giả định, phản ví dụ, trade-off và rủi ro.
+- **Gemini:** nghiên cứu độc lập, thách thức kết luận, đề xuất phương án khác.
+- **DeepSeek:** tiếp tục debate, sau đó tổng hợp.
 
-PO kiểm tra độ liên quan, nguồn gốc, ngày/phiên bản và URL. Kết quả này là SRC Discovery Results, không tự động là kết luận đã xác minh. Giữ nguyên kết quả/metadata/URL cần thiết để chuyển sang AI Conversation.
+Summary phân loại FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; nêu evidence, dissent, trade-off, confidence, rủi ro/PoC và quyết định cần PO. Đồng thuận đa số không thay bằng chứng.
 
-## 4. Giai đoạn B — AI Conversation thảo luận đầu tiên
+## 4. Mất history hoặc không gửi tiếp được
 
-### Bước 5 — Khởi tạo phiên AI Conversation bằng SRC
+Ưu tiên gửi P2 trong conversation cũ nếu participant còn history. Nếu không, mở continuation session với Research Contract/Research ID, SRC Discovery Results, transcript đầy đủ + Summary Giai đoạn 1 và P2 nguyên văn.
 
-Đưa vào Conversation Topic hoặc vùng context khởi tạo:
-1. Research ID.
-2. Vấn đề/câu hỏi PO và Project Context cần thiết.
-3. Toàn bộ SRC Discovery Results.
-4. Metadata, URL, đánh số phần và ghi nhận phần còn thiếu nếu có.
+Đối chiếu phần có/thiếu; không giả vờ đã đọc dữ liệu không được cấp. Không dùng riêng Summary khi cần truy vết chi tiết.
 
-**Chưa gửi Prompt 2.** Gói trên là context/đầu vào mở phiên, không phải prompt thứ ba.
+## 5. UI và truyền tải — chưa xác minh
 
-Nếu extension cho phép chia phần trước khi bắt đầu, đánh số liên tục theo dạng SRC DISCOVERY — PHẦN x/N, giữ nguyên nội dung và kiểm tra mọi participant đã nhận đủ trước khi chạy. Nếu giao diện chỉ nhận một Conversation Topic, phải PoC khả năng nạp bộ SRC đủ dài và xác nhận không bị cắt trước khi chạy rounds; không tự suy đoán khả năng multi-part.
+- **Conversation Topic:** vấn đề + context + SRC để mở Giai đoạn 1.
+- **Rounds:** mỗi AI trả lời một lượt/round theo nhãn UI; 3 rounds là khuyến nghị, cần PoC.
+- **Summarizer:** DeepSeek/Cassiopeia; thêm DeepSeek làm participant nếu muốn nó debate.
+- **Message to agents / delivery round:** phương án thử nghiệm đặt P2 theo lịch (ví dụ Round 4/6), không phải luồng chuẩn. Chỉ dùng sau PoC xác nhận timing, delivery, history và final-summary behavior.
+- 5.000–8.000 ký tự/tin nhắn là heuristic, không phải hard limit. Log 32.777/36.399 không chứng minh giới hạn 32.777.
+- Ngưỡng P1 NBLM 3.200 ký tự là thử nghiệm nội bộ, không phải giới hạn Google và không áp dụng cho AI Conversation.
+- Khi partial input/mismatch/timeout: dừng, kiểm tra nội dung thực nhận, gửi lại đúng phần thiếu; không retry mù.
 
-### Bước 6 — Cấu hình Council
+## 6. Đầu ra và quyết định
 
-Cấu hình hiện tại PO muốn dùng:
-- ChatGPT — participant, Lead Deep Researcher/Analyst.
-- Gemini (Gehihi) — participant, Independent Researcher/Challenger.
-- DeepSeek — participant, đồng thời là Lead Synthesizer.
+DeepSeek Summary gồm: kết luận; SRC/evidence; đóng góp từng AI; consensus/dissent; phản biện đã xử lý; phương án/trade-off; recommendation/confidence; rủi ro/assumption; PoC; quyết định cần PO.
 
-AI khác do PO chọn; không khóa mọi người dùng vào cùng bộ thành viên.
+Summary là đề xuất. PO approve/reject/defer; không dùng majority vote thay evidence.
 
-Nếu UI Summarizer hiển thị Cassiopeia (chat.deepseek.com), chọn nó để viết Summary. Đồng thời thêm DeepSeek vào danh sách participant; Summarizer-only không phải là participant.
+## 7. Bảo mật và lưu trữ
 
-### Bước 7 — Chạy thảo luận Giai đoạn 1
+PO duyệt nội dung trước khi gửi provider. Không gửi secret, cookie, password, token, dữ liệu cá nhân hoặc source private tới provider chưa được đánh giá. Lưu P1/P2, SRC và transcript trong kho PO kiểm soát; không commit nội dung riêng lên repo Public.
 
-Khuyến nghị cấu hình 3 rounds:
-1. Independent Position.
-2. Cross-Review / Challenge.
-3. Rebuttal / Revision.
+## Tài liệu chuẩn
 
-Theo nhãn UI, mỗi AI trả lời một lần trong mỗi round và có final summary round riêng. Cần xác nhận hành vi này trên phiên thật.
-
-Sau khi kết thúc, lưu toàn bộ transcript, các câu trả lời và Summary giai đoạn 1 vào Note-thao-luan.md do PO quản lý bên ngoài project hoặc nơi lưu riêng phù hợp. Không commit transcript thô/riêng tư lên repository.
-
-## 5. Giai đoạn C — Gửi Prompt 2 và tiếp tục
-
-### Bước 8 — Gửi Prompt 2
-
-Chỉ sau khi Giai đoạn 1 kết thúc, PO gửi nguyên văn **Prompt 2 đã được chatbot tạo ở Bước 2**.
-
-Prompt 2 không phải prompt mới tạo lại. Không sửa phần research question/Research ID làm lệch Contract. Nếu chia thành nhiều tin nhắn, đánh số đầy đủ và kiểm tra mỗi participant đã nhận hết.
-
-### Bước 9 — Continuation Review
-
-Khi nhận Prompt 2, Hội đồng phải:
-- Đọc toàn bộ history thực tế đang được cung cấp.
-- Xác định SRC, lập luận, evidence, phản biện, consensus/dissent, kết luận tạm thời.
-- Lập Continuity Map ngắn.
-- Tập trung phần còn thiếu, không lặp lại từ đầu.
-- Nghiên cứu bổ sung và kiểm tra nguồn gốc/ngày/phiên bản.
-- ChatGPT làm phân tích chuyên sâu nhất.
-- Gemini phản biện độc lập và đưa phương án khác.
-- DeepSeek tiếp tục tham gia debate, rồi viết Summary cuối khi các lượt hoàn tất.
-
-Summary phải tách FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; giữ lại bất đồng có căn cứ.
-
-## 5A. Phương án lên lịch Prompt 2 — chỉ sau PoC
-
-Có thể thử đặt Prompt 2 vào **Message to the agents during the conversation** và chọn vòng giao (ví dụ Round 4 trong tổng 6 rounds), để tránh phải gửi thủ công khi Phase 1 kết thúc. Mốc 1–3/4–6 chỉ là cấu hình thử nghiệm.
-
-Không coi đây là tính năng đã xác minh: cần kiểm tra thời điểm giao, participant nhận, context/history được giữ và số lượt còn lại sau chuyển pha. Chỉ áp dụng nếu PoC đạt; chi tiết tại [PoC Scheduled Message](../../research/ai-coordination/scheduled-message-phase2-poc.md). Nếu không đạt, giữ quy trình manual-first ở các bước 8–9.
-
-## 6. Nếu extension không cho tiếp tục cùng conversation
-
-Khả năng gửi tin nhắn sau final summary và khả năng cấp full history cho mọi participant **chưa được xác minh**.
-
-- Thử gửi Prompt 2 vào cùng conversation sau khi Giai đoạn 1 hoàn tất.
-- Nếu UI không nhận thêm input, hoặc AI không đọc được history, mở continuation conversation mới.
-- Gói CONTINUATION phải bao gồm Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1, Summary giai đoạn 1 và Prompt 2 nguyên văn.
-- Gắn cùng Research ID và nói rõ đây là tiếp nối; không khởi động đề tài mới.
-- Không chỉ dùng Summary thay transcript khi cần truy vết phản biện/nguồn. Nếu thiếu transcript, ghi rõ.
-- Nếu không thể cung cấp đủ context, không yêu cầu AI giả vờ đã đọc; dừng và phục hồi dữ liệu trước.
-
-## 7. Quy tắc dùng các trường UI
-
-- Conversation Topic: mở đầu bằng PO problem + Research Contract + SRC.
-- Rounds: số lượt mỗi AI trả lời một lần trong mỗi vòng theo nhãn UI; mặc định 3 vòng cho debate nếu PoC xác nhận.
-- Summarizer: chọn DeepSeek/Cassiopeia để viết Summary cuối; phải đồng thời chọn DeepSeek làm participant.
-- Message to the agents during the conversation / Round in which the message is delivered: là thông điệp trong một vòng được chọn theo nhãn UI; không thay cho Prompt 2 hậu thảo luận và không phải kênh nạp SRC nhiều phần.
-- Không khẳng định extension có resume sau final summary khi chưa kiểm thử.
-
-## 8. Chia phần và xử lý lỗi truyền tải
-
-- Chia tại ranh giới mục/tiểu mục khi có thể; giữ nguyên văn bản, bảng, URL và metadata.
-- Mục tiêu 5.000–8.000 ký tự/tin nhắn là heuristic thận trọng, không phải giới hạn chính thức của extension.
-- Nếu extension báo partial input, mismatch hoặc timeout, dừng phần kế tiếp; kiểm tra nội dung thực tế đã nhận và xác định phần thiếu/trùng. Gửi lại đúng phần lỗi; không retry mù.
-- Một log nhận 32.777/36.399 ký tự không chứng minh hard limit 32.777.
-- Nội dung Prompt 1 gửi vào ô chat Gemini Notebook có ngưỡng nội bộ 3.200 ký tự mỗi lượt theo thử nghiệm PO, tạo khoảng an toàn khoảng 15–20% so với mẫu 3.919 ký tự từng được chấp nhận. Đây không phải giới hạn chính thức do Google công bố. Không áp dụng cho AI Conversation.
-
-## 9. Đầu ra và quyết định
-
-DeepSeek Summary cuối gồm: Executive Summary; SRC/evidence; position từng AI; consensus; dissent; phản biện đã xử lý; so sánh phương án/trade-off; recommendation và confidence; rủi ro/giả định; PoC cần làm; câu hỏi PO quyết định.
-
-DeepSeek chỉ đề xuất. PO là người approve/reject/defer và quyết định bước tiếp theo. Không dùng majority vote để thay evidence.
-
-## 10. Quy tắc bảo mật và lưu trữ
-
-- PO duyệt nội dung trước khi gửi đến từng provider.
-- Không đưa secret, cookie, password, token, dữ liệu cá nhân hoặc source code private tới provider chưa được đánh giá.
-- Lưu Prompt 1, Prompt 2, SRC result, transcript phase 1, transcript phase 2 và summary trong Note-thao-luan.md ngoài source/project cần bảo vệ hoặc kho private do PO quản lý.
-- Không commit transcript thô hoặc nội dung riêng tư lên repository chia sẻ.
-- Luồng này là manual-first; không hàm ý browser automation, API, billing, local execution hoặc GitHub write đã được triển khai.
-
-## 11. Tài liệu chuẩn
-
-- [Thiết kế tổng thể hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md)
-- [Đặc tả Prompt 2 Continuation](../../research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md)
-- [Đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md)
-- [Tầng 2 — AI Conversation](../../architecture/tiers/tier-2-ai-conversation.md)
+[Thiết kế hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md) · [Đặc tả P2](../../research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md) · [Workflow Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) · [Tầng 2](../../architecture/tiers/tier-2-ai-conversation.md).

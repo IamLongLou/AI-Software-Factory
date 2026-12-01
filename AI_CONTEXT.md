@@ -157,14 +157,29 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
 
 
-## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
+## 12. Ranh giới năm tầng và dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC Research:** Product Owner đưa yêu cầu cho chatbot; chatbot tạo đúng hai prompt; Prompt 1 yêu cầu NBLM tìm SRC; PO kiểm tra và chuyển vấn đề + SRC vào AI Conversation để mở Giai đoạn 1; chỉ sau khi Giai đoạn 1 kết thúc mới gửi Prompt 2.
-- **Tầng 2 — AI Advisory Council:** Product Owner chủ trì AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; các AI kiểm tra trực tiếp SRC được chuyển từ NotebookLM, phân tích, phản biện và đánh giá kết luận; approved brief/decision được ghi vào GitHub.
-- **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa artifact lên GitHub.
-- **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chỉ chuẩn bị, cài/configure, bảo mật và kiểm chứng môi trường/nền tảng để Tầng 5 hoạt động. Không hoàn thiện sản phẩm hoặc sửa backlog sản phẩm.
-- **Tầng 5 — AI Agent Organization & SDLC Execution:** Paperclip quản lý tổ chức/Agent; LangGraph điều phối SDLC workflow; Agent Workforce thực thi nhiệm vụ chuyên môn qua Runtime/AI Access; QA/Quality Gates kiểm soát chất lượng; Product Delivery chuẩn bị acceptance/release/handover. Human-in-the-loop, Governance & Observability và Quota & Resource Management là năng lực xuyên suốt.
-- **NotebookLM** là Knowledge & Memory Service xuyên tầng, không phải một tầng và không phải source of truth. Trong luồng Tầng 1–2 này, nó hỗ trợ SRC Discovery; kết quả được PO chuyển sang AI Conversation để các AI kiểm tra và phân tích. NotebookLM không có quyền phê duyệt hoặc tự sửa GitHub.
-- **GitHub** là System of Record cho approved brief/decisions, source, branch, commit, PR, Issues/Projects, Actions và evidence. Paperclip giữ trạng thái tổ chức/điều hành; task mapping với GitHub phải được thiết kế để tránh hai trạng thái xung đột.
-- **Execution Security** là policy xuyên suốt: Workspace Isolation, Gateway-only Execution, Restricted GUI. Gateway chưa triển khai; không tuyên bố local agents đã có quyền thao tác hệ thống an toàn.
-- Product Owner giữ quyền quyết định scope, thay đổi kiến trúc trọng yếu, quyền nhạy cảm, chi phí, merge/release/deploy và ngoại lệ rủi ro.
+- **Tầng 1 — Idea & SRC:** chatbot tạo đúng hai prompt; Prompt 1 cho NBLM tìm SRC, Prompt 2 cho AI Conversation và chỉ gửi sau Giai đoạn 1.
+- **Tầng 2 — AI Advisory Council:** PO chủ trì; ChatGPT phân tích sâu, Gemini phản biện, DeepSeek tham gia và tổng hợp. Membership do PO chọn.
+- **Tầng 3 — Builder:** AI Studio Build tạo scaffold/prototype khi cần; PO review artifact.
+- **Tầng 4 — Platform Enablement:** chuẩn bị và kiểm chứng nền tảng cho Tầng 5; không làm backlog hoặc hoàn thiện sản phẩm.
+- **Tầng 5 — AI Organization & SDLC:** Paperclip quản trị organization/Agent; LangGraph điều phối workflow; Workforce thực thi; Runtime/AI Access kết nối model/tool; QA gates kiểm soát; Product Delivery bàn giao.
+- **NotebookLM:** Knowledge & Memory Service, không phải tầng/source of truth và không có quyền phê duyệt.
+- **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR, Issues/Projects và evidence.
+- **Execution Security:** policy xuyên tầng theo MEM-007; Gateway chưa triển khai. Paperclip approval/LangGraph interrupt không thay thế OS isolation.
+
+## 13. Triết lý Tinh-gọn-mạnh — chuẩn viết Markdown
+
+**Mục tiêu:** tối đa hóa thông tin và giá trị trong từng câu; người đọc nắm kết luận trong vài giây nhưng vẫn đủ dữ kiện để hiểu, quyết định và kiểm chứng.
+
+1. **BLUF — kết luận trước:** mở đầu bằng kết luận/yêu cầu/hành động; sau đó xếp tác động, lý do, dữ liệu và phụ lục.
+2. **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → nguồn/phụ lục. Không buộc người đọc đi qua quá trình suy luận mới thấy kết luận.
+3. **Cắt chữ mạnh tay:** bỏ từ đệm, lời dẫn, tính từ/trạng từ rỗng, ý lặp và giải thích hiển nhiên. Dùng động từ chủ động thay danh từ hóa; ưu tiên câu khẳng định, chủ thể rõ.
+4. **Mật độ thông tin:** mỗi câu/bullet phải thêm dữ kiện, quyết định, điều kiện, hành động hoặc bằng chứng. Gộp ý liên quan nếu vẫn dễ đọc; không kéo câu thành đoạn khó quét.
+5. **Bố cục dễ quét:** đoạn tối đa 2–3 câu; heading nêu kết luận/chủ đề; bullet cho hành động/điều kiện; bảng cho so sánh/tham số; in đậm có chọn lọc. Không lạm dụng bảng hoặc bold.
+6. **Giữ nguyên nghĩa:** không bỏ quyết định, yêu cầu, ngoại lệ, số liệu, ID, ngày/phiên bản, URL, risk, dissent, trạng thái hay evidence. Ngắn hơn nhưng không mơ hồ.
+7. **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới nguồn chi tiết thay vì sao chép.
+8. **Bảo toàn hồ sơ:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn làm mất khả năng truy vết. Changelog/archive là lịch sử; chỉ đính chính có ghi nhận.
+
+Áp dụng mặc định cho README, hướng dẫn, overview, architecture, workflow, policy và báo cáo. Với tài liệu kỹ thuật/kiểm chứng, ưu tiên tính chính xác và khả năng tái hiện; không ép giảm dung lượng nếu chi tiết là cần thiết.
+

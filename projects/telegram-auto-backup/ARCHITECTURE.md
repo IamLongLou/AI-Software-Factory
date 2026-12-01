@@ -1,107 +1,87 @@
-# Kiến trúc tổng thể hệ thống — Telegram Auto Backup
+# Kiến trúc Telegram Auto Backup — Desktop Edition
 
-Tài liệu này mô tả kiến trúc mục tiêu của **Telegram Auto Backup – Desktop Edition** sau khi hiệu chỉnh QA. Các sơ đồ Mermaid và đặc tả chi tiết được lưu trong `docs/architecture/` và `docs/database/`.
+**Trạng thái:** Kiến trúc mục tiêu đã hiệu chỉnh QA; implementation/Windows Spike chưa xác minh đầy đủ. Chi tiết: `docs/architecture/`, `docs/database/`, [QA Corrections](docs/reports/QA_CORRECTIONS.md).
 
-## 1. Phân tách ba tầng và chuẩn hóa Workspace
+## 1. Ba tầng và Single Source of Truth
 
-| Thành phần | Vị trí chuẩn duy nhất | Công nghệ | Trách nhiệm chính | Không được phép làm |
+| Thành phần | Vị trí chuẩn | Công nghệ | Trách nhiệm | Ranh giới |
 |---|---|---|---|---|
-| **React Renderer** | `apps/desktop/renderer/` | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide Icons | Giao diện 8 trang, chế độ Sáng/Tối, hiển thị tiến độ/nhật ký, gọi IPC qua `window.backupApi`. | Truy cập Node.js `fs`/`child_process`, lưu secret, kết nối Telegram hoặc SQLite. |
-| **Electron Preload** | `apps/desktop/electron/preload/` | TypeScript, `contextBridge`, `ipcRenderer` | Cung cấp API phạm vi hẹp, có kiểm kiểu (`invoke`, `onEvent`) cho Renderer. | Chạy nghiệp vụ, giữ token, gọi trực tiếp Java stdout. |
-| **Electron Main** | `apps/desktop/electron/main/` | TypeScript, Electron, Electron Builder | Quản lý `BrowserWindow`, Windows System Tray, Windows Notifications, hộp thoại chọn thư mục, vòng đời tiến trình Java và cầu nối JSON-RPC. | Quét tệp, tính SHA-256, upload Telegram, đọc/ghi SQLite trực tiếp. |
-| **Java 21 Backend** | `backend/java/` | Java 21, Maven, SQLite JDBC, JNA, JUnit 5, TDLight Java (chờ Spike) | Toàn bộ nghiệp vụ lõi: quét tệp, SHA-256 streaming, quản lý phiên bản, hàng đợi upload, rate limiter, retry, FloodWait, Crash Reconciliation, khôi phục/xác minh, SQLite, bảo vệ credential và MTProto Client. | Tự mở GUI riêng hoặc ghi secret ra stdout/nhật ký. |
+| React Renderer | `apps/desktop/renderer/` | React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide | 8 UI screens, state, progress/logs, `window.backupApi` | Không Node fs/child_process, secret, Telegram/SQLite |
+| Electron Preload | `apps/desktop/electron/preload/` | TypeScript, contextBridge, ipcRenderer | Typed API `invoke/onEvent` | Không business logic/token/Java stdout trực tiếp |
+| Electron Main | `apps/desktop/electron/main/` | Electron, TypeScript, Electron Builder | Window, Tray, notifications, folder dialog, Java lifecycle, JSON-RPC bridge | Không scan/hash/upload/SQLite |
+| Java Core | `backend/java/` | Java 21, Maven, SQLite JDBC, JNA, JUnit 5, TDLight (chờ Spike) | Nghiệp vụ, versioning, queue, Telegram, restore, persistence, credential security | Không GUI riêng hoặc log secret |
 
-### Quy tắc Single Source of Truth cho Frontend và tách dependency AI Studio
+**UI production chỉ ở `apps/desktop/renderer/`.** Root `src/` chỉ là AI Studio scaffold, không tạo frontend thứ hai. Loại `@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL` khỏi package desktop.
 
-- **Frontend duy nhất:** Toàn bộ mã nguồn giao diện sản phẩm (8 trang, components, state, IPC client) chỉ được đặt tại `apps/desktop/renderer/src/`. Thư mục `/src/` ở root project chỉ là template mặc định của Google AI Studio Build và không được phát triển thành frontend thứ hai. Khi bắt đầu Giai đoạn 5, nếu cần preview trên AI Studio, root Vite config chỉ làm entry trỏ về `apps/desktop/renderer/`, không nhân đôi mã nguồn.
-- **Tách dependency AI Studio:** Các gói và biến môi trường mặc định của AI Studio tại root (`@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL`) không thuộc sản phẩm desktop và phải bị loại khỏi `apps/desktop/package.json` khi đóng gói. Người dùng cuối không cần Gemini API Key.
+## 2. Java Backend — domain/modules
 
-## 2. Phân chia Domain / Module trong Java Backend
+| Module | Trách nhiệm |
+|---|---|
+| `ipc` | JSON-RPC 2.0 NDJSON qua stdin/stdout; command router và event emitter |
+| `config/security` | Settings; Bot Token/API ID/API Hash/Group ID qua Windows Credential Manager/DPAPI |
+| `scanner` | Multi-drive recursive scan, long paths (`\\?\`), exclusions, LastWriteTime, SHA-256 streaming 1 MB |
+| `versioning` | So SHA-256; SKIPPED hoặc tạo FileVersion theo LastWriteTime + sequence cùng ngày |
+| `queue/backup` | BackupJob/Item trong SQLite, priority queue, concurrency, retry, Crash Reconciliation |
+| `telegram` | MTProto Bot Auth, upload/download, FloodWait, history lookup sau crash |
+| `restore` | Restore theo version qua `.tmp`, SHA-256 verify, xác nhận overwrite |
+| `persistence` | SQLite WAL, busy_timeout, schema migration, DAO/repository |
+| `logging` | operation_logs và rotating logs; redact secret |
 
-1. `ipc` — JSON-RPC 2.0 server trên `System.in` / `System.out` (NDJSON UTF-8), bộ định tuyến lệnh và event emitter (`task.progress`, `task.stateChanged`, `telegram.floodWait`, `log.entry`).
-2. `config` và `security` — Quản lý settings (SQLite) và bảo vệ bí mật (`Bot Token`, `API ID`, `API Hash`, `Group Chat ID`) qua Windows Credential Manager / DPAPI, không cần quyền Administrator.
-3. `scanner` — Duyệt cây thư mục trên nhiều ổ đĩa, chuẩn hóa đường dẫn dài Windows (`\\\\?\`), áp dụng `exclusion_rules`, đọc `LastWriteTime`, tính SHA-256 streaming với buffer 1 MB.
-4. `versioning` — Đối chiếu `sha256` với phiên bản gần nhất của tệp; quyết định `SKIPPED` hoặc tạo `FileVersion` mới gắn với `LastWriteTime` và hậu tố số trong ngày.
-5. `queue` và `backup` — Quản lý `BackupJob` và `BackupItem` bền vững trên SQLite, hàng đợi upload có thứ tự ưu tiên, worker pool kiểm soát concurrency và Crash Reconciliation.
-6. `telegram` — Giao tiếp MTProto Bot Auth, gửi tài liệu kích thước lớn, tải tài liệu theo `file_id`/`message_id`, xử lý `FloodWait` và đối soát tin nhắn gần nhất sau crash.
-7. `restore` — Khôi phục một tệp hoặc toàn bộ thư mục theo version, ghi tệp tạm `.tmp`, kiểm tra SHA-256 và yêu cầu xác nhận ghi đè khi tệp đích đã tồn tại.
-8. `persistence` — Quản lý kết nối SQLite (WAL mode, `busy_timeout`), schema migration, DAOs/Repositories.
-9. `logging` — Ghi `operation_logs` vào SQLite và tệp nhật ký xoay vòng; redact toàn bộ thông tin nhạy cảm.
+## 3. Sơ đồ
 
-## 3. Sơ đồ kiến trúc tổng thể (Mermaid)
-
-*(Bản độc lập: `docs/architecture/system-architecture.mmd`)*
-
-```mermaid
+~~~mermaid
 flowchart TB
-    subgraph WindowsDesktop["Ứng dụng Desktop Windows (Electron Shell)"]
-        UI["React Renderer<br/>(apps/desktop/renderer - 8 trang)"]
-        Preload["Electron Preload<br/>(contextBridge IPC)"]
-        Main["Electron Main<br/>(Cửa sổ, Tray, Notifications, vòng đời Java)"]
-        UI <-->|"IPC có kiểm kiểu"| Preload
-        Preload <-->|"ipcRenderer / ipcMain"| Main
-    end
+  UI["React Renderer"] <--> PRE["Electron Preload"]
+  PRE <--> MAIN["Electron Main"]
+  MAIN <-->|"JSON-RPC NDJSON"| RPC["Java 21 IPC"]
+  RPC --> SCAN["Scanner + SHA-256"]
+  SCAN --> VER["Versioning / Dedup"]
+  RPC --> QUEUE["Backup Queue / Retry"]
+  RPC --> RESTORE["Restore + Verify"]
+  RPC --> SEC["Win Credential / DPAPI"]
+  VER <--> DB[("SQLite WAL")]
+  QUEUE <--> DB
+  RESTORE <--> DB
+  QUEUE <--> TG["Telegram MTProto Bot"]
+  RESTORE <--> TG
+  SEC --> TG
+  SCAN <--> FS[("Windows Filesystem")]
+  RESTORE <--> FS
+~~~
 
-    subgraph JavaCore["Java 21 Core Backend (backend/java - Maven)"]
-        RPC["Bộ máy JSON-RPC 2.0<br/>(stdin/stdout NDJSON)"]
-        Scanner["Quét tệp và<br/>SHA-256 Streaming"]
-        Version["Quản lý phiên bản và<br/>loại bỏ trùng lặp"]
-        Queue["Hàng đợi Upload, Retry,<br/>FloodWait và đối soát"]
-        Restore["Khôi phục và<br/>xác minh SHA-256"]
-        Creds["Bảo mật Windows<br/>(WinCred / DPAPI qua JNA)"]
-        DBLayer["Lưu trữ SQLite<br/>(WAL Mode)"]
-        MTProto["Telegram MTProto Client<br/>(TDLight Java - chờ Spike)"]
+Bản độc lập: `docs/architecture/system-architecture.mmd`.
 
-        RPC --> Scanner
-        RPC --> Queue
-        RPC --> Restore
-        RPC --> Creds
-        Scanner --> Version
-        Version --> DBLayer
-        Queue --> DBLayer
-        Queue --> MTProto
-        Restore --> DBLayer
-        Restore --> MTProto
-        Creds --> MTProto
-    end
+## 4. Electron ↔ Java IPC
 
-    Main <-->|"NDJSON qua stdin/stdout"| RPC
-    Scanner <-->|"Quét chỉ đọc"| FS[("Hệ thống tệp Windows<br/>(mọi ổ đĩa/thư mục)")]
-    Restore -->|"Xác minh .tmp -> thay thế nguyên tử"| FS
-    DBLayer <-->|"JDBC"| SQLite[("Cơ sở dữ liệu SQLite cục bộ<br/>+ trạng thái khôi phục sau crash")]
-    Creds <-->|"CredWrite / CryptProtectData"| WinCred[("Windows Credential Manager<br/>/ DPAPI")]
-    MTProto <-->|"MTProto mã hóa (Bot Auth)"| Telegram[("Telegram Cloud<br/>và Group Chat")]
-```
+- **Transport:** UTF-8 NDJSON; mỗi dòng một JSON object + `\n`.
+- **stdout:** chỉ JSON-RPC; **stderr:** diagnostics đã redact.
+- **Startup:** Electron chạy Java `--ipc=stdio`, chờ `system.ready` tối đa 15 giây.
+- **Shutdown:** gửi `system.shutdown` (5 giây) trước terminate fallback.
 
-## 4. Giao tiếp Electron ↔ Java (JSON-RPC 2.0 trên stdin/stdout)
+Contract chi tiết: [ipc-json-rpc.md](docs/architecture/ipc-json-rpc.md) và `docs/architecture/electron-java-ipc.mmd`.
 
-Chi tiết đầy đủ xem tại `docs/architecture/ipc-json-rpc.md` và `docs/architecture/electron-java-ipc.mmd`.
+## 5. Upload, limits và Crash Reconciliation
 
-- **Transport:** NDJSON (mỗi dòng là một JSON object kết thúc bằng `\\n`), UTF-8. `stdout` chỉ dành cho JSON-RPC; `stderr` dành cho diagnostic log đã redact.
-- **Lifecycle:** Electron khởi chạy Java với `--ipc=stdio`, chờ `system.ready` (timeout 15 giây); gửi `system.shutdown` (timeout 5 giây) trước khi dùng phương án terminate dự phòng.
+**Không có transaction nguyên tử xuyên Telegram và SQLite.** SQLite transaction chỉ bảo đảm atomicity nội bộ; crash có thể xảy ra sau khi Telegram nhận file nhưng trước khi DB commit.
 
-## 5. Giới hạn nguyên tử, tệp lớn, Upload Queue, FloodWait và Crash Reconciliation
+- **Hashing:** SHA-256 streaming, chunk 1 MB; RAM không phụ thuộc kích thước file.
+- **HTTP Bot API mặc định:** upload 50 MB, download 20 MB.
+- **Bot API Local Server:** tài liệu chính thức nêu tối đa 2.000 MB qua HTTP local.
+- **MTProto/TDLight Java:** kỳ vọng file lớn theo TDLib; giới hạn Bot Auth thực tế trên Windows x64 + Java 21 **chưa xác minh**, phải đo ở Spike.
 
-- **Streaming SHA-256:** Đọc từng chunk 1 MB qua `DigestInputStream`/`MessageDigest`, giữ mức sử dụng RAM ổn định.
-- **Phân biệt giới hạn kích thước tệp Telegram (chưa coi 2 GB là kết quả đã xác minh):**
-  - *HTTP Bot API mặc định:* upload tối đa 50 MB / download tối đa 20 MB.
-  - *Bot API Local Server:* theo tài liệu chính thức hỗ trợ đến 2.000 MB (2 GB) qua HTTP local, là phương án dự phòng.
-  - *MTProto Bot qua TDLight Java:* kiến trúc TDLib cho thấy có khả năng hỗ trợ tệp lớn (kỳ vọng tới khoảng 2 GB), nhưng giới hạn thực tế của Bot Auth qua TDLight Java trên Windows x64 chưa được xác minh và phải đo ở Technical Spike Giai đoạn 1.
-- **Không có giao dịch nguyên tử xuyên hệ thống (Telegram và SQLite):**
-  - Giao dịch SQLite chỉ bảo đảm tính nguyên tử bên trong SQLite, không bảo đảm giao dịch phân tán xuyên Telegram Cloud và SQLite.
-  - **Kịch bản Crash Window:** tệp upload thành công lên Telegram Group, nhưng máy tắt hoặc tiến trình Java bị kill trước khi nhận xong phản hồi hoặc trước khi SQLite `COMMIT`. Khi đó Telegram đã có tệp nhưng SQLite chưa ghi nhận `telegram_message_references` / `file_versions`.
-- **Cơ chế đối soát và trạng thái Upload chưa xác nhận (tránh upload trùng):**
-  1. Trước khi upload một `backup_item`, Java sinh và lưu cố định `correlation_id` (UUID) vào SQLite cùng trạng thái `UPLOADING`; chuyển thành `UPLOAD_UNCONFIRMED` khi có tín hiệu gửi tới TDLib/nhận tin nhắn tạm.
-  2. Khi gửi tài liệu lên Telegram Group, Java đính kèm thẻ định danh nhẹ trong caption (ví dụ `[TAB-ID:<correlation_id>|SHA256:<8-char-prefix>]`), không chứa bí mật hoặc đường dẫn nhạy cảm.
-  3. Khi upload hoàn tất bình thường, Java chạy một SQLite Transaction cập nhật đồng bộ `file_versions`, `telegram_message_references` và `backup_items.status = UPLOADED`.
-  4. Nếu ứng dụng crash và khởi động lại, `CrashRecoveryService` tìm các item còn ở trạng thái `UPLOADING` hoặc `UPLOAD_UNCONFIRMED`:
-     - **Đối soát (`Reconciliation`):** truy vấn lịch sử tin nhắn gần đây trong `Group Chat ID` (qua `getChatHistory`, nếu Bot có quyền đọc lịch sử Group) để tìm tin nhắn mang `correlation_id` tương ứng.
-     - Nếu **tìm thấy**: khôi phục bản ghi `file_versions` và `telegram_message_references`, đánh dấu `UPLOADED` — không upload trùng.
-     - Nếu **không tìm thấy**: đánh dấu `QUEUED` để upload lại an toàn.
-     - Nếu Bot không có quyền đọc lịch sử Group (do Privacy Mode/cấu hình Group): ghi cảnh báo và fallback về `QUEUED` để ưu tiên không bỏ sót bản sao lưu. Quyền đọc lịch sử cần được kiểm chứng trong Spike Giai đoạn 1.
+**Reconciliation contract:**
+1. Trước upload, lưu UUID `correlation_id` + `UPLOADING` trong SQLite; chuyển `UPLOAD_UNCONFIRMED` khi đã gửi/nhận trạng thái tạm.
+2. Caption gắn marker `[TAB-ID:<correlation_id>|SHA256:<8-char-prefix>]`; không chứa secret/path nhạy cảm.
+3. Upload thành công: một SQLite transaction cập nhật `file_versions`, `telegram_message_references`, `backup_items.status=UPLOADED`.
+4. Sau crash, tìm `UPLOADING/UPLOAD_UNCONFIRMED` và đối soát lịch sử Group qua `getChatHistory` (nếu Bot có quyền):
+   - Thấy correlation_id → phục hồi reference/version, đánh dấu UPLOADED; không upload trùng.
+   - Không thấy → QUEUED để retry.
+   - Không đọc được history → cảnh báo, QUEUED; quyền history phải xác minh trong Spike.
 
-## 6. Thiết kế cơ sở dữ liệu SQLite
+## 6. SQLite
 
-Chi tiết schema, cột, khóa ngoại, index và ERD xem tại `docs/database/sqlite-schema.md` và `docs/database/database-erd.mmd`.
+Schema/columns/FK/index/ERD: [sqlite-schema.md](docs/database/sqlite-schema.md) và [database-erd.mmd](docs/database/database-erd.mmd).
 
-Gồm 7 bảng lõi bắt buộc (`files`, `file_versions`, `backup_jobs`, `backup_items`, `telegram_message_references`, `settings`, `operation_logs`) cùng các bảng bổ trợ (`watch_roots`, `exclusion_rules`, `restore_jobs`, `restore_items`).
+7 bảng lõi: `files`, `file_versions`, `backup_jobs`, `backup_items`, `telegram_message_references`, `settings`, `operation_logs`. Bảng bổ trợ: `watch_roots`, `exclusion_rules`, `restore_jobs`, `restore_items`.
+
+**Không tuyên bố MTProto/TDLight 2 GB, Bot history permission hoặc Windows compatibility đã đạt trước khi có test evidence.**

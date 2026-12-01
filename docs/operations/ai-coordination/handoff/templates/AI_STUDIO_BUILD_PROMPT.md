@@ -1,6 +1,6 @@
 # Phạm vi và tiêu chí bàn giao Google AI Studio Build
 
-Tệp này ghi nhận phạm vi công việc và các tiêu chí kiểm tra khi Google AI Studio Build tạo scaffold/prototype cho một project. Tệp không thay thế Product Brief đã được Product Owner phê duyệt.
+**BLUF:** tạo đúng scaffold/prototype trong Product Brief đã duyệt; không tự quyết định scope/architecture. Áp dụng **Tinh-gọn-mạnh**: yêu cầu cụ thể, câu chủ động, bỏ lặp; giữ path, contract, security, test và acceptance.
 
 ## Nguyên tắc thực hiện
 

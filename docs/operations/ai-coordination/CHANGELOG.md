@@ -1,3 +1,12 @@
+## 2026-12-01 — Biên tập Markdown theo Triết lý Tinh-gọn-mạnh
+
+- Kiểm kê 70 file Markdown; áp dụng BLUF, phân tầng thông tin, cắt filler/lặp/danh từ hóa, câu chủ động và bố cục dễ quét cho tài liệu hướng dẫn, kiến trúc, vận hành, governance, research, README và template.
+- Tinh gọn các nguồn chuẩn: AI_CONTEXT, Factory State, Vision, Operating Model, Factory Architecture, Tier 1–2/Tier 2/Tier 5, AI Workflow, handoff, two-prompt specs, YandexGPT design, Tooling Landscape và tài liệu Telegram.
+- Chuẩn hóa **Triết lý Tinh-gọn-mạnh** trong AI_CONTEXT: ít chữ, mật độ thông tin cao, không mất decision, constraint, số liệu, ID, URL, risk, dissent hoặc evidence.
+- Sửa File Map và Session State; Note-thao-luan giữ nguyên raw AI answers/SRC/transcript. Không rút gọn changelog, ADR, approved decisions, QA corrections, test reports hoặc bridge records; chỉ cập nhật chỉ mục/ghi nhận khi cần.
+- Các thay đổi nằm trên branch `docs/concise-markdown`, chờ Product Owner review qua PR; chưa merge vào `main`.
+- Chỉ biên tập Markdown; không thay source code, runtime, credential, billing hoặc hạ tầng.
+
 ## 2026-12-01 — Chuẩn hóa tiếp nhận Prompt 2 và SRC theo nhiều phần
 
 - Giữ nguyên Prompt 1 — NotebookLM SRC Discovery hiện có; không thay đổi nội dung hoặc cấu trúc Prompt 1.

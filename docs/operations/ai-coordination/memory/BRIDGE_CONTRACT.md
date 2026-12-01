@@ -1,77 +1,42 @@
-# Quy ước xem xét và công bố thông tin
+# Bridge Contract — Review và công bố thông tin
 
-## Mục đích
+**Mục tiêu:** chỉ chuyển tri thức đã xác minh, được PO cho phép và đã làm sạch vào Factory Public.
 
-Quy ước này xác định cách đưa yêu cầu, quyết định và kết quả vào hồ sơ vận hành công khai của AI Software Factory. Mục tiêu là bảo đảm thông tin chính xác, có nguồn gốc, đúng trạng thái phê duyệt và không chứa dữ liệu nhạy cảm.
+## Nguồn context riêng
 
-## Nguồn context hội thoại riêng
+Kho transcript do PO chỉ định: `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT` (Private), hiện có `conversations/chatgpt/telegram-backup/05.md`–`20.md` và `INDEX.md`.
 
-Kho context hội thoại ChatGPT do Product Owner chỉ định là repository Private:
+Kho này lưu transcript/context, **không phải quyết định đã duyệt**. Không giả định agent Public được quyền đọc. Chỉ dùng khi PO cung cấp/cấp quyền; không sao chép transcript riêng tư sang Factory Public.
 
-- Repository: `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT`
-- Chuỗi hiện được lưu: `conversations/chatgpt/telegram-backup/05.md` đến `20.md`, cùng `INDEX.md`.
-- Repository này giữ transcript và bối cảnh thảo luận; nó không tự động trở thành nguồn quyết định đã duyệt cho Factory.
-- Không giả định mọi AI/agent trong repository Public có quyền đọc kho Private. Chỉ dùng transcript/context pack khi Product Owner cung cấp hoặc cấp quyền cụ thể.
-- Khi cần chuyển tri thức sang Factory Public, chỉ chuyển phần tóm tắt, yêu cầu hoặc quyết định đã được chọn lọc, làm sạch và được Product Owner cho phép công bố. Không sao chép nguyên văn transcript riêng tư.
+## Quy tắc công bố
 
-## Nguyên tắc
+- PO quyết định nội dung và phạm vi được công bố.
+- Chỉ decision đã duyệt mới làm baseline triển khai; gắn nhãn PROPOSED/OPEN_QUESTION/VERIFIED_RESULT rõ ràng.
+- Nội dung mới hơn không mặc nhiên đã được duyệt.
+- Review nguồn, trạng thái, dữ liệu nhạy cảm và quyền trước commit.
+- Áp dụng **Triết lý Tinh-gọn-mạnh** cho phần diễn giải; giữ nguyên raw evidence cần truy vết.
 
-- Product Owner là người quyết định cuối cùng về phạm vi và nội dung được phép công bố.
-- Chỉ ghi nhận quyết định đã được Product Owner chấp thuận như cơ sở triển khai.
-- Ý tưởng, giả định và phương án chưa được duyệt phải được gắn nhãn rõ ràng.
-- Không tự suy diễn rằng nội dung mới hơn đồng nghĩa với nội dung đã được chấp thuận.
-- Mọi nội dung đưa lên repository Public phải được rà soát trước khi commit.
+**Có thể ghi:** approved requirements/acceptance, architecture decisions, evaluated technology/status, task spec, verified results, open questions liên quan và liên kết file/branch/commit/PR.
 
-## Nội dung có thể ghi nhận
+**Không công bố:** API key/password/token/Bot Token/API hash/session/private key/cookie; message/backup thật; personal data; thông tin nhận diện không cần thiết; private conversation; draft/chỉ dẫn chưa được duyệt; proposal trình bày như quyết định.
 
-- Yêu cầu sản phẩm và acceptance criteria đã được duyệt.
-- Quyết định kiến trúc và ràng buộc đã được duyệt.
-- Lựa chọn công nghệ và phương án đã được đánh giá, kèm trạng thái xác minh.
-- Task specification, mức ưu tiên và kết quả thực hiện.
-- Câu hỏi còn mở liên quan trực tiếp tới công việc.
-- Liên kết tới tệp project chuẩn, branch, commit hoặc PR liên quan.
-- Bằng chứng kiểm thử đã làm sạch và không chứa dữ liệu nhạy cảm.
+## Hồ sơ cập nhật tối thiểu
 
-## Nội dung không được công bố
+Reference/Task ID · ngày · Project ID · tiêu đề · status · người duyệt · file đích · evidence/commit · dữ liệu đã redacted · xác nhận quyền công bố.
 
-- API key, mật khẩu, authentication token, Telegram Bot Token, API hash, session file, private key, cookie hoặc dữ liệu credential.
-- Nội dung tin nhắn Telegram thực tế, backup archive thật hoặc dữ liệu riêng tư của người dùng.
-- Thông tin cá nhân, đường dẫn ổ đĩa hoặc thông tin nhận diện máy/tài khoản không cần thiết.
-- Trao đổi cá nhân, bản nháp chưa duyệt hoặc nội dung chưa được cho phép công bố.
-- Ý tưởng chưa duyệt được trình bày như quyết định cuối cùng.
+Chỉ APPROVED được đổi baseline. PROPOSED/OPEN_QUESTION chỉ làm context, không tự triển khai.
 
-## Hồ sơ ghi nhận
+## Quy trình
 
-Mỗi cập nhật quan trọng nên có:
-- Mã tham chiếu hoặc Task ID.
-- Ngày ghi nhận.
-- Product/project ID.
-- Tiêu đề quyết định hoặc cập nhật.
-- Trạng thái: `APPROVED`, `PROPOSED`, `OPEN_QUESTION` hoặc `VERIFIED_RESULT`.
-- Người có thẩm quyền chấp thuận.
-- Tài liệu/task đích trong AI Software Factory.
-- Bằng chứng hoặc commit liên quan.
-- Các nội dung đã loại bỏ vì lý do bảo mật/quyền riêng tư.
-- Xác nhận nội dung được phép công bố.
+1. Xác định mục đích và đối tượng đọc.
+2. Xác minh bằng brief, decision, commit hoặc evidence.
+3. Phân loại approved/proposed/open/verified.
+4. Redact secret, personal/private data và chi tiết không cần.
+5. PO xác nhận nội dung/phạm vi công bố.
+6. Ghi đúng file/project; cập nhật link liên quan.
 
-Chỉ mục `APPROVED` mới được thay đổi baseline triển khai. `PROPOSED` và `OPEN_QUESTION` chỉ được đưa vào làm bối cảnh khi có ích; phải gắn nhãn rõ và không được triển khai như yêu cầu đã duyệt.
+## Xung đột và định tuyến
 
-## Trình tự xem xét
+Nếu tài liệu mâu thuẫn: kiểm tra approval rõ ràng của PO → decision chuẩn của project → Git state. Nếu chưa rõ, dừng và hỏi PO; không suy luận từ ngày sửa.
 
-1. Xác định mục đích và đối tượng đọc tài liệu.
-2. Xác minh nội dung có căn cứ từ brief, quyết định, commit hoặc bằng chứng.
-3. Phân biệt rõ nội dung đã duyệt, đề xuất và câu hỏi còn mở.
-4. Loại bỏ credential, dữ liệu cá nhân và thông tin không cần thiết.
-5. Product Owner xác nhận nội dung cần thiết trước khi công bố.
-6. Ghi vào đúng vị trí trong Factory monorepo và cập nhật các liên kết liên quan.
-
-## Giải quyết xung đột
-
-Nếu các tài liệu trong Factory không thống nhất:
-1. Kiểm tra chấp thuận rõ ràng mới nhất của Product Owner.
-2. Kiểm tra tệp quyết định chuẩn của project và task đang hoạt động.
-3. Nếu vẫn mơ hồ, dừng và hỏi Product Owner. Không tự suy luận rằng nội dung mới hơn đương nhiên đã được duyệt.
-
-## Định tuyến trong Monorepo
-
-Mỗi cập nhật thuộc một sản phẩm phải nêu Project ID và đường dẫn đích dưới `projects/<project-id>/`. Quy tắc toàn Factory nằm trong `ai-coordination/`. Tài liệu phải được đặt đúng phạm vi, có liên kết rõ ràng và không chứa dữ liệu chưa được phép công bố.
+Mỗi update project phải nêu Project ID và lưu dưới `projects/<project-id>/`; policy Factory ở `docs/operations/ai-coordination/`.

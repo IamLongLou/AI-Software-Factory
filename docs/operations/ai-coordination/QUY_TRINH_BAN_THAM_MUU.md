@@ -1,25 +1,24 @@
-# Quy trình vận hành Ban tham mưu AI — ChatGPT chuẩn bị, NotebookLM nghiên cứu, Hội đồng tranh biện
+# Quy trình Ban tham mưu AI — 2 prompt, SRC Discovery và AI Conversation
 
 **Ngày soạn:** 2026-12-01  
 **Trạng thái:** ĐỀ XUẤT — chờ Product Owner xem xét qua Pull Request  
 **Phạm vi:** Quy trình nghiên cứu Tầng 1 và Ban tham mưu Tầng 2  
-**Luồng:** ChatGPT Web chuẩn bị → NotebookLM trả lời → AI Conversation tranh biện → DeepSeek tổng hợp → Product Owner phê duyệt  
+**Luồng:** Chatbot tạo 2 prompt → NotebookLM tìm SRC → AI Conversation nghiên cứu và tranh biện → DeepSeek tổng hợp → Product Owner phê duyệt  
 **Membership:** Product Owner quyết định số lượng và danh sách participant theo từng phiên.
 
 ## 1. Mục tiêu và luồng tổng thể
 
 Quy trình gồm ba không gian làm việc theo đúng thứ tự:
 
-1. **ChatGPT Web — Preparation:** Product Owner đưa yêu cầu ban đầu. ChatGPT tạo hai đầu ra: NotebookLM SRC Discovery & Research Prompt (có nhánh xử lý Notebook chưa có nguồn) và AI Advisory Council Prompt.
-2. **NotebookLM — SRC Discovery:** nếu Notebook chưa có SRC, PO dùng Discover sources/Web research nếu có; nếu không, dùng Search Brief/truy vấn do ChatGPT chuẩn bị để tìm nguồn. NotebookLM đưa ra ứng viên và thông tin nguồn, không được trình bày ứng viên chưa được thêm như SRC đã đọc.
-3. **Product Owner — Source Gate:** PO kiểm tra và chọn nguồn, sau đó chủ động thêm nguồn được chấp thuận vào NotebookLM. Đây là bước bắt buộc trước nghiên cứu grounded.
-4. **NotebookLM — SRC Research:** sau khi nguồn đã được thêm, PO chạy Research Command ngắn. NotebookLM phân tích đúng các SRC hiện có, dẫn chứng, nêu giới hạn và câu hỏi cần Hội đồng phản biện.
-5. **AI Conversation — Advisory Council:** PO ghép Council Handoff ngắn với prompt Hội đồng, rồi đưa vào AI Conversation. PO chọn số lượng và danh sách AI tham gia. Các AI phản biện qua lại; ChatGPT phân tích sâu hơn; DeepSeek tổng hợp Summary cuối.
+1. **Chatbot — Preparation:** PO cung cấp chủ đề và yêu cầu; chatbot tạo đúng Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
+2. **NotebookLM — SRC Discovery:** chạy Prompt 1 để tìm và đề xuất nguồn ứng viên, hoặc trả Search Brief nếu không có chức năng tìm nguồn.
+3. **Product Owner — Source Check:** PO xem kết quả, kiểm tra và chọn các nguồn phù hợp.
+4. **AI Conversation — Advisory Council:** PO dán kết quả SRC Discovery vào Prompt 2 và gửi cho các AI participant. Các AI kiểm tra nguồn gốc, phân tích và phản biện; ChatGPT phân tích sâu hơn; DeepSeek tổng hợp Summary cuối.
 
 **Vai trò cốt lõi:**
 
 - ChatGPT Web ở bước đầu chuẩn bị prompt.
-- NotebookLM nghiên cứu trên SRC và cung cấp câu trả lời làm đầu vào.
+- NotebookLM tìm và đề xuất SRC; kết quả SRC Discovery được chuyển vào AI Conversation.
 - AI Conversation tổ chức tranh biện giữa các participant do Product Owner chọn.
 - ChatGPT là **Lead Deep Analyst**: phân tích sâu hơn, kiểm tra giả định, phản biện các lập luận và đóng góp một góc nhìn chuyên sâu.
 - DeepSeek là **Lead Synthesizer**: theo dõi toàn bộ phiên, đối chiếu ý kiến và viết báo cáo tổng hợp/Summary cuối.
@@ -32,8 +31,8 @@ ChatGPT Web ở bước chuẩn bị không tự động trở thành participan
 | Thành phần | Vai trò | Trách nhiệm |
 |---|---|---|
 | Product Owner | Commander / Chair | Đặt yêu cầu, chọn SRC, chọn membership, kiểm soát dữ liệu chia sẻ, điều phối phiên và phê duyệt kết quả. |
-| ChatGPT Web — Preparation | Prompt Designer | Phân tích yêu cầu; tạo NotebookLM Research Prompt và Council Prompt có chỗ chèn kết quả NotebookLM. |
-| NotebookLM | SRC Research Assistant | Trả lời dựa trên SRC, dẫn chứng nguồn, chỉ ra giới hạn/mâu thuẫn/thiếu bằng chứng và gợi ý câu hỏi cho Hội đồng. |
+| Chatbot — Preparation | Prompt Designer | Phân tích yêu cầu; tạo Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council. |
+| NotebookLM | SRC Discovery Assistant | Tìm và đề xuất nguồn SRC, cung cấp metadata/URL và Search Brief khi không có chức năng tìm nguồn. |
 | AI Conversation | Shared Discussion Space | Cung cấp ngữ cảnh chung và điều phối participant/lượt phản biện theo khả năng thực tế đã được xác minh. |
 | ChatGPT trong Hội đồng | Lead Deep Analyst | Tham gia độc lập, phân tích sâu hơn các AI khác, kiểm tra giả định, trường hợp biên, trade-off, phản biện và hệ quả bậc hai. |
 | DeepSeek trong Hội đồng | Lead Synthesizer | Vẫn tham gia phân tích và phản biện; đồng thời theo dõi toàn bộ tranh luận, đối chiếu các quan điểm và viết Summary cuối. |
@@ -45,128 +44,70 @@ Với cấu hình hiện tại, ChatGPT đảm nhiệm phân tích sâu và Deep
 
 DeepSeek không được chỉ tóm tắt ý kiến theo số lượng hoặc ưu tiên quan điểm của chính mình. Summary phải phản ánh trung lập bằng chứng, lập luận mạnh/yếu và các bất đồng chưa giải quyết.
 
-## 3. Giai đoạn A — ChatGPT Web chuẩn bị hai prompt
+## 3. Giai đoạn A — Chatbot chuẩn bị đúng hai prompt
 
-### Bước A1 — Product Owner nêu yêu cầu ban đầu
+### Bước A1 — Product Owner nêu yêu cầu
 
-Cung cấp câu hỏi/vấn đề, mục tiêu, bối cảnh, phạm vi, mốc thời gian, ràng buộc, quyết định cần hỗ trợ và các giả thuyết ban đầu (nếu có).
+Cung cấp câu hỏi nghiên cứu, chủ đề, mục tiêu, bối cảnh, phạm vi và ràng buộc.
 
-### Bước A2 — ChatGPT Web tạo hai đầu ra
+### Bước A2 — Chatbot tạo hai đầu ra
 
-**Bốn khối đầu ra — không phụ thuộc provider AI được sử dụng:**
+Mọi provider (ChatGPT, Gemini, DeepSeek hoặc AI khác) chỉ tạo đúng hai prompt hoàn chỉnh, có thể copy/paste:
 
-1. **NotebookLM Research Prompt:** đầy đủ theo năm mục chuẩn, bám sát mẫu PO cung cấp.
-2. **SRC Discovery Command:** tìm/đề xuất SRC trước; có fallback Search Brief nếu chức năng khám phá nguồn không có.
-3. **Research Command:** chạy sau khi PO thêm nguồn; yêu cầu kết quả theo đúng năm mục và deliverables.
-4. **AI Advisory Council Prompt:** có placeholder Council Handoff, dùng chung câu hỏi/phạm vi/tiêu chí và quy tắc tranh biện đã chốt.
+1. **Prompt 1 — NotebookLM SRC Discovery:** yêu cầu NotebookLM tìm và đề xuất SRC cho câu hỏi cụ thể; có phương án dùng Discover sources/Web research hoặc Search Brief nếu tính năng tìm nguồn không khả dụng.
+2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation, giữ cùng câu hỏi/bối cảnh/phạm vi/tiêu chí và có placeholder để dán kết quả SRC Discovery từ NotebookLM.
 
-Council Prompt ở bước này chỉ là prompt đã chuẩn bị; nó trở thành Council Brief hoàn chỉnh sau khi được ghép với kết quả NotebookLM. ChatGPT Web không được giả vờ đã đọc SRC hoặc biết trước câu trả lời NotebookLM.
+Không tạo riêng Research Command, Council Handoff, prompt trung gian, checklist hay các khối phụ. Không yêu cầu NotebookLM thực hiện thêm một lượt nghiên cứu sau khi tìm nguồn.
 
-### Bước A3 — Bảo đảm mọi AI tạo NotebookLM Prompt theo cùng một cấu trúc
+Prompt 1 cần giữ cấu trúc năm mục theo mẫu PO cung cấp: **(1) Bối cảnh hiện tại; (2) Vấn đề cần nghiên cứu; (3) Yêu cầu tìm nguồn SRC; (4) Tiêu chí lựa chọn nguồn; (5) Kết quả SRC Discovery cần trả về.** Nội dung phải bám sát chủ đề và deliverables PO yêu cầu, không tự ý lược bỏ.
 
-Anh có thể mở ChatGPT, Gemini, DeepSeek hoặc AI khác để chuẩn bị prompt. Provider không được làm thay đổi hợp đồng đầu ra. Mỗi AI phải tạo bốn khối riêng:
+Prompt 2 phải yêu cầu AI Conversation kiểm tra nguồn trực tiếp, phân tích độc lập, phản biện chéo và tổng hợp; không coi phần mô tả của NotebookLM thay thế việc xác minh tài liệu gốc.
 
-1. **NotebookLM Research Prompt** theo đúng năm tiêu đề: Bối cảnh hiện tại; Vấn đề cần nghiên cứu; Yêu cầu nghiên cứu; Tiêu chí lựa chọn; Kết quả cần trả về.
-2. **SRC Discovery Command** để NotebookLM chủ động tìm/đề xuất 8–12 ứng viên nguồn đáng tin cậy. Ưu tiên nguồn chính thức, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật. Có Discover sources/Web research thì dùng; nếu không có thì xuất truy vấn/domain để PO tìm thủ công.
-3. **Research Command** để chạy sau khi PO kiểm tra và thêm SRC, yêu cầu báo cáo theo đúng năm mục của prompt gốc.
-4. **AI Advisory Council Prompt** dùng cùng câu hỏi, bối cảnh, phạm vi, tiêu chí và có placeholder để ghép Council Handoff.
+## 4. Giai đoạn B — NotebookLM tìm SRC
 
-Nếu PO cung cấp một prompt mẫu, phải bám theo đúng bố cục và độ chi tiết của mẫu; không rút thành một yêu cầu chung chung. Không được bỏ phần kết quả mà PO yêu cầu như danh sách nguồn, bảng so sánh, sơ đồ, phân định trách nhiệm, khuyến nghị và câu hỏi phản biện.
+### Bước B1 — Chạy Prompt 1
 
-## 4. Giai đoạn B — Tìm SRC, PO chọn nguồn và NotebookLM nghiên cứu
+PO dán Prompt 1 vào NotebookLM. Yêu cầu NotebookLM chủ động tìm khoảng 8–12 nguồn ứng viên, ưu tiên:
+- Tài liệu chính thức/sơ cấp của tổ chức hoặc dự án sở hữu công nghệ.
+- Documentation, specification, tiêu chuẩn và nghiên cứu gốc.
+- Nguồn có ngày xuất bản/cập nhật và phiên bản rõ ràng.
+- Cả bằng chứng ủng hộ lẫn phản biện các giả thuyết đang nghiên cứu.
 
-### Bước B1 — Xử lý Notebook chưa có nguồn
+Với mỗi nguồn cần có tên tài liệu, tác giả/tổ chức, ngày, URL trực tiếp, loại primary/secondary, nội dung liên quan và lý do đề xuất. Nếu có Discover sources/Web research thì dùng; nếu không, xuất Search Brief gồm truy vấn cụ thể và domain/tổ chức ưu tiên để PO tự tìm. Không bịa nguồn, URL hoặc metadata.
 
-Nếu NotebookLM trả lời rằng Notebook hiện chưa có SRC, đó là trạng thái bình thường của nhánh khởi tạo, không phải lỗi cần ép nó viết báo cáo grounded. Product Owner dùng phần **SRC DISCOVERY PROMPT / DISCOVERY BRIEF**:
+### Bước B2 — PO kiểm tra kết quả SRC
 
-- Nếu NotebookLM cung cấp **Discover sources** hoặc **Web research**, PO dùng đúng chức năng đó với yêu cầu discovery. Mẫu yêu cầu: “Hãy tìm 8–12 SRC cho [RESEARCH QUESTION], ưu tiên nguồn chính thức/sơ cấp, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật. Với mỗi nguồn ghi tiêu đề, tổ chức/tác giả, ngày, URL trực tiếp, loại nguồn, nội dung liên quan và lý do đề xuất. Đánh dấu sơ cấp/thứ cấp và thông tin chưa xác minh. Chỉ đề xuất ứng viên, không khẳng định đã thêm vào Notebook.”
-- Nếu tính năng không có hoặc không trả về nguồn đủ tốt, dùng Search Brief, truy vấn và danh sách domain/tổ chức ưu tiên để tìm nguồn bằng trình duyệt/công cụ tìm kiếm.
-- Yêu cầu danh sách ứng viên có tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn, nội dung liên quan và lý do đề xuất.
-- Ưu tiên tài liệu chính thức/sơ cấp, specification, documentation, research paper, tiêu chuẩn và báo cáo gốc; dùng nguồn thứ cấp để bổ trợ hoặc tìm manh mối.
+PO xem xét độ tin cậy, tính sơ cấp, độ mới, mức liên quan và khả năng truy cập. Có thể loại nguồn trùng lặp, lỗi thời, không rõ xuất xứ hoặc không liên quan.
 
-### Bước B2 — Product Owner chọn và thêm SRC
+Kết quả NotebookLM ở bước này là **SRC Discovery Results** (danh sách nguồn ứng viên và thông tin tìm được), không phải báo cáo nghiên cứu đã xác minh. Không có bước chạy Research Command, grounded research lần hai hoặc tạo Council Handoff trong NotebookLM.
 
-PO kiểm tra nguồn trước khi thêm vào NotebookLM. Loại nguồn trùng lặp, không truy cập được, lỗi thời, không liên quan, không rõ xuất xứ hoặc chỉ lặp lại nội dung quảng bá. Không tự động thêm toàn bộ kết quả tìm kiếm. Chỉ nguồn PO đã chọn và thực sự được NotebookLM nhận vào mới được xem là SRC trong phiên.
+## Quy ước độ dài NotebookLM
 
-### Bước B3 — Chạy Research Command sau khi có SRC
+- Mỗi nội dung thực sự gửi vào ô chat NotebookLM tối đa **3.200 ký tự**, tính cả dấu cách, dấu câu, tab, ký tự đặc biệt và xuống dòng.
+- Cơ sở: PO đã thử nghiệm nội dung khoảng 3.919 ký tự được NotebookLM chấp nhận; 3.200 thấp hơn khoảng 18,35%, tạo khoảng an toàn 15–20%. Đây là ngưỡng vận hành nội bộ, không phải giới hạn chính thức của Google.
+- Chỉ áp dụng cho nội dung gửi NotebookLM; không áp dụng cho ChatGPT, Gemini, DeepSeek hoặc AI Conversation.
+- Nếu cần chia Prompt 1 thành nhiều lượt, chỉ chia phần yêu cầu tìm nguồn; không biến thành luồng NotebookLM Research hoặc tạo prompt bổ sung.
 
-Sau khi thêm nguồn, PO chạy Research Command ngắn:
+## 5. Giai đoạn C — Đưa SRC vào AI Conversation
 
-> Dựa trên các SRC hiện có trong Notebook, hãy thực hiện nghiên cứu **[RESEARCH QUESTION]** theo đúng cấu trúc 5 mục của prompt gốc: (1) Bối cảnh hiện tại, (2) Vấn đề cần nghiên cứu, (3) Yêu cầu nghiên cứu, (4) Tiêu chí lựa chọn, (5) Kết quả cần trả về. Hoàn thành từng đầu ra được liệt kê trong mục 5, không bỏ bảng/sơ đồ/câu hỏi nếu prompt yêu cầu. Trích dẫn nguồn cho nhận định quan trọng; phân biệt dữ kiện, suy luận và giả định; nêu mâu thuẫn, giới hạn, thông tin lỗi thời và câu hỏi chưa thể trả lời. Đặt Council Handoff 120–200 từ ở đầu câu trả lời, sau đó trình bày báo cáo chi tiết.
+### Bước C1 — Ghép đúng hai đầu vào
 
-NotebookLM phải:
-- Chỉ sử dụng các SRC đang có trong Notebook làm căn cứ cho kết luận grounded.
-- Trích dẫn nguồn ở nhận định quan trọng.
-- Phân biệt dữ kiện, suy luận, giả định và đề xuất.
-- Chỉ ra mâu thuẫn, khác biệt phiên bản/ngày, nguồn lỗi thời và thiếu bằng chứng.
-- Nêu rõ câu hỏi chưa thể trả lời từ SRC.
-- Đề xuất câu hỏi cần Hội đồng phản biện.
-
-Nếu chưa có SRC nào sau bước discovery, NotebookLM phải dừng phần kết luận grounded và báo rõ tình trạng; không bịa nội dung hoặc citation.
-
-### Bước B4 — Council Handoff ngắn ở đầu câu trả lời
-
-Vì sao chép nội dung dài từ NotebookLM bất tiện hoặc bị giới hạn, yêu cầu NotebookLM đặt phần sau ở đầu câu trả lời:
-
-**NOTEBOOKLM COUNCIL HANDOFF — COPY THIS SECTION**
-
-Gồm:
-1. Câu hỏi nghiên cứu.
-2. Câu trả lời/kết luận sơ bộ.
-3. Phát hiện quan trọng kèm tên nguồn/trích dẫn ngắn.
-4. Điểm chưa chắc chắn, mâu thuẫn hoặc thiếu bằng chứng.
-5. Câu hỏi đề xuất Hội đồng phản biện.
-6. Giới hạn không được suy diễn vượt quá SRC.
-
-Mục tiêu mặc định **120–200 từ** (tối đa khoảng 250 từ khi vấn đề phức tạp). Handoff phải nằm trước phần phân tích dài để PO sao chép nhanh. Không cần chuyển toàn bộ phân tích NotebookLM sang mọi participant. Nếu chưa có SRC, không tạo Council Handoff dựa trên suy đoán.
-
-## Quy ước độ dài và cách gửi prompt cho NotebookLM
-
-**Không dán toàn bộ NotebookLM Research Prompt (khối A) vào ô chat.** Khối A là bản đặc tả nghiên cứu đầy đủ để ChatGPT/AI chuẩn bị và PO đối chiếu. Trong NotebookLM, chỉ gửi các lệnh vận hành ngắn ở khối B (SRC Discovery) và khối C (Research Command). Khối D chỉ gửi cho AI Advisory Council, không gửi NotebookLM.
-
-Google hiện không công bố một giới hạn ký tự cố định cho ô chat thông thường. Không được nhầm giới hạn của ô Custom chat style với ô chat prompt. Vì giới hạn thực tế có thể khác theo giao diện, tài khoản và trạng thái sử dụng, Factory áp dụng **ngưỡng vận hành nội bộ bảo thủ** (không phải giới hạn chính thức của Google):
-
-- **Giới hạn duy nhất cho nội dung gửi vào ô chat NotebookLM: tối đa 3.200 ký tự cho mỗi lượt gửi.** Tính tất cả ký tự, bao gồm chữ, số, dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng.
-- Cơ sở hiệu chỉnh: mẫu dài nhất PO đã thử và NotebookLM chấp nhận là khoảng 3.919 ký tự. Mức 3.200 thấp hơn khoảng 18,35%, tạo khoảng an toàn 15–20%.
-- Đây là ngưỡng vận hành theo thử nghiệm thực tế của PO, không phải tuyên bố về giới hạn chính thức của Google. Nếu NotebookLM vẫn từ chối một nội dung ngắn hơn 3.200 ký tự, tiếp tục chia nhỏ theo phản hồi thực tế.
-- **Không áp dụng giới hạn 3.200 ký tự** cho prompt do ChatGPT/Gemini/DeepSeek/AI khác tạo hoặc nhận, cho khối A master research brief, cho AI Advisory Council Prompt hay cho nội dung tranh luận giữa các AI. Các AI khác vẫn phải giữ đầy đủ cấu trúc và nội dung nghiên cứu; không cắt gọn master brief chỉ vì giới hạn NotebookLM.
-- Khi chuyển nội dung vào NotebookLM, chỉ gửi từng phần cần thiết: SRC Discovery, Research Command hoặc lệnh tiếp nối. Nếu nội dung vượt 3.200 ký tự, chia thành nhiều lượt liên tiếp; giữ nguyên tiêu chí và deliverables bằng checklist, không xóa yêu cầu quan trọng để ép vừa một lượt.
-- Không yêu cầu NotebookLM tạo mọi deliverable trong một câu lệnh. Có thể chia nghiên cứu thành các lượt: (1) phát hiện và so sánh; (2) tình huống, luồng và trách nhiệm; (3) khuyến nghị, rủi ro và Council Handoff.
-- Mỗi lượt phải nêu rõ đang tiếp tục cùng câu hỏi và chỉ dùng SRC trong Notebook. Giữ cùng notebook/chat context khi có thể.
-
-Nếu PO muốn NotebookLM tham chiếu toàn bộ brief dài, có thể lưu brief thành tài liệu riêng và thêm làm nguồn hướng dẫn; phải phân biệt tài liệu yêu cầu nghiên cứu này với SRC bằng chứng. Không coi brief hướng dẫn là bằng chứng xác thực cho các claim kỹ thuật.
-
-### Lệnh SRC Discovery rút gọn (để dán trực tiếp)
-
-> Tìm 8–12 SRC cho chủ đề tái cấu trúc AI Software Factory 5 tầng. Bao phủ Platform Engineering/IDP, SDLC orchestration, multi-agent/coding agents, Paperclip, LangGraph và Google AI Studio Build. Ưu tiên docs/repo chính thức, tiêu chuẩn và research papers; tìm cả bằng chứng ủng hộ lẫn phản bác mô hình 5 tầng. Mỗi nguồn ghi tên, tổ chức/tác giả, ngày, URL, primary/secondary và nội dung liên quan. Không bịa nguồn; chỉ trả danh sách ứng viên và khoảng trống nghiên cứu.
-
-### Lệnh Research rút gọn (sau khi PO thêm SRC)
-
-> Dựa trên SRC đã được PO thêm, đánh giá Builder và Platform Enablement nên là tầng riêng hay capability tùy chọn do Tầng 5 điều phối. So sánh A: giữ 5 tầng, B: capability độc lập, C: Tầng 5 điều phối và phương án khác. Trích dẫn SRC; phân biệt FACT, INFERENCE, ASSUMPTION. Nêu trade-off và điểm chưa đủ bằng chứng. Chưa quyết định thay PO.
-
-Sau lượt đầu, tiếp tục bằng các lệnh ngắn riêng cho scenario/RACI và recommendation; dùng đúng các deliverable của Research Prompt gốc làm checklist để không bỏ sót.
-
----
-
-## 5. Giai đoạn C — Ghép prompt và khởi động AI Conversation
-
-### Bước C1 — Product Owner ghép đầu vào
-
-Product Owner lấy Council Prompt do ChatGPT Web tạo và chèn NotebookLM Council Handoff vào đúng placeholder. Có thể thêm câu hỏi hoặc bối cảnh riêng. Đây là Council Brief cuối cùng.
+PO lấy **toàn bộ kết quả SRC Discovery** sau khi kiểm tra và dán vào placeholder trong Prompt 2: **[DÁN KẾT QUẢ SRC DISCOVERY TỪ NOTEBOOKLM VÀO ĐÂY]**. Đây là đầu vào cho AI Conversation; không cần NotebookLM tạo Council Handoff hoặc báo cáo trung gian khác.
 
 ### Bước C2 — Chọn membership
 
-Product Owner quyết định số lượng và danh sách participant, ít nhất gồm các vai trò cần thiết cho phiên:
-
+PO quyết định số lượng và danh sách participant theo từng phiên:
 - ChatGPT: Lead Deep Analyst, nếu được chọn làm participant.
-- DeepSeek: Lead Synthesizer và cũng là participant phản biện.
-- Các AI khác: participant phản biện độc lập do Product Owner chọn.
+- DeepSeek: Lead Synthesizer và vẫn tham gia phân tích/phản biện.
+- Gemini và AI khác: participant độc lập theo quyết định của PO.
 
-Không cố định số lượng. Membership được xác định theo từng phiên và phải ghi rõ ai đang thực sự khả dụng. Nếu ChatGPT chỉ được dùng để chuẩn bị prompt mà không bind vào AI Conversation, không được giả định nó đang tham gia phân tích sâu trong phiên.
+Không cố định số lượng. Nếu ChatGPT chỉ dùng để tạo prompt và không được chọn/bind vào AI Conversation, không giả định ChatGPT đang tham gia phân tích sâu.
 
-### Bước C3 — Đưa Council Brief vào AI Conversation
+### Bước C3 — Gửi cùng Council Brief
 
-Product Owner đưa cùng một Council Brief vào AI Conversation. Nếu hệ thống chưa có broadcast/parallel orchestration thực tế được xác minh, Product Owner gửi cùng nội dung tới từng participant bằng thao tác thủ công. Không tuyên bố đã tự động hóa khi chưa có integration.
+Gửi cùng Prompt 2 đã chèn SRC Discovery Results tới các AI participant. Nếu chưa có broadcast/parallel orchestration được xác minh, PO gửi thủ công cho từng AI.
+
+Các AI phải kiểm tra URL/tài liệu gốc nếu có khả năng truy cập. Nếu không truy cập được, phải nêu rõ; không được giả vờ đã đọc hay dùng mô tả của NotebookLM như bằng chứng đã xác minh.
 
 ## 6. Giai đoạn D — Tranh biện nhiều AI
 
@@ -213,7 +154,7 @@ Product Owner có thể yêu cầu một vòng bổ sung nếu còn bất đồn
 
 Sau khi các participant hoàn tất các lượt tranh biện, DeepSeek nhận toàn bộ Council Brief và lịch sử thảo luận được phép chia sẻ. DeepSeek phải tổng hợp, không chỉ tóm tắt tuần tự:
 
-1. Câu hỏi ban đầu và kết quả nghiên cứu NotebookLM.
+1. Câu hỏi ban đầu và kết quả SRC Discovery từ NotebookLM.
 2. Quan điểm ban đầu của từng participant.
 3. Điểm đồng thuận và căn cứ hỗ trợ.
 4. Điểm bất đồng, ai giữ quan điểm nào và luận cứ mạnh nhất của mỗi bên.
@@ -231,7 +172,7 @@ DeepSeek cần đánh giá nội dung, không đánh giá bằng số lượng A
 Summary cuối cần có các phần:
 
 - **Executive Summary**
-- **NotebookLM Research Baseline**
+- **NotebookLM SRC Discovery Results**
 - **Participant Positions**
 - **Consensus**
 - **Disagreements and Strongest Arguments**

@@ -1,39 +1,36 @@
 # Đặc tả Prompt 2 — AI Advisory Council Continuation
 
-**Phạm vi:** Hợp đồng nội dung riêng của Prompt 2. Quy tắc sinh cả hai prompt và độ dài nằm tại [TWO_PROMPT_GENERATION_SPEC.md](TWO_PROMPT_GENERATION_SPEC.md).
+**Phạm vi:** nội dung P2. Quy tắc cả hai prompt: [TWO_PROMPT_GENERATION_SPEC.md](TWO_PROMPT_GENERATION_SPEC.md).
 
-## 1. Thời điểm và dữ liệu
+## 1. Thời điểm và contract
 
-- Tạo Prompt 2 **cùng lúc Prompt 1**, trước khi có SRC hoặc transcript Giai đoạn 1; chỉ gửi sau khi Giai đoạn 1 kết thúc.
-- Dùng cùng Research ID, vấn đề, mục tiêu, context, phạm vi và ràng buộc với Prompt 1.
-- Chỉ tích hợp context PO đã cung cấp/cho phép; không đoán nguồn, luận điểm, bất đồng hay kết luận tương lai.
+- Tạo P2 cùng P1, trước SRC/phase 1; chỉ gửi sau khi phase 1 kết thúc.
+- Dùng chung Research ID, vấn đề, mục tiêu, context, scope và constraints với P1.
+- Chỉ dùng context PO đã cung cấp/cho phép; không đoán SRC, luận điểm, dissent hoặc kết luận tương lai.
 
-## 2. Nội dung bắt buộc — viết gọn
+## 2. Nội dung cốt lõi — theo Tinh-gọn-mạnh
 
-Prompt 2 phải truyền đạt đủ sáu ý:
+P2 phải truyền đạt đủ:
+1. **Contract:** vấn đề, mục tiêu, scope/ràng buộc và quyết định cần hỗ trợ.
+2. **Continue, no reset:** đọc history thật; lập Continuity Map ngắn gồm SRC, claims, evidence, phản biện, consensus/dissent và open issues.
+3. **Deep review:** xử lý gap, claim yếu/mâu thuẫn, assumption, phản biện chưa trả lời và option chưa so sánh; không lặp phần đã xong.
+4. **Roles:** ChatGPT phân tích sâu; Gemini độc lập/challenger; DeepSeek debate và tổng hợp cuối; AI khác theo PO.
+5. **Evidence:** kiểm nguồn/URL/ngày/phiên bản; phân loại FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED, RECOMMENDATION; giữ dissent, không dùng đa số phiếu thay evidence.
+6. **Output:** kết luận/confidence, evidence, phương án/trade-off, consensus/dissent, risk/open issues và quyết định cần PO.
 
-1. **Contract:** vấn đề, mục tiêu, phạm vi/ràng buộc và quyết định PO cần hỗ trợ; chỉ giữ context có ảnh hưởng.
-2. **Continuation:** đây là lệnh tiếp tục, không khởi động lại. Khi nhận, đọc history thực tế và lập Continuity Map ngắn về SRC, luận điểm, bằng chứng, bất đồng và việc còn mở.
-3. **No reset:** kế thừa phần đã làm; tập trung vào claim yếu/mâu thuẫn, khoảng trống bằng chứng, giả định, phản biện chưa trả lời và phương án chưa so sánh.
-4. **Roles:** ChatGPT phân tích sâu nhất; Gemini nghiên cứu độc lập/challenger; DeepSeek tham gia debate và tổng hợp cuối. AI khác theo lựa chọn PO.
-5. **Evidence:** kiểm tra nguồn, URL, ngày/phiên bản và trạng thái; phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED, RECOMMENDATION; giữ dissent, không dùng đa số phiếu thay bằng chứng.
-6. **Final output:** kết luận/khuyến nghị + độ tin cậy; evidence; phương án/trade-off; đồng thuận/bất đồng; rủi ro/điểm chưa xác minh; quyết định cần PO.
+Gộp yêu cầu liên quan thành câu lệnh ngắn; không biến danh mục này thành checklist dài nếu có cách diễn đạt ngắn hơn mà vẫn đủ.
 
-Gộp các yêu cầu liên quan thành câu mệnh lệnh ngắn. Không biến sáu ý trên thành checklist dài trong prompt nếu có thể diễn đạt cô đọng hơn mà không mất nội dung.
+## 3. Thiếu history/context
 
-## 3. Xử lý history thiếu
+Nếu history đầy đủ, tiếp tục trực tiếp. Nếu thiếu, nêu chính xác phần thiếu và yêu cầu Continuation Packet gồm Research Contract, SRC Discovery Results, transcript đầy đủ + Summary phase 1. Không giả vờ đã đọc; không dùng Summary thay transcript khi cần truy vết bất đồng.
 
-- Nếu history đầy đủ: tiếp tục trực tiếp trên conversation hiện tại.
-- Nếu thiếu/không truy cập được: nêu chính xác phần thiếu và yêu cầu Continuation Packet gồm Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1 và Summary Giai đoạn 1.
-- Không giả vờ đã đọc; không chỉ dùng Summary thay transcript khi cần truy vết bất đồng.
+## 4. Không được có trong P2
 
-## 4. Không được xuất hiện trong Prompt 2
-
-- SRC, URL, kết quả hoặc kết luận chưa tồn tại tại thời điểm tạo.
-- Lời yêu cầu chờ SRC hoặc câu kết để PO dán SRC sau Prompt 2.
-- Yêu cầu nghiên cứu lại từ đầu, lặp nội dung đã hoàn tất hoặc tự giới thiệu lại.
-- Prompt 3, Research Command, Council Handoff hoặc đầu ra phụ.
+- SRC/URL/kết quả/kết luận chưa tồn tại lúc tạo.
+- Lệnh chờ SRC hoặc câu chừa chỗ để PO dán SRC sau P2.
+- Yêu cầu nghiên cứu lại từ đầu, tự giới thiệu lại hoặc lặp phần đã hoàn tất.
+- Prompt 3, Research Command, Council Handoff hoặc output phụ.
 
 ## 5. Tiêu chí đạt
 
-Prompt 2 phải tự chứa đủ context đã biết, cùng Research Contract với Prompt 1, được tạo trước Giai đoạn 1 nhưng chỉ gửi sau khi Giai đoạn 1 kết thúc; đọc history thật, tiếp tục đúng phần còn mở, bảo toàn bằng chứng/bất đồng và giao DeepSeek tổng hợp cuối.
+P2 tự chứa context đã biết; chung contract với P1; được tạo trước phase 1 nhưng chỉ gửi sau phase 1; đọc history thật, tiếp tục phần mở, giữ evidence/dissent và giao DeepSeek tổng hợp cuối.

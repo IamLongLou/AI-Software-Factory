@@ -9,6 +9,7 @@
 - Ưu tiên cloud inference, quota hợp lệ và provider có thể thay thế.
 - Least privilege; không tự đổi scope, cấp quyền, merge hoặc deploy.
 - Chỉ báo hoàn thành khi có evidence.
+- Tài liệu theo **Triết lý Tinh-gọn-mạnh**: BLUF, ít chữ, mật độ thông tin cao, không mất nghĩa hoặc evidence.
 
 ## Cấu trúc repository
 

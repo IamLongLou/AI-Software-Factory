@@ -24,27 +24,34 @@ Tôi cần nghiên cứu vấn đề sau:
 Bối cảnh và mục tiêu:
 [BỐI CẢNH, MỤC TIÊU, RÀNG BUỘC]
 
-Hãy tạo hai prompt riêng biệt, hoàn chỉnh và có thể copy/paste:
+Hãy tạo bốn khối riêng biệt, hoàn chỉnh và có thể copy/paste:
 
-A. NOTEBOOKLM SRC DISCOVERY & RESEARCH PROMPT
-- Trước tiên kiểm tra Notebook đã có SRC chưa.
-- Nếu chưa có: không viết báo cáo grounded. Hãy tạo yêu cầu tìm SRC qua Discover sources/Web research nếu tính năng có sẵn; nếu không, tạo Search Brief gồm truy vấn, domain/tổ chức ưu tiên và tiêu chí chọn nguồn để PO tìm thủ công.
-- Đề xuất nguồn ứng viên với tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn và lý do liên quan. Không coi ứng viên là SRC đã được thêm.
-- PO tự kiểm tra và thêm nguồn. Sau đó dùng Research Command ngắn để phân tích các SRC đã thêm, trích dẫn, phân biệt dữ kiện/suy luận và nêu khoảng trống.
-- Chỉ tạo COUNCIL HANDOFF sau khi có nghiên cứu grounded; mục tiêu 120–200 từ.
+A. NOTEBOOKLM RESEARCH PROMPT
+- Giữ nguyên cấu trúc 5 mục theo mẫu của tôi: (1) Bối cảnh hiện tại; (2) Vấn đề cần nghiên cứu; (3) Yêu cầu nghiên cứu; (4) Tiêu chí lựa chọn; (5) Kết quả cần trả về.
+- Mở đầu bằng yêu cầu tìm SRC đáng tin cậy, ưu tiên nguồn chính thức, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật.
+- Giữ đầy đủ các deliverables PO yêu cầu, không tự ý rút gọn.
 
-B. AI ADVISORY COUNCIL PROMPT
-- Chuẩn bị cho phiên AI Conversation sau khi NotebookLM đã trả lời.
-- Có placeholder để chèn câu trả lời/COUNCIL HANDOFF từ NotebookLM.
-- Không cố định số lượng hoặc danh sách AI participant; Product Owner quyết định theo từng phiên.
-- Yêu cầu mọi participant suy nghĩ độc lập, đọc lập luận của nhau và phản biện qua lại.
-- Giao ChatGPT vai trò Lead Deep Analyst: phân tích sâu hơn, kiểm tra giả định, logic, phản ví dụ, trường hợp biên, trade-off và rủi ro.
-- Giao DeepSeek vai trò Lead Synthesizer: vẫn tham gia tranh biện, sau đó tổng hợp toàn bộ phiên và viết Summary cuối.
-- Không dùng đa số phiếu làm bằng chứng đúng; giữ lại các bất đồng có căn cứ.
-- Product Owner giữ quyền quyết định cuối cùng.
+B. SRC DISCOVERY COMMAND
+- Yêu cầu NotebookLM chủ động tìm 8–12 nguồn ứng viên qua Discover sources/Web research nếu có.
+- Nếu không có tính năng tìm nguồn, tạo Search Brief gồm truy vấn cụ thể, domain/tổ chức ưu tiên để PO tự tìm.
+- Với mỗi nguồn: tên tài liệu, tổ chức/tác giả, ngày, URL trực tiếp, loại nguồn và lý do liên quan.
+- Chỉ đề xuất ứng viên; PO sẽ kiểm tra và tự thêm nguồn vào NotebookLM.
 
-Trình bày hai prompt tách biệt. Council Prompt chỉ chuẩn bị trước, không tự tạo kết luận Hội đồng khi chưa có câu trả lời NotebookLM.
-Không giả vờ đã đọc SRC hoặc xác minh dữ kiện chưa được cung cấp.
+C. RESEARCH COMMAND
+- Chỉ chạy sau khi PO đã thêm SRC.
+- Yêu cầu NotebookLM trả lời theo đúng 5 mục của prompt gốc và hoàn thành toàn bộ kết quả trong mục 5.
+- Trích dẫn nguồn, phân biệt dữ kiện/suy luận/giả định, nêu mâu thuẫn và khoảng trống.
+- Đặt COUNCIL HANDOFF 120–200 từ ở đầu câu trả lời.
+
+D. AI ADVISORY COUNCIL PROMPT
+- Chuẩn bị cho phiên AI Conversation sau khi NotebookLM trả lời.
+- Có placeholder để chèn Council Handoff.
+- Membership do PO quyết định theo từng phiên.
+- Participant phản biện độc lập và đọc/phản biện lẫn nhau.
+- ChatGPT là Lead Deep Analyst; DeepSeek là Lead Synthesizer nhưng vẫn tham gia tranh biện.
+- Không dùng đa số phiếu làm bằng chứng; PO giữ quyền quyết định cuối cùng.
+
+Cả bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và tiêu chí. Nếu tôi cung cấp prompt mẫu, phải giữ nguyên cấu trúc và nội dung cốt lõi. Không giả vờ đã tìm web, đọc nguồn hoặc xác minh thông tin khi chưa thực hiện.
 ~~~
 
 ### Chỉ dẫn định dạng dùng chung — gửi được cho ChatGPT, Gemini, DeepSeek hoặc AI khác

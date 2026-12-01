@@ -134,7 +134,7 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 5. Orchestrator ban đầu là lớp điều phối mỏng; không xây multi-agent platform phức tạp ngay.
 6. Không phát sinh API billing hoặc chi phí ngoài phê duyệt; mặc định chặn khoản chi ngoài kế hoạch.
 
-**Định hướng triển khai:** bắt đầu bằng GitHub + Air + Copilot + Actions; orchestration thủ công/configuration-first. Chỉ xây thin CLI/script khi có bottleneck lặp lại, đo được: handoff, routing, quota, worktree, recovery hoặc reporting. NotebookLM/Gemini Notebook là công cụ nghiên cứu bổ trợ; GitHub vẫn là nguồn chuẩn. Gehihi 01/Gemini API đã từng thử gọi REST thành công; DeepSeek, Groq, Z.ai/GLM Flash, Cloudflare Workers AI, Cohere Trial, Qwen, Mistral, Cerebras, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow và Ollama Cloud chỉ là ứng viên đánh giá. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute vẫn là ứng viên nghiên cứu, chưa cài.
+**Định hướng triển khai:** bắt đầu bằng GitHub + Air + Copilot + Actions; orchestration thủ công/configuration-first. Chỉ xây thin CLI/script khi có bottleneck lặp lại, đo được: handoff, routing, quota, worktree, recovery hoặc reporting. NotebookLM là công cụ nghiên cứu bổ trợ; GitHub vẫn là nguồn chuẩn. Gehihi 01/Gemini API đã từng thử gọi REST thành công; DeepSeek, Groq, Z.ai/GLM Flash, Cloudflare Workers AI, Cohere Trial, Qwen, Mistral, Cerebras, OpenRouter, NVIDIA NIM, SambaNova, Hugging Face Inference, SiliconFlow và Ollama Cloud chỉ là ứng viên đánh giá. Paperclip, Armada, OpenHands SDK, LangGraph, Temporal, MetaGPT, ChatDev, LiteLLM và OmniRoute vẫn là ứng viên nghiên cứu, chưa cài.
 
 **Giới hạn quan trọng:** MEM-007 (Workspace isolation, Gateway-only execution, Restricted GUI) vẫn có hiệu lực. Chọn Copilot/Air không cho phép agent bypass Execution Gateway. Air local run/worktree không tự tạo sandbox bảo mật OS; PoC chỉ plan/read-only hoặc workspace thử nghiệm giới hạn cho tới khi Gateway tương thích được triển khai và kiểm chứng. Air cloud run và tính năng theo gói không được coi là miễn phí nếu chưa xác minh entitlement/chi phí.
 
@@ -312,7 +312,7 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Tài liệu chuẩn:** [FACTORY_ARCHITECTURE.md](../../docs/factory/FACTORY_ARCHITECTURE.md), [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../../docs/factory/TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md), [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../../docs/factory/ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md), [TOOLING_LANDSCAPE.md](../../docs/factory/TOOLING_LANDSCAPE.md), [OPERATING_MODEL.md](../../docs/factory/OPERATING_MODEL.md), [FACTORY_STATE.md](../../FACTORY_STATE.md).
 
 
-## MEM-018 — NBLM SRC Evidence Pack được giao cho AI Council ở Round 3
+## MEM-018 — NotebookLM SRC Evidence Pack được giao cho AI Council ở Round 3
 
 **Trạng thái:** ĐÃ ĐƯỢC PRODUCT OWNER CHẤP THUẬN LUỒNG VẬN HÀNH; EXTENSION END-TO-END CÒN CẦN PoC  
 **Ngày:** 2026-12-01  
@@ -320,11 +320,11 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 
 **Quyết định của Product Owner:**
 
-1. Chatbot tạo đồng thời đúng hai prompt từ một Research Contract/Research ID: **P1 — NBLM SRC Evidence Discovery** và **P2 — AI Council Debate & Evidence Review**.
-2. PO chạy P1 trước. NBLM/Gemini Notebook đóng vai trò Research Evidence Assistant: tìm SRC, trích xuất evidence, lập Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NBLM không viết proposal, chọn kiến trúc, xếp hạng hoặc đưa kết luận/khuyến nghị cuối thay hội đồng.
+1. Chatbot tạo đồng thời đúng hai prompt từ một Research Contract/Research ID: **P1 — NotebookLM SRC Evidence Discovery** và **P2 — AI Council Debate & Evidence Review**.
+2. PO chạy P1 trước. NotebookLM đóng vai trò Research Evidence Assistant: tìm SRC, trích xuất evidence, lập Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NotebookLM không viết proposal, chọn kiến trúc, xếp hạng hoặc đưa kết luận/khuyến nghị cuối thay hội đồng.
 3. P2 được đặt trong **Conversation Topic**. SRC Evidence Pack do P1 tạo, sau khi PO kiểm tra, được đặt toàn bộ vào **Message to agents during the conversation**. Message được chuẩn bị trước khi bắt đầu session và cấu hình delivery ở Round 3.
 4. AI Conversation cấu hình **Rounds = 4**; mỗi AI trả lời một lượt trong mỗi round, sau đó có **Final Summary Round riêng**. Round 1–2 hình thành nhận định và cross-review trước khi nhận SRC; Round 3 kiểm chứng Evidence Pack; Round 4 rebuttal/revision.
-5. Participants hiện tại: **ChatGPT** (Lead Analyst), **DeepSeek** (Critical Reviewer), **Grok** (Independent Challenger), **Qwen** (Technical Reviewer). **Gemini Web** là Summarizer-only, không tham gia debate. **Gemini Notebook/NBLM** là công cụ P1, không đồng nhất với Gemini Web.
+5. Participants hiện tại: **ChatGPT** (Lead Analyst), **DeepSeek** (Critical Reviewer), **Grok** (Independent Challenger), **Qwen** (Technical Reviewer). **Gemini Web** là Summarizer-only, không tham gia debate. **NotebookLM** là công cụ P1, không đồng nhất với Gemini Web.
 6. Final Summary do Gemini Web tổng hợp, phải giữ evidence, đóng góp, consensus/dissent, claim đã thay đổi, trade-off, confidence, risk, open issues và quyết định cần PO. PO là người quyết định cuối; majority vote không thay evidence.
 7. Các giới hạn delivery, history visibility, payload, partial input và semantics của extension vẫn cần PoC. UI mô tả Message gửi ở đầu round đã chọn, nhưng không coi nhãn UI là bằng chứng end-to-end. Phải kiểm tra nội dung Message đã nhập đầy đủ trước khi start; lỗi mismatch/partial thì dừng.
 8. Quyết định này thay thế baseline workflow P1 → phase 1 → P2 continuation và profile ChatGPT/Gemini/DeepSeek tại các tài liệu vận hành hiện hành; không xóa hồ sơ lịch sử các quyết định trước. Không thay đổi ranh giới Tầng 3–5.

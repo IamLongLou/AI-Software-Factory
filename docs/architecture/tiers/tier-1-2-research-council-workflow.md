@@ -55,6 +55,27 @@ Prompt chuẩn bị cho AI Conversation, bao gồm:
 
 Council Prompt chỉ hoàn chỉnh khi Product Owner chèn kết quả NotebookLM.
 
+### 3.3. Hợp đồng định dạng NotebookLM Prompt dùng chung cho mọi AI
+
+Dù người chuẩn bị là ChatGPT, Gemini, DeepSeek hay AI provider khác, **NotebookLM Research Prompt phải giữ cùng cấu trúc theo mẫu nghiên cứu do Product Owner cung cấp**. Không tự ý đổi thành một câu lệnh ngắn chung chung hoặc bỏ các mục cốt lõi.
+
+Prompt phải mở đầu bằng yêu cầu tìm SRC đáng tin cậy, ưu tiên tài liệu chính thức, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật. Nội dung bắt buộc giữ đúng năm tiêu đề:
+
+1. **Bối cảnh hiện tại** — mô tả hệ thống, kiến trúc, thành phần và trạng thái đã biết; phân biệt sự thật đã xác minh với định hướng/giả thuyết.
+2. **Vấn đề cần nghiên cứu** — nêu nghi vấn, câu hỏi trung tâm, các phương án đang cân nhắc và điều cần giải quyết.
+3. **Yêu cầu nghiên cứu** — lĩnh vực/mô hình/công nghệ cần khảo sát, câu hỏi phân tích, tình huống kiểm tra và yêu cầu bằng chứng.
+4. **Tiêu chí lựa chọn** — nguyên tắc, ưu tiên, ràng buộc, trade-off và tiêu chí đánh giá.
+5. **Kết quả cần trả về** — nguồn SRC có URL và trích dẫn; phân tích phương án; bảng so sánh; sơ đồ kiến trúc; phân định trách nhiệm và luồng hoạt động; khuyến nghị; câu hỏi chuyển sang AI Advisory Council.
+
+Prompt được thực hiện theo hai chặng:
+- **Chặng 1 — SRC Discovery:** yêu cầu NotebookLM chủ động tìm/đề xuất 8–12 nguồn ứng viên. Nếu giao diện có Discover sources/Web research, yêu cầu dùng chức năng đó. Nếu không, AI phải cung cấp Search Brief gồm truy vấn cụ thể, domain/tổ chức cần tìm và tiêu chí để PO tự tìm. Với mỗi ứng viên cần có tên tài liệu, tác giả/tổ chức, ngày, URL trực tiếp, loại nguồn, chủ đề được hỗ trợ và lý do đề xuất. Không bịa nguồn/URL. Kết quả discovery là danh sách ứng viên, chưa phải SRC đã được NotebookLM đọc.
+- **Cổng PO chọn nguồn:** PO kiểm tra, chọn và tự thêm các nguồn được chấp thuận vào NotebookLM. Không tự động thêm nguồn và không coi nguồn chưa được thêm là bằng chứng.
+- **Chặng 2 — Research:** sau khi PO đã thêm nguồn, chạy Research Command. NotebookLM phải trả lời theo đúng năm mục của prompt, trích dẫn nguồn cho claim quan trọng, phân tích theo các tiêu chí và tạo đầy đủ đầu ra yêu cầu. Nêu rõ khoảng trống nếu nguồn chưa đủ.
+
+Mọi AI được yêu cầu chuẩn bị một phiên nghiên cứu phải xuất thành bốn khối riêng: **(A) NotebookLM Research Prompt theo đúng năm mục; (B) SRC Discovery Command; (C) Research Command sau khi PO thêm nguồn; (D) AI Advisory Council Prompt** có placeholder Council Handoff. Bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và tiêu chí. Nếu PO đã cung cấp prompt mẫu, phải giữ nguyên nội dung cốt lõi và cấu trúc, chỉ cải thiện độ rõ ràng, không tự ý lược bỏ.
+
+Không được chỉ trả lời “Notebook chưa có SRC, bạn có muốn tôi tìm trên web không?” khi nhiệm vụ đã yêu cầu SRC Discovery. Hãy bắt đầu discovery theo năng lực thực sự có sẵn; nếu không có công cụ tìm nguồn trong giao diện hiện tại, nói rõ giới hạn và xuất Search Brief dùng được ngay. Không giả vờ đã tìm web hoặc xác minh URL nếu chưa thực hiện.
+
 ## 4. NotebookLM Council Handoff
 
 Chỉ tạo Council Handoff sau khi đã có SRC và hoàn tất bước nghiên cứu grounded. Đặt ở đầu câu trả lời để dễ sao chép, gồm câu hỏi nghiên cứu, phát hiện sơ bộ kèm SRC, điểm chưa chắc chắn/mâu thuẫn, câu hỏi đề xuất cho Hội đồng và giới hạn không được suy diễn. Mục tiêu **120–200 từ**; ưu tiên ngắn, không lặp lại báo cáo dài. Nếu Notebook chưa có SRC, không tạo Handoff giả định; thay vào đó trả về SRC Discovery Results và yêu cầu PO chọn/thêm nguồn.

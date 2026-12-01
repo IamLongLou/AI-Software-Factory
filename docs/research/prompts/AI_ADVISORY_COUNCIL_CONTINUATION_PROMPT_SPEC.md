@@ -126,6 +126,12 @@ Kết luận của DeepSeek chỉ là đề xuất cho đến khi PO duyệt.
 - Khi nhận packet, đối chiếu Research ID, ghi rõ phần nào có/thiếu, rồi tiếp tục theo nội dung thực tế. Không dùng riêng Summary thay cho transcript khi cần truy vết chi tiết.
 - Nếu context vẫn không đủ, dừng và liệt kê chính xác dữ liệu bị thiếu; không tự tạo kết luận.
 
+## 5A. Hỗ trợ gửi Prompt 2 theo lịch (experimental)
+
+Prompt 2 có thể được đặt sẵn trong trường **Message to the agents during the conversation** và giao ở một round được chọn, thay vì PO gửi thủ công sau Phase 1. Vì semantics của trường này chưa được xác minh, Prompt 2 phải tự nhận diện đây là lệnh chuyển pha khi được nhận, kiểm tra history thực tế, và không giả định thời điểm giao chính xác. Nó phải bắt đầu bằng việc lập Continuity Map ngắn rồi tiếp tục phần phân tích còn mở. Nếu nhận quá sớm hoặc history chưa đủ, nêu rõ trạng thái và không giả vờ Phase 1 đã hoàn tất.
+
+Phương án này chỉ được dùng sau PoC; xem [PoC Scheduled Message](../ai-coordination/scheduled-message-phase2-poc.md). Luồng gửi thủ công sau Phase 1 vẫn là fallback.
+
 ## 6. Các chỉ dẫn không được có trong Prompt 2
 
 - Không chứa nguồn, URL hay kết quả NotebookLM chưa có.

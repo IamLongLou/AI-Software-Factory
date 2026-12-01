@@ -1,6 +1,10 @@
 # Chuẩn sinh đúng hai prompt — NBLM + AI Conversation
 
-**Nguồn chuẩn:** chatbot Tầng 1–2 · **Triết lý:** Tinh-gọn-mạnh.
+**Nguồn chuẩn:** chatbot Tầng 1–2 · **Triết lý:** Tinh-gọn-mạnh theo [Global Writing Standard](../../governance/writing-standard.md).
+
+## 0. Chuẩn toàn cục
+
+Mọi prompt phải truyền đạt Global Writing Standard cho chatbot nhận prompt: áp dụng Tinh-gọn-mạnh cho mọi câu trả lời và file tạo ra; giữ đúng contract/format/evidence; không tự nhận đã đọc GitHub nếu chưa truy cập được nguồn. Dùng Global Instruction trong tài liệu chuẩn hoặc phiên bản gọn tương đương; không chỉ ghi tên triết lý.
 
 ## 1. Đầu ra bắt buộc
 

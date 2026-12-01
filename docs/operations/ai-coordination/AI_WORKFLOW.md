@@ -95,7 +95,18 @@ Mỗi task phải có:
 
 Worker takeover phải kiểm tra issue/task, branch/base/head SHA, filesystem, process, side effect và test evidence. Không retry mù; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Handoff cần idempotency/lease/fencing phù hợp với side effect.
 
-## 9. Monorepo và các thiết kế chuyên biệt
+## 9. Technical Knowledge Retention và Git sync
+
+- Mỗi AI trong mỗi phiên rà soát tri thức kỹ thuật đáng lưu: vấn đề mới/tồn đọng, finding, giả thuyết, trade-off, thử nghiệm, kết quả và bài học. Lưu cả OPEN và RESOLVED; bỏ qua trao đổi vụn vặt.
+- Kiểm tra hồ sơ, Issue, PR và tài liệu chuẩn trước khi tạo; cập nhật đúng nguồn, tránh trùng. Factory-wide lưu tại `docs/research/technical-knowledge/`; project-specific tại `projects/<project-id>/docs/research/`. Không sao chép ADR/test report/state; research record liên kết tới nguồn chuẩn.
+- Record có ID/slug, ngày, Project ID, status, problem/context, finding, source/evidence, giả định, decision/approval (nếu có), câu hỏi mở, next action và liên kết Issue/PR/commit.
+- Status: OPEN, INVESTIGATING, BLOCKED, RESOLVED, VERIFIED, SUPERSEDED. RESOLVED không đồng nghĩa VERIFIED; VERIFIED cần evidence.
+- Standing approval của PO cho phép AI/Bridge tạo branch → commit → push → PR với hồ sơ kỹ thuật đã redacted. Branch/PR là đề xuất; PO review/merge. AI không tự approve/merge.
+- Trước push, kiểm tra secret/PII, transcript/private prompt, dữ liệu khách hàng/backup và phạm vi công bố. Nếu không chắc an toàn, không push; hỏi PO.
+- Chỉ dùng connector/Bridge có quyền hẹp; không cấp GitHub write trực tiếp mặc định cho mọi Web participant. Không ghi main, force-push, auto-merge, release hoặc deploy.
+- Nếu thiếu quyền/công cụ, tạo handoff chưa đồng bộ và nói rõ; không tuyên bố đã lưu. Sau PR ghi URL, branch, base SHA và trạng thái; sau merge cập nhật liên kết commit.
+
+## 10. Monorepo và các thiết kế chuyên biệt
 
 - Agent chỉ ghi trong project/branch được giao; sửa policy chung hoặc project khác cần scope rõ.
 - Tầng 4 chỉ chuẩn bị nền tảng; Tầng 5 mới thực thi SDLC/sản phẩm.

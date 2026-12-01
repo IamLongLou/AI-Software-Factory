@@ -1,180 +1,109 @@
 # Quy trình phối hợp AI
 
-## 1. Nguồn dữ liệu chuẩn
+**Phạm vi:** toàn Factory. Quy tắc bắt buộc cấp cao nhất nằm trong [AI_CONTEXT.md](../../../AI_CONTEXT.md); trạng thái triển khai xem [Factory State](../../operations/factory-state.md).
 
-Repository `IamLongLou/AI-Software-Factory` là monorepo chuẩn của toàn Factory và đang ở chế độ Public. Quy tắc, tài liệu dùng chung nằm ở root và `ai-coordination/`; mỗi sản phẩm có ranh giới riêng tại `projects/<project-id>/`.
+## 1. Nguồn chuẩn và phạm vi
 
-Repository này là hồ sơ công khai về kỹ thuật và vận hành. Chỉ đưa vào đây tài liệu, trạng thái, kết quả và artifact đã được Product Owner chấp thuận. Mọi nội dung được commit phải được xem là thông tin công khai.
-
-Nếu Google AI Studio cần một intake repository riêng để tránh ghi vào `main`, repository đó chỉ là **khu vực tiếp nhận**. Orchestrator phải xác minh và nhập thay đổi vào repository chuẩn qua branch/PR; không xem staging repository là nguồn chuẩn cuối cùng.
-
-Mỗi lần bàn giao phải xác định:
-- Repository, branch và commit SHA.
-- Handoff ID và Task ID liên quan.
-- Nhiệm vụ, phạm vi file và những điều ngoài phạm vi.
-- Kết quả mong đợi và tiêu chí nghiệm thu.
-- Lệnh kiểm thử đã chạy cùng kết quả thực tế.
-- Vấn đề còn thiếu, rủi ro và quyết định cần Product Owner.
-
-Mỗi task phải xác định `project_id` và giới hạn đường dẫn trong `projects/<project-id>/`, trừ khi Product Owner giao rõ nhiệm vụ Factory-wide. Quy trình brief/handoff và các mẫu bàn giao nằm tại `ai-coordination/handoff/README.md`.
+- Factory root và `docs/operations/ai-coordination/`: policy, workflow, template và bộ nhớ dùng chung.
+- `projects/<project-id>/`: source, dependency, kiến trúc, ADR, test, task board và trạng thái riêng.
+- Mọi task/handoff phải ghi Project ID, repository, branch, base SHA, phạm vi file và acceptance criteria.
+- Repository Factory Public: chỉ commit nội dung kỹ thuật đã làm sạch và được PO cho phép. Intake/staging repository không phải source of truth.
 
 ## 2. Vai trò và quyền mặc định
 
-| Vai trò | Thành phần | Quyền mặc định | Trách nhiệm |
-|---|---|---|---|
-| Founder / Product Owner | Người dùng | Chủ trì và phê duyệt | Mở/bind tab, chọn participant/mode/context, đặt mục tiêu/ngân sách, phân xử và quyết định |
-| AI Conversation Manager | UI + browser-tab orchestration (mục tiêu kiến trúc) | Chỉ thao tác tab do người dùng chọn; chưa triển khai | Quản lý room, participant, turn, context transfer, status, event log, pause/stop và synthesis |
-| AI Web participants | Tab ChatGPT, Gemini, DeepSeek, Qwen, Kimi đã bind | Tư vấn/đề xuất trong context được cấp | Trả lời độc lập, trao đổi và phản biện; không có quyền hệ thống mặc định |
-| Web Peer | Participant Web độc lập được chọn | Chat trong context được cấp | Trao đổi như một peer; số participant active phụ thuộc số tab hợp lệ đã bind |
-| API participants (optional) | Connector/API tương lai | Chỉ sau approval và xác minh | Bổ sung automation; quota/billing tách khỏi Web tabs |
-| Independent API Reviewer | YandexGPT theo MEM-009 | Read-only context; chưa tích hợp | Blind review/debate riêng, không thay AI Conversation |
-| Builder tùy chọn | Google AI Studio Build hoặc công cụ phù hợp | Intake cô lập | Scaffold/prototype khi hữu ích |
-| Orchestrator / Control Plane | Cấu hình/CLI/framework tương lai | Theo policy; chưa triển khai riêng | Routing, task, workspace, recovery, audit và báo cáo |
-| Coding Agents | IntelliJ + Cline/Roo Code; Gemini Free, Copilot fallback | Theo MEM-007 và approval | Inspect/setup/code/build/test/debug trong workspace được giao |
-| Reviewer / QA / Security | Participant độc lập theo task | Mặc định read-only | Đánh giá diff/evidence và ghi finding |
+| Vai trò | Quyền / trách nhiệm |
+|---|---|
+| Product Owner | Chủ trì, chọn participant/context, duyệt scope, quyền, ngân sách, risk exception, acceptance và merge/release/deploy. |
+| AI Conversation Manager | Mục tiêu kiến trúc, chưa triển khai; điều phối room/tab/turn/context/status/event và pause/stop. |
+| AI Web participants | ChatGPT, Gemini, DeepSeek, Qwen, Kimi hoặc tab do PO bind; chỉ tư vấn trong context được cấp. |
+| API participant / reviewer | Chỉ sau approval; quota/billing riêng, không mặc định thay Web tab. |
+| Builder | AI Studio hoặc công cụ phù hợp; chỉ scaffold/prototype khi hữu ích, dùng intake/branch cô lập. |
+| Coding Agent | Cline/Roo Code và runtime được duyệt; thao tác trong workspace theo MEM-007. |
+| Reviewer / QA / Security | Độc lập đủ với người tạo output; mặc định read-only, kiểm tra diff và evidence. |
+| Orchestrator / Control Plane | Thành phần tương lai; không coi là đã triển khai. |
 
-Provider, model, participant role, browser tab/channel và coding runtime là các lớp riêng. Một tab hợp lệ đã bind tương ứng một Web participant active; nhiều tab cùng account không nhân quota.
+Provider, model, participant role, tab/channel và runtime là các lớp riêng. Một tab bound, available là một Web participant active; nhiều tab cùng account không nhân quota.
 
-## 3. Vòng đời từ định hướng đến hoàn thành
+## 3. Vòng đời công việc
 
-1. **Room intake:** Product Owner mở/chọn AI Conversation room theo project và mục tiêu.
-2. **Tab binding:** người dùng tự mở/đăng nhập và bind những tab Web muốn tham gia; chỉ tab bound và available là active participant.
-3. **Mode & context:** chọn Direct/Broadcast/Sequential/Mention/Roundtable/Debate/Synthesis; cấp Project Context, Live Discussion và Work State theo policy.
-4. **Dispatch:** Manager gửi yêu cầu vào đúng tab; chạy song song hoặc tuần tự theo concurrency. Nếu browser connector chưa khả dụng, dùng human-mediated copy/paste.
-5. **Discussion:** chuyển có chọn lọc ý kiến giữa các tab, ghi rõ nguồn/participant; user có thể tham gia, ngắt lời, pause/stop.
-6. **Quota & error:** ghi status quan sát được; rate limit/needs-user-action/disconnect thì dừng tab đó, giữ lịch sử và báo người dùng. Không xoay account/né hạn mức.
-7. **Synthesis & approval:** tổng hợp phương án, căn cứ, giả định, trade-off, bất đồng và điểm cần xác minh. Chỉ Product Owner duyệt mới trở thành decision.
-8. **Preparation & planning:** tạo Product/Experiment Brief và Task Spec; task breakdown ở Level 0 vẫn do Product Owner/Advisor thực hiện trên GitHub.
-9. **Execution:** Builder/coding/research/test agent chỉ tham gia khi phù hợp; workspace riêng, single-writer và MEM-007/approval.
-10. **Verification & integration:** reviewer/tester kiểm tra bằng chứng; Product Owner duyệt PR và quyết định merge/release/deploy.
+1. **Intake:** PO xác định mục tiêu, project, scope và kết quả mong đợi.
+2. **Advisory:** AI phân tích/phản biện; PO chọn membership và context.
+3. **Approval:** PO duyệt scope, kiến trúc, acceptance, quyền và chi phí.
+4. **Preparation:** tạo Brief/Task Spec; Builder là tùy chọn.
+5. **Execution:** giao coding/research/test task cho worker phù hợp; workspace riêng, single-writer.
+6. **Verification:** reviewer kiểm tra diff, commit, lệnh, log và test evidence.
+7. **Handoff:** cập nhật trạng thái, artifact, side effect, blocker và next action.
+8. **Integration:** tạo PR; PO quyết định merge/release/deploy.
 
-Không bắt buộc mở đủ năm provider hoặc gọi tất cả cho mỗi task. Số Web participant active không vượt số tab được bind và còn khả dụng. API không phải channel mặc định.
+Không bắt buộc gọi mọi provider. Nếu browser connector chưa khả dụng, dùng copy/paste thủ công. Tab lỗi/hết quota thì đánh dấu status, giữ history và dừng; không xoay account/bypass.
 
-## 4. Quy tắc Git và cô lập builder/intake
+## 4. Git và cô lập thay đổi
 
-- `main` là nhánh ổn định; không dùng để thử nghiệm trực tiếp.
-- Branch có thể dùng quy ước: `feat/<task-id>-<short-name>`, `fix/<task-id>-<short-name>`, `docs/<short-name>`, `handoff/<handoff-id>`.
-- AI Studio chỉ được ghi vào intake branch riêng khi giao diện xác nhận đúng branch. Nếu không thể xác nhận branch đích, dùng kho tiếp nhận tách biệt; không kết nối AI Studio vào canonical `main`.
-- Orchestrator phải lưu source repository/branch/SHA và canonical base SHA trước khi nhập.
-- Mọi thay đổi được nhập vào branch/worktree mới. Không ghi đè file trùng nếu chưa so sánh và có quyết định rõ.
-- Ưu tiên Pull Request để review trước khi merge.
-- Không force-push, không reset lịch sử dùng chung, không xóa branch của người khác.
-- Trước khi sửa phải fetch/pull và kiểm tra commit nền.
-- Chỉ một writer được sửa một branch tại một thời điểm.
-- Không merge khi còn finding Critical/High chưa xử lý hoặc chưa được Product Owner chấp nhận bằng văn bản.
+- `main` là nhánh ổn định; mọi thay đổi qua branch/PR.
+- Quy ước branch: `feat/<task-id>-<name>`, `fix/<task-id>-<name>`, `docs/<name>`, `handoff/<id>`.
+- Trước khi sửa: xác minh repository, branch, base SHA, working tree và quyền.
+- Chỉ một writer trên mỗi branch/workspace; task độc lập chạy song song trên worktree riêng.
+- Builder chỉ ghi intake branch/repository đã xác minh; không ghi trực tiếp canonical `main`.
+- Khi nhập thay đổi, so sánh source repo/branch/SHA, base SHA, manifest, secret, kiến trúc và conflict.
+- Không force-push, rewrite history, xóa branch người khác hoặc merge khi còn finding Critical/High chưa xử lý/được PO chấp thuận.
 
-## 5. Quy tắc đánh giá
+## 5. Review và test evidence
 
-Mỗi finding phải có:
-- Mức độ: Critical / High / Medium / Low / Info.
-- File và vị trí/đoạn liên quan.
-- Điều kiện tái hiện hoặc lập luận.
-- Hậu quả.
-- Đề xuất sửa.
-- Test xác nhận.
+Mỗi finding ghi: severity (Critical/High/Medium/Low/Info), file/vị trí, điều kiện/lập luận, tác động, đề xuất và test xác nhận. Phân biệt **Confirmed**, **Likely** và **Needs verification**.
 
-Phân biệt rõ:
-- **Confirmed:** đã tái hiện hoặc có test/bằng chứng.
-- **Likely:** có lập luận kỹ thuật mạnh nhưng chưa tái hiện.
-- **Needs verification:** cần môi trường, tài khoản hoặc dữ liệu thử nghiệm.
+Mỗi báo cáo test phải nêu:
+- Commit SHA, OS và runtime/toolchain.
+- Lệnh/thao tác thực sự đã chạy.
+- Trạng thái: `PASS`, `FAIL`, `NOT_RUN`, `PREVIEW_ONLY` hoặc `UNVERIFIED`.
+- Output/log/artifact đã loại bỏ secret.
 
-Reviewer phải đọc code/diff thực tế, không suy đoán chỉ từ tên file hoặc tài liệu.
+Đọc code hoặc xem preview không chứng minh runtime/build/test thành công.
 
-## 6. Quy tắc kiểm thử
+## 6. Security, quota và automation
 
-Mỗi báo cáo phải ghi:
-- Commit SHA được kiểm thử.
-- Hệ điều hành và phiên bản runtime/toolchain.
-- Lệnh hoặc thao tác đã chạy.
-- `PASS` / `FAIL` / `NOT_RUN` / `PREVIEW_ONLY` / `UNVERIFIED`.
-- Output hoặc đường dẫn log đã loại bỏ bí mật.
+- Không commit API key, token, API Hash, session, private key, dữ liệu cá nhân, file DB/backup thật hoặc transcript riêng.
+- Dùng synthetic data; kiểm tra staged diff và secret scan trước push.
+- Credential lộ: dừng push, thu hồi/rotate và xử lý lịch sử theo kế hoạch PO duyệt.
+- Không tắt Defender/Firewall/antivirus, tự nâng quyền hoặc chạy lệnh phá hủy.
+- Không upload/download Telegram thật, bật billing hoặc tạo API key nếu chưa được PO duyệt.
+- Phân biệt Chat AI Web, coding CLI/subscription và Provider API; auth/quota/terms/billing riêng.
+- Không mặc định chạy local model; ưu tiên remote inference. Giới hạn retry, concurrency, runtime và tài nguyên máy.
+- GitHub sync chỉ đồng bộ file/commit; không chuyển ý định hoặc quyết định chưa được ghi thành artifact.
+- Không tuyên bố AI đã gọi/điều phối AI khác nếu integration chưa tồn tại. Khi API/provider lỗi hoặc hết quota, dùng fallback đã allowlist; nếu không có thì dừng và báo PO.
 
-Không dùng các câu “đã chạy thành công”, “đã hoạt động” nếu chỉ mới đọc code hoặc xem preview. Không gộp preview với runtime test.
+## 7. Task Spec tối thiểu
 
-## 7. Bảo mật và giới hạn tài nguyên
+Mỗi task phải có:
 
-- Không commit token, API Hash, Telegram session, credential, private key, dữ liệu người dùng hoặc file DB thực.
-- Dùng dữ liệu giả lập trong test.
-- Kiểm tra `git status`, staged diff và secret scan trước push.
-- Nếu phát hiện credential đã lộ, dừng push, thu hồi/rotate credential và làm sạch lịch sử theo kế hoạch được Product Owner duyệt.
-- Không tắt antivirus, không tạo exclusion để né bảo vệ hệ thống.
-- Không thực hiện upload/download Telegram thật nếu chưa được Product Owner duyệt rõ.
-- Không tải hoặc chạy local model mặc định. Ưu tiên inference qua API trên hạ tầng provider.
-- Mỗi workspace/branch chỉ có một writer. Có thể chạy nhiều agent ở worktree riêng khi task không xung đột và concurrency/build-test load đã được giới hạn.
-- Không ghi API key vào log. Ghi provider/model, task và usage/cost metadata nếu provider cung cấp.
+| Nhóm | Trường |
+|---|---|
+| Identity | Project ID, Task ID, owner |
+| Goal | Mục tiêu, scope, out-of-scope, deliverables, acceptance criteria |
+| Dependency | Task/decision cần trước |
+| Workspace | Repository, branch/worktree, base SHA, allowed paths |
+| Policy | Context, quyền, giới hạn tài nguyên, stop condition |
+| Execution | Provider/runtime/attempt nếu được phép ghi; step/status |
+| Verification | Test plan, evidence, reviewer |
+| Continuity | Artifact, error/side effect, checkpoint, blocker, next action, Learning Output |
 
-## 8. Giới hạn tự động hóa
+## 8. Trạng thái và phục hồi
 
-- Việc chuyển giao giữa các công cụ AI phải dựa trên brief, task specification và artifact có phiên bản rõ ràng.
-- GitHub sync chỉ đồng bộ file/commit; nó không tự động chuyển ý định hoặc quyết định chưa được ghi thành tài liệu.
-- Không có PowerShell Orchestrator hoặc provider router nào được triển khai hiện tại. Mọi API/provider call cần runtime, credential, quota và billing được xác minh/phê duyệt riêng; không tự bật pay-as-you-go.
-- Không tuyên bố chatbot đã gọi hoặc giao việc cho chatbot khác nếu chưa có integration thực tế.
-- Khi API lỗi, hết quota hoặc model không phù hợp, Orchestrator dùng fallback đã cấu hình; nếu không có fallback an toàn thì báo Product Owner.
+- Factory-wide memory: `docs/operations/ai-coordination/memory/`.
+- Project state: `projects/<project-id>/PROJECT_STATE.md`.
+- Project task board: `projects/<project-id>/ai-coordination/`.
+- Checkpoint sau quyết định/milestone, thay đổi trạng thái, xử lý blocker hoặc khi PO yêu cầu.
 
-## 9. Thành phần bắt buộc của phiếu giao việc
+Worker takeover phải kiểm tra issue/task, branch/base/head SHA, filesystem, process, side effect và test evidence. Không retry mù; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Handoff cần idempotency/lease/fencing phù hợp với side effect.
 
-Mỗi task cần có một phiếu giao việc với các trường sau:
+## 9. Monorepo và các thiết kế chuyên biệt
 
-- Project ID và Task ID.
-- Mục tiêu, kết quả cần bàn giao và tiêu chí chấp nhận.
-- Repository, branch/worktree và commit nền.
-- Phạm vi tệp được phép sửa và phần nằm ngoài phạm vi.
-- Tài liệu bối cảnh và quyết định kiến trúc đã duyệt cần tuân theo.
-- Kế hoạch kiểm thử và bằng chứng phải nộp.
-- Quyền được cấp, giới hạn tài nguyên và điều kiện phải dừng.
-- Người đánh giá và cổng phê duyệt tiếp theo.
+- Agent chỉ ghi trong project/branch được giao; sửa policy chung hoặc project khác cần scope rõ.
+- Tầng 4 chỉ chuẩn bị nền tảng; Tầng 5 mới thực thi SDLC/sản phẩm.
+- **YandexGPT Independent API Review** là thiết kế riêng theo MEM-009, chưa triển khai; không đồng nhất với Web peer. Xem [YANDEXGPT_ADVISOR_DESIGN.md](providers/YANDEXGPT_ADVISOR_DESIGN.md).
+- Engineering Learning Output gồm giả thuyết, phương án/trade-off, cách kiểm chứng, evidence và bài học; mức ghi chép tương xứng giá trị task.
 
-## 10. Cập nhật và phục hồi trạng thái vận hành
+## 10. Nguyên tắc công nghệ
 
-- `ai-coordination/memory/` lưu trạng thái vận hành toàn Factory, quyết định đã duyệt, kết quả đã xác minh và các cập nhật có ý nghĩa.
-- `projects/<project-id>/PROJECT_STATE.md` là trạng thái chuẩn của từng project.
-- Task board của project nằm trong `projects/<project-id>/ai-coordination/`.
-- Tạo checkpoint sau quyết định quan trọng, milestone, thay đổi trạng thái, blocker được xử lý và khi Product Owner yêu cầu tổng kết.
-- Khi bắt đầu task mới, đối chiếu trạng thái, task board, branch và commit hiện tại trước khi tiếp tục.
+Áp dụng **Adopt → Adapt → Build → Own**: kiểm tra công cụ/SDK/framework sẵn có trước; ưu tiên cấu hình hoặc adapter mỏng; chỉ tự xây khi có gap và chi phí/lợi ích được chứng minh. Giữ dữ liệu, task state, policy và interface có thể thay thế.
 
-## 11. Ranh giới project trong Monorepo
-
-- Quy định Factory, quy trình dùng chung, mẫu handoff và bộ nhớ AI Team nằm ở root / `ai-coordination/`.
-- Mỗi sản phẩm hoặc thử nghiệm nằm trong `projects/<project-id>/`.
-- Manifest, build file, source, test, kiến trúc, ADR, báo cáo, task board và trạng thái riêng của project không được đặt tại root Factory.
-- Quyền ghi mặc định của Agent chỉ giới hạn trong thư mục project và branch/worktree được giao. Thay đổi policy chung hoặc project khác cần cấp phạm vi rõ ràng.
-- Google AI Studio Build có thể không hiểu thư mục project lồng nhau là working root. Dùng intake repository riêng hoặc branch bàn giao cô lập; Orchestrator xác minh rồi ánh xạ tệp vào đúng thư mục project.
-
-
-## 12. YandexGPT — Independent API Review Design
-
-Theo MEM-009, YandexGPT được chấp thuận cho luồng **Independent API Review**: đánh giá độc lập trước (không xem quan điểm ChatGPT), sau đó debate/counter-review dựa trên quan điểm ChatGPT và báo cáo ban đầu. Đây là một reviewer dựa trên Provider API, không phải cam kết rằng YandexGPT đáp ứng vai trò AI Advisor 02 dạng Web chat peer có shared context, khả năng trò chuyện song song và tích hợp GitHub sâu. Luồng Yandex vẫn chưa có workflow, secret, API key hoặc tài khoản nào được triển khai/xác minh.
-
-Giai đoạn đầu:
-- GitHub Actions gọi Yandex Cloud AI Studio cho independent review khi được kích hoạt thủ công hoặc theo sự kiện Pull Request đã cấu hình.
-- Báo cáo và Debate Packet được gắn với PR/head SHA.
-- ChatGPT Web đọc packet và đưa ra quan điểm qua GitHub; người dùng kích hoạt Yandex counter-review.
-- Chỉ tự động hóa cả hai chiều khi có OpenAI API/runtime riêng được duyệt.
-
-YandexGPT chỉ đọc context được cấp và xuất báo cáo. Không sửa source, không tạo commit, không merge, không deploy. Quyền GitHub, secrets, quota, context filtering, prompt-injection protection và giới hạn chi phí phải theo tài liệu [YANDEXGPT_ADVISOR_DESIGN.md](providers/YANDEXGPT_ADVISOR_DESIGN.md).
-
-
-## 13. Free-first: ba phương thức truy cập AI
-
-Phân biệt Chat AI Web (người dùng tương tác, không mặc định có API), coding CLI/agent đăng nhập tài khoản hoặc subscription (chỉ dùng phương thức chính thức; quota theo gói), và Provider API (endpoint, credential, usage, quota, billing riêng). Không coi quota giữa các phương thức là có thể chuyển đổi; không coi subscription web là API credit; không né giới hạn bằng cách xoay tài khoản.
-
-## 14. Engineering Learning Loop
-
-Với task có ý nghĩa, ngoài Product Output cần lưu Learning Output phù hợp: vấn đề/giả thuyết, kiến thức nền, phương án và trade-off, cách kiểm chứng, test/evidence, kết quả và bài học. Mức ghi chép tương xứng với giá trị task.
-
-## 15. Task Continuity là tiêu chí kiến trúc ưu tiên
-
-Worker tiếp quản phải đối chiếu task state với branch, commit, filesystem, process và test evidence trước khi sửa. Không tự retry side effect chưa rõ; không cấp writer mới khi tiến trình cũ còn khả năng ghi. Lộ trình bắt đầu bằng GitHub Issue/PR và handoff có bằng chứng; chưa chọn hoặc triển khai workflow engine nâng cao.
-
-
-## 16. Tận dụng trước, tự xây sau, hướng tới tự chủ
-
-Trước khi đề xuất viết một thành phần mới, Agent/Planner phải kiểm tra tính năng đã có trong công cụ hiện dùng, framework và dự án mã nguồn mở được duy trì, SDK/API hoặc adapter phù hợp. Thứ tự ưu tiên là Adopt → Adapt → Build → Own.
-
-- Ưu tiên dùng giải pháp có sẵn nếu đáp ứng yêu cầu chất lượng, bảo mật, quyền kiểm soát và Task Continuity.
-- Ưu tiên cấu hình/adapter/plugin mỏng trước khi fork hoặc sửa sâu.
-- Chỉ tự xây khi ghi rõ khoảng trống, phương án có sẵn đã khảo sát, lý do không phù hợp và chi phí bảo trì dự kiến.
-- Lựa chọn nên giữ khả năng thay thế: interface rõ, dữ liệu và task state có thể export, tránh gắn chặt vào API/format độc quyền khi có lựa chọn hợp lý.
-- Tự chủ dài hạn là khả năng hiểu, kiểm soát, thay thế và tự vận hành phần cốt lõi khi cần; không phải tự viết lại mọi thứ hoặc self-host bằng mọi giá.
-
-Mục tiêu là dành thời gian cho sản phẩm và học hỏi, không tiêu hao thời gian xây lại những thành phần đã có. Xem [OPERATING_MODEL.md](../docs/factory/OPERATING_MODEL.md).
+Tài liệu liên quan: [Handoff](handoff/README.md) · [File Map](../../reference/file-map.md) · [Factory State](../factory-state.md) · [AI Context](../../../AI_CONTEXT.md).

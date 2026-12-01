@@ -132,6 +132,12 @@ Các tên trường dưới đây được ghi nhận từ giao diện mà PO đ
 
 Không suy diễn giới hạn ký tự cứng từ log partial-input của Atlas. Log đã thấy một lần nhận 32.777/36.399 ký tự, nhưng chưa đủ để kết luận 32.777 là hard limit.
 
+## 7A. Phương án thay thế đang thử nghiệm — lên lịch Prompt 2
+
+Để tránh việc AI Conversation bắt đầu debate ngay khi nhận Conversation Topic, có thể thử nạp sẵn Prompt 2 vào **Message to the agents during the conversation** và chọn **Round in which the message is delivered** (ví dụ Round 4 trong cấu hình 6 rounds). Dự kiến Rounds 1–3 là Phase 1, message ở Round 4 kích hoạt Phase 2, Rounds 4–6 tiếp tục debate và DeepSeek tổng hợp cuối.
+
+**Chưa xác minh:** chưa biết message được giao đầu/giữa/cuối vòng, mọi participant có nhận đủ hay không, và history có được giữ đầy đủ hay không. Đây là PoC, không phải luồng chuẩn đã nghiệm thu. Chỉ chuyển sang cách này sau khi hoàn tất [PoC Scheduled Message](scheduled-message-phase2-poc.md). Trong thời gian đó, luồng manual-first tại mục 8 vẫn là fallback an toàn.
+
 ## 8. Continuity / Resume Contract
 
 Ưu tiên thứ tự:

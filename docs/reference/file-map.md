@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 84 file được kiểm kê sau thay đổi này, gồm 65 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 70 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -11,7 +11,8 @@
 - Mỗi tài liệu nên có một trách nhiệm chính. README của thư mục là trang điều hướng; không biến README thành bản sao toàn bộ nội dung của các tài liệu con.
 - Nội dung đã được Product Owner phê duyệt phải nằm trong hồ sơ quyết định tương ứng. Ý tưởng, câu hỏi và ứng viên nghiên cứu không được ghi thành quyết định đã duyệt.
 - Trạng thái hiện tại phải nằm trong file trạng thái tương ứng; changelog và hồ sơ archive chỉ ghi lịch sử.
-- Bản đồ này chỉ mô tả file Markdown. Chức năng chi tiết của source code được xác định bởi module, interface, test và tài liệu thiết kế tương ứng.
+- Tài liệu dùng chung áp dụng **Triết lý Tinh-gọn-mạnh** theo `AI_CONTEXT.md`: BLUF, phân tầng, cắt lặp, đoạn ngắn, bảng khi cần so sánh; giữ nguyên evidence và lịch sử.
+- Bản đồ này chỉ mô tả file Markdown. Chức năng source code được xác định bởi module, interface, test và tài liệu thiết kế.
 
 ## 2. Nguồn chuẩn theo loại thông tin
 
@@ -31,7 +32,7 @@
 | Runbook Ban tham mưu: hai prompt được tạo cùng lúc; Prompt 1 → SRC → AI Conversation phase 1 → Prompt 2 continuation → DeepSeek synthesis → PO decision | [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Runbook: Prompt 1 cho SRC Discovery, Prompt 2 được tạo sẵn và chỉ gửi sau thảo luận lần đầu; ChatGPT phân tích sâu, Gemini phản biện, DeepSeek tham gia và tổng hợp. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của phiên tham mưu. |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [two-prompt-council-pipeline.md](../research/ai-coordination/two-prompt-council-pipeline.md) | Nghiên cứu/thiết kế tổng thể của Research Contract, hai prompt, hai giai đoạn AI Conversation, continuation fallback, roles và PoC. | Khi thay đổi mô hình liên thông Prompt 1/Prompt 2 hoặc kết quả PoC. |
-| [TWO_PROMPT_GENERATION_SPEC.md](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) | Nguồn chuẩn sinh đúng hai prompt; quy tắc cô đọng, ngưỡng ký tự Prompt 1 và yêu cầu Prompt 2. | Khi thay đổi cấu trúc/độ dài/đầu ra hai prompt. |
+| [TWO_PROMPT_GENERATION_SPEC.md](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) | Chuẩn Tinh-gọn-mạnh cho chatbot: đúng hai prompt, BLUF, mật độ thông tin, ngưỡng P1 và continuation P2. | Khi thay đổi cấu trúc/độ dài/đầu ra hai prompt. |
 | [AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md](../research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md) | Hợp đồng continuation riêng của Prompt 2: đọc history thực tế, tiếp tục và xử lý thiếu context; không reset. | Khi thay đổi cách chatbot sinh Prompt 2. |
 | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](../operations/ai-coordination/AI_WORKFLOW.md) | Transcript chat |
@@ -50,7 +51,7 @@
 | [docs/operations/factory-state.md](../operations/factory-state.md) | Ảnh chụp trạng thái vận hành hiện tại: baseline được duyệt, stack, mức sẵn sàng, rủi ro và công việc tiếp theo. Đây là trang trạng thái ngắn gọn của Factory. | Sau quyết định, PoC, merge hoặc thay đổi trạng thái quan trọng. |
 | [docs/operations/projects-index.md](../operations/projects-index.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [docs/archive/migrations/migration-map.md](../archive/migrations/migration-map.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
-| [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Đặc tả chuẩn Tầng 2 AI Conversation theo Web-tab first: tab binding, participant, provider pool ban đầu, context, modes, quota, quyền và tiêu chí PoC. Đây là thiết kế đã chốt, chưa phải bằng chứng triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
+| [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Đặc tả Tầng 2 Web-tab first: participant/tab binding, modes, context, quota, security và PoC. Thiết kế không đồng nghĩa đã triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
 | [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả luồng manual-first: tạo đúng 2 prompt; SRC mở Giai đoạn 1 trên AI Conversation; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
@@ -62,7 +63,7 @@
 | [OPERATING_MODEL.md](../operations/operating-model.md) | Mô tả cách con người, advisors, execution agents, reviewer và orchestration phối hợp trong vòng đời công việc. | Khi thay đổi cách vận hành hoặc ranh giới vai trò. |
 | [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md) | Kiến trúc chuẩn năm tầng: Tầng 1–3 tạo/duyệt đầu vào sản phẩm; Tầng 4 chuẩn bị nền tảng; Tầng 5 vận hành AI Agent Organization & SDLC Execution với Paperclip, LangGraph, Agent Workforce, Runtime/AI Access, QA/Quality Gates và Product Delivery. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |
 | [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md) | Kiến trúc chi tiết Tầng 5: Paperclip Company Management, LangGraph SDLC Orchestration, Agent Workforce, Runtime/AI Access, Provider Gateway/Router, QA/Quality Gates, Product Delivery, ba năng lực xuyên suốt, status matrix và PoC. | Khi thay đổi cấu trúc, hợp đồng tích hợp hoặc kết quả PoC Tầng 5. |
-| [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) | Blueprint phòng ban/Project Squad và 19 logical modules Tầng 5; Paperclip + LangGraph; Agent Workforce; Runtime/AI Access; QA/Quality Gates; Product Delivery; DoR/DoD và PoC. Đây là thiết kế, không phải bằng chứng đã triển khai. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
+| [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) | Blueprint phòng ban/Project Squad, Paperclip + LangGraph, Workforce, Runtime/AI Access, QA, Delivery, DoR/DoD và PoC. Đây là thiết kế, không phải deployment. | Khi có quyết định kiến trúc mới hoặc kết quả PoC làm thay đổi blueprint. |
 | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) | Phân biệt công cụ đã chọn làm baseline, công cụ đang thử nghiệm và ứng viên nghiên cứu; ghi điều kiện, trade-off và link nguồn. | Khi xác minh/cập nhật phiên bản, quota, license, bảo mật hoặc kết quả PoC. |
 | [AI_ROUNDTABLE_REQUIREMENTS_AND_OPENTEAM_AUDIT.md](../research/audits/ai-roundtable-requirements-and-openteam-audit.md) | Hồ sơ lịch sử yêu cầu roundtable nhiều AI và đánh giá OpenTeam, gồm kết luận NO-GO và tiêu chí lựa chọn thay thế. Không phải blueprint hiện hành của Tầng 2. | Khi có đánh giá hồi cứu hoặc ứng viên liên quan; không thay thế docs/architecture/tiers/tier-2-ai-conversation.md. |
 
@@ -73,7 +74,7 @@
 | [docs/operations/ai-coordination/README.md](../operations/ai-coordination/README.md) | Trang điều hướng cho toàn bộ quy trình AI dùng chung, bộ nhớ, provider, handoff và báo cáo. Không phải task board của một project. | Khi thêm/bớt nhóm tài liệu hoặc thay quy trình đọc. |
 | [AI_WORKFLOW.md](../operations/ai-coordination/AI_WORKFLOW.md) | Quy trình làm việc: vai trò, vòng đời task, Git, review, test, bảo mật, quota, handoff và quyền. Là hướng dẫn vận hành chi tiết. | Khi thay đổi workflow hoặc baseline công cụ được duyệt. |
 | [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) | Hướng dẫn thao tác bằng tiếng Việt cho Product Owner; là tài liệu sử dụng thực tế, không thay thế đặc tả kiến trúc. | Khi thay đổi cách sử dụng chatbot chuẩn bị, NotebookLM hoặc AI Conversation. |
-| [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Runbook vận hành Ban tham mưu: chatbot tạo Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Conversation; PO kiểm tra và chuyển kết quả SRC; các AI nghiên cứu/phản biện, ChatGPT phân tích sâu, DeepSeek tổng hợp và PO phê duyệt. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của phiên tham mưu. |
+| [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Runbook cô đọng: P1/NBLM → PO chọn SRC → AI Conversation phase 1 → P2 continuation → DeepSeek Summary → PO decision. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của phiên tham mưu. |
 | [CHANGELOG.md](../operations/ai-coordination/CHANGELOG.md) | Nhật ký thay đổi theo thời gian; ghi sự kiện, PR/commit và phạm vi cập nhật. Không phải nguồn trạng thái hiện tại. | Sau thay đổi đã merge hoặc mốc tài liệu/kỹ thuật quan trọng. |
 | [handoff/README.md](../operations/ai-coordination/handoff/README.md) | Quy trình chuẩn chuyển brief/task giữa người, AI và công cụ; định nghĩa continuity, evidence, takeover và trạng thái công việc. | Khi thay đổi hợp đồng handoff hoặc cách tiếp nhận công việc. |
 | [AI_STUDIO_BUILD_PROMPT.md](../operations/ai-coordination/handoff/templates/AI_STUDIO_BUILD_PROMPT.md) | Yêu cầu và ràng buộc đưa cho Google AI Studio Build khi quyết định dùng nó để tạo scaffold/prototype. Không phải prompt bắt buộc cho mọi task. | Khi thay đổi điều kiện sử dụng builder hoặc tiêu chí scaffold. |

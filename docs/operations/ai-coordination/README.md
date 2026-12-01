@@ -14,14 +14,14 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng manual-first: **ChatGPT Web chuẩn bị SRC Discovery & Research Prompt + Council Prompt → NotebookLM/PO tìm, chọn và thêm SRC → NotebookLM nghiên cứu grounded → AI Conversation tranh biện với membership do PO chọn → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → PO phê duyệt**. Nếu Notebook trống, phải discovery nguồn trước; không yêu cầu báo cáo grounded khi chưa có SRC. Council Handoff mặc định 120–200 từ.
+Luồng manual-first: **Chatbot tạo đúng 2 prompt → Prompt 1 cho NotebookLM tìm SRC → PO kiểm tra kết quả → đưa kết quả SRC cùng Prompt 2 vào AI Conversation → các AI kiểm tra nguồn, nghiên cứu và tranh biện → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → PO phê duyệt**. NotebookLM chỉ làm SRC Discovery; không có Research Command lần hai hoặc Council Handoff.
 
-1. ChatGPT Web hoặc AI provider do PO chọn tạo bốn khối theo hợp đồng định dạng dùng chung: NotebookLM Research Prompt (5 mục), SRC Discovery Command, Research Command và AI Advisory Council Prompt.
-2. Nếu Notebook chưa có SRC, PO yêu cầu NotebookLM tìm nguồn qua Discover sources/Web research nếu có; nếu không, dùng Search Brief/truy vấn để tìm ứng viên.
-3. PO kiểm tra, chọn và tự thêm nguồn vào NotebookLM.
-4. Sau khi có SRC, PO chạy Research Command; NotebookLM trả lời theo đúng năm mục và deliverables, nêu căn cứ/giới hạn/câu hỏi phản biện, Council Handoff 120–200 từ ở đầu.
-5. PO ghép Council Handoff với Council Prompt và đưa vào AI Conversation; PO chọn membership theo từng phiên.
-6. Các AI cùng đọc và phản biện lẫn nhau qua các vòng có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối.
+1. Chatbot do PO chọn tạo đúng hai prompt: Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
+2. PO dán Prompt 1 vào NotebookLM; NotebookLM tìm khoảng 8–12 nguồn ứng viên qua Discover sources/Web research nếu có, nếu không thì xuất Search Brief.
+3. PO kiểm tra, chọn lọc kết quả SRC Discovery.
+4. PO dán kết quả SRC Discovery vào placeholder của Prompt 2.
+5. PO gửi Prompt 2 cùng kết quả SRC cho các AI participant trong AI Conversation; PO chọn membership theo từng phiên.
+6. Các AI kiểm tra nguồn gốc, phân tích và phản biện lẫn nhau qua các vòng có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối.
 7. PO xem xét, yêu cầu làm rõ nếu cần và phê duyệt.
 
 Lưu toàn bộ phản hồi gốc của NotebookLM và AI Council trong file làm việc riêng Note-thao-luan.md bên ngoài repository Public; không commit transcript thô hoặc nội dung chưa được duyệt.
@@ -54,8 +54,8 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt: ChatGPT tạo hai prompt, NotebookLM trả lời, sau đó mở Council.
-- [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook chuẩn bị prompt, NotebookLM research, tranh biện đa AI; ChatGPT phân tích sâu hơn và DeepSeek tổng hợp Summary cuối.
+- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt: chatbot tạo 2 prompt; NotebookLM tìm SRC; kết quả được chuyển vào AI Conversation.
+- [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook chuẩn bị 2 prompt, SRC Discovery và tranh biện đa AI; ChatGPT phân tích sâu hơn và DeepSeek tổng hợp Summary cuối.
 - [Đặc tả luồng nghiên cứu Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) — nguồn chuẩn về hai đầu ra, trình tự chuyển nội dung và vòng đối chiếu.
 - [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.

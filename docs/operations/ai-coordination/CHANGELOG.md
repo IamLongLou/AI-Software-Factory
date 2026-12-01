@@ -174,3 +174,12 @@
 - Chỉ sau khi SRC được thêm mới chạy Research Command và tạo Council Handoff.
 - Rút Council Handoff mặc định từ 250–400 từ xuống 120–200 từ để dễ sao chép.
 - Cập nhật đặc tả, runbook, hướng dẫn sử dụng và file map; không thay đổi runtime hay tự động thêm nguồn.
+
+
+## 2026-12-01 — Chuẩn hóa cấu trúc NotebookLM Prompt đa provider và ghi chú thảo luận
+
+- Quy định một hợp đồng NotebookLM Research Prompt thống nhất cho ChatGPT, Gemini, DeepSeek và AI provider khác.
+- Giữ đúng năm mục: Bối cảnh hiện tại; Vấn đề cần nghiên cứu; Yêu cầu nghiên cứu; Tiêu chí lựa chọn; Kết quả cần trả về.
+- Bắt buộc quy trình hai chặng: SRC Discovery → PO kiểm tra/thêm SRC → Research theo đúng cấu trúc và deliverables.
+- Mỗi AI chuẩn bị bốn khối: NotebookLM Research Prompt, SRC Discovery Command, Research Command và AI Advisory Council Prompt.
+- Bổ sung hướng dẫn dùng Note-thao-luan.md riêng bên ngoài repository Public để lưu nguyên văn phản hồi NotebookLM và toàn bộ AI Council; không commit transcript thô.

@@ -70,6 +70,7 @@ Vì repository này là Public:
 - Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
 - Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
 - AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
+- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): NotebookLM trả lời dựa trên SRC trước; sau đó các participant được chọn phản biện độc lập song song; ChatGPT tổng hợp; Product Owner phê duyệt. Đây là runbook vận hành, không hàm ý tích hợp tự động đã triển khai.
 - AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
 ## 7. Kỹ thuật và bằng chứng

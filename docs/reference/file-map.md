@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 83 file được kiểm kê sau thay đổi này, gồm 64 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
+**Phạm vi:** 84 file được kiểm kê sau thay đổi này, gồm 65 file Markdown (tính cả bản đồ này) và 19 file hỗ trợ khác. Đây là bản đồ điều hướng, không thay thế nội dung hoặc nguồn dữ liệu chuẩn của từng file.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -27,8 +27,8 @@
 | Kiến trúc tổng thể năm tầng: Tầng 1 Idea/SRC; Tầng 2 Advisory; Tầng 3 Builder; Tầng 4 chuẩn bị nền tảng; Tầng 5 AI Agent Organization & SDLC Execution gồm Paperclip, LangGraph, Workforce, Runtime/AI Access, QA và Delivery | [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md) | Blueprint phòng ban hoặc tool shortlist |
 | Thiết kế chi tiết Tầng 5: Paperclip, LangGraph, Agent Workforce, Runtime & AI Access/Gateway Router, QA/Quality Gates, Product Delivery và Human/Governance/Quota capabilities | [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md) | Mô hình phòng ban hoặc danh mục công cụ |
 | Đặc tả Tầng 2 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Kiến trúc tổng thể hoặc danh mục provider |
-| Quy trình Tầng 1–2: chatbot tạo đúng 2 prompt; NotebookLM tìm SRC; PO chuyển kết quả SRC cùng Prompt 2 vào AI Conversation; các AI kiểm tra nguồn, nghiên cứu, phản biện; ChatGPT phân tích sâu, DeepSeek tổng hợp | [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Tài liệu mô tả tầng tổng thể hoặc danh sách công cụ |
-| Runbook thao tác Ban tham mưu: hai prompt, SRC Discovery qua NotebookLM, chuyển kết quả sang AI Conversation, vòng phản biện và hợp đồng Summary | [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Kiến trúc provider/Tầng 2 hoặc hướng dẫn Tầng 1–2 tổng thể |
+| Quy trình Tầng 1–2: giữ nguyên Prompt 1; gửi Prompt 2 và SRC theo nhiều phần khi cần; AI chỉ bắt đầu sau tín hiệu PO xác nhận đủ | [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Tài liệu mô tả tầng tổng thể hoặc danh sách công cụ |\n| Prompt 2 mẫu cho nghiên cứu tái thiết kế Tầng 3; chỉ dành cho AI Advisory Council, không chứa Prompt 1 NotebookLM | [TIER_3_REDESIGN_AI_ADVISORY_COUNCIL_PROMPT.md](../research/prompts/TIER_3_REDESIGN_AI_ADVISORY_COUNCIL_PROMPT.md) | Quy trình generic hoặc Prompt 1 NotebookLM |
+| Runbook thao tác Ban tham mưu: hai prompt, SRC Discovery, tiếp nhận đa phần có acknowledgment, vòng phản biện và hợp đồng Summary | [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Kiến trúc provider/Tầng 2 hoặc hướng dẫn Tầng 1–2 tổng thể |
 | Kiến trúc/tổ chức Orchestrator và phòng ban | [ORCHESTRATOR_AND_FUNCTIONAL_DEPARTMENTS.md](../architecture/tiers/tier-5/organization-and-departments.md) | Tool shortlist hoặc session checkpoint |
 | Trạng thái công cụ, lựa chọn khởi đầu và ứng viên nghiên cứu | [TOOLING_LANDSCAPE.md](../research/tooling-landscape.md) | Suy đoán từ tên nhà cung cấp |
 | Quy trình phối hợp và kiểm chứng AI | [AI_WORKFLOW.md](../operations/ai-coordination/AI_WORKFLOW.md) | Transcript chat |

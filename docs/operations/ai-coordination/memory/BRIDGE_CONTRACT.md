@@ -1,42 +1,47 @@
-# Bridge Contract — Review và công bố thông tin
+# Bridge Contract — Technical Knowledge Retention và công bố
 
-**Mục tiêu:** chỉ chuyển tri thức đã xác minh, được PO cho phép và đã làm sạch vào Factory Public.
+**Mục tiêu:** giữ tri thức kỹ thuật xuyên phiên, đồng thời chỉ đưa nội dung an toàn lên Factory Public. PO đã cấp standing approval cho branch/commit/push/PR đối với hồ sơ kỹ thuật đã làm sạch; PO vẫn giữ quyền review và merge.
 
-## Nguồn context riêng
+## Phạm vi và nguồn
 
-Kho transcript do PO chỉ định: `IamLongLou/Luu-tru-phien-chat-AI-ChatGPT` (Private), hiện có `conversations/chatgpt/telegram-backup/05.md`–`20.md` và `INDEX.md`.
+- Factory-wide: `docs/research/technical-knowledge/`.
+- Project-specific: `projects/<project-id>/docs/research/`.
+- ADR, issue, test report, project state và approved decisions vẫn là nguồn chuẩn theo trách nhiệm; research record liên kết, không sao chép hoặc thay thế.
+- Private transcript/context không tự động được truy cập hoặc sao chép. Chỉ dùng dữ liệu PO cung cấp/cấp quyền rõ ràng.
 
-Kho này lưu transcript/context, **không phải quyết định đã duyệt**. Không giả định agent Public được quyền đọc. Chỉ dùng khi PO cung cấp/cấp quyền; không sao chép transcript riêng tư sang Factory Public.
+## Khi nào phải ghi
 
-## Quy tắc công bố
+Mỗi phiên rà soát vấn đề kỹ thuật mới/tồn đọng, finding, giả thuyết, lựa chọn/trade-off, thử nghiệm, kết quả đã xác minh và bài học có khả năng tái sử dụng. Ghi cả việc chưa giải quyết và đã giải quyết; không cần ghi trao đổi vụn vặt.
 
-- PO quyết định nội dung và phạm vi được công bố.
-- Chỉ decision đã duyệt mới làm baseline triển khai; gắn nhãn PROPOSED/OPEN_QUESTION/VERIFIED_RESULT rõ ràng.
-- Nội dung mới hơn không mặc nhiên đã được duyệt.
-- Review nguồn, trạng thái, dữ liệu nhạy cảm và quyền trước commit.
-- Áp dụng **Triết lý Tinh-gọn-mạnh** cho phần diễn giải; giữ nguyên raw evidence cần truy vết.
+Trước khi tạo record, tìm hồ sơ hiện có, Issues, PR và tài liệu chuẩn để cập nhật đúng nơi, tránh trùng lặp.
 
-**Có thể ghi:** approved requirements/acceptance, architecture decisions, evaluated technology/status, task spec, verified results, open questions liên quan và liên kết file/branch/commit/PR.
+## Record tối thiểu
 
-**Không công bố:** API key/password/token/Bot Token/API hash/session/private key/cookie; message/backup thật; personal data; thông tin nhận diện không cần thiết; private conversation; draft/chỉ dẫn chưa được duyệt; proposal trình bày như quyết định.
+ID/slug · ngày · Project ID · tiêu đề · status · problem/context · finding/giả thuyết · nguồn/evidence và độ tin cậy · quyết định/approval (nếu có) · unresolved questions · next action · liên kết Issue/PR/commit · redaction status.
 
-## Hồ sơ cập nhật tối thiểu
+Status: `OPEN`, `INVESTIGATING`, `BLOCKED`, `RESOLVED`, `VERIFIED`, `SUPERSEDED`. `RESOLVED` nghĩa là có giải pháp; `VERIFIED` chỉ dùng khi có evidence xác nhận. Tách rõ PROPOSED, APPROVED và VERIFIED_RESULT.
 
-Reference/Task ID · ngày · Project ID · tiêu đề · status · người duyệt · file đích · evidence/commit · dữ liệu đã redacted · xác nhận quyền công bố.
+## Redaction và quyền công bố
 
-Chỉ APPROVED được đổi baseline. PROPOSED/OPEN_QUESTION chỉ làm context, không tự triển khai.
+**Được push theo standing approval:** hồ sơ kỹ thuật/research đã làm sạch, kể cả đề xuất và vấn đề OPEN, nếu gắn nhãn trạng thái đúng và không tiết lộ nội dung bị cấm.
 
-## Quy trình
+**Cấm push:** credential/secret/token/API hash/session/cookie/private key; dữ liệu cá nhân hoặc khách hàng; backup thật; transcript/private prompt; thông tin nhận diện không cần thiết; nội dung riêng tư hoặc ngoài phạm vi kỹ thuật được phép.
 
-1. Xác định mục đích và đối tượng đọc.
-2. Xác minh bằng brief, decision, commit hoặc evidence.
-3. Phân loại approved/proposed/open/verified.
-4. Redact secret, personal/private data và chi tiết không cần.
-5. PO xác nhận nội dung/phạm vi công bố.
-6. Ghi đúng file/project; cập nhật link liên quan.
+Nếu có nghi ngờ, dừng và hỏi PO. Repo Public nghĩa là branch/PR cũng công khai.
+
+## Git workflow và approval
+
+1. Nhận diện record cần lưu; kiểm tra nguồn hiện có và trạng thái Git.
+2. Tạo/cập nhật record tại đúng phạm vi Factory/project; chỉ đính kèm evidence đã được phép công khai.
+3. Kiểm tra secret/PII/private content và rà soát diff.
+4. Tạo branch riêng → commit → push → mở PR vào `main`; ghi base SHA và liên kết record.
+5. PO review, yêu cầu sửa hoặc approve/merge. AI không tự approve, merge, auto-merge, release hoặc deploy.
+6. Sau merge, cập nhật liên kết commit và trạng thái chuẩn; PR/branch chưa merge không phải baseline.
+
+Chỉ dùng GitHub connector/Bridge được cấp quyền hẹp. AI Web participant không có quyền GitHub write trực tiếp mặc định. Nếu thiếu quyền/công cụ, tạo handoff chưa đồng bộ và báo chính xác; không giả vờ đã lưu.
 
 ## Xung đột và định tuyến
 
-Nếu tài liệu mâu thuẫn: kiểm tra approval rõ ràng của PO → decision chuẩn của project → Git state. Nếu chưa rõ, dừng và hỏi PO; không suy luận từ ngày sửa.
+Ưu tiên approval rõ ràng của PO → approved decision/ADR chuẩn → trạng thái Git hiện tại. Nếu chưa rõ, giữ trạng thái PROPOSED/OPEN và hỏi PO; không tự suy ra quyết định từ ý kiến AI hoặc ngày sửa.
 
 Mỗi update project phải nêu Project ID và lưu dưới `projects/<project-id>/`; policy Factory ở `docs/operations/ai-coordination/`.

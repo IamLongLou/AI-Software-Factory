@@ -73,6 +73,14 @@ Vì repository này là Public:
 - Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): mọi AI provider phải tuân theo cùng hợp đồng cấu trúc NotebookLM Research Prompt gồm năm mục (Bối cảnh hiện tại, Vấn đề cần nghiên cứu, Yêu cầu nghiên cứu, Tiêu chí lựa chọn, Kết quả cần trả về). AI chuẩn bị bốn khối: NotebookLM Research Prompt, SRC Discovery Command, Research Command sau khi PO thêm nguồn và AI Advisory Council Prompt. Luồng nguồn là SRC Discovery → PO kiểm tra/chọn/thêm SRC → NotebookLM Research grounded → Council Handoff → AI Conversation. Membership do PO quyết định; các AI tranh biện qua lại; ChatGPT được giao phân tích sâu hơn và DeepSeek đảm nhiệm Summary cuối. Đây là runbook manual-first, không hàm ý tích hợp tự động đã triển khai. Product Owner vẫn phê duyệt kết quả.
 - AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
+## Quy ước thực thi prompt NotebookLM
+
+- Khối A là master research brief/checklist, không dán nguyên khối vào ô chat NotebookLM. Chỉ dán B (SRC Discovery) hoặc C (Research Command); D dành cho AI Advisory Council.
+- **Chỉ nội dung thực sự gửi vào ô chat NotebookLM** có giới hạn nội bộ tối đa **3.200 ký tự mỗi lượt**, tính cả dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng. Mức này được suy ra từ mẫu thử khoảng 3.919 ký tự mà PO xác nhận NotebookLM chấp nhận; 3.200 ký tự thấp hơn khoảng 18,35% để chừa khoảng an toàn 15–20%.
+- Đây là quy ước vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức của Google.
+- **Không áp dụng giới hạn này cho ChatGPT, Gemini, DeepSeek hoặc AI khác**; không áp dụng cho prompt do các AI đó tạo/nhận, cho master research brief khối A hoặc AI Advisory Council Prompt. Các AI vẫn phải giữ đủ cấu trúc và deliverables.
+- Khi nội dung gửi NotebookLM vượt 3.200 ký tự, chia thành nhiều lượt liên tiếp; không cắt bỏ tiêu chí hoặc đầu ra nghiên cứu. Nếu vẫn bị từ chối, chia nhỏ hơn theo phản hồi thực tế.
+
 ## 7. Kỹ thuật và bằng chứng
 
 - Tuân theo kiến trúc và ADR của project được giao.

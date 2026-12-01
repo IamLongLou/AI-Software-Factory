@@ -76,6 +76,14 @@ Mọi AI được yêu cầu chuẩn bị một phiên nghiên cứu phải xu�
 
 Không được chỉ trả lời “Notebook chưa có SRC, bạn có muốn tôi tìm trên web không?” khi nhiệm vụ đã yêu cầu SRC Discovery. Hãy bắt đầu discovery theo năng lực thực sự có sẵn; nếu không có công cụ tìm nguồn trong giao diện hiện tại, nói rõ giới hạn và xuất Search Brief dùng được ngay. Không giả vờ đã tìm web hoặc xác minh URL nếu chưa thực hiện.
 
+### Quy ước kích thước prompt gửi trực tiếp vào NotebookLM
+
+Không được xuất một Research Prompt dài rồi hướng dẫn PO dán nguyên khối vào ô chat. Khối A là **master research brief/checklist**; B và C mới là lệnh thực thi trực tiếp; D chỉ dùng cho AI Advisory Council.
+
+PO đã thử nghiệm một đoạn văn bản dài khoảng 3.919 ký tự và NotebookLM chấp nhận. Factory áp dụng giới hạn nội bộ **3.200 ký tự cho mỗi lượt thực sự gửi vào NotebookLM**, tính cả dấu cách, tab, dấu câu, ký tự đặc biệt và xuống dòng; thấp hơn mẫu thử khoảng 18,35%, tạo khoảng an toàn 15–20%. Đây là ngưỡng thực nghiệm do PO cung cấp, không phải giới hạn chính thức của Google.
+
+Giới hạn này **chỉ áp dụng cho nội dung gửi vào NotebookLM**. Không áp dụng cho prompt do ChatGPT/Gemini/DeepSeek/AI khác tạo hoặc nhận, cho master research brief khối A hoặc Council Prompt. Các AI khác phải giữ nguyên cấu trúc và deliverables. Nội dung dài hơn phải chia thành nhiều lượt NotebookLM, không cắt bỏ yêu cầu để ép vừa một lượt.
+
 ## 4. NotebookLM Council Handoff
 
 Chỉ tạo Council Handoff sau khi đã có SRC và hoàn tất bước nghiên cứu grounded. Đặt ở đầu câu trả lời để dễ sao chép, gồm câu hỏi nghiên cứu, phát hiện sơ bộ kèm SRC, điểm chưa chắc chắn/mâu thuẫn, câu hỏi đề xuất cho Hội đồng và giới hạn không được suy diễn. Mục tiêu **120–200 từ**; ưu tiên ngắn, không lặp lại báo cáo dài. Nếu Notebook chưa có SRC, không tạo Handoff giả định; thay vào đó trả về SRC Discovery Results và yêu cầu PO chọn/thêm nguồn.

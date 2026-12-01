@@ -84,6 +84,16 @@ Cả bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và ti�
 
 **Quy tắc:** Đoạn hướng dẫn này là hợp đồng cấu trúc dùng chung, không phải prompt nghiên cứu thay thế brief của PO. Nếu PO đưa ví dụ prompt, AI phải giữ bố cục và các deliverables trong ví dụ đó.
 
+### Quy tắc độ dài — không dán nguyên khối A vào NotebookLM
+
+Khối A là **đặc tả nghiên cứu đầy đủ để tham chiếu**, không phải nội dung cần dán nguyên văn vào ô chat NotebookLM. Chỉ dán khối B (Discovery) hoặc C (Research) tại đúng giai đoạn; khối D gửi cho AI Advisory Council.
+
+PO đã thử nghiệm một đoạn văn bản dài khoảng 3.919 ký tự và NotebookLM chấp nhận. Vì vậy, áp dụng giới hạn nội bộ **tối đa 3.200 ký tự cho mỗi nội dung thực sự gửi vào ô chat NotebookLM**, tính cả dấu cách, dấu câu, tab, ký tự đặc biệt và xuống dòng. Ngưỡng này thấp hơn mẫu thử khoảng 18,35%, tạo khoảng an toàn 15–20%; đây là mức vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức do Google công bố.
+
+**Chỉ NotebookLM chịu giới hạn này.** Không áp dụng cho prompt do ChatGPT, Gemini, DeepSeek hoặc AI khác tạo/nhận; không áp dụng cho master research brief khối A hoặc Council Prompt. Các AI khác vẫn phải giữ đầy đủ cấu trúc và deliverables.
+
+Nếu nội dung gửi NotebookLM vượt 3.200 ký tự, chia thành nhiều lượt nối tiếp và giữ đủ yêu cầu bằng checklist. Không xóa tiêu chí hoặc đầu ra nghiên cứu để ép vừa một lượt. Nếu NotebookLM vẫn từ chối một lượt ngắn hơn giới hạn, tiếp tục chia nhỏ theo phản hồi thực tế.
+
 ## 3. Bước 2 — Tìm SRC khi NotebookLM chưa có nguồn
 
 Nếu NotebookLM báo sổ tay chưa có SRC, đừng yêu cầu nó tiếp tục viết báo cáo grounded. Dùng phần SRC Discovery trong prompt:

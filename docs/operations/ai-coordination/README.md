@@ -52,7 +52,7 @@ Các tệp chính:
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
 - [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt: ChatGPT tạo hai prompt, NotebookLM trả lời, sau đó mở Council.
-- [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook vai trò, vòng phản biện độc lập song song và tổng hợp cuối của ChatGPT.
+- [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook chuẩn bị prompt, NotebookLM research, tranh biện đa AI; ChatGPT phân tích sâu hơn và DeepSeek tổng hợp Summary cuối.
 - [Đặc tả luồng nghiên cứu Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) — nguồn chuẩn về hai đầu ra, trình tự chuyển nội dung và vòng đối chiếu.
 - [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.
 - [handoff/README.md](handoff/README.md) — quy trình brief/handoff và Task Continuity.

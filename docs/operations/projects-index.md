@@ -1,30 +1,30 @@
-# Danh mục Project
+# Projects Index
 
-Mọi sản phẩm, prototype và thử nghiệm riêng trong AI Software Factory phải nằm dưới `projects/`. Đây là danh mục; mỗi project tự quản lý mã nguồn, yêu cầu, kiến trúc, trạng thái, kiểm thử và báo cáo của mình.
+Mọi sản phẩm, prototype và thử nghiệm nằm dưới `projects/<project-id>/`; mỗi project tự quản lý source, yêu cầu, kiến trúc, ADR, test, task và state.
 
-## Danh mục hiện tại
+## Danh mục
 
-| Project ID | Tên hiển thị | Đường dẫn | Vai trò | Trạng thái hiện tại |
-|---|---|---|---|---|
-| telegram-auto-backup | Telegram Auto Backup – Desktop Edition | projects/telegram-auto-backup/ | Project thử nghiệm / case study đầu tiên | Đã chuẩn bị Technical Spike; đang chờ Product Owner phê duyệt |
+| Project ID | Tên | Vai trò | Trạng thái |
+|---|---|---|---|
+| `telegram-auto-backup` | Telegram Auto Backup – Desktop Edition | Case study đầu tiên | Technical Spike chờ PO approval; xem [PROJECT_STATE](../../projects/telegram-auto-backup/PROJECT_STATE.md) |
 
-## Quy ước thư mục project
+## Cấu trúc khuyến nghị
 
-Mỗi project nên có, tùy mức độ phù hợp:
+| File/thư mục | Chức năng |
+|---|---|
+| `README.md` | Mục đích, scope, công nghệ, điểm bắt đầu |
+| `AI_CONTEXT.md` | Ràng buộc riêng của AI/Agent |
+| `PROJECT_STATE.md` | State chuẩn, blockers, next action, approval gate |
+| `ai-coordination/` | Task board/handoff riêng |
+| `docs/` | Architecture, database, ADR, roadmap, reports |
+| Source/test/scripts | Triển khai và kiểm chứng project |
 
-- README.md — mục đích, phạm vi và tóm tắt công nghệ.
-- AI_CONTEXT.md — ràng buộc và chỉ dẫn bắt buộc riêng của project.
-- PROJECT_STATE.md — trạng thái chuẩn hiện tại, trở ngại, công việc tiếp theo và cổng phê duyệt.
-- ai-coordination/ — task board và artifact điều phối riêng của project.
-- docs/ — yêu cầu, kiến trúc, cơ sở dữ liệu, ADR, kế hoạch phát triển và báo cáo.
-- Mã nguồn, kiểm thử, script và cấu hình build của project.
+Dùng Project ID ổn định, chữ thường, dấu gạch ngang. Không sao chép toàn bộ policy Factory vào project; chỉ tham chiếu và nêu ngoại lệ/ràng buộc riêng.
 
-Dùng Project ID ổn định theo dạng chữ thường, ngăn cách bằng dấu gạch ngang. Giữ quy trình Factory dùng chung và mẫu biểu trong `ai-coordination/` ở root. Không sao chép toàn bộ quy tắc Factory vào từng project; tài liệu ngữ cảnh project chỉ cần tham chiếu quy tắc chung và nêu ràng buộc riêng.
-
-## Thêm project mới
+## Thêm project
 
 1. Tạo `projects/<project-id>/` trên branch riêng.
-2. Thêm README.md, AI_CONTEXT.md và PROJECT_STATE.md.
-3. Tạo thư mục docs, source và test riêng khi cần.
-4. Đăng ký project trong tệp này.
-5. Rà soát ranh giới đường dẫn, lệnh build, secret và đích bàn giao trước khi chấp nhận thay đổi từ AI Studio hoặc Orchestrator.
+2. Thêm README, AI_CONTEXT và PROJECT_STATE.
+3. Tạo docs/source/test phù hợp.
+4. Đăng ký trong file này.
+5. Review path boundary, build commands, secrets và destination trước khi nhận artifact từ Builder/Orchestrator.

@@ -26,7 +26,7 @@ Với mỗi task:
 3. Đọc `docs/operations/ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `docs/operations/ai-coordination/memory/`.
 4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
 5. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
-6. Đọc [Global Writing Standard](docs/governance/writing-standard.md) và file chỉ dẫn agent ở root; áp dụng cho mọi câu trả lời và artifact.
+6. Đọc [AI Rulebook](docs/governance/AI_RULEBOOK.md), [Global Writing Standard](docs/governance/writing-standard.md) và file chỉ dẫn agent ở root; áp dụng cho mọi câu trả lời, prompt, AI Conversation và artifact.
 7. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
 
 Nếu chưa có project được giao, không tự giả định project và không sửa tệp project.
@@ -81,9 +81,9 @@ Vì repository này là Public:
 - Giai đoạn 1 khởi tạo bằng vấn đề PO/Research Contract và toàn bộ kết quả SRC trong Conversation Topic/ngữ cảnh của AI Conversation. **Không gửi Prompt 2 trước Giai đoạn 1.**
 - Không tạo prompt thứ ba, Research Command thứ hai hoặc Council Handoff. Không dùng câu kết cũ “Và đây là nghiên cứu của NotebookLM:” để chờ SRC vì SRC được gửi trước Prompt 2.
 - Mỗi vấn đề chỉ xuất đúng hai khối prompt: Prompt 1 cho NBLM và Prompt 2 cho AI Conversation. Không xuất Research Contract, command, handoff, prompt trung gian hoặc phần phụ thành đầu ra riêng; Contract chỉ tích hợp gọn vào hai prompt.
-- Cả hai phải viết theo mật độ thông tin cao: bỏ lời dẫn, lặp ý, định nghĩa hiển nhiên và diễn giải thừa; giữ đủ dữ kiện, ràng buộc, kiểm chứng và đầu ra cần thiết. Mỗi câu phải tạo giá trị.
+- Cả hai tuân [AI Rulebook](docs/governance/AI_RULEBOOK.md): viết ít, hiểu nhanh, giải quyết nhiều; mỗi câu phải tạo giá trị, ý liên quan được gộp, bỏ lời dẫn/lặp/diễn giải thừa nhưng không mất dữ kiện, ràng buộc, kiểm chứng hay đầu ra.
 - Prompt 1 theo ngưỡng vận hành nội bộ 3.200 ký tự; mục tiêu 2.500–2.700 ký tự để chừa 15–20% an toàn. Đây là ngưỡng thử nghiệm của PO, không phải giới hạn chính thức của Google; phải đếm ký tự trước khi xuất.
-- Prompt 2 không có trần ký tự kỹ thuật nhưng vẫn phải cô đọng; chỉ dài thêm khi nội dung chuyên biệt thực sự cần, không dùng checklist/văn giải thích để kéo dài. Tuân theo [TWO_PROMPT_GENERATION_SPEC.md](docs/research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+- Prompt 2 không có trần ký tự kỹ thuật nhưng tuyệt đối không đồng nghĩa viết dài: cô đọng tối đa, chỉ mở rộng phần thực sự cần cho phân tích, phản biện, kiểm chứng và continuation; không kéo dài bằng checklist, lặp role hoặc văn giải thích. Tuân theo [TWO_PROMPT_GENERATION_SPEC.md](docs/research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 - Profile hiện tại của PO: ChatGPT + Gemini (Gehihi) + DeepSeek. ChatGPT thực hiện phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia toàn bộ debate rồi viết Summary cuối. AI khác tùy lựa chọn PO.
 - Nếu chọn Cassiopeia (chat.deepseek.com) ở Summarizer, phải thêm DeepSeek làm participant riêng; Summarizer-only không phải bằng chứng DeepSeek đã tranh luận.
 - Nếu extension không nhận thêm Prompt 2 sau final summary hoặc không truyền đủ history, dùng continuation session với Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1, Summary và Prompt 2 nguyên văn.
@@ -182,7 +182,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 7. **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới nguồn chi tiết thay vì sao chép.
 8. **Bảo toàn hồ sơ:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn làm mất khả năng truy vết. Changelog/archive là lịch sử; chỉ đính chính có ghi nhận.
 
-Áp dụng bắt buộc cho **mọi câu trả lời của AI và mọi artifact do AI tạo/sửa** trong Factory: prompt, chat, giải thích, phân tích, báo cáo, Markdown, tài liệu, code comments, UI copy, email, slide và nội dung bàn giao. Đây không còn là chuẩn riêng cho Markdown. Quy tắc chi tiết, ngoại lệ theo định dạng, checklist và Global Instruction dùng cho chatbot độc lập nằm tại [Global Writing Standard](docs/governance/writing-standard.md).
+Áp dụng bắt buộc cho **mọi câu trả lời của AI và mọi artifact do AI tạo/sửa** trong Factory: prompt, chat, giải thích, phân tích, báo cáo, Markdown, tài liệu, code comments, UI copy, email, slide và nội dung bàn giao. Đây không còn là chuẩn riêng cho Markdown. Bộ quy tắc gốc nằm tại [AI Rulebook](docs/governance/AI_RULEBOOK.md); hướng dẫn trình bày chi tiết nằm tại [Global Writing Standard](docs/governance/writing-standard.md).
 
 Với code, JSON/YAML/XML, schema, protocol, command, log, transcript, raw evidence và dữ liệu máy đọc: giữ đúng grammar, contract, nguyên văn và khả năng tái hiện; không ép văn phong hoặc rút gọn làm sai cấu trúc/mất dữ kiện. Khi xung đột, ưu tiên tính đúng, an toàn, đầy đủ và khả năng kiểm chứng.
 

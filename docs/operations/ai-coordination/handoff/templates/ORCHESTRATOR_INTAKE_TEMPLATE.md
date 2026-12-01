@@ -1,5 +1,7 @@
 # Biên nhận tiếp nhận của Orchestrator
 
+> **BLUF:** ghi trạng thái READY/BLOCKED/NEEDS_OWNER_REVIEW và lý do chính trước; sau đó cung cấp bằng chứng. Áp dụng Tinh-gọn-mạnh, nhưng không bỏ SHA, path, conflict, quyền hoặc evidence.
+
 ## Thông tin chung
 
 - Handoff ID: `<handoff-id>`
@@ -43,7 +45,7 @@ Không tự động ghi đè tệp chuẩn đang xung đột. Dừng và yêu c�
 
 ## 3. Kết quả AI Planner
 
-Ghi mục tiêu tiếp theo do Product Owner giao, phân rã task, provider/model được chọn, lý do lựa chọn và phương án dự phòng.
+Ghi goal/next action, task breakdown, provider/model, lý do lựa chọn và fallback; nêu dependency/blocker có ảnh hưởng.
 
 | Task ID | Task | Provider/model được giao | Worktree/branch | Trạng thái |
 |---|---|---|---|---|
@@ -60,7 +62,7 @@ Ghi mục tiêu tiếp theo do Product Owner giao, phân rã task, provider/mode
 
 ## 5. Trở ngại và quyết định cần Product Owner
 
-Chỉ liệt kê quyết định thực sự cần Product Owner. Không xin duyệt cho các bước lập kế hoạch thường ngày, có thể đảo ngược và rủi ro thấp.
+Chỉ nêu quyết định cần PO, kèm tác động, deadline và phương án đề xuất. Không xin duyệt thao tác thường ngày, reversible và low-risk.
 
 ## 6. Điểm lưu tiếp theo
 

@@ -11,24 +11,21 @@ Product Owner khởi tạo ý tưởng, chủ trì Ban tham mưu, duyệt brief/
 
 ### Tầng 1 — Khởi tạo ý tưởng và nghiên cứu SRC
 
-1. Product Owner gửi một yêu cầu nghiên cứu cho chatbot Web được chọn.
-2. Chatbot phân tích yêu cầu và tạo hai đầu ra riêng: **NotebookLM Research Prompt** và **AI Advisory Council Brief**. Hai đầu ra phải dùng chung mục tiêu, phạm vi và mốc thời gian.
-3. Product Owner sao chép Research Prompt sang NotebookLM, tự tìm/chọn/tải SRC và yêu cầu NotebookLM nghiên cứu.
-4. Product Owner sao chép Council Brief sang AI Conversation ở Tầng 2. Hai luồng có thể được triển khai song song khi thuận tiện.
-5. Product Owner có thể chuyển Research Notes/SRC phù hợp từ NotebookLM sang AI Conversation khi Ban tham mưu cần căn cứ.
+1. PO đưa vấn đề, mục tiêu và context cần thiết cho chatbot.
+2. Chatbot tạo đồng thời **đúng hai prompt** từ cùng Research Contract: Prompt 1 cho NBLM tìm SRC; Prompt 2 cho AI Conversation tiếp tục Hội đồng sau Giai đoạn 1.
+3. Prompt 1 được chạy trước. PO kiểm tra nguồn/metadata/URL và chọn SRC.
+4. PO mở AI Conversation bằng vấn đề + context + SRC; Hội đồng thực hiện Giai đoạn 1. Prompt 2 chưa được gửi.
+5. Chỉ sau khi Giai đoạn 1 kết thúc, PO gửi Prompt 2 để Hội đồng tiếp tục từ history thật, không reset.
 
-Chi tiết xem [Đặc tả luồng nghiên cứu và tham mưu thủ công](../architecture/tiers/tier-1-2-research-council-workflow.md) và [Hướng dẫn sử dụng](ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+Hai prompt phải ngắn, giàu thông tin và không có phần phụ. Prompt 1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700); Prompt 2 không có trần kỹ thuật nhưng vẫn phải bỏ văn thừa. Xem [đặc tả sinh hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) và [runbook](ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
 
 ### Tầng 2 — Ban tham mưu AI
 
-1. Product Owner dùng AI Conversation mở cuộc thảo luận giữa các chatbot/AI participant đã chọn.
-2. Đưa AI Advisory Council Brief vào cuộc thảo luận; bổ sung SRC/Research Notes khi cần.
-3. Các AI phân tích, tranh luận, phản biện, đánh giá chéo và tổng hợp; Product Owner chủ trì và quyết định phạm vi trao đổi.
-4. Product Owner lưu/sao chép transcript cần kiểm tra, bao gồm nhận định, lập luận, kết luận, bất đồng và nguồn được viện dẫn.
-5. Đưa transcript sang NotebookLM để đối chiếu với SRC gốc. Transcript là nội dung cần kiểm định, không phải bằng chứng tự xác nhận kết luận.
-6. Nếu có mâu thuẫn, thiếu bằng chứng hoặc điểm chưa rõ, Product Owner chuyển các finding cụ thể trở lại Ban tham mưu để thảo luận bổ sung; bổ sung SRC khi vấn đề là thiếu nguồn.
-7. Khi kết quả đối chiếu đủ vững, Product Owner xem xét và duyệt brief/decision. NotebookLM không phê duyệt thay Product Owner.
-8. Chỉ đưa approved brief/decision đã làm sạch và được phép công bố lên GitHub Public.
+1. Giai đoạn 1: các AI đọc vấn đề và SRC, nêu lập trường, kiểm tra nguồn và phản biện chéo.
+2. Sau khi Giai đoạn 1 hoàn tất, PO gửi Prompt 2 đã được tạo từ đầu; không tạo prompt mới hoặc khởi động lại.
+3. ChatGPT phân tích sâu nhất; Gemini phản biện độc lập; DeepSeek tham gia debate và tổng hợp cuối. PO giữ quyền quyết định.
+4. Lưu transcript, nguồn, bất đồng và Summary; phân biệt đề xuất AI với quyết định đã duyệt.
+5. Chỉ đưa approved brief/decision đã làm sạch và được phép công bố lên GitHub Public.
 
 ### Tầng 3 — Builder (tùy chọn)
 1. Dùng Google AI Studio Build khi cần tạo scaffold/prototype/initial source.

@@ -24,8 +24,8 @@ Factory vận hành theo năm tầng có ranh giới trách nhiệm riêng. Tầ
 flowchart TB
   PO["PRODUCT OWNER — khởi tạo, điều hành, phê duyệt"]
   PREP["KHU VỰC / TAB 1 — Chatbot chuẩn bị<br/>Một yêu cầu nghiên cứu"]
-  A["A. NotebookLM Research Prompt"]
-  B["B. AI Advisory Council Brief"]
+  A["Prompt 1 — NBLM SRC Discovery"]
+  B["Prompt 2 — AI Conversation Continuation (để sẵn)"]
   N["NOTEBOOKLM<br/>SRC · Research Notes · Evidence Review"]
   C["KHU VỰC / TAB 2 — AI ADVISORY COUNCIL<br/>AI Conversation"]
   T["Council Transcript — nội dung cần kiểm định"]
@@ -39,9 +39,9 @@ flowchart TB
   PO --> PREP
   PREP --> A
   PREP --> B
-  A -->|"PO sao chép/dán"| N
-  B -->|"PO sao chép/dán"| C
-  N -. "PO chuyển ghi chú/SRC phù hợp khi cần" .-> C
+  A -->|"PO chạy trước"| N
+  N -->|"PO đưa vấn đề + SRC mở Giai đoạn 1"| C
+  B -->|"PO chỉ gửi sau khi Giai đoạn 1 kết thúc"| C
   C --> T
   T -->|"PO sao chép/dán"| N
   N --> V
@@ -61,38 +61,35 @@ Luồng sản phẩm và luồng chuẩn bị nền tảng là hai luồng hội
 - **Luồng sản phẩm:** Tầng 1 → Tầng 2 → GitHub → Tầng 3 (nếu cần) → Tầng 5.
 - **Luồng nền tảng:** Tầng 4 chuẩn bị và kiểm chứng môi trường, sau đó bàn giao Operational Readiness cho Tầng 5.
 
-Trong luồng Tầng 1–2, chatbot chuẩn bị tạo hai đầu ra cho cùng một yêu cầu; Product Owner tự chuyển từng đầu ra tới NotebookLM và AI Conversation. NotebookLM và AI Conversation không có tích hợp trực tiếp trong quy trình hiện tại. Chi tiết xem [Đặc tả luồng nghiên cứu và tham mưu thủ công](tiers/tier-1-2-research-council-workflow.md) và [Hướng dẫn sử dụng](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+Trong luồng Tầng 1–2, chatbot tạo đúng hai prompt cùng lúc. PO chạy Prompt 1 để tìm SRC; dùng vấn đề + SRC mở Giai đoạn 1 trên AI Conversation; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. Hai prompt phải cô đọng: Prompt 1 theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700), Prompt 2 không có trần kỹ thuật nhưng không được dài dòng. Không tạo command, handoff hoặc prompt thứ ba. Xem [đặc tả sinh hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [đặc tả luồng](tiers/tier-1-2-research-council-workflow.md) và [hướng dẫn sử dụng](../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
 **Thứ tự bắt đầu là Tầng 1 — chatbot chuẩn bị, không phải NotebookLM.** NotebookLM và GitHub là dịch vụ hỗ trợ xuyên tầng, không phải tầng riêng. Product Owner giữ quyền phê duyệt cuối cùng.
 
 ## 3. Tầng 1 — Khởi tạo ý tưởng và nghiên cứu nguồn SRC
 
-**Công cụ đầu mối:** Chatbot Web do Product Owner lựa chọn và NotebookLM.
+**Công cụ:** Chatbot Web do PO chọn và Gemini Notebook (NBLM).
 
-1. Product Owner nêu yêu cầu nghiên cứu cho chatbot chuẩn bị.
-2. Chatbot phân tích yêu cầu và tạo đồng thời hai đầu ra tách biệt: (A) NotebookLM Research Prompt để tìm kiếm/tiếp nhận và nghiên cứu SRC; (B) AI Advisory Council Brief để chuẩn bị nội dung thảo luận ở Tầng 2.
-3. Hai đầu ra phải dùng chung mục tiêu, phạm vi và mốc thời gian; các câu hỏi của Council cần có hướng tìm bằng chứng tương ứng trong Research Prompt.
-4. Product Owner tự sao chép/dán phần A vào NotebookLM; tự chọn, tải hoặc bổ sung SRC theo nhu cầu và kết quả thực tế.
-5. Product Owner tự sao chép/dán phần B sang AI Conversation ở Tầng 2. Hai luồng có thể được triển khai song song khi phù hợp.
-6. NotebookLM nghiên cứu/tổng hợp SRC; Product Owner có thể chuyển Research Notes hoặc SRC phù hợp sang Council khi cần.
+1. PO nêu vấn đề, mục tiêu và context cần thiết.
+2. Chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract: Prompt 1 tìm SRC; Prompt 2 điều phối Hội đồng tiếp tục sau Giai đoạn 1.
+3. PO chạy Prompt 1, kiểm tra metadata/URL và chọn SRC.
+4. PO đưa vấn đề + context + SRC vào Conversation Topic để mở Giai đoạn 1 trên AI Conversation; chưa gửi Prompt 2.
+5. Sau khi Giai đoạn 1 kết thúc, PO gửi Prompt 2 đã tạo sẵn để Hội đồng tiếp tục từ history thật, không reset.
 
-**Đầu ra:** NotebookLM Research Prompt, AI Advisory Council Brief, bộ SRC do Product Owner chọn và Research Notes có trích dẫn. Chatbot chỉ chuẩn bị prompt/brief; không được coi nguồn đề xuất là nguồn đã xác minh.
+Prompt 1 có ngưỡng nội bộ 3.200 ký tự, mục tiêu 2.500–2.700; Prompt 2 không có trần kỹ thuật nhưng vẫn phải cô đọng. Chỉ xuất hai prompt, không có command/handoff/khối thứ ba. [Đặc tả sinh hai prompt](../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
-Quy trình thao tác chi tiết nằm trong [Đặc tả luồng nghiên cứu và tham mưu thủ công](tiers/tier-1-2-research-council-workflow.md).
+**Đầu ra:** Prompt 1 + Prompt 2; bộ SRC do PO chọn; transcript và kết quả Hội đồng. Nguồn AI đề xuất chưa được xem là đã xác minh.
 
 ## 4. Tầng 2 — Ban tham mưu AI
 
-**Công cụ:** AI Conversation với các AI Web participant do Product Owner mở/chọn, ví dụ ChatGPT, Gemini, DeepSeek và provider phù hợp khác.
+**Công cụ:** AI Conversation với các AI Web participant do PO mở/chọn.
 
-1. Product Owner đưa AI Advisory Council Brief từ Tầng 1 vào AI Conversation và chủ trì thảo luận.
-2. Các AI phân tích, tranh luận, phản biện và đánh giá các giả thuyết; Product Owner có thể chuyển thêm Research Notes/SRC từ NotebookLM khi cần.
-3. Product Owner lưu hoặc sao chép transcript cần thiết, bao gồm kết luận, lập luận, bất đồng và nguồn được viện dẫn.
-4. Product Owner đưa transcript sang NotebookLM để đối chiếu với SRC gốc. Transcript là nội dung cần kiểm định, không phải bằng chứng tự xác nhận kết luận.
-5. Nếu phát hiện điểm thiếu căn cứ, mâu thuẫn hoặc chưa rõ, Product Owner chuyển đúng finding trở lại AI Conversation để Ban tham mưu thảo luận bổ sung; nếu thiếu SRC, Product Owner bổ sung nguồn phù hợp.
-6. Khi kết quả đối chiếu đủ vững và Product Owner duyệt, chốt brief/decision. NotebookLM hỗ trợ đánh giá, không có quyền phê duyệt cuối cùng.
-7. Raw transcript, advisory report và approved decision là các loại nội dung khác nhau. Chỉ brief/decision đã được làm sạch và được phép công bố mới được đưa lên GitHub Public.
+1. **Giai đoạn 1:** Hội đồng phân tích vấn đề dựa trên SRC, kiểm tra nguồn, nêu lập trường và phản biện chéo.
+2. **Giai đoạn 2:** chỉ sau khi Giai đoạn 1 kết thúc, PO gửi Prompt 2; AI đọc history thực tế, lập Continuity Map và xử lý điểm còn mở.
+3. ChatGPT phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia debate rồi tổng hợp cuối.
+4. PO lưu transcript, nguồn, bất đồng và Summary; yêu cầu kiểm chứng claim trọng yếu trước khi duyệt.
+5. Chỉ brief/decision đã được PO duyệt và làm sạch mới được đưa lên GitHub Public.
 
-**Đầu ra:** Advisory Report, danh sách nguồn/bằng chứng và bất đồng còn lại, cùng Approved Product Brief/Decision sau khi Product Owner duyệt. Tầng 3 chỉ tiếp nhận kết quả đã được PO chấp thuận.
+**Đầu ra:** Advisory Report, bằng chứng, bất đồng còn lại và Approved Brief/Decision sau khi PO duyệt.
 
 ## 5. Tầng 3 — Builder (tùy chọn)
 

@@ -159,7 +159,7 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới điều hành năm tầng và các dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC Research:** Product Owner đưa yêu cầu cho chatbot; chatbot tạo hai prompt; Prompt 1 yêu cầu NotebookLM tìm SRC; PO kiểm tra và chuyển kết quả SRC sang AI Conversation cùng Prompt 2.
+- **Tầng 1 — Idea & SRC Research:** Product Owner đưa yêu cầu cho chatbot; chatbot tạo đúng hai prompt; Prompt 1 yêu cầu NBLM tìm SRC; PO kiểm tra và chuyển vấn đề + SRC vào AI Conversation để mở Giai đoạn 1; chỉ sau khi Giai đoạn 1 kết thúc mới gửi Prompt 2.
 - **Tầng 2 — AI Advisory Council:** Product Owner chủ trì AI Conversation với ChatGPT, Gemini, DeepSeek và AI Web khác; các AI kiểm tra trực tiếp SRC được chuyển từ NotebookLM, phân tích, phản biện và đánh giá kết luận; approved brief/decision được ghi vào GitHub.
 - **Tầng 3 — Builder:** Google AI Studio Build tạo scaffold/prototype/initial source khi cần; Product Owner review và đưa artifact lên GitHub.
 - **Tầng 4 — Local AI Engineering / Factory Platform Enablement:** chỉ chuẩn bị, cài/configure, bảo mật và kiểm chứng môi trường/nền tảng để Tầng 5 hoạt động. Không hoàn thiện sản phẩm hoặc sửa backlog sản phẩm.

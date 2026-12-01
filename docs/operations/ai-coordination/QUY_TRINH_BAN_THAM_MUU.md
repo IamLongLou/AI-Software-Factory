@@ -53,9 +53,9 @@ Cung cấp câu hỏi/vấn đề, mục tiêu, bối cảnh, phạm vi, mốc t
 
 ### Bước A2 — ChatGPT Web tạo hai đầu ra
 
-**Đầu ra 1 — NotebookLM Research Prompt**
+**Đầu ra 1 — NotebookLM SRC Discovery & Research Prompt**
 
-Prompt dành cho NotebookLM, gồm câu hỏi, mục tiêu, phạm vi, nhóm bằng chứng cần tìm, tiêu chí nguồn, yêu cầu trích dẫn, điểm cần so sánh và định dạng trả lời.
+Một prompt hai giai đoạn: trước hết tìm/đề xuất ứng viên SRC khi Notebook trống; sau khi PO kiểm tra và thêm nguồn, chạy Research Command ngắn để phân tích grounded. Prompt phải có fallback Search Brief nếu Discover sources/Web research không khả dụng.
 
 **Đầu ra 2 — AI Advisory Council Prompt**
 
@@ -69,7 +69,7 @@ Council Prompt ở bước này chỉ là prompt đã chuẩn bị; nó trở th
 
 Nếu NotebookLM trả lời rằng Notebook hiện chưa có SRC, đó là trạng thái bình thường của nhánh khởi tạo, không phải lỗi cần ép nó viết báo cáo grounded. Product Owner dùng phần **SRC DISCOVERY PROMPT / DISCOVERY BRIEF**:
 
-- Nếu NotebookLM cung cấp **Discover sources** hoặc **Web research**, PO chạy yêu cầu tìm nguồn tại đúng chức năng đó.
+- Nếu NotebookLM cung cấp **Discover sources** hoặc **Web research**, PO dùng đúng chức năng đó với yêu cầu discovery. Mẫu yêu cầu: “Hãy tìm 8–12 SRC cho [RESEARCH QUESTION], ưu tiên nguồn chính thức/sơ cấp, documentation/specification, tiêu chuẩn và nghiên cứu gốc. Với mỗi nguồn ghi tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn và lý do liên quan. Đánh dấu nguồn sơ cấp/thứ cấp và thông tin chưa xác minh. Chỉ đề xuất ứng viên, không khẳng định đã thêm vào Notebook.”
 - Nếu tính năng không có hoặc không trả về nguồn đủ tốt, dùng Search Brief, truy vấn và danh sách domain/tổ chức ưu tiên để tìm nguồn bằng trình duyệt/công cụ tìm kiếm.
 - Yêu cầu danh sách ứng viên có tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn, nội dung liên quan và lý do đề xuất.
 - Ưu tiên tài liệu chính thức/sơ cấp, specification, documentation, research paper, tiêu chuẩn và báo cáo gốc; dùng nguồn thứ cấp để bổ trợ hoặc tìm manh mối.
@@ -80,7 +80,11 @@ PO kiểm tra nguồn trước khi thêm vào NotebookLM. Loại nguồn trùng 
 
 ### Bước B3 — Chạy Research Command sau khi có SRC
 
-Sau khi thêm nguồn, PO chạy Research Command ngắn. NotebookLM phải:
+Sau khi thêm nguồn, PO chạy Research Command ngắn:
+
+> Dựa trên các SRC hiện có trong Notebook, hãy phân tích **[RESEARCH QUESTION]**. Trích dẫn nguồn cho từng nhận định quan trọng; phân biệt dữ kiện, suy luận và giả định; nêu mâu thuẫn, giới hạn, thông tin lỗi thời và câu hỏi chưa thể trả lời. Đặt Council Handoff 120–200 từ ở đầu, sau đó mới trình bày phân tích chi tiết.
+
+NotebookLM phải:
 - Chỉ sử dụng các SRC đang có trong Notebook làm căn cứ cho kết luận grounded.
 - Trích dẫn nguồn ở nhận định quan trọng.
 - Phân biệt dữ kiện, suy luận, giả định và đề xuất.
@@ -90,7 +94,7 @@ Sau khi thêm nguồn, PO chạy Research Command ngắn. NotebookLM phải:
 
 Nếu chưa có SRC nào sau bước discovery, NotebookLM phải dừng phần kết luận grounded và báo rõ tình trạng; không bịa nội dung hoặc citation.
 
-### Bước B3 — Council Handoff ngắn ở đầu câu trả lời
+### Bước B4 — Council Handoff ngắn ở đầu câu trả lời
 
 Vì sao chép nội dung dài từ NotebookLM bất tiện hoặc bị giới hạn, yêu cầu NotebookLM đặt phần sau ở đầu câu trả lời:
 

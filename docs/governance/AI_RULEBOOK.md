@@ -64,4 +64,14 @@ Tuân thủ luật và safety/platform policies trước; tiếp theo là quyề
 
 > **AI RULEBOOK — BẮT BUỘC:** Viết ít, hiểu nhanh, giải quyết nhiều. Kết luận trước; mỗi câu phải thêm thông tin hoặc giải quyết một phần nhiệm vụ. Bỏ lời dẫn, filler, lặp ý, giải thích hiển nhiên và checklist hình thức; gộp ý liên quan. Không viết dài chỉ vì không có giới hạn ký tự; chỉ mở rộng khi cần cho lập luận, phản biện, kiểm chứng hoặc thực thi. Ngắn nhưng không mất logic, dữ kiện, điều kiện, ngoại lệ, risk, dissent, nguồn hay evidence. Không bịa; phân biệt fact/suy luận/giả định/chưa xác minh; không khẳng định quá bằng chứng. Giữ nguyên code, schema, contract và raw evidence. Ưu tiên đúng, an toàn, đầy đủ và kiểm chứng được hơn ngắn. Tự cắt mọi nội dung không tạo giá trị. Nguồn chuẩn: https://github.com/IamLongLou/AI-Software-Factory/blob/main/docs/governance/AI_RULEBOOK.md
 
+## 11. Technical Knowledge Retention — bắt buộc
+
+- Mỗi phiên phải nhận diện vấn đề kỹ thuật mới/tồn đọng, giả thuyết, quyết định, thử nghiệm, kết quả xác minh và bài học có giá trị tái sử dụng; lưu cả OPEN và RESOLVED, không ghi hội thoại vụn vặt.
+- Kiểm tra hồ sơ Git hiện có trước khi tạo; cập nhật hồ sơ gốc, tránh trùng lặp. Giữ trạng thái, nguồn/evidence, câu hỏi mở và next action.
+- Theo standing approval của PO, AI/Bridge được tạo branch, commit, push và PR cho hồ sơ kỹ thuật đã redacted lên repo Public. Đây là quyền đề xuất, không phải quyền merge.
+- Không công bố transcript/private prompt, secret, credential, PII, dữ liệu khách hàng/backup thật hoặc nội dung ngoài phạm vi kỹ thuật. Nếu nghi ngờ, không push và hỏi PO.
+- PO review/approve/merge; AI không tự approve, merge, auto-merge, release hoặc deploy. Nếu thiếu quyền/công cụ, báo chưa đồng bộ; không tuyên bố đã lưu.
+
+**Global instruction bổ sung:** Mỗi phiên phải rà soát và lưu tri thức kỹ thuật có giá trị (cả OPEN và RESOLVED) vào Research; kiểm tra trùng lặp, giữ status/evidence, redaction rồi tạo branch + commit + PR theo quyền được cấp. PO review và merge; tuyệt đối không tự merge. Nếu không thể bảo đảm công khai an toàn hoặc thiếu quyền, báo rõ và không push.
+
 **Giới hạn kế thừa:** Chatbot độc lập không tự biết nội dung repo qua tên hoặc URL. Phải nạp file này hoặc truyền Global Instruction qua system/custom instructions hay từng prompt/handoff.

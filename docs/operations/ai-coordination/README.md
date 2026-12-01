@@ -14,19 +14,22 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng manual-first: **Chatbot tạo đúng 2 prompt → Prompt 1 cho NotebookLM tìm SRC → PO kiểm tra kết quả → đưa kết quả SRC cùng Prompt 2 vào AI Conversation → các AI kiểm tra nguồn, nghiên cứu và tranh biện → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → PO phê duyệt**. NotebookLM chỉ làm SRC Discovery; không có Research Command lần hai hoặc Council Handoff.
+Luồng manual-first: **giữ nguyên Prompt 1 hiện có → PO kiểm tra SRC Discovery → chatbot chuẩn bị Prompt 2 → gửi Prompt 2 theo một hoặc nhiều phần → gửi nguyên văn SRC theo một hoặc nhiều phần → PO xác nhận đủ → AI nghiên cứu/phản biện → ChatGPT phân tích sâu → DeepSeek tổng hợp → PO phê duyệt**. NotebookLM chỉ làm SRC Discovery; không có Research Command lần hai hoặc Council Handoff.
 
-1. Chatbot do PO chọn tạo đúng hai prompt: Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
-2. PO dán Prompt 1 vào NotebookLM; NotebookLM tìm khoảng 8–12 nguồn ứng viên qua Discover sources/Web research nếu có, nếu không thì xuất Search Brief.
-3. PO kiểm tra, chọn lọc kết quả SRC Discovery.
-4. PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu kết cố định ở cuối phần chỉ dẫn Prompt 2: **“Và đây là nghiên cứu của NotebookLM:”**.
-5. PO gửi Prompt 2 cùng kết quả SRC cho các AI participant trong AI Conversation; PO chọn membership theo từng phiên.
-6. Các AI kiểm tra nguồn gốc, phân tích và phản biện lẫn nhau qua các vòng có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối.
-7. PO xem xét, yêu cầu làm rõ nếu cần và phê duyệt.
+1. Prompt 1 hiện có cho NotebookLM được giữ nguyên; không viết lại chỉ vì thay đổi cách gửi dữ liệu tới AI Conversation.
+2. PO chạy Prompt 1, kiểm tra SRC Discovery và giữ nguyên kết quả nguồn.
+3. Chatbot tạo Prompt 2 cho AI Advisory Council. Phần chỉ dẫn Prompt 2 kết thúc bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**.
+4. PO gửi Prompt 2 vào AI Conversation. Nếu dài, chia thành các tin nhắn `PROMPT 2 — PHẦN x/N`, giữ nguyên nội dung và thứ tự.
+5. PO gửi toàn bộ SRC Discovery nguyên văn thành các tin nhắn riêng `SRC DISCOVERY — PHẦN x/N`; không cần dán chung với Prompt 2.
+6. AI chỉ xác nhận đã nhận từng phần; không nghiên cứu hoặc tranh biện khi PO chưa xác nhận đủ.
+7. Sau khi các phần đã được xác nhận, PO gửi **“ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU”**. Tín hiệu này không phải prompt thứ ba.
+8. Các AI kiểm tra nguồn, phân tích độc lập, phản biện có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối và PO phê duyệt.
 
-Lưu toàn bộ phản hồi gốc của NotebookLM và AI Council trong file làm việc riêng Note-thao-luan.md bên ngoài repository Public; không commit transcript thô hoặc nội dung chưa được duyệt.
+Mục tiêu khởi đầu 5.000–8.000 ký tự/tin nhắn là heuristic thận trọng, không phải giới hạn kỹ thuật chính thức đã xác minh của Extension/Atlas. Nếu partial input, mismatch hoặc timeout, dừng, kiểm tra lịch sử chat và gửi lại đúng phần lỗi; không retry mù. Ngưỡng 3.200 ký tự chỉ áp dụng cho nội dung gửi NotebookLM.
 
-Nếu ChatGPT hết phiên, DeepSeek có thể tổng hợp kết quả hiện có và phải ghi rõ phần phân tích sâu còn thiếu. Nếu DeepSeek không khả dụng, Product Owner chọn người tổng hợp thay thế. Không giả định NotebookLM và AI Conversation đã tích hợp tự động.
+Lưu toàn bộ Prompt 1, Prompt 2, nhật ký chia phần, phản hồi gốc của NotebookLM và AI Council trong Note-thao-luan.md ở vị trí PO quản lý bên ngoài project sản phẩm. Không commit transcript thô hoặc nội dung chưa được duyệt lên repository công khai.
+
+Nếu ChatGPT hết phiên, DeepSeek có thể tổng hợp kết quả hiện có và phải ghi rõ phần phân tích sâu còn thiếu. Nếu DeepSeek không khả dụng, PO chọn người tổng hợp thay thế. Không giả định NotebookLM và AI Conversation đã tích hợp tự động.
 
 Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
 

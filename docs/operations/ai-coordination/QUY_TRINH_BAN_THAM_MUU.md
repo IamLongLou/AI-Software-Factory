@@ -10,9 +10,11 @@
 
 Quy trình gồm ba không gian làm việc theo đúng thứ tự:
 
-1. **ChatGPT Web — Preparation:** Product Owner đưa yêu cầu ban đầu. ChatGPT phân tích và tạo hai prompt riêng: một prompt cho NotebookLM nghiên cứu, một prompt cho AI Advisory Council.
-2. **NotebookLM — SRC Research:** Product Owner đưa prompt nghiên cứu và bộ SRC vào NotebookLM. NotebookLM trả lời trước dựa trên SRC, nêu bằng chứng, giới hạn và câu hỏi cần Hội đồng phản biện.
-3. **AI Conversation — Advisory Council:** Product Owner ghép câu trả lời/handoff NotebookLM với prompt Hội đồng đã chuẩn bị, rồi đưa vào AI Conversation. Product Owner chọn số lượng và danh sách AI tham gia. Các AI cùng suy nghĩ, đọc lập luận của nhau và phản biện qua lại. ChatGPT được giao mức phân tích chuyên sâu hơn; DeepSeek đảm nhiệm tổng hợp và viết Summary cuối.
+1. **ChatGPT Web — Preparation:** Product Owner đưa yêu cầu ban đầu. ChatGPT tạo hai đầu ra: NotebookLM SRC Discovery & Research Prompt (có nhánh xử lý Notebook chưa có nguồn) và AI Advisory Council Prompt.
+2. **NotebookLM — SRC Discovery:** nếu Notebook chưa có SRC, PO dùng Discover sources/Web research nếu có; nếu không, dùng Search Brief/truy vấn do ChatGPT chuẩn bị để tìm nguồn. NotebookLM đưa ra ứng viên và thông tin nguồn, không được trình bày ứng viên chưa được thêm như SRC đã đọc.
+3. **Product Owner — Source Gate:** PO kiểm tra và chọn nguồn, sau đó chủ động thêm nguồn được chấp thuận vào NotebookLM. Đây là bước bắt buộc trước nghiên cứu grounded.
+4. **NotebookLM — SRC Research:** sau khi nguồn đã được thêm, PO chạy Research Command ngắn. NotebookLM phân tích đúng các SRC hiện có, dẫn chứng, nêu giới hạn và câu hỏi cần Hội đồng phản biện.
+5. **AI Conversation — Advisory Council:** PO ghép Council Handoff ngắn với prompt Hội đồng, rồi đưa vào AI Conversation. PO chọn số lượng và danh sách AI tham gia. Các AI phản biện qua lại; ChatGPT phân tích sâu hơn; DeepSeek tổng hợp Summary cuối.
 
 **Vai trò cốt lõi:**
 
@@ -51,27 +53,58 @@ Cung cấp câu hỏi/vấn đề, mục tiêu, bối cảnh, phạm vi, mốc t
 
 ### Bước A2 — ChatGPT Web tạo hai đầu ra
 
-**Đầu ra 1 — NotebookLM Research Prompt**
+**Bốn khối đầu ra — không phụ thuộc provider AI được sử dụng:**
 
-Prompt dành cho NotebookLM, gồm câu hỏi, mục tiêu, phạm vi, nhóm bằng chứng cần tìm, tiêu chí nguồn, yêu cầu trích dẫn, điểm cần so sánh và định dạng trả lời.
-
-**Đầu ra 2 — AI Advisory Council Prompt**
-
-Prompt cho phiên Hội đồng, gồm bối cảnh, mục tiêu, tiêu chí tranh biện, vai trò ChatGPT phân tích sâu, vai trò DeepSeek tổng hợp cuối, quy tắc cho tất cả AI phản biện lẫn nhau và hợp đồng đầu ra. Prompt có placeholder để Product Owner chèn câu trả lời NotebookLM sau khi có kết quả.
+1. **NotebookLM Research Prompt:** đầy đủ theo năm mục chuẩn, bám sát mẫu PO cung cấp.
+2. **SRC Discovery Command:** tìm/đề xuất SRC trước; có fallback Search Brief nếu chức năng khám phá nguồn không có.
+3. **Research Command:** chạy sau khi PO thêm nguồn; yêu cầu kết quả theo đúng năm mục và deliverables.
+4. **AI Advisory Council Prompt:** có placeholder Council Handoff, dùng chung câu hỏi/phạm vi/tiêu chí và quy tắc tranh biện đã chốt.
 
 Council Prompt ở bước này chỉ là prompt đã chuẩn bị; nó trở thành Council Brief hoàn chỉnh sau khi được ghép với kết quả NotebookLM. ChatGPT Web không được giả vờ đã đọc SRC hoặc biết trước câu trả lời NotebookLM.
 
-## 4. Giai đoạn B — NotebookLM nghiên cứu và trả lời trước
+### Bước A3 — Bảo đảm mọi AI tạo NotebookLM Prompt theo cùng một cấu trúc
 
-### Bước B1 — Đưa Research Prompt và SRC vào NotebookLM
+Anh có thể mở ChatGPT, Gemini, DeepSeek hoặc AI khác để chuẩn bị prompt. Provider không được làm thay đổi hợp đồng đầu ra. Mỗi AI phải tạo bốn khối riêng:
 
-Product Owner chọn/thêm SRC phù hợp. Ưu tiên nguồn sơ cấp/chính thức, tài liệu gốc, tiêu chuẩn, báo cáo nghiên cứu và tài liệu kỹ thuật có nguồn gốc/ngày công bố rõ ràng. Nếu dùng chức năng khám phá nguồn, cần kiểm tra nguồn thực sự được thêm và phù hợp.
+1. **NotebookLM Research Prompt** theo đúng năm tiêu đề: Bối cảnh hiện tại; Vấn đề cần nghiên cứu; Yêu cầu nghiên cứu; Tiêu chí lựa chọn; Kết quả cần trả về.
+2. **SRC Discovery Command** để NotebookLM chủ động tìm/đề xuất 8–12 ứng viên nguồn đáng tin cậy. Ưu tiên nguồn chính thức, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật. Có Discover sources/Web research thì dùng; nếu không có thì xuất truy vấn/domain để PO tìm thủ công.
+3. **Research Command** để chạy sau khi PO kiểm tra và thêm SRC, yêu cầu báo cáo theo đúng năm mục của prompt gốc.
+4. **AI Advisory Council Prompt** dùng cùng câu hỏi, bối cảnh, phạm vi, tiêu chí và có placeholder để ghép Council Handoff.
 
-### Bước B2 — Yêu cầu NotebookLM trả lời
+Nếu PO cung cấp một prompt mẫu, phải bám theo đúng bố cục và độ chi tiết của mẫu; không rút thành một yêu cầu chung chung. Không được bỏ phần kết quả mà PO yêu cầu như danh sách nguồn, bảng so sánh, sơ đồ, phân định trách nhiệm, khuyến nghị và câu hỏi phản biện.
 
-NotebookLM cần trả lời câu hỏi, trích dẫn SRC, phân biệt dữ kiện với suy luận, chỉ ra nguồn mâu thuẫn/lỗi thời/khác phạm vi, nêu phần thiếu bằng chứng và đề xuất câu hỏi cho Hội đồng.
+## 4. Giai đoạn B — Tìm SRC, PO chọn nguồn và NotebookLM nghiên cứu
 
-### Bước B3 — Council Handoff ngắn ở đầu câu trả lời
+### Bước B1 — Xử lý Notebook chưa có nguồn
+
+Nếu NotebookLM trả lời rằng Notebook hiện chưa có SRC, đó là trạng thái bình thường của nhánh khởi tạo, không phải lỗi cần ép nó viết báo cáo grounded. Product Owner dùng phần **SRC DISCOVERY PROMPT / DISCOVERY BRIEF**:
+
+- Nếu NotebookLM cung cấp **Discover sources** hoặc **Web research**, PO dùng đúng chức năng đó với yêu cầu discovery. Mẫu yêu cầu: “Hãy tìm 8–12 SRC cho [RESEARCH QUESTION], ưu tiên nguồn chính thức/sơ cấp, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật. Với mỗi nguồn ghi tiêu đề, tổ chức/tác giả, ngày, URL trực tiếp, loại nguồn, nội dung liên quan và lý do đề xuất. Đánh dấu sơ cấp/thứ cấp và thông tin chưa xác minh. Chỉ đề xuất ứng viên, không khẳng định đã thêm vào Notebook.”
+- Nếu tính năng không có hoặc không trả về nguồn đủ tốt, dùng Search Brief, truy vấn và danh sách domain/tổ chức ưu tiên để tìm nguồn bằng trình duyệt/công cụ tìm kiếm.
+- Yêu cầu danh sách ứng viên có tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn, nội dung liên quan và lý do đề xuất.
+- Ưu tiên tài liệu chính thức/sơ cấp, specification, documentation, research paper, tiêu chuẩn và báo cáo gốc; dùng nguồn thứ cấp để bổ trợ hoặc tìm manh mối.
+
+### Bước B2 — Product Owner chọn và thêm SRC
+
+PO kiểm tra nguồn trước khi thêm vào NotebookLM. Loại nguồn trùng lặp, không truy cập được, lỗi thời, không liên quan, không rõ xuất xứ hoặc chỉ lặp lại nội dung quảng bá. Không tự động thêm toàn bộ kết quả tìm kiếm. Chỉ nguồn PO đã chọn và thực sự được NotebookLM nhận vào mới được xem là SRC trong phiên.
+
+### Bước B3 — Chạy Research Command sau khi có SRC
+
+Sau khi thêm nguồn, PO chạy Research Command ngắn:
+
+> Dựa trên các SRC hiện có trong Notebook, hãy thực hiện nghiên cứu **[RESEARCH QUESTION]** theo đúng cấu trúc 5 mục của prompt gốc: (1) Bối cảnh hiện tại, (2) Vấn đề cần nghiên cứu, (3) Yêu cầu nghiên cứu, (4) Tiêu chí lựa chọn, (5) Kết quả cần trả về. Hoàn thành từng đầu ra được liệt kê trong mục 5, không bỏ bảng/sơ đồ/câu hỏi nếu prompt yêu cầu. Trích dẫn nguồn cho nhận định quan trọng; phân biệt dữ kiện, suy luận và giả định; nêu mâu thuẫn, giới hạn, thông tin lỗi thời và câu hỏi chưa thể trả lời. Đặt Council Handoff 120–200 từ ở đầu câu trả lời, sau đó trình bày báo cáo chi tiết.
+
+NotebookLM phải:
+- Chỉ sử dụng các SRC đang có trong Notebook làm căn cứ cho kết luận grounded.
+- Trích dẫn nguồn ở nhận định quan trọng.
+- Phân biệt dữ kiện, suy luận, giả định và đề xuất.
+- Chỉ ra mâu thuẫn, khác biệt phiên bản/ngày, nguồn lỗi thời và thiếu bằng chứng.
+- Nêu rõ câu hỏi chưa thể trả lời từ SRC.
+- Đề xuất câu hỏi cần Hội đồng phản biện.
+
+Nếu chưa có SRC nào sau bước discovery, NotebookLM phải dừng phần kết luận grounded và báo rõ tình trạng; không bịa nội dung hoặc citation.
+
+### Bước B4 — Council Handoff ngắn ở đầu câu trả lời
 
 Vì sao chép nội dung dài từ NotebookLM bất tiện hoặc bị giới hạn, yêu cầu NotebookLM đặt phần sau ở đầu câu trả lời:
 
@@ -85,7 +118,7 @@ Gồm:
 5. Câu hỏi đề xuất Hội đồng phản biện.
 6. Giới hạn không được suy diễn vượt quá SRC.
 
-Mục tiêu khoảng 250–400 từ nếu phù hợp; câu hỏi đơn giản nên ngắn hơn. Handoff phải nằm trước phần phân tích dài để Product Owner sao chép trước. Không cần chuyển toàn bộ phân tích NotebookLM sang mọi participant.
+Mục tiêu mặc định **120–200 từ** (tối đa khoảng 250 từ khi vấn đề phức tạp). Handoff phải nằm trước phần phân tích dài để PO sao chép nhanh. Không cần chuyển toàn bộ phân tích NotebookLM sang mọi participant. Nếu chưa có SRC, không tạo Council Handoff dựa trên suy đoán.
 
 ## 5. Giai đoạn C — Ghép prompt và khởi động AI Conversation
 

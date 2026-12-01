@@ -47,6 +47,36 @@ Trình bày hai prompt tách biệt. Council Prompt chỉ chuẩn bị trước,
 Không giả vờ đã đọc SRC hoặc xác minh dữ kiện chưa được cung cấp.
 ~~~
 
+### Chỉ dẫn định dạng dùng chung — gửi được cho ChatGPT, Gemini, DeepSeek hoặc AI khác
+
+Dán đoạn này vào AI bạn đang dùng cùng với câu hỏi nghiên cứu. Nó buộc các provider tạo NotebookLM Prompt theo cùng một mẫu.
+
+~~~text
+Khi chuẩn bị nghiên cứu cho NotebookLM, hãy bám sát cấu trúc prompt mẫu của tôi. Tạo NotebookLM Research Prompt với đúng 5 mục, không đổi tên hoặc bỏ mục:
+1. Bối cảnh hiện tại.
+2. Vấn đề cần nghiên cứu.
+3. Yêu cầu nghiên cứu.
+4. Tiêu chí lựa chọn.
+5. Kết quả cần trả về.
+
+Mở đầu bằng yêu cầu nghiên cứu SRC đáng tin cậy, ưu tiên tài liệu chính thức, documentation, kiến trúc mã nguồn mở và nghiên cứu kỹ thuật.
+
+Thiết kế luồng hai chặng:
+- SRC Discovery trước: yêu cầu NotebookLM chủ động tìm 8–12 nguồn ứng viên qua Discover sources/Web research nếu có. Nếu tính năng không có, đưa Search Brief gồm truy vấn và domain để tôi tự tìm. Với mỗi ứng viên, cần tiêu đề, tổ chức/tác giả, ngày, URL trực tiếp, loại nguồn và lý do liên quan. Không bịa nguồn.
+- Tôi sẽ kiểm tra và tự thêm các nguồn được chọn vào NotebookLM.
+- Research sau: chỉ sau khi tôi thêm nguồn, yêu cầu NotebookLM phân tích dựa trên các SRC thực sự có trong Notebook, trả lời theo đúng 5 mục và hoàn thành tất cả đầu ra trong mục 5.
+
+Hãy xuất 4 khối riêng:
+A. NotebookLM Research Prompt hoàn chỉnh theo đúng mẫu 5 mục.
+B. SRC Discovery Command ngắn để chạy trước.
+C. Research Command ngắn để chạy sau khi tôi thêm SRC.
+D. AI Advisory Council Prompt có placeholder Council Handoff.
+
+Cả bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và tiêu chí. Giữ đủ nội dung trong yêu cầu của tôi, không tự ý rút gọn. Không giả vờ đã tìm web, đọc nguồn hoặc xác minh thông tin khi chưa thực hiện.
+~~~
+
+**Quy tắc:** Đoạn hướng dẫn này là hợp đồng cấu trúc dùng chung, không phải prompt nghiên cứu thay thế brief của PO. Nếu PO đưa ví dụ prompt, AI phải giữ bố cục và các deliverables trong ví dụ đó.
+
 ## 3. Bước 2 — Tìm SRC khi NotebookLM chưa có nguồn
 
 Nếu NotebookLM báo sổ tay chưa có SRC, đừng yêu cầu nó tiếp tục viết báo cáo grounded. Dùng phần SRC Discovery trong prompt:
@@ -121,7 +151,13 @@ Nếu còn claim cần SRC xác minh, chỉ đưa claim đó trở lại Noteboo
 
 Summary của DeepSeek là **PROPOSED**, chưa phải quyết định chính thức. Product Owner quyết định APPROVED, REJECTED hoặc DEFERRED.
 
-## 11. Lưu ý
+## 11. Ghi chú thảo luận riêng của phiên
+
+Dùng file Markdown riêng có tên **Note-thao-luan.md** bên ngoài repository Public để lưu nguyên văn toàn bộ: yêu cầu PO, kết quả SRC Discovery, danh sách nguồn đã chọn, câu trả lời đầy đủ của NotebookLM, Council Brief, từng lượt trả lời/phản biện của AI participant, ChatGPT Deep Analysis và DeepSeek Summary. Nếu câu trả lời quá dài, chia thành nhiều phần nhưng giữ nguyên thứ tự; không thay bằng bản tóm tắt.
+
+File này là working note riêng, không commit transcript thô hoặc nội dung chưa được duyệt vào repository Public. Chỉ chuyển phần kết luận/decision đã được PO rà soát, làm sạch và phê duyệt vào tài liệu chính thức.
+
+## 12. Lưu ý
 
 - ChatGPT Web ở bước đầu không tự động trở thành participant Hội đồng.
 - Số lượng participant do PO chọn theo từng phiên.

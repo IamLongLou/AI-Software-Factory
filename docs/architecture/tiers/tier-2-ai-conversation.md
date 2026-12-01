@@ -70,6 +70,20 @@ Không đặt giới hạn cứng ở mức kiến trúc là 3 hoặc 5 AI. Vớ
 
 Người dùng có thể tham gia, ngắt lời, pause, stop hoặc kết thúc room bất cứ lúc nào. Không bắt buộc mọi AI trả lời mọi tin nhắn. Không dùng đa số phiếu làm bằng chứng đúng; Product Owner quyết định cuối cùng.
 
+### 3.4 Membership linh hoạt, phân tích sâu và tổng hợp cuối
+
+- Product Owner chọn số lượng và danh sách AI participant cho từng room/session; không hard-code Hội đồng có đúng ba thành viên.
+- **ChatGPT — Lead Deep Analyst:** khi được chọn làm participant, ChatGPT tham gia vòng độc lập và các vòng tranh biện như các AI khác, đồng thời được giao một lượt phân tích chuyên sâu hơn về logic, giả định, phản ví dụ, trường hợp biên, trade-off và hệ quả/rủi ro bậc hai.
+- **DeepSeek — Lead Synthesizer:** DeepSeek cũng tham gia phân tích và phản biện; sau các vòng tranh biện, DeepSeek nhận toàn bộ nội dung được phép của phiên và viết báo cáo tổng hợp/Summary cuối.
+- Các AI participant khác vẫn phản biện bình đẳng, đọc và trả lời lập luận của nhau. Không chỉ thu ba báo cáo độc lập rồi ghép lại; cần có các lượt Cross-Review và Rebuttal có giới hạn.
+- ChatGPT Web ở bước chuẩn bị prompt không tự động là participant; Product Owner phải chọn/bind ChatGPT vào room nếu muốn nó tham gia phân tích sâu.
+- DeepSeek là đầu mối tổng hợp mặc định để phiên không phụ thuộc vào việc ChatGPT còn phiên. Nếu ChatGPT không khả dụng, DeepSeek vẫn có thể tổng hợp nhưng phải nêu rõ thiếu phần phân tích sâu của ChatGPT. Nếu DeepSeek không khả dụng, Product Owner chọn người thay thế.
+- Phân công “ChatGPT phân tích sâu hơn” là yêu cầu về độ sâu/đầu ra và một lượt xem xét bổ sung; không bảo đảm khả năng cấp compute/token nội bộ của provider.
+- Không dùng đa số phiếu để xác định đúng/sai. DeepSeek phải giữ lại bất đồng có căn cứ, không ưu tiên quan điểm của chính mình và không coi tổng hợp là quyết định được phê duyệt.
+- Membership, role, status và kết quả từng participant phải được ghi nhận theo phiên.
+- Runbook chi tiết: [QUY_TRINH_BAN_THAM_MUU.md](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
+
+
 ## 4. Context chung và chuyển tiếp giữa các tab
 
 Các tab Web không tự chia sẻ context. Manager tạo context packet và đưa vào từng tab theo phạm vi được phép:
@@ -160,5 +174,6 @@ Chưa chọn hoặc cài extension/framework cụ thể. LangGraph, AutoGen, Cre
 - [FACTORY_ARCHITECTURE.md](../factory-architecture.md)
 - [OPERATING_MODEL.md](../../operations/operating-model.md)
 - [TOOLING_LANDSCAPE.md](../../research/tooling-landscape.md)
-- [APPROVED_DECISIONS.md](../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md)
-- [AI_WORKFLOW.md](../../../operations/ai-coordination/AI_WORKFLOW.md)
+- [APPROVED_DECISIONS.md](../../operations/ai-coordination/memory/APPROVED_DECISIONS.md)
+- [AI_WORKFLOW.md](../../operations/ai-coordination/AI_WORKFLOW.md)
+- [Quy trình vận hành Ban tham mưu AI](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md)

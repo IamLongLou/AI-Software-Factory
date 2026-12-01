@@ -101,6 +101,12 @@ Khi nhận Prompt 2, Hội đồng phải:
 
 Summary phải tách FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; giữ lại bất đồng có căn cứ.
 
+## 5A. Phương án lên lịch Prompt 2 — chỉ sau PoC
+
+Có thể thử đặt Prompt 2 vào **Message to the agents during the conversation** và chọn vòng giao (ví dụ Round 4 trong tổng 6 rounds), để tránh phải gửi thủ công khi Phase 1 kết thúc. Mốc 1–3/4–6 chỉ là cấu hình thử nghiệm.
+
+Không coi đây là tính năng đã xác minh: cần kiểm tra thời điểm giao, participant nhận, context/history được giữ và số lượt còn lại sau chuyển pha. Chỉ áp dụng nếu PoC đạt; chi tiết tại [PoC Scheduled Message](../../research/ai-coordination/scheduled-message-phase2-poc.md). Nếu không đạt, giữ quy trình manual-first ở các bước 8–9.
+
 ## 6. Nếu extension không cho tiếp tục cùng conversation
 
 Khả năng gửi tin nhắn sau final summary và khả năng cấp full history cho mọi participant **chưa được xác minh**.

@@ -1,3 +1,8 @@
+## 2026-12-01 — Chuẩn hóa tên sản phẩm NotebookLM
+
+- Dùng tên **NotebookLM** nhất quán trong tài liệu hiện hành, prompt spec, kiến trúc, runbook, hướng dẫn và quyết định; không dùng viết tắt trong nội dung mới.
+- Giữ nguyên các mục changelog lịch sử để bảo toàn nhật ký; không thay đổi quy trình hai prompt, nội dung P1/P2, vai trò hay ranh giới giữa NotebookLM và Gemini Web Summarizer.
+
 ## 2026-12-01 — Biên tập Markdown theo Triết lý Tinh-gọn-mạnh
 
 - Kiểm kê 70 file Markdown; áp dụng BLUF, phân tầng thông tin, cắt filler/lặp/danh từ hóa, câu chủ động và bố cục dễ quét cho tài liệu hướng dẫn, kiến trúc, vận hành, governance, research, README và template.

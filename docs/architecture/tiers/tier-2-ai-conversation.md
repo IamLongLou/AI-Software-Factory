@@ -63,15 +63,15 @@ PO chọn membership cho từng session; cấu hình hội đồng hiện tại:
 - **Grok:** Independent Challenger — lập trường độc lập, thách thức đồng thuận và đề xuất phương án khác.
 - **Qwen:** Technical Reviewer — tính khả thi, giới hạn kỹ thuật và điều kiện vận hành.
 - **Gemini Web:** Final Summarizer-only; không tham gia debate.
-- **Gemini Notebook/NBLM:** SRC Evidence Discovery ở bước trước cuộc họp; không phải participant/summarizer của phiên này.
+- **NotebookLM:** SRC Evidence Discovery ở bước trước cuộc họp; không phải participant/summarizer của phiên này.
 
 Vai trò là nhiệm vụ được giao, không bảo đảm năng lực nội tại của model. PO có thể thay đổi membership; một AI chỉ được tính là participant khi đã bind tab và nhận lượt. Summarizer được cấu hình riêng và không được tính vào bốn participant.
 
 ## 5. Hai prompt và hội đồng nhận SRC theo vòng
 
-**Luồng:** PO Problem → chatbot tạo P1 + P2 cùng lúc → chạy P1/NBLM → PO kiểm tra SRC Evidence Pack → cấu hình AI Conversation với P2 ở Conversation Topic và SRC pack ở Message to agents → debate → Gemini Summary → PO decision.
+**Luồng:** PO Problem → chatbot tạo P1 + P2 cùng lúc → chạy P1/NotebookLM → PO kiểm tra SRC Evidence Pack → cấu hình AI Conversation với P2 ở Conversation Topic và SRC pack ở Message to agents → debate → Gemini Summary → PO decision.
 
-- **P1:** NBLM SRC Evidence Discovery; đầu ra là Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NBLM không viết kết luận kiến trúc/proposal.
+- **P1:** NotebookLM SRC Evidence Discovery; đầu ra là Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NotebookLM không viết kết luận kiến trúc/proposal.
 - **P2:** Council Debate & Evidence Review; đặt trong Conversation Topic, định hướng cả bốn vòng và Final Summary.
 - **Message to agents:** đặt toàn bộ SRC Evidence Pack đã được PO kiểm tra; chọn giao ở Round 3. Nội dung phải chuẩn bị trước khi bắt đầu session.
 - **Rounds = 4:** mỗi participant trả lời một lượt mỗi round, cộng Final Summary Round riêng. Round 1–2 là nhận định/tranh luận trước SRC; Round 3 là evidence review; Round 4 là rebuttal/revision; Gemini chỉ tổng hợp cuối.

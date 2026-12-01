@@ -1,18 +1,18 @@
-# Chuẩn sinh đúng hai prompt — NBLM + AI Conversation
+# Chuẩn sinh đúng hai prompt — NotebookLM + AI Conversation
 
 **Nguồn chuẩn:** chatbot Tầng 1–2 · **Quy tắc:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Writing Standard](../../governance/writing-standard.md).
 
 ## 1. Đầu ra và trình tự
 
 Mỗi vấn đề tạo **đúng hai prompt cùng lúc**, cùng Research ID và Research Contract:
-1. **P1 — NBLM SRC Evidence Discovery:** tìm nguồn và trích xuất bằng chứng.
+1. **P1 — NotebookLM SRC Evidence Discovery:** tìm nguồn và trích xuất bằng chứng.
 2. **P2 — AI Council Debate & Evidence Review:** mở hội đồng trong AI Conversation.
 
 Chạy P1 trước. Sau khi PO kiểm tra SRC Evidence Pack, dùng P2 ở Conversation Topic và đặt toàn bộ SRC Evidence Pack vào Message to agents. Không tạo Prompt 3, Research Command thứ hai hoặc Council Handoff.
 
-## 2. P1 — NBLM: Research Evidence Assistant
+## 2. P1 — NotebookLM: Research Evidence Assistant
 
-NBLM chỉ làm nhiệm vụ nghiên cứu dựa trên nguồn, không phải hội đồng cố vấn hoặc người quyết định kiến trúc.
+NotebookLM chỉ làm nhiệm vụ nghiên cứu dựa trên nguồn, không phải hội đồng cố vấn hoặc người quyết định kiến trúc.
 
 - **Source Discovery:** ưu tiên nguồn sơ cấp/chính thức: documentation, specifications, standards, API/SDK docs, changelog/release notes, repository chính chủ và nghiên cứu gốc; bổ sung nguồn thứ cấp uy tín khi cần.
 - **Evidence Extraction:** trích xuất nội dung nguồn thực sự xác nhận, điều kiện, capability, version/status, giới hạn và trade-off; ghi vị trí trích dẫn/trang/heading nếu có.
@@ -51,7 +51,7 @@ P2 phải truyền đủ vấn đề PO, mục tiêu, scope, context cần thi�
 - **Grok — Independent Challenger:** lập trường độc lập, thách thức đồng thuận, đề xuất phương án khác.
 - **Qwen — Technical Reviewer:** tính khả thi kỹ thuật, chi tiết triển khai, giới hạn và điều kiện vận hành.
 - **Gemini Web — Final Summarizer:** chỉ tổng hợp ở Final Summary Round; không là participant debate.
-- **Gemini Notebook/NBLM:** chỉ thực hiện P1; không đồng nhất với Gemini Web Summarizer.
+- **NotebookLM:** chỉ thực hiện P1; không đồng nhất với Gemini Web Summarizer.
 
 ### Cấu hình UI đã thống nhất
 

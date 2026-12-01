@@ -347,7 +347,7 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 
 ## 16. Lịch sử bổ sung — tiếp nhận AI Conversation nhiều phần (2026-12-01)
 
-- Mỗi vấn đề chỉ có đúng hai prompt: Prompt 1 cho NBLM và Prompt 2 cho AI Conversation.
+- Mỗi vấn đề chỉ có đúng hai prompt: Prompt 1 cho NotebookLM và Prompt 2 cho AI Conversation.
 - Chuyển vấn đề + SRC vào AI Conversation để chạy Giai đoạn 1; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc.
 - Nếu phải chia payload để tránh partial input, giữ nguyên nội dung và đánh số phần; không biến việc chia phần thành prompt/command mới.
 - Không dùng câu chờ SRC ở cuối Prompt 2; không tạo prompt thứ ba, Research Command hoặc Council Handoff.
@@ -355,7 +355,7 @@ Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng t
 
 ## 17. Triết lý Tinh-gọn-mạnh — chuẩn hai prompt (2026-12-01)
 
-- Mỗi vấn đề chỉ có đúng hai prompt: P1 cho NBLM, P2 cho AI Conversation; không có khối đầu ra phụ.
+- Mỗi vấn đề chỉ có đúng hai prompt: P1 cho NotebookLM, P2 cho AI Conversation; không có khối đầu ra phụ.
 - **P1:** tối đa 3.200 ký tự theo ngưỡng nội bộ; mục tiêu 2.500–2.700.
 - **P2:** không có trần kỹ thuật nhưng phải ngắn, giàu thông tin; BLUF, bỏ lời dẫn/lặp/filler, gộp yêu cầu liên quan.
 - Mỗi câu phải mang dữ kiện, hành động, ràng buộc, tiêu chí hoặc đầu ra.

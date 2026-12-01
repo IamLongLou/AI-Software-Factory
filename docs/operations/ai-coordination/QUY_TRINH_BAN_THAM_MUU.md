@@ -1,23 +1,23 @@
-# Runbook Ban tham mưu AI — NBLM Evidence Pack + AI Council
+# Runbook Ban tham mưu AI — NotebookLM Evidence Pack + AI Council
 
 **Chế độ:** Manual-first · **PO chủ trì và quyết định cuối.**  
 **Nguồn chuẩn:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
 ## Luồng chuẩn
 
-**PO Problem → tạo P1 + P2 cùng lúc → chạy P1/NBLM → PO kiểm tra Evidence Pack → Conversation Topic = P2; Message to agents = Evidence Pack; gửi đầu Round 3 → 4 rounds debate → Gemini Summary → PO decision.**
+**PO Problem → tạo P1 + P2 cùng lúc → chạy P1/NotebookLM → PO kiểm tra Evidence Pack → Conversation Topic = P2; Message to agents = Evidence Pack; gửi đầu Round 3 → 4 rounds debate → Gemini Summary → PO decision.**
 
 ## 1. Tạo đúng hai prompt
 
 Cung cấp vấn đề nguyên văn, context cần thiết, mục tiêu, scope, ràng buộc và quyết định cần hỗ trợ. Chatbot tạo cùng lúc hai prompt chung Research ID/Contract:
-- **P1 — NBLM SRC Evidence Discovery:** tìm SRC, trích xuất/map bằng chứng và phát hiện gap/conflict.
+- **P1 — NotebookLM SRC Evidence Discovery:** tìm SRC, trích xuất/map bằng chứng và phát hiện gap/conflict.
 - **P2 — AI Council Debate & Evidence Review:** prompt mở hội đồng, hướng dẫn 4 round và final summary.
 
 Chỉ nhận hai khối P1/P2; không command, handoff hoặc prompt thứ ba. P1 mục tiêu 2.500–2.700 ký tự; ngưỡng vận hành nội bộ 3.200, không phải giới hạn chính thức Google. P2 không có trần kỹ thuật nhưng phải cô đọng theo AI Rulebook.
 
-## 2. Chạy P1 — NotebookLM/Gemini Notebook
+## 2. Chạy P1 — NotebookLM
 
-Dán P1 vào NotebookLM/Gemini Notebook. NBLM làm Research Evidence Assistant, không phải người đưa ra quyết định.
+Dán P1 vào NotebookLM. NotebookLM làm Research Evidence Assistant, không phải người đưa ra quyết định.
 
 **Đầu ra bắt buộc — SRC Evidence Pack:**
 1. **Source Register:** tên, tổ chức/tác giả, loại nguồn, URL trực tiếp, ngày/version/status, sơ cấp/thứ cấp và lý do liên quan.
@@ -25,7 +25,7 @@ Dán P1 vào NotebookLM/Gemini Notebook. NBLM làm Research Evidence Assistant, 
 3. **Conflicts & Gaps:** nguồn mâu thuẫn/khác version, time hoặc scope; claim thiếu nguồn; truy vấn/domain cần tìm tiếp.
 4. **Handoff Notes:** tối đa 5 điểm hội đồng nên kiểm tra, chỉ là câu hỏi/bằng chứng, không phải kết luận.
 
-NBLM không xếp hạng/đề xuất phương án kiến trúc, không viết executive conclusion/proposal/recommendation cuối và không suy luận thành phát biểu của nguồn. Không bịa URL/quote/version/capability. PO kiểm tra xuất xứ, ngày/version, liên quan, trích dẫn và giới hạn; chỉ dùng pack đã được kiểm tra.
+NotebookLM không xếp hạng/đề xuất phương án kiến trúc, không viết executive conclusion/proposal/recommendation cuối và không suy luận thành phát biểu của nguồn. Không bịa URL/quote/version/capability. PO kiểm tra xuất xứ, ngày/version, liên quan, trích dẫn và giới hạn; chỉ dùng pack đã được kiểm tra.
 
 ## 3. Khởi tạo AI Conversation
 
@@ -60,9 +60,9 @@ Message to agents phải nhập trước khi cuộc họp bắt đầu; không g
 - Grok — Independent Challenger.
 - Qwen — Technical Reviewer.
 - Gemini Web — Final Summarizer-only.
-- Gemini Notebook/NBLM — SRC Evidence Discovery, tách biệt với Gemini Web Summarizer.
+- NotebookLM — SRC Evidence Discovery, tách biệt với Gemini Web Summarizer.
 
-Hội đồng không mặc định NBLM đúng/sai, không bỏ qua nguồn trái chiều và không dùng đa số phiếu thay evidence. Phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION. PO quyết định cuối.
+Hội đồng không mặc định NotebookLM đúng/sai, không bỏ qua nguồn trái chiều và không dùng đa số phiếu thay evidence. Phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION. PO quyết định cuối.
 
 ## 6. Kiểm tra tính toàn vẹn / fallback
 

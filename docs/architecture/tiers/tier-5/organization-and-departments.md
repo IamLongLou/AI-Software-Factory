@@ -9,7 +9,7 @@
 
 | Tầng/lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
-| 1 — Idea & SRC | ChatGPT Web + NBLM | Ý tưởng, chọn nguồn, nghiên cứu SRC | Manual-first |
+| 1 — Idea & SRC | ChatGPT Web + NotebookLM | Ý tưởng, chọn nguồn, nghiên cứu SRC | Manual-first |
 | 2 — AI Advisory Council | PO + AI Conversation + Web tabs | Phân tích, phản biện, duyệt brief/decision | Extension/provider cần kiểm chứng |
 | 3 — Builder | AI Studio Build hoặc tương đương | Scaffold/prototype khi hữu ích | Tùy project; output phải review |
 | 4 — Platform Enablement | IDE, local setup agents, Paperclip/LangGraph/Bridge/runtime/security | Chuẩn bị nền tảng Tầng 5; không làm sản phẩm | Setup, entitlement, quota, Gateway cần xác minh |
@@ -99,7 +99,7 @@ Task mapping Paperclip ↔ GitHub Issue và sync state phải chốt bằng PoC/
 
 Danh mục provider/version/quota/terms chính thức nằm trong [Tooling Landscape](../../../research/tooling-landscape.md); không duy trì shortlist thứ hai ở đây. Phân biệt Web, CLI/subscription và API quota. Không xoay account, tự bật billing hoặc gửi dữ liệu nhạy cảm chưa được duyệt.
 
-**NotebookLM/Gemini Notebook:** nghiên cứu và đối chiếu tài liệu được phép; nguồn phải có ngày/version. Kết luận/ADR/decision/test report chính thức cần review và lưu GitHub. Không nạp private transcript/secret khi chưa có quyền.
+**NotebookLM:** nghiên cứu và đối chiếu tài liệu được phép; nguồn phải có ngày/version. Kết luận/ADR/decision/test report chính thức cần review và lưu GitHub. Không nạp private transcript/secret khi chưa có quyền.
 
 ## 7. Tool stack và ranh giới Tầng 4
 

@@ -1,24 +1,24 @@
 # Hướng dẫn PO — luồng nghiên cứu hai prompt
 
-**Trình tự:** tạo P1 + P2 cùng lúc → chạy P1/NBLM → kiểm tra Evidence Pack → điền Conversation Topic/P2 và Message to agents/Evidence Pack → Round 1–4 → Gemini Summary → PO quyết định.
+**Trình tự:** tạo P1 + P2 cùng lúc → chạy P1/NotebookLM → kiểm tra Evidence Pack → điền Conversation Topic/P2 và Message to agents/Evidence Pack → Round 1–4 → Gemini Summary → PO quyết định.
 
 ## 1. Yêu cầu chatbot tạo prompt
 
 Cung cấp vấn đề, context, mục tiêu, scope, ràng buộc và quyết định cần hỗ trợ. Yêu cầu đúng hai prompt cùng Research ID:
-- **P1 — NBLM SRC Evidence Discovery:** mục tiêu 2.500–2.700 ký tự; tối đa theo ngưỡng nội bộ 3.200.
+- **P1 — NotebookLM SRC Evidence Discovery:** mục tiêu 2.500–2.700 ký tự; tối đa theo ngưỡng nội bộ 3.200.
 - **P2 — AI Council Debate & Evidence Review:** dùng trong Conversation Topic; ngắn, rõ, có protocol 4 rounds.
 
 Chỉ nhận hai khối prompt; không command, handoff hoặc output phụ. Áp dụng [AI Rulebook](../../governance/AI_RULEBOOK.md) và [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
 ## 2. Chạy P1 và kiểm tra Evidence Pack
 
-Dán P1 vào NotebookLM/Gemini Notebook. Yêu cầu đầu ra gồm:
+Dán P1 vào NotebookLM. Yêu cầu đầu ra gồm:
 - Source Register: thông tin nguồn, URL, tác giả/tổ chức, ngày/version/status, loại nguồn.
 - Claim–Evidence Map: claim, nguồn, bằng chứng ủng hộ/phản bác/giới hạn và vị trí trích dẫn.
 - Conflicts & Gaps: mâu thuẫn, khác version/phạm vi và claim thiếu nguồn.
 - Handoff Notes: tối đa 5 điểm hội đồng cần kiểm tra, không kết luận thay hội đồng.
 
-PO kiểm tra URL, xuất xứ, ngày/version, phạm vi và evidence. Loại nguồn trùng/lỗi thời/không liên quan/không truy xuất được; giữ lại nguồn trái chiều nếu có giá trị. Không yêu cầu NBLM viết proposal hoặc chọn kiến trúc.
+PO kiểm tra URL, xuất xứ, ngày/version, phạm vi và evidence. Loại nguồn trùng/lỗi thời/không liên quan/không truy xuất được; giữ lại nguồn trái chiều nếu có giá trị. Không yêu cầu NotebookLM viết proposal hoặc chọn kiến trúc.
 
 ## 3. Khởi tạo AI Conversation
 
@@ -47,7 +47,7 @@ Message phải được điền trước khi bắt đầu cuộc họp. Không t
 - Grok — Independent Challenger.
 - Qwen — Technical Reviewer.
 - Gemini Web — Final Summarizer-only.
-- Gemini Notebook/NBLM — P1 SRC Evidence Discovery; không phải Gemini Web.
+- NotebookLM — P1 SRC Evidence Discovery; không phải Gemini Web.
 
 ## 6. Kiểm tra lỗi và lưu trữ
 

@@ -34,7 +34,7 @@ Tự chủ không có nghĩa viết lại mọi framework, tự huấn luyện m
 | Lớp | Trách nhiệm |
 |---|---|
 | **Product Owner** | Khởi tạo, chủ trì AI Council, duyệt scope/decision/quyền/chi phí và nghiệm thu/merge/release/deploy. |
-| **Tầng 1 — Idea & SRC** | Chatbot tạo đúng 2 prompt; PO chọn SRC; NBLM nghiên cứu nguồn. |
+| **Tầng 1 — Idea & SRC** | Chatbot tạo đúng 2 prompt; PO chọn SRC; NotebookLM nghiên cứu nguồn. |
 | **Tầng 2 — AI Advisory Council** | AI Conversation điều phối Web participants; phân tích, phản biện và đề xuất; PO quyết định. |
 | **Tầng 3 — Builder** | Google AI Studio Build hoặc công cụ phù hợp tạo scaffold/prototype khi cần. |
 | **Tầng 4 — Platform Enablement** | Chuẩn bị host, tool, runtime, provider, Bridge và security cho Tầng 5; không làm backlog sản phẩm. |

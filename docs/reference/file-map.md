@@ -22,7 +22,7 @@
 | Bộ quy tắc gốc cho mọi AI, chatbot, Agent, prompt và AI Conversation | [AI_RULEBOOK.md](../governance/AI_RULEBOOK.md) | Prompt đơn lẻ hoặc instruction provider |
 | Bối cảnh, quyền hạn và quy trình riêng của Factory | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md) | Bộ quy tắc gốc |
 | Hướng dẫn trình bày chi tiết theo Tinh-gọn-mạnh | [Writing Standard](../governance/writing-standard.md) | Bản sao Global Instruction |
-| Chuẩn viết cho mọi câu trả lời và artifact AI | [Global Writing Standard](../governance/writing-standard.md) | Chỉ dẫn riêng của provider hoặc prompt đơn lẻ |
+| Hướng dẫn trình bày chi tiết theo Tinh-gọn-mạnh | [Writing Standard](../governance/writing-standard.md) | Bản sao Global Instruction hoặc policy riêng |
 | Quyết định đã được Product Owner phê duyệt | [APPROVED_DECISIONS.md](../operations/ai-coordination/memory/APPROVED_DECISIONS.md) | OPEN_TOPICS, đề xuất hoặc biên bản nghiên cứu |
 | Trạng thái hiện tại toàn Factory | [docs/operations/factory-state.md](../operations/factory-state.md) | Changelog, session log hoặc PR chưa merge |
 | Trạng thái hiện tại của một project | [PROJECT_STATE.md](../../projects/telegram-auto-backup/PROJECT_STATE.md) của project đó | Handoff archive hoặc ROADMAP |

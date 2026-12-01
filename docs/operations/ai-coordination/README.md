@@ -11,13 +11,13 @@ Thư mục này chứa workflow, brief/handoff, template, bộ nhớ vận hành
 
 ## Tầng 1–2: đúng hai prompt
 
-**Luồng:** PO Problem → tạo P1 + P2 → chạy P1/NBLM → PO kiểm tra SRC Evidence Pack → Conversation Topic = P2; Message to agents = Evidence Pack, delivery Round 3 → 4 rounds debate + Final Summary Round → PO quyết định.
+**Luồng:** PO Problem → tạo P1 + P2 → chạy P1/NotebookLM → PO kiểm tra SRC Evidence Pack → Conversation Topic = P2; Message to agents = Evidence Pack, delivery Round 3 → 4 rounds debate + Final Summary Round → PO quyết định.
 
-- **P1 NBLM:** Research Evidence Assistant; Source Register, Claim–Evidence Map, Conflicts & Gaps, Handoff Notes. Không tự kết luận/đề xuất kiến trúc. Mục tiêu 2.500–2.700 ký tự; ngưỡng nội bộ 3.200.
+- **P1 NotebookLM:** Research Evidence Assistant; Source Register, Claim–Evidence Map, Conflicts & Gaps, Handoff Notes. Không tự kết luận/đề xuất kiến trúc. Mục tiêu 2.500–2.700 ký tự; ngưỡng nội bộ 3.200.
 - **P2 AI Conversation:** Council Debate & Evidence Review; được tạo cùng P1 và đặt trong Conversation Topic.
 - **UI:** Rounds = 4 (mỗi AI một lượt/round) cộng Final Summary Round riêng; Message to agents chứa SRC Evidence Pack, giao đầu Round 3.
 - **Hội đồng:** ChatGPT (Lead Analyst), DeepSeek (Critical Reviewer), Grok (Independent Challenger), Qwen (Technical Reviewer); Gemini Web chỉ là Summarizer.
-- **Phân biệt:** Gemini Notebook/NBLM làm P1; Gemini Web làm final summary. Đây là hai vai trò khác nhau.
+- **Phân biệt:** NotebookLM làm P1; Gemini Web làm final summary. Đây là hai vai trò khác nhau.
 - Message phải nhập trước khi start; delivery/history/payload cần PoC. Kiểm tra partial input; không giả định đã gửi đủ.
 
 Áp dụng [AI Rulebook](../../governance/AI_RULEBOOK.md), [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) và [runbook](QUY_TRINH_BAN_THAM_MUU.md). Quy trình chi tiết: [Workflow Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) · [Hướng dẫn PO](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).

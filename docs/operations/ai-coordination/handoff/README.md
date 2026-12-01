@@ -1,134 +1,80 @@
-# Quy trình Brief, Handoff và tiếp tục công việc
+# Brief, Handoff và Task Continuity
 
-**Phiên bản:** 2.0  
-**Trạng thái:** Quy trình tham chiếu dùng chung; Level 0–1 đã được chọn; Orchestrator riêng chưa triển khai.
+**Trạng thái:** Quy trình tham chiếu Level 0–1; Orchestrator riêng chưa triển khai.  
+Dùng GitHub Issues/Projects/PR làm task record hiện tại; con người điều phối. Builder là tùy chọn, không phải bước bắt buộc.
 
-Tài liệu này thay thế cách hiểu cũ rằng mọi công việc đều phải đi qua ba giai đoạn cố định ChatGPT → Google AI Studio → PowerShell Orchestrator. Builder chỉ là lựa chọn; task có thể đi thẳng từ brief đã duyệt sang coding/research agent phù hợp.
+## 1. Mục tiêu
 
-## 1. Mục đích
+Chuyển yêu cầu thành task có thể giao, kiểm chứng và tiếp tục mà không phụ thuộc transcript chat. Mỗi task phải rõ **goal, scope, acceptance, workspace, quyền, evidence và next action**.
 
-Chuẩn hóa cách chuyển một mục tiêu thành công việc có thể thực hiện, kiểm chứng và tiếp tục bởi công cụ hoặc agent khác mà không phụ thuộc vào transcript chat. Ở Level 0, GitHub Issues/Projects/PR là nơi ghi task và handoff; PoC Tầng 3 dùng IntelliJ IDEA + Cline/Roo Code với Gemini Free, Copilot là fallback. JetBrains Air không còn là baseline bắt buộc. Quy trình vẫn do con người điều phối và mọi local action vẫn phải qua MEM-007/Gateway.
+## 2. Luồng chuẩn
 
-Mỗi task có ý nghĩa cần làm rõ:
-- Mục tiêu, phạm vi và phần nằm ngoài phạm vi.
-- Acceptance criteria và dependency.
-- Repository, branch/worktree và commit nền.
-- File được phép thay đổi, quyền được cấp và điều kiện phải dừng.
-- Kế hoạch test, bằng chứng và Learning Output mong đợi.
-- Trạng thái, artifact, lỗi và bước tiếp theo.
+1. **Intake:** PO nêu vấn đề/mục tiêu và Project ID.
+2. **Advisory:** advisor phân tích; reviewer Web/API là tùy chọn và theo luồng đã duyệt.
+3. **Approval:** PO duyệt scope, kiến trúc, acceptance và quyền.
+4. **Preparation:** tạo Product/Experiment Brief hoặc Task Spec.
+5. **Execution:** giao research/code/test cho worker phù hợp; worktree riêng cho task song song.
+6. **Verification:** reviewer kiểm diff, commit, test và evidence.
+7. **Handoff:** cập nhật state, artifact, error, side effect và next action.
+8. **Integration:** PR; PO duyệt merge/release/deploy.
 
-## 2. Luồng tham chiếu
+Trong Level 0–1, thao tác thủ công hoặc cấu hình GitHub đã được xác minh; không mô tả workflow tương lai như đã tự động hóa.
 
-1. **Intake:** Product Owner nêu vấn đề, ý tưởng, lỗi hoặc mục tiêu.
-2. **Advisory:** Advisor 01 phân tích. AI Advisor 02 dạng Web peer là lựa chọn đang nghiên cứu, cần shared Project Context + Live Discussion + Work State và hoạt động song song. Gemini Web là ứng viên ưu tiên thử, chưa được chọn. YandexGPT theo MEM-009 là luồng Independent API Review riêng: blind review trước, debate/counter-review sau. Không bắt buộc gọi reviewer cho mọi task.
-3. **Approval:** Product Owner chọn hướng, duyệt phạm vi, kiến trúc quan trọng và tiêu chí nghiệm thu.
-4. **Preparation:** tạo Product/Experiment Brief, Research Brief hoặc Task Spec. Builder như Google AI Studio Build chỉ được dùng khi thật sự hữu ích.
-5. **Execution:** giao coding/research/test task cho agent/runtime phù hợp. Task độc lập có thể chạy song song trên worktree riêng; một workspace/branch chỉ có một writer.
-6. **Verification:** reviewer/tester kiểm tra đúng diff, commit, lệnh, log và bằng chứng. Phân biệt PASS, FAIL, NOT_RUN, PREVIEW_ONLY và UNVERIFIED.
-7. **Handoff and continuity:** cập nhật task state, artifact, side effect, lỗi và bước tiếp theo để agent khác có thể tiếp nhận sau khi đối chiếu trạng thái thực tế.
-8. **Review and integration:** tạo PR; Product Owner quyết định merge/release/deploy.
+## 3. Builder (tùy chọn)
 
-Trong Level 0–1, các bước được thực hiện thủ công hoặc bằng cấu hình GitHub đã được kiểm chứng; chưa có Orchestrator riêng. Không được mô tả workflow như đã tự động hóa.
+Dùng AI Studio Build khi brief đã duyệt, stack phù hợp và scaffold giúp tiết kiệm thời gian. Bỏ qua với nghiên cứu nhỏ, backend/CLI, bug fix hoặc task giao trực tiếp coding agent.
 
-## 3. Builder tùy chọn
+Khi dùng Builder: xác minh repository/branch đích; không ghi vào `main`; không tự đổi stack/scope; phân biệt preview với runtime test; rà secret, manifest, source SHA và conflict trước khi tiếp nhận.
 
-Google AI Studio Build có thể tạo scaffold/prototype khi:
-- Brief đã được duyệt.
-- Công cụ phù hợp với stack và loại sản phẩm.
-- Việc scaffold tiết kiệm thời gian hơn giao trực tiếp cho coding agent.
+## 4. Task/Handoff Contract
 
-Có thể bỏ qua builder đối với nghiên cứu nhỏ, backend/CLI, bug fix hoặc task có thể giao thẳng cho coding agent. Template `AI_STUDIO_BUILD_PROMPT.md` và các mẫu handoff chuyên biệt vẫn có thể dùng khi chọn AI Studio; chúng không áp dụng bắt buộc cho mọi task.
-
-Khi dùng builder:
-- Xác minh repository/branch đích trước khi sync.
-- Không ghi trực tiếp vào `main` chuẩn.
-- Không âm thầm thay đổi stack, kiến trúc hoặc phạm vi đã duyệt.
-- Ghi đúng những gì đã chạy; preview không phải runtime test.
-- Rà soát secret, dữ liệu riêng tư, manifest và commit SHA trước khi tiếp nhận.
-
-## 4. Hợp đồng Task/Handoff
-
-Mỗi handoff nên có các trường:
-
-| Trường | Ý nghĩa |
+| Nhóm | Trường bắt buộc |
 |---|---|
-| `task_id`, `project_id` | Định danh công việc và project |
-| `goal`, `scope`, `out_of_scope` | Mục tiêu và ranh giới |
-| `acceptance_criteria` | Điều kiện hoàn thành |
-| `dependencies` | Task hoặc quyết định cần trước |
-| `repository`, `branch`, `worktree`, `base_sha` | Nguồn và vùng làm việc |
-| `allowed_paths`, `permissions` | File và quyền được cấp |
-| `provider`, `runtime`, `attempt` | Công cụ/agent và lần chạy |
-| `step_status`, `errors`, `side_effects` | Tiến độ, lỗi và tác động đã xảy ra |
-| `artifacts`, `test_evidence` | Kết quả và bằng chứng |
-| `checkpoint`, `next_action` | Điểm tiếp tục và bước kế tiếp |
-| `learning_output` | Kiến thức, trade-off và bài học |
+| Identity | `task_id`, `project_id`, owner |
+| Goal | `goal`, `scope`, `out_of_scope`, `acceptance_criteria` |
+| Dependency | Task/decision cần trước |
+| Workspace | `repository`, `branch`, `worktree`, `base_sha`, `allowed_paths` |
+| Policy | `permissions`, context, quota/resource limits, stop conditions |
+| Execution | Provider/runtime/attempt, step/status, errors/side effects |
+| Evidence | Artifact, diff/commit, test evidence, reviewer |
+| Continuity | Checkpoint, blocker, `next_action`, Learning Output |
 
-Không coi transcript hoặc lời tóm tắt của agent là nguồn trạng thái duy nhất.
+Không dùng transcript hoặc lời tóm tắt của agent làm nguồn state duy nhất.
 
-## 5. Task Continuity và takeover
+## 5. Takeover và recovery
 
-Trước khi worker mới tiếp tục:
-1. Đọc task spec, quyết định đã duyệt và checkpoint.
-2. Kiểm tra repository, branch, base/head SHA và `git status`.
-3. Kiểm tra filesystem, tiến trình còn chạy và các side effect có thể đã xảy ra.
-4. Xem lại test evidence và artifact thực tế.
+Worker mới phải:
+1. Đọc task spec, decision đã duyệt và checkpoint.
+2. Xác minh repo, branch, base/head SHA, `git status` và diff.
+3. Kiểm tra process, filesystem, artifact và side effect.
+4. Đọc test evidence và lỗi hiện có.
 5. Xác nhận worker cũ không còn khả năng ghi trước khi cấp writer mới.
-6. Đối soát trạng thái không rõ ràng; không retry mù quáng.
+6. Đối soát trạng thái chưa rõ; không retry mù.
 
-Khi nhiều worker hoạt động, cần cơ chế lease/lock/fencing phù hợp. Retry phải idempotent khi có thể. Không hứa exactly-once cho thao tác file/API tùy ý.
+Dùng lease/lock/fencing khi có nhiều worker. Retry phải idempotent khi có thể; không hứa exactly-once cho side effect tùy ý.
 
-## 6. Trạng thái công việc tham chiếu
+## 6. Trạng thái tham chiếu
 
-```text
-DRAFT
-  -> READY_FOR_APPROVAL
-  -> APPROVED
-  -> READY_FOR_EXECUTION
-  -> IN_PROGRESS
-  -> VERIFYING
-  -> REVIEW
-  -> WAITING_FOR_PRODUCT_OWNER
-  -> ACCEPTED
-```
+`DRAFT → READY_FOR_APPROVAL → APPROVED → READY_FOR_EXECUTION → IN_PROGRESS → VERIFYING → REVIEW → WAITING_FOR_PRODUCT_OWNER → ACCEPTED`
 
-Có thể chuyển sang `BLOCKED`, `PAUSED`, `CANCELLED` hoặc `FAILED` khi có lý do. Trạng thái phải phản ánh bằng chứng thực tế; không tự suy diễn task hoàn thành từ lời báo cáo AI.
+Có thể chuyển `BLOCKED`, `PAUSED`, `CANCELLED` hoặc `FAILED`. State phải dựa trên evidence, không dựa vào lời tự báo cáo.
 
-## 7. Bằng chứng và Learning Output
+## 7. Verification và Learning Output
 
-Báo cáo tối thiểu:
-- Commit SHA được kiểm tra.
-- Môi trường/runtime/toolchain.
-- Lệnh hoặc thao tác thực tế đã chạy.
-- PASS / FAIL / NOT_RUN / PREVIEW_ONLY / UNVERIFIED.
-- Diff, log hoặc artifact liên quan đã loại bỏ bí mật.
-- Finding chưa giải quyết và bước tiếp theo.
-- Bài học, trade-off và cách xác minh với task có ý nghĩa.
+Báo cáo ghi commit SHA, môi trường/toolchain, lệnh thực chạy, trạng thái `PASS/FAIL/NOT_RUN/PREVIEW_ONLY/UNVERIFIED`, diff/log/artifact đã redacted, finding và next action. Với task có ý nghĩa, giữ thêm giả thuyết, phương án, trade-off, cách kiểm chứng và bài học.
 
-Không tuyên bố build/test thành công nếu chỉ đọc code, xem preview hoặc nhận báo cáo từ agent khác.
+Không tuyên bố build/test thành công nếu chỉ đọc code hoặc xem preview.
 
-## 8. Bảo mật và phê duyệt
+## 8. Security và approval
 
-- Không commit API key, token, Telegram credential/session, dữ liệu người dùng hoặc backup thật.
-- Không tắt Defender, Firewall, antivirus hoặc làm yếu bảo vệ Windows.
-- Không cấp quyền ngoài phạm vi task; không thực thi lệnh phá hủy khi chưa được duyệt.
-- Ưu tiên suy luận từ xa; không tải/chạy local model theo mặc định.
-- Không tự merge, release, deploy hoặc thực hiện thao tác Telegram thật.
-- Mọi thay đổi vào `main` qua PR và Product Owner phê duyệt.
+Không commit credential/token/session, dữ liệu cá nhân hoặc backup thật. Không tắt Defender/Firewall/antivirus, tự nâng quyền, thực thi lệnh phá hủy, thao tác Telegram thật hoặc bật billing khi chưa được duyệt. Không auto-merge/release/deploy. Mọi local action tuân MEM-007; Execution Gateway chưa triển khai.
 
-## 9. Ranh giới Factory monorepo
+## 9. Ranh giới monorepo
 
-- Mọi handoff phải nêu Project ID.
-- Tài liệu và quy tắc Factory dùng chung ở root / `ai-coordination/`.
-- Mã nguồn, build file, test, ADR, task board và trạng thái riêng của project nằm dưới `projects/<project-id>/`.
-- Intake/staging của builder không phải nguồn dữ liệu chuẩn cuối cùng.
-- Khi tiếp nhận, xác minh repository nguồn, branch, SHA, manifest, secret, kiến trúc và xung đột trước khi nhập thay đổi vào branch mới.
+- Tài liệu/policy/workflow dùng chung: root và `docs/`.
+- Source, dependency, build, test, ADR, task board, state của sản phẩm: `projects/<project-id>/`.
+- Intake/staging không phải source of truth. Khi nhập phải xác minh nguồn, branch/SHA, manifest, secret, kiến trúc và conflict.
 
-## 10. Tài liệu liên quan
+## Tài liệu liên quan
 
-- `AI_WORKFLOW.md` — vai trò, Git, QA, bảo mật và phối hợp.
-- `../../FILE_MAP.md` — mục đích, chức năng và nguồn chuẩn của các file Markdown trong repository.
-- `handoff/templates/PRODUCT_BRIEF_TEMPLATE.md` — brief cho sản phẩm/thử nghiệm.
-- `handoff/templates/ORCHESTRATOR_INTAKE_TEMPLATE.md` — mẫu intake tham chiếu cho lớp điều phối tương lai.
-- `handoff/templates/AI_STUDIO_BUILD_PROMPT.md` — chỉ dùng khi chọn Google AI Studio Build.
-- `providers/YANDEXGPT_ADVISOR_DESIGN.md` — thiết kế Advisor 02.
+[AI_WORKFLOW.md](../AI_WORKFLOW.md) · [File Map](../../../reference/file-map.md) · [Product Brief Template](templates/PRODUCT_BRIEF_TEMPLATE.md) · [Orchestrator Intake Template](templates/ORCHESTRATOR_INTAKE_TEMPLATE.md) · [AI Studio Build Prompt](templates/AI_STUDIO_BUILD_PROMPT.md).

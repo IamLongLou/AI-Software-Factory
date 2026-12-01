@@ -19,7 +19,7 @@ Luồng manual-first: **Chatbot tạo đúng 2 prompt → Prompt 1 cho NotebookL
 1. Chatbot do PO chọn tạo đúng hai prompt: Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
 2. PO dán Prompt 1 vào NotebookLM; NotebookLM tìm khoảng 8–12 nguồn ứng viên qua Discover sources/Web research nếu có, nếu không thì xuất Search Brief.
 3. PO kiểm tra, chọn lọc kết quả SRC Discovery.
-4. PO dán kết quả SRC Discovery vào placeholder của Prompt 2.
+4. PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu kết cố định ở cuối phần chỉ dẫn Prompt 2: **“Và đây là nghiên cứu của NotebookLM:”**.
 5. PO gửi Prompt 2 cùng kết quả SRC cho các AI participant trong AI Conversation; PO chọn membership theo từng phiên.
 6. Các AI kiểm tra nguồn gốc, phân tích và phản biện lẫn nhau qua các vòng có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối.
 7. PO xem xét, yêu cầu làm rõ nếu cần và phê duyệt.

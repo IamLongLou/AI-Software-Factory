@@ -62,7 +62,7 @@
 
 ### 4.3. Prompt 2 — AI Advisory Council
 
-[Dán nguyên văn prompt dùng cho AI Conversation, có placeholder để chèn kết quả SRC Discovery từ NotebookLM.]
+[Dán nguyên văn Prompt 2. Phần chỉ dẫn phải kết thúc bằng đúng câu “Và đây là nghiên cứu của NotebookLM:”; dán toàn bộ kết quả SRC Discovery nguyên văn ngay bên dưới câu này.]
 
 ---
 
@@ -127,7 +127,7 @@
 
 ### 7.2. Brief / prompt gửi chung
 
-[Dán Prompt 2 sau khi đã chèn toàn bộ kết quả SRC Discovery từ NotebookLM.]
+[Dán Prompt 2 hoàn chỉnh: dòng cuối phần chỉ dẫn là “Và đây là nghiên cứu của NotebookLM:”, tiếp theo là toàn bộ kết quả SRC Discovery được dán nguyên văn.]
 
 ### 7.3. Nguyên tắc vận hành
 

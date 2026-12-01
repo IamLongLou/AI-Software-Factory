@@ -55,13 +55,13 @@ Cung cấp câu hỏi nghiên cứu, chủ đề, mục tiêu, bối cảnh, ph�
 Mọi provider (ChatGPT, Gemini, DeepSeek hoặc AI khác) chỉ tạo đúng hai prompt hoàn chỉnh, có thể copy/paste:
 
 1. **Prompt 1 — NotebookLM SRC Discovery:** yêu cầu NotebookLM tìm và đề xuất SRC cho câu hỏi cụ thể; có phương án dùng Discover sources/Web research hoặc Search Brief nếu tính năng tìm nguồn không khả dụng.
-2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation, giữ cùng câu hỏi/bối cảnh/phạm vi/tiêu chí và có placeholder để dán kết quả SRC Discovery từ NotebookLM.
+2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation, giữ cùng câu hỏi/bối cảnh/phạm vi/tiêu chí và kết thúc phần chỉ dẫn bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**; PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu này.
 
 Không tạo riêng Research Command, Council Handoff, prompt trung gian, checklist hay các khối phụ. Không yêu cầu NotebookLM thực hiện thêm một lượt nghiên cứu sau khi tìm nguồn.
 
 Prompt 1 cần giữ cấu trúc năm mục theo mẫu PO cung cấp: **(1) Bối cảnh hiện tại; (2) Vấn đề cần nghiên cứu; (3) Yêu cầu tìm nguồn SRC; (4) Tiêu chí lựa chọn nguồn; (5) Kết quả SRC Discovery cần trả về.** Nội dung phải bám sát chủ đề và deliverables PO yêu cầu, không tự ý lược bỏ.
 
-Prompt 2 phải yêu cầu AI Conversation kiểm tra nguồn trực tiếp, phân tích độc lập, phản biện chéo và tổng hợp; không coi phần mô tả của NotebookLM thay thế việc xác minh tài liệu gốc.
+Prompt 2 phải yêu cầu AI Conversation kiểm tra nguồn trực tiếp, phân tích độc lập, phản biện chéo và tổng hợp; không coi phần mô tả của NotebookLM thay thế việc xác minh tài liệu gốc. Dòng cuối của phần chỉ dẫn Prompt 2 bắt buộc là **“Và đây là nghiên cứu của NotebookLM:”**; không dùng placeholder hoặc đặt thêm chỉ dẫn sau câu này.
 
 ## 4. Giai đoạn B — NotebookLM tìm SRC
 
@@ -92,7 +92,7 @@ Kết quả NotebookLM ở bước này là **SRC Discovery Results** (danh sác
 
 ### Bước C1 — Ghép đúng hai đầu vào
 
-PO lấy **toàn bộ kết quả SRC Discovery** sau khi kiểm tra và dán vào placeholder trong Prompt 2: **[DÁN KẾT QUẢ SRC DISCOVERY TỪ NOTEBOOKLM VÀO ĐÂY]**. Đây là đầu vào cho AI Conversation; không cần NotebookLM tạo Council Handoff hoặc báo cáo trung gian khác.
+PO lấy **toàn bộ kết quả SRC Discovery** sau khi kiểm tra và dán nguyên văn ngay bên dưới câu cuối phần chỉ dẫn Prompt 2: **“Và đây là nghiên cứu của NotebookLM:”**. Không rút gọn nội dung nguồn đã nhận và không đặt thêm chỉ dẫn prompt sau câu kết này. Đây là đầu vào cho AI Conversation; không cần NotebookLM tạo Council Handoff hoặc báo cáo trung gian khác.
 
 ### Bước C2 — Chọn membership
 

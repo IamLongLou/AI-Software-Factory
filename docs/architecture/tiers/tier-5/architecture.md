@@ -183,4 +183,4 @@ Không cần tìm control plane khác chỉ để lấp chỗ trống. Các lự
 
 Không cài công cụ, tạo credential/API key, bật billing, mở quyền hoặc triển khai production chỉ bởi tài liệu này.
 
-**Tài liệu liên quan:** [Factory Architecture](../../factory-architecture.md) · [Operating Model](../../../operations/operating-model.md) · [Organization Blueprint](organization-and-departments.md) · [Tooling Landscape](../../../research/tooling-landscape.md) · [Approved Decisions](../../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md).
+**Tài liệu liên quan:** [Factory Architecture](../../factory-architecture.md) · [Operating Model](../../../operations/operating-model.md) · [Organization Blueprint](organization-and-departments.md) · [Tooling Landscape](../../../research/tooling-landscape.md) · [Approved Decisions](../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md).

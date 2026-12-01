@@ -56,21 +56,21 @@
 
 [Dán nguyên văn yêu cầu nghiên cứu ban đầu của PO tại đây.]
 
-### 4.2. NotebookLM Research Prompt
+### 4.2. Prompt 1 — NotebookLM SRC Discovery
 
-[Dán nguyên văn prompt NotebookLM đầy đủ, bao gồm bối cảnh, vấn đề, yêu cầu nghiên cứu, tiêu chí lựa chọn và định dạng kết quả.]
+[Dán nguyên văn prompt yêu cầu NotebookLM tìm và đề xuất SRC cho chủ đề nghiên cứu.]
 
-### 4.3. AI Advisory Council Prompt
+### 4.3. Prompt 2 — AI Advisory Council
 
-[Dán nguyên văn prompt dùng chung để gửi cho ChatGPT, Gemini, DeepSeek và các AI tham gia.]
+[Dán nguyên văn prompt dùng cho AI Conversation, có placeholder để chèn kết quả SRC Discovery từ NotebookLM.]
 
 ---
 
 ## 5. SRC Discovery – Tìm nguồn
 
-### 5.1. Prompt / Discovery Command
+### 5.1. Prompt 1 — NotebookLM SRC Discovery
 
-[Dán nguyên văn SRC Discovery Command.]
+[Dán nguyên văn Prompt 1. Không tách thành SRC Discovery Command riêng.]
 
 ### 5.2. NỘI DUNG NGUYÊN VĂN – KẾT QUẢ SRC DISCOVERY
 
@@ -90,25 +90,29 @@
 
 ---
 
-## 6. NotebookLM Research – Báo cáo nghiên cứu
+## 6. NotebookLM SRC Discovery – Kết quả tìm nguồn
 
 ### 6.1. Thông tin lần chạy
 
 | Trường | Nội dung |
 |---|---|
 | Thời điểm chạy | |
-| Research Command | |
-| Notebook / SRC đã sử dụng | |
-| Số nguồn trong NotebookLM | |
-| Ghi chú giới hạn nghiên cứu | |
+| Prompt 1 đã gửi | |
+| Notebook / tính năng tìm nguồn | |
+| Số nguồn ứng viên | |
+| Ghi chú giới hạn tìm kiếm | |
 
-### 6.2. NỘI DUNG NGUYÊN VĂN – NOTEBOOKLM
+### 6.2. NỘI DUNG NGUYÊN VĂN – KẾT QUẢ SRC DISCOVERY
 
-> Dán toàn bộ câu trả lời của NotebookLM. Giữ nguyên Council Handoff, phân tích chi tiết, bảng so sánh, sơ đồ kiến trúc, trích dẫn, URL, phụ lục và mọi lưu ý về giới hạn nguồn.
+> Dán toàn bộ kết quả tìm nguồn từ NotebookLM, bao gồm tên tài liệu, tác giả/tổ chức, ngày, URL, loại nguồn, lý do đề xuất, ghi chú và Search Brief nếu có. Không tự bổ sung metadata chưa xác minh.
 
-[ DÁN TOÀN BỘ CÂU TRẢ LỜI NOTEBOOKLM TẠI ĐÂY ]
+[ DÁN TOÀN BỘ KẾT QUẢ SRC DISCOVERY TẠI ĐÂY ]
 
----
+### 6.3. Nguồn PO giữ lại / loại bỏ
+
+| Nguồn | Giữ / Loại | Lý do / ghi chú |
+|---|---|---|
+| | | |
 
 ## 7. AI Advisory Council – Thành phần và nguyên tắc phiên
 
@@ -123,7 +127,7 @@
 
 ### 7.2. Brief / prompt gửi chung
 
-[Dán nội dung brief chung và các ràng buộc đã gửi cho Council.]
+[Dán Prompt 2 sau khi đã chèn toàn bộ kết quả SRC Discovery từ NotebookLM.]
 
 ### 7.3. Nguyên tắc vận hành
 

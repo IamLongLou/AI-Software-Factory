@@ -455,3 +455,35 @@ Ownership: Paperclip giữ Organizational State; LangGraph giữ Execution State
 - **Chưa quyết định:** runtime chính thức; thiết kế/triển khai Bridge, Gateway, security sandbox; SDLC workflow cụ thể; tiêu chí định lượng cuối cùng của PoC.
 - **Không thay đổi baseline kiến trúc hoặc APPROVED_DECISIONS:** đây là kết quả nghiên cứu PROPOSED. Chỉ cập nhật quyết định chính thức sau phê duyệt riêng của PO.
 
+## 19. AI Advisory Council — Cloud AI Product Builder Tầng 3 (2026-12-01)
+
+**Research ID:** ASF-T3-CLOUD-BUILDER-20261201  
+**Trạng thái:** Kết quả hội đồng ở mức **PROPOSED**; chưa phải quyết định kiến trúc hoặc phê duyệt lựa chọn Builder của PO.  
+**Nguồn ghi nhận:** Tổng hợp từ phần thảo luận Tầng 3 và kết quả cuối do PO cung cấp trong phiên này; không thay thế transcript nguyên văn.
+
+### 19.1. Kết luận hội đồng
+
+- **Google AI Studio Build:** candidate chính để PoC, một phần vì PO đã từng tạo web project nhỏ mà chưa gặp quota block; trải nghiệm này không chứng minh quota rộng hoặc chất lượng vượt trội.
+- **Bolt.new:** candidate đối chiếu/backup có điều kiện; chỉ dùng nếu free account đáp ứng PoC mà không yêu cầu payment, trial trả phí, API key hoặc billing.
+- Replit Agent, Base44, Lovable và v0 không nằm trong shortlist PoC chính hiện tại; đây không phải kết luận loại vĩnh viễn.
+- Không ép stack chung. Mỗi Builder dùng stack mặc định phù hợp, nhưng phải công bố framework/version/dependency/giới hạn và được đánh giá trên cùng acceptance criteria.
+- Tầng 3 tạo initial product có source và khả năng chạy; Tầng 5 tiếp quản production auth/database, security, test suite, CI/CD, release và maintenance. Builder Artifact là đầu vào tùy chọn; T5 được sửa/thay thế.
+
+### 19.2. PoC đề xuất
+
+Dùng cùng synthetic Product Brief, dữ liệu, prompt, browser/Windows và free-account conditions; workload gồm auth/session (có thể mock nếu cần), CRUD có quan hệ, validation, search/filter, business rule và edge cases. Sau export/GitHub handoff, chạy độc lập build/lint/test.
+
+Đánh giá: functional acceptance, source quality, build/test, thời gian, số lần sửa, lỗi runtime, quota thực tế, export/GitHub, chất lượng `HANDOVER.md` và effort còn lại của Tầng 5.
+
+### 19.3. Điểm chưa xác minh
+
+- Chưa chạy benchmark nên chưa thể kết luận AI Studio tốt hơn Bolt.
+- Free-tier/quota/export/GitHub-sync claims của các Builder chưa có đủ URL, ngày và điều kiện account/version trong hồ sơ; không ghi con số hoặc điều kiện giá thành FACT trước khi xác minh nguồn chính thức.
+- Council Final Summary của extension bị lệch sang chủ đề Tầng 5; không dùng phần đó làm kết quả Research ID này.
+
+### 19.4. Bước tiếp theo
+
+Tạo synthetic Product Brief + acceptance suite; xác minh free-tier/terms/export bằng nguồn chính thức; chạy PoC riêng từng Builder; lưu log/source revision/quota/evidence; trình PO quyết định. Không cập nhật `APPROVED_DECISIONS.md`, baseline kiến trúc hoặc billing trước phê duyệt.
+
+**Hồ sơ nghiên cứu chi tiết:** [Tầng 3 — Cloud AI Product Builder](docs/research/ai-product-builder/tier-3-cloud-builder-research.md).
+

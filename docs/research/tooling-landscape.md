@@ -22,7 +22,7 @@
 | Product Delivery | Acceptance, release readiness, package, docs/handover | Năng lực đã xác định; workflow chưa chốt |
 | Workspace isolation | Container/VM/sandbox + Execution Gateway | Git worktree không phải OS sandbox; Gateway chưa triển khai |
 | Work/code/evidence | GitHub Issues/Projects/PR/Actions | System of Record; Paperclip task mapping cần PoC/ADR |
-| Builder | Google AI Studio Build | Tùy chọn Tầng 3 |
+| Builder | Google AI Studio Build (main PoC candidate); Bolt.new (conditional backup) | PROPOSED Tầng 3 shortlist; benchmark, free-tier/quota/export conditions chưa xác minh; xem [T3 Builder Research](ai-product-builder/tier-3-cloud-builder-research.md) |
 | Research/knowledge | NotebookLM / Gemini Notebook | Hỗ trợ nghiên cứu; không thay GitHub source of truth |
 
 ### Tầng 4 — Platform Enablement

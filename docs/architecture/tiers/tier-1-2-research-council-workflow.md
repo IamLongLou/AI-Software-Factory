@@ -5,11 +5,11 @@
 
 ## 1. Luồng đã chốt
 
-**PO Problem → chatbot tạo P1 + P2 đồng thời → chạy P1/NBLM → PO kiểm tra SRC Evidence Pack → Conversation Topic = P2; Message to agents = SRC Evidence Pack; delivery Round 3 → 4 rounds debate → Gemini Final Summary → PO decision.**
+**PO Problem → chatbot tạo P1 + P2 đồng thời → chạy P1/NotebookLM → PO kiểm tra SRC Evidence Pack → Conversation Topic = P2; Message to agents = SRC Evidence Pack; delivery Round 3 → 4 rounds debate → Gemini Final Summary → PO decision.**
 
 | Thành phần | Vai trò | Thời điểm |
 |---|---|---|
-| **P1 — NBLM SRC Evidence Discovery** | Tìm SRC, trích xuất/map bằng chứng, phát hiện conflict/gap | Chạy trước AI Conversation |
+| **P1 — NotebookLM SRC Evidence Discovery** | Tìm SRC, trích xuất/map bằng chứng, phát hiện conflict/gap | Chạy trước AI Conversation |
 | **P2 — Council Debate & Evidence Review** | Mở hội đồng; định hướng debate và evidence review | Tạo cùng P1; đặt ở Conversation Topic |
 | **Message to agents** | Chứa SRC Evidence Pack PO đã kiểm tra | Gửi đầu Round 3 |
 
@@ -22,12 +22,12 @@ Tích hợp gọn vào cả hai prompt: Research ID, vấn đề nguyên văn, c
 ## 3. Vai trò và ranh giới
 
 - **PO:** chọn SRC, cấu hình cuộc họp, kiểm tra kết quả và quyết định cuối.
-- **NBLM/Gemini Notebook:** Research Evidence Assistant; tìm nguồn, trích xuất bằng chứng, Claim–Source Map, Conflicts & Gaps. Không lập proposal/kết luận/khuyến nghị kiến trúc.
+- **NotebookLM:** Research Evidence Assistant; tìm nguồn, trích xuất bằng chứng, Claim–Source Map, Conflicts & Gaps. Không lập proposal/kết luận/khuyến nghị kiến trúc.
 - **ChatGPT:** Lead Analyst.
 - **DeepSeek:** Critical Reviewer.
 - **Grok:** Independent Challenger.
 - **Qwen:** Technical Reviewer.
-- **Gemini Web:** Final Summarizer-only, không tham gia debate. Phân biệt Gemini Web với Gemini Notebook/NBLM.
+- **Gemini Web:** Final Summarizer-only, không tham gia debate. Phân biệt Gemini Web với NotebookLM.
 
 Vai trò là phân công, không phải bảo đảm năng lực nội tại. PO có thể thay membership theo phiên.
 
@@ -41,7 +41,7 @@ P1 ưu tiên nguồn sơ cấp/chính thức: documentation, specifications, sta
 3. **Conflicts & Gaps:** mâu thuẫn, khác version/thời điểm/phạm vi, gap và search query/domain.
 4. **Handoff Notes:** tối đa 5 câu hỏi/bằng chứng cần hội đồng kiểm tra; không kết luận thay hội đồng.
 
-PO kiểm tra xuất xứ, tính liên quan, ngày/version, URL và độ đầy đủ trước khi đưa pack vào Message to agents. NBLM không tự xác minh thay PO; không bịa nguồn/quote/capability.
+PO kiểm tra xuất xứ, tính liên quan, ngày/version, URL và độ đầy đủ trước khi đưa pack vào Message to agents. NotebookLM không tự xác minh thay PO; không bịa nguồn/quote/capability.
 
 ## 5. P2 và cấu hình AI Conversation
 
@@ -51,7 +51,7 @@ Conversation Topic chỉ chứa P2 cùng vấn đề/context/scope cần thiết
 |---|---|
 | Rounds | **4**, mỗi AI trả lời một lượt trong mỗi round, cộng Final Summary Round riêng |
 | Conversation Topic | P2 — Council Debate & Evidence Review |
-| Message to agents | SRC Evidence Pack từ NBLM |
+| Message to agents | SRC Evidence Pack từ NotebookLM |
 | Round in which message is delivered | **3** |
 | Participants | ChatGPT, DeepSeek, Grok, Qwen |
 | Summarizer | **Gemini Web**, không tham gia debate |
@@ -61,12 +61,12 @@ Theo mô tả UI, Message tới tất cả agents ở đầu round được ch�
 ## 6. Diễn tiến cuộc họp
 
 1. **Round 1 — Independent Position:** mỗi AI hình thành nhận định riêng từ vấn đề/context; không giả định SRC chưa được chuyển.
-2. **Round 2 — Cross-Review:** chất vấn các lập luận, nêu claim cần nguồn kiểm tra; chưa kết luận bằng nguồn NBLM.
+2. **Round 2 — Cross-Review:** chất vấn các lập luận, nêu claim cần nguồn kiểm tra; chưa kết luận bằng nguồn NotebookLM.
 3. **Đầu Round 3 — SRC delivery:** extension gửi Message to agents cho tất cả agents; từng AI đối chiếu claim với Evidence Pack, kiểm tra nguồn/version/phạm vi và phân loại supported/contradicted/limited/unverified.
 4. **Round 4 — Rebuttal & Revision:** trả lời phản biện, sửa hoặc bảo vệ lập trường có căn cứ, giữ dissent chưa giải quyết.
 5. **Final Summary Round:** Gemini Web tổng hợp kết luận, evidence, đóng góp từng AI, consensus/dissent, trade-off, confidence, risk, open issues và quyết định cần PO. Summarizer không được tính là participant.
 
-Không dùng majority vote thay evidence; không mặc định NBLM đúng hoặc hội đồng đúng. PO có quyền dừng, yêu cầu kiểm tra nguồn hoặc chưa chấp nhận kết luận.
+Không dùng majority vote thay evidence; không mặc định NotebookLM đúng hoặc hội đồng đúng. PO có quyền dừng, yêu cầu kiểm tra nguồn hoặc chưa chấp nhận kết luận.
 
 ## 7. Tính toàn vẹn và fallback
 

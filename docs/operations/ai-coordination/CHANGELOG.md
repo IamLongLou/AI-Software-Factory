@@ -1,3 +1,9 @@
+## 2026-12-01 — Chuẩn hóa câu kết Prompt 2 cho AI Advisory Council
+
+- Quy định mọi AI khi tạo Prompt 2 phải giữ nguyên câu **“Và đây là nghiên cứu của NotebookLM:”** làm dòng cuối của phần chỉ dẫn.
+- Product Owner dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu này; không thay bằng placeholder, diễn đạt lại hoặc thêm chỉ dẫn prompt sau câu kết.
+- Đồng bộ quy tắc trong AI_CONTEXT, đặc tả Tầng 1–2, hướng dẫn sử dụng, runbook, README và mẫu Note-thao-luan để các AI khác tạo prompt sau này tuân thủ thống nhất.
+
 ## 2026-12-01 — Đặc tả luồng nghiên cứu thủ công NotebookLM + AI Advisory Council
 
 - Bổ sung đặc tả Tầng 1–2: một yêu cầu nghiên cứu tạo hai đầu ra riêng (NotebookLM Research Prompt và AI Advisory Council Brief), Product Owner tự chuyển nội dung giữa hai khu vực và có thể chạy hai luồng song song.

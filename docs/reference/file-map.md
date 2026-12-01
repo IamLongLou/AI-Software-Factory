@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 75 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
+**Phạm vi:** 76 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -11,7 +11,7 @@
 - Mỗi tài liệu nên có một trách nhiệm chính. README của thư mục là trang điều hướng; không biến README thành bản sao toàn bộ nội dung của các tài liệu con.
 - Nội dung đã được Product Owner phê duyệt phải nằm trong hồ sơ quyết định tương ứng. Ý tưởng, câu hỏi và ứng viên nghiên cứu không được ghi thành quyết định đã duyệt.
 - Trạng thái hiện tại phải nằm trong file trạng thái tương ứng; changelog và hồ sơ archive chỉ ghi lịch sử.
-- Tài liệu dùng chung áp dụng **Triết lý Tinh-gọn-mạnh** theo `AI_CONTEXT.md`: BLUF, phân tầng, cắt lặp, đoạn ngắn, bảng khi cần so sánh; giữ nguyên evidence và lịch sử.
+- Mọi AI tuân [AI Rulebook](../governance/AI_RULEBOOK.md); [Writing Standard](../governance/writing-standard.md) hướng dẫn trình bày. Giữ nguyên evidence và lịch sử.
 - Bản đồ này chỉ mô tả file Markdown. Chức năng source code được xác định bởi module, interface, test và tài liệu thiết kế.
 
 ## 2. Nguồn chuẩn theo loại thông tin
@@ -19,7 +19,9 @@
 | Loại thông tin | File chịu trách nhiệm chính | Không dùng thay thế bằng |
 |---|---|---|
 | Ý đồ, mục đích và hướng phát triển Factory | [VISION_AND_DIRECTION.md](../overview/vision-and-direction.md) | Changelog hoặc tài liệu phiên |
-| Quy tắc bắt buộc cho AI trong toàn repository | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md), [Global Writing Standard](../governance/writing-standard.md) | README hoặc mô tả công cụ |
+| Bộ quy tắc gốc cho mọi AI, chatbot, Agent, prompt và AI Conversation | [AI_RULEBOOK.md](../governance/AI_RULEBOOK.md) | Prompt đơn lẻ hoặc instruction provider |
+| Bối cảnh, quyền hạn và quy trình riêng của Factory | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md) | Bộ quy tắc gốc |
+| Hướng dẫn trình bày chi tiết theo Tinh-gọn-mạnh | [Writing Standard](../governance/writing-standard.md) | Bản sao Global Instruction |
 | Chuẩn viết cho mọi câu trả lời và artifact AI | [Global Writing Standard](../governance/writing-standard.md) | Chỉ dẫn riêng của provider hoặc prompt đơn lẻ |
 | Quyết định đã được Product Owner phê duyệt | [APPROVED_DECISIONS.md](../operations/ai-coordination/memory/APPROVED_DECISIONS.md) | OPEN_TOPICS, đề xuất hoặc biên bản nghiên cứu |
 | Trạng thái hiện tại toàn Factory | [docs/operations/factory-state.md](../operations/factory-state.md) | Changelog, session log hoặc PR chưa merge |
@@ -48,7 +50,9 @@
 |---|---|---|
 | [README.md](../../README.md) | Cửa vào repository: giới thiệu Factory, nguyên tắc chính, cấu trúc và thứ tự bắt đầu đọc. Chỉ tóm tắt và dẫn link, không chứa toàn bộ đặc tả. | Khi thay đổi cấu trúc, project mới hoặc đường dẫn đọc chính. |
 | [docs/reference/file-map.md](file-map.md) | Bản đồ điều hướng Markdown: phân loại mục đích, trách nhiệm, thời điểm cập nhật và nguồn chuẩn của từng tài liệu. Tự mô tả chính nó trong mục này. | Khi thêm, xóa, đổi tên hoặc chuyển file; kiểm tra lại toàn bộ danh mục và liên kết. |
-| [AI_CONTEXT.md](../../AI_CONTEXT.md) | Bộ quy tắc bắt buộc cho mọi AI/agent: quyền quyết định, phạm vi repository, bảo mật, quota, Git và bằng chứng. | Khi Product Owner duyệt thay đổi chính sách chung. |
+| [AI_RULEBOOK.md](../governance/AI_RULEBOOK.md) | Bộ quy tắc gốc bắt buộc cho mọi AI, chatbot, Agent, prompt và AI Conversation trên toàn Factory. | Khi Product Owner duyệt quy tắc chung mới. |
+| [AI_CONTEXT.md](../../AI_CONTEXT.md) | Bối cảnh, quyền quyết định, phạm vi repository, bảo mật, quota, Git và bằng chứng của Factory. | Khi thay đổi chính sách vận hành riêng của Factory. |
+| [writing-standard.md](../governance/writing-standard.md) | Hướng dẫn triển khai cách trình bày Tinh-gọn-mạnh; kế thừa AI Rulebook. | Khi cần chi tiết hóa chuẩn viết. |
 | [docs/operations/factory-state.md](../operations/factory-state.md) | Ảnh chụp trạng thái vận hành hiện tại: baseline được duyệt, stack, mức sẵn sàng, rủi ro và công việc tiếp theo. Đây là trang trạng thái ngắn gọn của Factory. | Sau quyết định, PoC, merge hoặc thay đổi trạng thái quan trọng. |
 | [docs/operations/projects-index.md](../operations/projects-index.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [docs/archive/migrations/migration-map.md](../archive/migrations/migration-map.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
@@ -60,6 +64,7 @@
 | File | Mục đích và chức năng | Khi nào cập nhật |
 |---|---|---|
 | [VISION_AND_DIRECTION.md](../overview/vision-and-direction.md) | Giải thích cho người mới vì sao Factory tồn tại, mục tiêu tối thượng, triết lý Adopt → Adapt → Build → Own và lộ trình phát triển. Đây là tài liệu onboarding về ý đồ, không phải trạng thái triển khai. | Khi định hướng chiến lược thay đổi được Product Owner chấp thuận. |
+| [AI_RULEBOOK.md](../governance/AI_RULEBOOK.md) | Bộ quy tắc gốc điều chỉnh cách mọi AI suy nghĩ trong phạm vi nhiệm vụ, giao tiếp, tạo prompt, phản biện và tạo artifact; không thay thế platform safety hoặc quyền phê duyệt của con người. | Khi thay đổi chuẩn toàn cục dành cho AI. |
 | [CHARTER.md](../governance/charter.md) | Điều lệ nền tảng: sứ mệnh, phạm vi, nguyên tắc quản trị, vai trò, quy trình chung và giới hạn quyền. | Khi thay đổi nguyên tắc/cam kết cấp Factory. |
 | [OPERATING_MODEL.md](../operations/operating-model.md) | Mô tả cách con người, advisors, execution agents, reviewer và orchestration phối hợp trong vòng đời công việc. | Khi thay đổi cách vận hành hoặc ranh giới vai trò. |
 | [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md) | Kiến trúc chuẩn năm tầng: Tầng 1–3 tạo/duyệt đầu vào sản phẩm; Tầng 4 chuẩn bị nền tảng; Tầng 5 vận hành AI Agent Organization & SDLC Execution với Paperclip, LangGraph, Agent Workforce, Runtime/AI Access, QA/Quality Gates và Product Delivery. | Khi Product Owner chấp thuận thay đổi kiến trúc tầng hoặc có PoC làm thay đổi baseline. |

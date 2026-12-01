@@ -57,29 +57,29 @@ PO có thể tham gia, ngắt lời, pause, stop hoặc kết thúc room. Không
 
 ## 4. Membership và vai trò
 
-PO chọn membership cho từng session; profile hiện tại:
-- **ChatGPT:** Lead Deep Researcher/Analyst, phân tích sâu, logic, giả định, phản ví dụ, edge case, trade-off và risk.
-- **Gemini/Gehihi:** Independent Researcher/Challenger, nghiên cứu độc lập, đưa phương án khác, phản biện ChatGPT/DeepSeek.
-- **DeepSeek:** participant trong toàn bộ debate và Lead Synthesizer cuối.
+PO chọn membership cho từng session; cấu hình hội đồng hiện tại:
+- **ChatGPT:** Lead Analyst — phân tích sâu, logic, giả định, kiến trúc, phản ví dụ, trade-off và risk.
+- **DeepSeek:** Critical Reviewer — tìm lỗ hổng, mâu thuẫn, phản ví dụ và claim thiếu căn cứ.
+- **Grok:** Independent Challenger — lập trường độc lập, thách thức đồng thuận và đề xuất phương án khác.
+- **Qwen:** Technical Reviewer — tính khả thi, giới hạn kỹ thuật và điều kiện vận hành.
+- **Gemini Web:** Final Summarizer-only; không tham gia debate.
+- **Gemini Notebook/NBLM:** SRC Evidence Discovery ở bước trước cuộc họp; không phải participant/summarizer của phiên này.
 
-AI khác tùy PO. Vai trò là nhiệm vụ, không bảo đảm năng lực nội tại của model. ChatGPT ở bước tạo prompt không tự động là participant; PO phải bind nếu muốn nó tham gia.
+Vai trò là nhiệm vụ được giao, không bảo đảm năng lực nội tại của model. PO có thể thay đổi membership; một AI chỉ được tính là participant khi đã bind tab và nhận lượt. Summarizer được cấu hình riêng và không được tính vào bốn participant.
 
-Nếu UI chọn Cassiopeia (chat.deepseek.com) làm Summarizer, vẫn phải thêm DeepSeek vào participant list. Nếu DeepSeek unavailable, PO chọn người tổng hợp thay thế và Summary ghi rõ.
+## 5. Hai prompt và hội đồng nhận SRC theo vòng
 
-## 5. Hai prompt, hai giai đoạn
+**Luồng:** PO Problem → chatbot tạo P1 + P2 cùng lúc → chạy P1/NBLM → PO kiểm tra SRC Evidence Pack → cấu hình AI Conversation với P2 ở Conversation Topic và SRC pack ở Message to agents → debate → Gemini Summary → PO decision.
 
-**Luồng:** PO Problem → chatbot tạo đồng thời P1 + P2 → P1/NBLM tìm SRC → PO chọn nguồn → vấn đề + SRC mở phase 1 → P2 → phase 2 → DeepSeek Summary → PO decision.
+- **P1:** NBLM SRC Evidence Discovery; đầu ra là Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes. NBLM không viết kết luận kiến trúc/proposal.
+- **P2:** Council Debate & Evidence Review; đặt trong Conversation Topic, định hướng cả bốn vòng và Final Summary.
+- **Message to agents:** đặt toàn bộ SRC Evidence Pack đã được PO kiểm tra; chọn giao ở Round 3. Nội dung phải chuẩn bị trước khi bắt đầu session.
+- **Rounds = 4:** mỗi participant trả lời một lượt mỗi round, cộng Final Summary Round riêng. Round 1–2 là nhận định/tranh luận trước SRC; Round 3 là evidence review; Round 4 là rebuttal/revision; Gemini chỉ tổng hợp cuối.
+- UI mô tả Message tới tất cả agents ở đầu round được chọn; việc delivery, history visibility, payload và partial input vẫn phải PoC, không coi là đã được xác minh.
+- P1 mục tiêu 2.500–2.700 ký tự, không vượt ngưỡng vận hành nội bộ 3.200; không phải giới hạn chính thức của Google. P2 không có trần kỹ thuật nhưng phải theo AI Rulebook.
+- Không tạo prompt/command/handoff thứ ba. Nếu nhập liệu thiếu hoặc sai khác, dừng và xác minh; không coi UI báo thao tác hoàn tất là bằng chứng nội dung đã nhận đủ.
 
-- **P1:** NBLM SRC Discovery.
-- **P2:** AI Council Continuation; tạo sẵn nhưng chỉ gửi sau phase 1.
-- P2 đọc history thật, lập Continuity Map và tiếp tục; không giả định SRC/transcript, reset hoặc lặp phần đã xong.
-- Mất history: continuation session nhận Research Contract + SRC + transcript + Summary phase 1 + P2 nguyên văn.
-
-Chuẩn sinh: [TWO_PROMPT_GENERATION_SPEC](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md). P1 tối đa theo ngưỡng nội bộ 3.200 ký tự (mục tiêu 2.500–2.700); P2 không có trần kỹ thuật nhưng phải theo **Triết lý Tinh-gọn-mạnh**. Không tạo prompt/command/handoff thứ ba.
-
-### Scheduled Prompt — PoC
-
-Có thể thử đặt P2 vào **Message to the agents during the conversation** và chọn delivery round (ví dụ Round 4/6). Timing, delivery, history visibility và final-summary order chưa xác minh; manual-first vẫn là chuẩn đến khi [PoC](../../research/ai-coordination/scheduled-message-phase2-poc.md) đạt.
+Chuẩn sinh: [TWO_PROMPT_GENERATION_SPEC](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
 ## 6. Context và handoff giữa tab
 

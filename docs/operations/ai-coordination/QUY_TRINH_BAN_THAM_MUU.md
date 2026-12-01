@@ -55,7 +55,7 @@ Cung cấp câu hỏi nghiên cứu, chủ đề, mục tiêu, bối cảnh, ph�
 Mọi provider (ChatGPT, Gemini, DeepSeek hoặc AI khác) chỉ tạo đúng hai prompt hoàn chỉnh, có thể copy/paste:
 
 1. **Prompt 1 — NotebookLM SRC Discovery:** yêu cầu NotebookLM tìm và đề xuất SRC cho câu hỏi cụ thể; có phương án dùng Discover sources/Web research hoặc Search Brief nếu tính năng tìm nguồn không khả dụng.
-2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation, giữ cùng câu hỏi/bối cảnh/phạm vi/tiêu chí và kết thúc phần chỉ dẫn bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**; PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu này.
+2. **Prompt 2 — AI Advisory Council:** dùng cho AI Conversation, giữ cùng câu hỏi/bối cảnh/phạm vi/tiêu chí và kết thúc phần chỉ dẫn bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**. PO có thể chia Prompt 2 thành nhiều tin nhắn; gửi SRC Discovery nguyên văn trong các tin nhắn riêng sau đó.
 
 Không tạo riêng Research Command, Council Handoff, prompt trung gian, checklist hay các khối phụ. Không yêu cầu NotebookLM thực hiện thêm một lượt nghiên cứu sau khi tìm nguồn.
 

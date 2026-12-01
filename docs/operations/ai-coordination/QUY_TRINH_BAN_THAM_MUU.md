@@ -126,10 +126,12 @@ Mục tiêu mặc định **120–200 từ** (tối đa khoảng 250 từ khi v�
 
 Google hiện không công bố một giới hạn ký tự cố định cho ô chat thông thường. Không được nhầm giới hạn của ô Custom chat style với ô chat prompt. Vì giới hạn thực tế có thể khác theo giao diện, tài khoản và trạng thái sử dụng, Factory áp dụng **ngưỡng vận hành nội bộ bảo thủ** (không phải giới hạn chính thức của Google):
 
-- SRC Discovery Command: mục tiêu tối đa **700 ký tự**.
-- Mỗi Research Command: mục tiêu tối đa **700 ký tự**.
-- Nếu giao diện báo quá dài hoặc không nhận lệnh: rút còn khoảng **300–450 ký tự**, chia nhiệm vụ thành nhiều lượt ngắn; không cố dán lại nguyên prompt dài.
-- Không yêu cầu NotebookLM tạo mọi deliverable trong một câu lệnh. Chia nghiên cứu thành các lượt: (1) phát hiện và so sánh; (2) tình huống, luồng và trách nhiệm; (3) khuyến nghị, rủi ro và Council Handoff.
+- **Giới hạn duy nhất cho nội dung gửi vào ô chat NotebookLM: tối đa 3.200 ký tự cho mỗi lượt gửi.** Tính tất cả ký tự, bao gồm chữ, số, dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng.
+- Cơ sở hiệu chỉnh: mẫu dài nhất PO đã thử và NotebookLM chấp nhận là khoảng 3.919 ký tự. Mức 3.200 thấp hơn khoảng 18,35%, tạo khoảng an toàn 15–20%.
+- Đây là ngưỡng vận hành theo thử nghiệm thực tế của PO, không phải tuyên bố về giới hạn chính thức của Google. Nếu NotebookLM vẫn từ chối một nội dung ngắn hơn 3.200 ký tự, tiếp tục chia nhỏ theo phản hồi thực tế.
+- **Không áp dụng giới hạn 3.200 ký tự** cho prompt do ChatGPT/Gemini/DeepSeek/AI khác tạo hoặc nhận, cho khối A master research brief, cho AI Advisory Council Prompt hay cho nội dung tranh luận giữa các AI. Các AI khác vẫn phải giữ đầy đủ cấu trúc và nội dung nghiên cứu; không cắt gọn master brief chỉ vì giới hạn NotebookLM.
+- Khi chuyển nội dung vào NotebookLM, chỉ gửi từng phần cần thiết: SRC Discovery, Research Command hoặc lệnh tiếp nối. Nếu nội dung vượt 3.200 ký tự, chia thành nhiều lượt liên tiếp; giữ nguyên tiêu chí và deliverables bằng checklist, không xóa yêu cầu quan trọng để ép vừa một lượt.
+- Không yêu cầu NotebookLM tạo mọi deliverable trong một câu lệnh. Có thể chia nghiên cứu thành các lượt: (1) phát hiện và so sánh; (2) tình huống, luồng và trách nhiệm; (3) khuyến nghị, rủi ro và Council Handoff.
 - Mỗi lượt phải nêu rõ đang tiếp tục cùng câu hỏi và chỉ dùng SRC trong Notebook. Giữ cùng notebook/chat context khi có thể.
 
 Nếu PO muốn NotebookLM tham chiếu toàn bộ brief dài, có thể lưu brief thành tài liệu riêng và thêm làm nguồn hướng dẫn; phải phân biệt tài liệu yêu cầu nghiên cứu này với SRC bằng chứng. Không coi brief hướng dẫn là bằng chứng xác thực cho các claim kỹ thuật.

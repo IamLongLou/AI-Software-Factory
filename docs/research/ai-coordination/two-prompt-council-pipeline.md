@@ -1,25 +1,25 @@
-# Pipeline hai prompt — NBLM Evidence Discovery và AI Council
+# Pipeline hai prompt — NotebookLM Evidence Discovery và AI Council
 
 **Trạng thái:** PO đã chấp thuận luồng vận hành; manual-first; extension delivery cần PoC.  
-**Phạm vi:** PO Problem → P1/P2 → NBLM Evidence Pack → AI Conversation Round 1–4 → Gemini Summary → PO decision.  
+**Phạm vi:** PO Problem → P1/P2 → NotebookLM Evidence Pack → AI Conversation Round 1–4 → Gemini Summary → PO decision.  
 **Chuẩn sinh prompt:** [TWO_PROMPT_GENERATION_SPEC.md](../prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
 ## 1. Quyết định
 
 Mỗi vấn đề tạo đúng hai prompt cùng lúc từ một Research Contract:
-- **P1 — NBLM SRC Evidence Discovery:** chạy trước, tìm nguồn và lập Evidence Pack.
+- **P1 — NotebookLM SRC Evidence Discovery:** chạy trước, tìm nguồn và lập Evidence Pack.
 - **P2 — AI Council Debate & Evidence Review:** đặt ở Conversation Topic.
 - Kết quả P1 đã được PO kiểm tra được đặt vào Message to agents, delivery ở đầu Round 3.
 
-Không tạo P3, command, Research Command thứ hai hoặc Council Handoff. NBLM cung cấp bằng chứng, không sinh kết luận kiến trúc cạnh tranh với hội đồng.
+Không tạo P3, command, Research Command thứ hai hoặc Council Handoff. NotebookLM cung cấp bằng chứng, không sinh kết luận kiến trúc cạnh tranh với hội đồng.
 
 ## 2. Research Contract
 
 Hai prompt dùng chung Research ID, câu hỏi nguyên văn, project context, objective/questions, scope/out-of-scope, constraints/assumptions, tiêu chí thành công, freshness/version, deliverables/decision cần PO và data-sharing boundary. Contract tích hợp gọn vào hai prompt, không xuất khối riêng.
 
-## 3. P1 — NBLM SRC Evidence Discovery
+## 3. P1 — NotebookLM SRC Evidence Discovery
 
-NBLM là Research Evidence Assistant:
+NotebookLM là Research Evidence Assistant:
 - Tìm nguồn sơ cấp/chính thức và nguồn thứ cấp uy tín khi cần.
 - Trích xuất nội dung nguồn thực sự nói, capability, điều kiện, version/status, giới hạn và trade-off.
 - Lập Claim–Source Map để hội đồng truy vết claim và evidence.
@@ -27,7 +27,7 @@ NBLM là Research Evidence Assistant:
 
 **SRC Evidence Pack:** Source Register; Claim–Evidence Map; Conflicts & Gaps; tối đa 5 Handoff Notes. Mỗi nguồn cần tên, tác giả/tổ chức, ngày/version/status, URL trực tiếp, loại nguồn, vị trí trích dẫn, giá trị liên quan và giới hạn.
 
-NBLM không viết executive summary, proposal, ranking, architecture choice hoặc recommendation cuối. Không suy rộng ngoài nguồn và không bịa citation. PO kiểm tra trước khi chuyển. P1 mục tiêu 2.500–2.700 ký tự, ngưỡng nội bộ 3.200; không phải giới hạn chính thức Google.
+NotebookLM không viết executive summary, proposal, ranking, architecture choice hoặc recommendation cuối. Không suy rộng ngoài nguồn và không bịa citation. PO kiểm tra trước khi chuyển. P1 mục tiêu 2.500–2.700 ký tự, ngưỡng nội bộ 3.200; không phải giới hạn chính thức Google.
 
 ## 4. P2 — AI Council Debate & Evidence Review
 
@@ -45,7 +45,7 @@ P2 là prompt khởi tạo cuộc họp, không phải continuation. Conversatio
 - Grok — Independent Challenger.
 - Qwen — Technical Reviewer.
 - Gemini Web — Summarizer-only.
-- Gemini Notebook/NBLM — công cụ P1; không phải Gemini Web participant.
+- NotebookLM — công cụ P1; không phải Gemini Web participant.
 
 Roles là nhiệm vụ, không phải bảo đảm năng lực nội tại. PO có thể thay membership nhưng phải ghi rõ participant và summarizer riêng.
 
@@ -64,7 +64,7 @@ UI mô tả Message được gửi cho tất cả agents ở đầu round đư�
 
 ## 7. Evidence discipline và final output
 
-Hội đồng đánh giá từng nguồn, không mặc định NBLM hoặc nhận định ban đầu là đúng; không dùng majority vote thay evidence. Phân loại FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION. Kết quả cuối gồm conclusion, evidence, đóng góp từng AI, consensus/dissent, claim đã đổi và lý do, trade-off, confidence, risk, open issues, PoC và quyết định cần PO. PO quyết định cuối.
+Hội đồng đánh giá từng nguồn, không mặc định NotebookLM hoặc nhận định ban đầu là đúng; không dùng majority vote thay evidence. Phân loại FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION. Kết quả cuối gồm conclusion, evidence, đóng góp từng AI, consensus/dissent, claim đã đổi và lý do, trade-off, confidence, risk, open issues, PoC và quyết định cần PO. PO quyết định cuối.
 
 ## 8. State và fallback
 
@@ -77,7 +77,7 @@ Nếu Message thiếu/cắt, sai round hoặc participant không nhận đủ, d
 | ID | Mục tiêu |
 |---|---|
 | POC-01 | Hai prompt chung Contract |
-| POC-02 | NBLM trả đúng SRC Evidence Pack, không kết luận kiến trúc |
+| POC-02 | NotebookLM trả đúng SRC Evidence Pack, không kết luận kiến trúc |
 | POC-03 | Conversation Topic và Message to agents được điền đúng vai trò |
 | POC-04 | Round 1–2 diễn ra trước khi Message được giao |
 | POC-05 | Tất cả bốn participant nhận đủ pack ở đầu Round 3 |

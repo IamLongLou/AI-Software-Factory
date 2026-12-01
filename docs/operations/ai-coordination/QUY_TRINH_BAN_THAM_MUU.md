@@ -67,7 +67,7 @@ Phần này nên gọn, tự đủ ngữ cảnh, có:
 5. Các câu hỏi NotebookLM đề xuất Council phản biện.
 6. Những giới hạn không được suy diễn vượt quá SRC.
 
-Mục tiêu khoảng 400–700 từ nếu chủ đề cho phép; câu hỏi đơn giản nên ngắn hơn. Đặt handoff trước phần giải thích dài để Product Owner có thể sao chép ngay. Không cần chuyển toàn bộ phân tích NotebookLM sang cả ba AI.
+Mục tiêu khoảng 250–400 từ nếu chủ đề cho phép; câu hỏi đơn giản nên ngắn hơn. Đặt handoff trước phần giải thích dài để Product Owner có thể sao chép ngay. Không cần chuyển toàn bộ phân tích NotebookLM sang cả ba AI.
 
 ### Bước 5 — Product Owner hợp nhất Council Brief
 

@@ -7,14 +7,15 @@
 ## 1. Luồng chuẩn
 
 1. Product Owner đưa câu hỏi ban đầu lên ChatGPT Web.
-2. ChatGPT Web tạo hai prompt: NotebookLM Research Prompt và AI Advisory Council Prompt.
-3. Product Owner đưa Research Prompt cùng SRC vào NotebookLM.
-4. NotebookLM trả lời trước dựa trên SRC, nêu bằng chứng, giới hạn và câu hỏi cần Hội đồng phản biện; Council Handoff ngắn được đặt ở đầu câu trả lời.
-5. Product Owner ghép Council Handoff với AI Advisory Council Prompt đã chuẩn bị.
-6. Product Owner đưa nội dung ghép vào AI Conversation và chọn số lượng/danh sách participant theo phiên.
-7. Các AI participant cùng suy nghĩ, đọc lập luận của nhau và phản biện qua các vòng có giới hạn.
-8. ChatGPT được giao một lượt phân tích chuyên sâu hơn; DeepSeek đảm nhiệm tổng hợp và viết Summary cuối.
-9. Product Owner xem xét, yêu cầu bổ sung nếu cần và phê duyệt kết quả.
+2. ChatGPT Web tạo hai đầu ra: **NotebookLM SRC Discovery & Research Prompt** và **AI Advisory Council Prompt**. Prompt NotebookLM phải xử lý được cả trường hợp Notebook chưa có SRC.
+3. Product Owner dùng phần SRC Discovery để yêu cầu NotebookLM tìm/đề xuất nguồn phù hợp. Nếu NotebookLM có chức năng Discover sources/Web research, PO dùng chức năng đó; nếu không, PO dùng Search Brief và truy vấn tìm kiếm được tạo ra để tự tìm nguồn.
+4. NotebookLM hoặc công cụ tìm kiếm đề xuất danh sách ứng viên SRC. Product Owner kiểm tra, chọn và chủ động thêm các nguồn được chấp thuận vào NotebookLM. Ứng viên chưa được PO thêm không được xem là SRC của Notebook.
+5. Sau khi có SRC, Product Owner chạy Research Command ngắn trong cùng prompt để NotebookLM phân tích dựa trên các nguồn đã thêm, trích dẫn bằng chứng, nêu giới hạn và câu hỏi cần Hội đồng phản biện. Council Handoff ngắn được đặt ở đầu câu trả lời.
+6. Product Owner ghép Council Handoff với AI Advisory Council Prompt đã chuẩn bị.
+7. Product Owner đưa nội dung ghép vào AI Conversation và chọn số lượng/danh sách participant theo phiên.
+8. Các AI participant cùng suy nghĩ, đọc lập luận của nhau và phản biện qua các vòng có giới hạn.
+9. ChatGPT được giao một lượt phân tích chuyên sâu hơn; DeepSeek đảm nhiệm tổng hợp và viết Summary cuối.
+10. Product Owner xem xét, yêu cầu bổ sung nếu cần và phê duyệt kết quả.
 
 ## 2. Vai trò
 
@@ -27,11 +28,15 @@
 
 Nếu ChatGPT hết phiên hoặc không khả dụng, Hội đồng không mặc định phải dừng; DeepSeek có thể tổng hợp những gì đã có và phải ghi rõ thiếu phần phân tích sâu của ChatGPT. Nếu DeepSeek không khả dụng ở bước tổng hợp, Product Owner chọn người thay thế.
 
-## 3. Hai prompt do ChatGPT Web chuẩn bị
+## 3. Hai đầu ra do ChatGPT Web chuẩn bị
 
-### 3.1. NotebookLM Research Prompt
+### 3.1. NotebookLM SRC Discovery & Research Prompt
 
-Hướng dẫn NotebookLM trả lời câu hỏi dựa trên SRC, trích dẫn nguồn, phân biệt dữ kiện/suy luận/giả định, chỉ ra mâu thuẫn/thiếu bằng chứng và đề xuất câu hỏi cho Hội đồng.
+Đây là một prompt hai giai đoạn, không giả định Notebook đã có nguồn:
+
+- **Giai đoạn SRC Discovery:** yêu cầu NotebookLM tìm/đề xuất nguồn sơ cấp và tài liệu kỹ thuật liên quan. Nếu có Discover sources/Web research, hướng dẫn PO dùng tính năng đó với truy vấn và phạm vi cụ thể. Nếu không có, tạo Search Brief gồm truy vấn tìm kiếm, website/tổ chức ưu tiên và tiêu chí chọn nguồn để PO tìm thủ công.
+- **PO Source Gate:** PO xem xét tên tài liệu, tác giả/tổ chức, ngày, URL, tính sơ cấp, mức liên quan và khả năng truy cập; chỉ PO mới quyết định nguồn nào được thêm vào Notebook. Không coi kết quả tìm kiếm hoặc danh sách gợi ý là nguồn đã được NotebookLM đọc.
+- **Giai đoạn Research:** chỉ sau khi PO đã thêm SRC, dùng một Research Command ngắn để phân tích các nguồn hiện có. Nếu vẫn chưa có nguồn, NotebookLM phải dừng phân tích grounded, nêu rõ chưa có SRC và tiếp tục hỗ trợ tìm nguồn; không bịa phát hiện hoặc trích dẫn.
 
 ### 3.2. AI Advisory Council Prompt
 
@@ -48,7 +53,7 @@ Council Prompt chỉ hoàn chỉnh khi Product Owner chèn kết quả NotebookL
 
 ## 4. NotebookLM Council Handoff
 
-Đặt ở đầu câu trả lời NotebookLM để dễ sao chép, gồm câu hỏi nghiên cứu, câu trả lời sơ bộ, phát hiện quan trọng và SRC, điểm chưa chắc chắn/mâu thuẫn, câu hỏi đề xuất cho Hội đồng và giới hạn không được suy diễn. Mục tiêu khoảng 250–400 từ nếu phù hợp.
+Chỉ tạo Council Handoff sau khi đã có SRC và hoàn tất bước nghiên cứu grounded. Đặt ở đầu câu trả lời để dễ sao chép, gồm câu hỏi nghiên cứu, phát hiện sơ bộ kèm SRC, điểm chưa chắc chắn/mâu thuẫn, câu hỏi đề xuất cho Hội đồng và giới hạn không được suy diễn. Mục tiêu **120–200 từ**; ưu tiên ngắn, không lặp lại báo cáo dài. Nếu Notebook chưa có SRC, không tạo Handoff giả định; thay vào đó trả về SRC Discovery Results và yêu cầu PO chọn/thêm nguồn.
 
 ## 5. Các vòng tranh biện
 

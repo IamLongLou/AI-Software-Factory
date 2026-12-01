@@ -332,3 +332,22 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** sửa/triển khai extension, browser automation, API, credential, billing, runtime hoặc quyền thực thi. Các nội dung này cần approval riêng.
 
 **Tài liệu chuẩn:** [AI_CONTEXT.md](../../../../AI_CONTEXT.md), [AI Rulebook](../../../governance/AI_RULEBOOK.md), [Two-prompt Spec](../../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [Tier 1–2 Workflow](../../../architecture/tiers/tier-1-2-research-council-workflow.md), [Tier 2 AI Conversation](../../../architecture/tiers/tier-2-ai-conversation.md), [Runbook](../QUY_TRINH_BAN_THAM_MUU.md).
+
+
+## MEM-012 — Technical Knowledge Retention và standing approval cho Research PR
+
+**Trạng thái:** ĐÃ CHẤP THUẬN  
+**Ngày:** 2026-12-01  
+**Chấp thuận:** PO xác nhận cho phép AI công bố hồ sơ kỹ thuật đã làm sạch lên branch/PR; PO review và phê duyệt trước merge.
+
+**Quyết định:**
+- Mọi AI trong mỗi phiên phải nhận diện và lưu tri thức kỹ thuật có giá trị tái sử dụng: vấn đề mới/tồn đọng/đang nghiên cứu/đã giải quyết, finding, giả thuyết, thử nghiệm, kết quả và bài học. Lưu cả OPEN và RESOLVED; kiểm tra trùng lặp.
+- Factory-wide research lưu tại `docs/research/technical-knowledge/`; project-specific research lưu tại `projects/<project-id>/docs/research/`. Liên kết tới ADR, Issue, test report và state chuẩn, không tạo bản sao cạnh tranh.
+- PO cấp standing approval cho AI/Bridge tạo branch, commit, push và PR đối với hồ sơ kỹ thuật đã redacted. Đề xuất/OPEN phải gắn trạng thái đúng, không trình bày như quyết định đã duyệt.
+- Cấm công bố secret, credential, PII, dữ liệu khách hàng/backup thật, transcript/private prompt và nội dung ngoài phạm vi kỹ thuật. Nếu nghi ngờ, không push và hỏi PO.
+- PO là người phê duyệt/merge cuối cùng. AI không tự approve, merge, auto-merge, release hoặc deploy. Branch/PR chưa merge không phải baseline.
+- Quyền GitHub write chỉ qua connector/Bridge được cấp hẹp; không cấp write trực tiếp mặc định cho mọi AI Web participant. Nếu không có quyền/công cụ, phải báo chưa đồng bộ.
+
+**Giới hạn:** Quyết định này phê duyệt policy và standing approval cho branch/PR; không chứng minh Research Sync/Bridge automation đã được triển khai. Việc xây dựng/cấp credential, GitHub Actions hoặc runtime automation cần thiết kế và approval riêng.
+
+**Nguồn:** [AI Workflow](../AI_WORKFLOW.md) · [Bridge Contract](BRIDGE_CONTRACT.md) · [AI Rulebook](../../../governance/AI_RULEBOOK.md).

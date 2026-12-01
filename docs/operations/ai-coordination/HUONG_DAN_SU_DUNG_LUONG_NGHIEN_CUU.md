@@ -84,6 +84,17 @@ Cả bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và ti�
 
 **Quy tắc:** Đoạn hướng dẫn này là hợp đồng cấu trúc dùng chung, không phải prompt nghiên cứu thay thế brief của PO. Nếu PO đưa ví dụ prompt, AI phải giữ bố cục và các deliverables trong ví dụ đó.
 
+### Quy tắc độ dài — không dán nguyên khối A vào NotebookLM
+
+Khối A là **đặc tả nghiên cứu đầy đủ để tham chiếu**, không phải nội dung cần dán nguyên văn vào ô chat NotebookLM. Chỉ dán khối B (Discovery) hoặc C (Research) tại đúng giai đoạn; khối D gửi cho AI Advisory Council.
+
+Google không công bố giới hạn ký tự cố định cho ô chat prompt thông thường. Vì vậy, Factory dùng ngưỡng vận hành bảo thủ, không phải giới hạn chính thức của Google:
+- B – SRC Discovery: mục tiêu tối đa 700 ký tự.
+- C – mỗi Research Command: mục tiêu tối đa 700 ký tự.
+- Nếu NotebookLM báo quá dài: rút xuống 300–450 ký tự và chia thành các lượt nhỏ.
+- Chia nghiên cứu thành 3 lượt ngắn: phát hiện/so sánh; tình huống/luồng/trách nhiệm; khuyến nghị/rủi ro/Council Handoff.
+- Giữ nguyên yêu cầu nghiên cứu đầy đủ làm checklist; không cố nhồi toàn bộ checklist vào một prompt.
+
 ## 3. Bước 2 — Tìm SRC khi NotebookLM chưa có nguồn
 
 Nếu NotebookLM báo sổ tay chưa có SRC, đừng yêu cầu nó tiếp tục viết báo cáo grounded. Dùng phần SRC Discovery trong prompt:

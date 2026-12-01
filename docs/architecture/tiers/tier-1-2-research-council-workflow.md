@@ -1,140 +1,133 @@
 # Đặc tả luồng nghiên cứu và tham mưu thủ công (Tầng 1–2)
 
 **Ngày cập nhật:** 2026-12-01  
-**Trạng thái:** Quy trình thủ công theo định hướng Product Owner; thay đổi lần này được đề xuất để xem xét qua Pull Request, chưa phải quyết định đã duyệt về tự động hóa.  
-**Phạm vi:** Từ câu hỏi nghiên cứu và SRC ở Tầng 1, qua NotebookLM, đến phản biện ba AI và tổng hợp ở Tầng 2.
+**Trạng thái:** Quy trình manual-first được đề xuất để Product Owner xem xét qua Pull Request; không phải xác nhận tích hợp tự động.  
+**Phạm vi:** Từ yêu cầu nghiên cứu ở Tầng 1 đến kết quả Ban tham mưu tại Tầng 2.
 
-## 1. Mục tiêu và thứ tự chuẩn
+## 1. Luồng chuẩn
 
-Với một vấn đề cần nghiên cứu, quy trình chuẩn là:
+Luồng vận hành được tổ chức theo thứ tự:
 
-1. Product Owner nêu câu hỏi, mục tiêu và bối cảnh.
-2. Product Owner chọn/thêm SRC phù hợp vào NotebookLM.
-3. NotebookLM trả lời trước dựa trên SRC, chỉ ra bằng chứng, giới hạn, điểm chưa chắc chắn và câu hỏi cần làm rõ.
-4. Product Owner ưu tiên sao chép phần Council Handoff ngắn do NotebookLM đặt ở đầu câu trả lời; sau đó ghép với câu hỏi ban đầu và mục tiêu của mình thành Council Brief.
-5. ChatGPT, Gemini và DeepSeek nhận cùng brief và phản biện độc lập, song song.
-6. Sau khi có đủ ba báo cáo, ChatGPT đối chiếu ba quan điểm, xử lý bất đồng và viết kết luận cùng summary.
-7. Product Owner xem xét và phê duyệt, yêu cầu làm rõ hoặc hoãn quyết định.
+1. Product Owner đưa câu hỏi ban đầu lên ChatGPT Web.
+2. ChatGPT Web phân tích yêu cầu và tạo hai prompt: NotebookLM Research Prompt và AI Advisory Council Prompt.
+3. Product Owner đưa Research Prompt cùng các SRC đã chọn vào NotebookLM.
+4. NotebookLM trả lời trước dựa trên SRC, nêu bằng chứng, điểm chưa chắc chắn và câu hỏi cần Hội đồng phản biện. Phần Council Handoff ngắn phải nằm ở đầu câu trả lời.
+5. Product Owner lấy Council Handoff từ NotebookLM, ghép với Council Prompt do ChatGPT chuẩn bị.
+6. Product Owner đưa nội dung ghép vào AI Conversation và chọn số lượng/danh sách AI participant cho phiên.
+7. Các AI participant phản biện độc lập, song song. ChatGPT phải có quan điểm độc lập trước khi xem phản hồi của participant khác.
+8. ChatGPT đối chiếu tất cả ý kiến, đưa ra kết luận và summary cuối.
+9. Product Owner xem xét, yêu cầu bổ sung nếu cần và phê duyệt kết quả.
 
-NotebookLM là bước nghiên cứu và tạo đầu vào có căn cứ. AI Advisory Council là bước thẩm định/phản biện. ChatGPT là đầu mối tổng hợp. Product Owner giữ quyền quyết định cuối cùng.
+NotebookLM cung cấp nền tảng nghiên cứu dựa trên SRC. Hội đồng thẩm định và phản biện. ChatGPT tổng hợp. Product Owner quyết định cuối cùng.
 
-Đây là quy trình thủ công/bán thủ công để giảm thao tác sao chép và tránh yêu cầu các AI tự nghiên cứu lại từ đầu. Không phải thiết kế tự động hóa giữa NotebookLM và AI Conversation.
+## 2. Hai khu vực làm việc chính
 
-## 2. Mô hình khu vực làm việc
+### Khu vực 1 — ChatGPT Web và NotebookLM
 
-### Khu vực 1 — Nghiên cứu SRC
+**ChatGPT Web — Preparation**
+- Nhận yêu cầu nghiên cứu ban đầu.
+- Tạo NotebookLM Research Prompt.
+- Tạo AI Advisory Council Prompt, có vị trí chèn kết quả NotebookLM sau này.
+- Không giả vờ đã truy cập hoặc xác minh SRC khi chưa có dữ liệu.
 
-- Chatbot chuẩn bị (nếu cần) giúp Product Owner chuyển câu hỏi thành NotebookLM Research Prompt.
-- NotebookLM quản lý bộ SRC, trả lời câu hỏi và tạo Council Handoff.
-- Product Owner tự chọn/thêm nguồn và kiểm tra mức phù hợp của nguồn.
+**NotebookLM — SRC Research**
+- Nhận Research Prompt và bộ SRC do Product Owner chọn/thêm.
+- Trả lời câu hỏi dựa trên nguồn.
+- Phân biệt dữ kiện, suy luận, giả định và đề xuất.
+- Nêu mâu thuẫn/thiếu bằng chứng và câu hỏi cần Council phản biện.
+- Đặt Council Handoff ngắn ở đầu câu trả lời để Product Owner ưu tiên sao chép.
 
-### Khu vực 2 — AI Advisory Council
+### Khu vực 2 — AI Conversation / AI Advisory Council
 
-- Product Owner mở và đăng nhập các tab AI Web được chọn.
-- Cấu hình vận hành hiện tại của quy trình này gồm ChatGPT, Gemini và DeepSeek.
-- Ba AI nhận cùng một Council Brief, phản biện độc lập, song song.
-- ChatGPT tiếp nhận hai báo cáo Gemini và DeepSeek sau khi đã hoàn tất đánh giá độc lập của chính mình để tổng hợp và đưa ra kết luận.
+- Product Owner đưa Council Prompt đã ghép với Council Handoff từ NotebookLM vào AI Conversation.
+- Product Owner chọn số lượng và danh sách AI participant theo từng phiên; không giới hạn cứng là ba.
+- Các participant nhận cùng nội dung cốt lõi và phản biện độc lập, song song.
+- ChatGPT đảm nhận tổng hợp/kết luận cuối. Nếu ChatGPT tham gia vòng đầu, phải hoàn tất đánh giá độc lập trước khi xem các phản hồi khác.
+- Product Owner chủ trì và phê duyệt.
 
-Provider pool tổng thể và kiến trúc AI Conversation vẫn được mô tả trong [Đặc tả Tầng 2 — AI Conversation](tier-2-ai-conversation.md). Việc chọn ba participant ở trên là cấu hình của quy trình hiện tại, không loại bỏ provider khác khỏi kiến trúc.
+## 3. Các đầu ra bắt buộc
 
-### Ranh giới thao tác
+### 3.1. NotebookLM Research Prompt từ ChatGPT Web
 
-NotebookLM và AI Conversation không tự chia sẻ context. Product Owner tự chuyển Council Handoff, Council Brief và các báo cáo bằng thao tác sao chép/dán hoặc tải tài liệu phù hợp.
+Bao gồm câu hỏi, mục tiêu, phạm vi, mốc thời gian, nhóm bằng chứng cần nghiên cứu, tiêu chí nguồn, yêu cầu trích dẫn và các điểm cần làm rõ. ChatGPT Web chỉ soạn prompt, không được tuyên bố đã xác minh nguồn khi chưa có bằng chứng.
 
-Không giả định có API, extension, connector, bot, broadcast tự động hoặc browser automation đã hoạt động. Không chuyển toàn bộ transcript riêng tư giữa các công cụ theo mặc định.
+### 3.2. AI Advisory Council Prompt từ ChatGPT Web
 
-## 3. Các đầu ra của quy trình
+Bao gồm:
+- Câu hỏi và mục tiêu.
+- Bối cảnh, phạm vi và các ràng buộc.
+- Hướng dẫn phản biện độc lập.
+- Yêu cầu đánh giá câu trả lời NotebookLM và chất lượng SRC.
+- Hợp đồng đầu ra thống nhất cho participant.
+- Yêu cầu ChatGPT tổng hợp, xử lý bất đồng và viết summary.
+- Vị trí rõ ràng để Product Owner chèn câu trả lời/Council Handoff NotebookLM sau khi có kết quả.
 
-### 3.1. NotebookLM Research Prompt
+Prompt này được chuẩn bị ở giai đoạn đầu nhưng chỉ trở thành Council Brief hoàn chỉnh khi đã ghép câu trả lời NotebookLM.
 
-Nếu cần chatbot chuẩn bị, chatbot tạo prompt dành cho NotebookLM, gồm:
+### 3.3. NotebookLM Council Handoff
 
-1. Câu hỏi nghiên cứu và mục tiêu.
-2. Phạm vi, đối tượng và mốc thời gian.
-3. Các khía cạnh cần kiểm tra.
-4. Yêu cầu dựa trên SRC có trong Notebook.
-5. Tiêu chí trích dẫn, nhận diện nguồn cũ/mâu thuẫn và thiếu bằng chứng.
-6. Yêu cầu nêu câu hỏi tiếp theo cần Council phản biện.
+Đặt ở đầu câu trả lời NotebookLM, ngắn và dễ sao chép, gồm:
+- Câu hỏi nghiên cứu.
+- Câu trả lời sơ bộ.
+- Phát hiện quan trọng và SRC tương ứng.
+- Điểm thiếu chắc chắn/mâu thuẫn/thiếu bằng chứng.
+- Câu hỏi đề xuất cho Council.
+- Giới hạn không được suy diễn.
 
-Chatbot chỉ soạn prompt; không được tuyên bố đã xác minh nguồn nếu chưa thực sự kiểm tra.
+Mục tiêu khoảng 250–400 từ khi phù hợp; không bắt buộc độ dài cứng.
 
-### 3.2. NotebookLM Research Answer và Council Handoff
+### 3.4. Council Brief
 
-NotebookLM cần trả lời câu hỏi dựa trên SRC và đặt phần **COUNCIL HANDOFF — COPY THIS SECTION FIRST** ở đầu câu trả lời.
+Product Owner ghép Council Prompt và NotebookLM Council Handoff thành một nội dung duy nhất để đưa vào AI Conversation. Có thể bổ sung câu hỏi hoặc bối cảnh riêng, nhưng phải giữ rõ đâu là câu hỏi của Product Owner và đâu là kết quả nghiên cứu của NotebookLM.
 
-Council Handoff cần ngắn, tự đủ ngữ cảnh, gồm:
+### 3.5. Reports và Final Summary
 
-1. Câu hỏi nghiên cứu.
-2. Câu trả lời/kết luận sơ bộ của NotebookLM.
-3. Các phát hiện quan trọng kèm tên nguồn/trích dẫn ngắn.
-4. Điểm chưa chắc chắn, mâu thuẫn hoặc chưa có bằng chứng.
-5. Các câu hỏi NotebookLM đề xuất Council phản biện.
-6. Giới hạn và điều không được suy diễn vượt quá SRC.
+Mỗi AI participant trả lời độc lập theo cùng hợp đồng. ChatGPT đối chiếu các báo cáo, tổng hợp đồng thuận/bất đồng, kiểm tra bằng chứng và đưa ra kết luận/summary. Product Owner quyết định cuối cùng.
 
-Mục tiêu khoảng 250–400 từ nếu chủ đề cho phép; câu hỏi đơn giản cần ngắn hơn. Handoff phải xuất hiện trước phần phân tích dài để Product Owner ưu tiên sao chép. Phần phân tích chi tiết vẫn có thể nằm phía sau để tra cứu khi cần.
+## 4. Quy trình thao tác
 
-### 3.3. AI Advisory Council Brief
+### Bước 1 — ChatGPT Web tạo hai prompt
 
-Council Brief được tạo **sau khi NotebookLM trả lời**, bằng cách kết hợp:
+Product Owner mô tả câu hỏi một lần. ChatGPT Web tạo:
+- Phần A — NotebookLM Research Prompt.
+- Phần B — AI Advisory Council Prompt (có placeholder để chèn câu trả lời NotebookLM).
 
-- Câu hỏi, mục tiêu và góc nhìn ban đầu của Product Owner.
-- Council Handoff vừa sao chép từ NotebookLM.
-- Các câu hỏi NotebookLM đề xuất.
-- Bối cảnh/ràng buộc bổ sung cần thiết.
+Hai phần phải cùng mục tiêu và phạm vi nhưng phục vụ hai công cụ khác nhau.
 
-Brief phải nói rõ câu trả lời NotebookLM là kết quả nghiên cứu sơ bộ cần phản biện, không phải kết luận bắt buộc phải bảo vệ. Cùng một brief được gửi tới ba AI.
+### Bước 2 — NotebookLM trả lời trước
 
-### 3.4. Ba báo cáo độc lập và ChatGPT Summary
+Product Owner đưa phần A vào NotebookLM, bổ sung SRC phù hợp và yêu cầu trả lời. NotebookLM phải dẫn nguồn, nêu giới hạn và đề xuất câu hỏi Council. Product Owner sao chép Council Handoff ở đầu câu trả lời trước phần phân tích dài.
 
-Mỗi AI trả lời độc lập theo cùng hợp đồng đầu ra: đánh giá câu hỏi, đánh giá câu trả lời/bằng chứng NotebookLM, trả lời các câu hỏi Council, điểm đồng ý/phản đối, góc nhìn khác, nguồn, giả định, rủi ro, khuyến nghị và mức độ chắc chắn.
+### Bước 3 — Ghép Council Brief
 
-ChatGPT Summary sau đó đối chiếu ba báo cáo, nêu điểm đồng thuận/bất đồng, chất lượng bằng chứng, phương án, khuyến nghị cuối và các mục cần Product Owner quyết định.
+Product Owner chèn Council Handoff vào đúng vị trí trong phần B. Kết quả là Council Brief duy nhất, gồm câu hỏi gốc, câu trả lời NotebookLM, căn cứ/giới hạn và các câu hỏi cần phản biện.
 
-## 4. Trình tự vận hành
+### Bước 4 — Chọn participant và gửi AI Conversation
 
-### Bước 1 — Product Owner nêu câu hỏi
+Product Owner chọn số lượng và danh sách AI participant cho phiên, rồi đưa Council Brief vào AI Conversation. Không hard-code số lượng. Nếu chưa có broadcast/parallel orchestration đã xác minh, Product Owner gửi cùng brief đến từng participant bằng thao tác thủ công; không tuyên bố đã tự động hóa.
 
-Product Owner xác định vấn đề, mục tiêu, bối cảnh, phạm vi, mốc thời gian, ràng buộc và quyết định có thể phát sinh. Chọn dữ liệu nào được phép gửi tới NotebookLM và các provider.
+### Bước 5 — Phản biện độc lập song song
 
-### Bước 2 — Chuẩn bị SRC
+Mọi participant nhận cùng brief. Không chuyển câu trả lời của một AI cho AI khác trước khi hoàn tất lượt đánh giá độc lập. ChatGPT cũng phải hoàn tất ý kiến vòng đầu trước khi tổng hợp.
 
-Product Owner chọn/thêm SRC phù hợp trong NotebookLM. Nếu dùng chức năng khám phá nguồn, cần kiểm tra nguồn thực sự được thêm và có liên quan. Không giả định NotebookLM tự có mọi nguồn cần thiết.
+### Bước 6 — ChatGPT tổng hợp và kết luận
 
-### Bước 3 — NotebookLM nghiên cứu và trả lời trước
+Sau khi nhận đủ phản hồi, ChatGPT đối chiếu các quan điểm, chỉ ra đồng thuận/bất đồng, đánh giá bằng chứng, nêu rủi ro/phương án và viết kết luận cùng summary cuối.
 
-NotebookLM trả lời câu hỏi dựa trên SRC, trích dẫn nguồn, phân biệt dữ kiện với suy luận, nêu mâu thuẫn/thiếu bằng chứng và đề xuất câu hỏi cho Council.
+### Bước 7 — Làm rõ/kiểm chứng bổ sung (tùy chọn)
 
-### Bước 4 — Sao chép Handoff trước
+Nếu còn bất đồng hoặc claim cần xác minh, Product Owner có thể:
+- Gửi finding cụ thể tới participant liên quan hoặc tất cả participant song song.
+- Đưa riêng claim cần kiểm chứng trở lại NotebookLM để đối chiếu SRC.
+- Chuyển kết quả xác minh về ChatGPT để cập nhật summary.
 
-Product Owner sao chép Council Handoff ở đầu câu trả lời NotebookLM trước. Không cần sao chép toàn bộ phân tích dài nếu handoff đã đủ căn cứ để mở phiên phản biện.
+Không gửi lại toàn bộ transcript nếu chỉ có một số điểm cần xử lý.
 
-### Bước 5 — Tạo Council Brief
+### Bước 8 — Product Owner phê duyệt
 
-Product Owner ghép câu hỏi ban đầu, mục tiêu, Council Handoff và câu hỏi NotebookLM thành một brief duy nhất. Kiểm tra nội dung nhất quán và loại bỏ dữ liệu chưa được phép chia sẻ.
-
-### Bước 6 — Ba AI phản biện độc lập song song
-
-Gửi cùng brief tới ChatGPT, Gemini và DeepSeek trong cùng một đợt. ChatGPT phải hoàn tất quan điểm độc lập trước khi nhận báo cáo của Gemini và DeepSeek. Không chia sẻ chéo báo cáo trong vòng độc lập.
-
-Nếu thiếu một participant, ghi nhận kết quả là một phần; không gọi là phiên phản biện đầy đủ của ba AI. Tuân thủ quota và giới hạn provider.
-
-### Bước 7 — ChatGPT đối chiếu, kết luận và summary
-
-Sau khi đủ ba báo cáo, Product Owner đưa báo cáo Gemini và DeepSeek vào cuộc hội thoại ChatGPT đã có quan điểm độc lập. ChatGPT đối chiếu cả ba, không dùng đa số phiếu để xác định đúng/sai, không mặc định ý kiến của mình thắng và không xóa bất đồng có căn cứ.
-
-### Bước 8 — Làm rõ hoặc kiểm chứng bổ sung (tùy chọn)
-
-Nếu còn bất đồng trọng yếu, có thể gửi câu hỏi có mục tiêu tới participant liên quan hoặc gửi cùng câu hỏi tới cả ba song song. Nếu có claim cần kiểm tra lại bằng SRC, Product Owner chỉ đưa claim đó trở lại NotebookLM; không cần đưa toàn bộ transcript ba AI.
-
-Mặc định tối đa một vòng bổ sung. Không lặp lại toàn bộ phiên khi chỉ cần giải quyết một vài điểm.
-
-### Bước 9 — Product Owner phê duyệt
-
-Product Owner xem xét căn cứ, bất đồng, giới hạn, rủi ro và khuyến nghị. Chỉ kết quả được Product Owner chấp thuận rõ ràng mới được chuyển thành quyết định chính thức hoặc bàn giao sang Tầng 3 khi phù hợp.
+Chỉ nội dung được Product Owner chấp thuận mới là quyết định chính thức. Khuyến nghị của ChatGPT và trạng thái SRC_CHECKED không tự trở thành APPROVED.
 
 ## 5. Quy tắc bằng chứng
-
-Khi phân tích câu trả lời NotebookLM và báo cáo AI, phân biệt:
 
 | Trạng thái | Ý nghĩa |
 |---|---|
@@ -144,22 +137,21 @@ Khi phân tích câu trả lời NotebookLM và báo cáo AI, phân biệt:
 | Chưa tìm thấy bằng chứng | Bộ SRC chưa đủ căn cứ; không đồng nghĩa nhận định chắc chắn sai. |
 | Suy luận/quan điểm | Phân tích, dự báo hoặc khuyến nghị; không phải dữ kiện được nguồn xác nhận. |
 
-Không coi việc nhiều AI cùng đồng ý là bằng chứng. Khi các nguồn mâu thuẫn, giữ lại khác biệt, tên nguồn và thời điểm công bố.
+Không coi nhiều AI cùng đồng ý là bằng chứng. Khi nguồn mâu thuẫn, giữ lại sự khác biệt, tên nguồn và thời điểm công bố.
 
-## 6. Giới hạn và an toàn
+## 6. Ranh giới và an toàn
 
-- Product Owner là người chuyển nội dung giữa NotebookLM và AI Conversation.
-- Không giả định các công cụ tự đồng bộ, tự gọi nhau hoặc chia sẻ context.
-- Không đưa transcript riêng tư, dữ liệu cá nhân, secret hoặc source code private vào dịch vụ/repository không được phép.
-- Transcript AI là nội dung cần kiểm định, không phải nguồn chứng cứ để tự xác nhận kết luận.
-- Không ép đồng thuận khi bằng chứng bất định hoặc nguồn mâu thuẫn.
-- Không tạo API key, bật billing, cài extension hoặc cấp quyền browser chỉ vì quy trình này được mô tả.
-- Chỉ công bố brief/decision đã được Product Owner duyệt và làm sạch lên GitHub Public.
+- NotebookLM và AI Conversation không tự chia sẻ context theo mặc định.
+- Product Owner là người chuyển prompt/kết quả giữa ChatGPT Web, NotebookLM và AI Conversation.
+- Số lượng participant do Product Owner quyết định theo phiên.
+- Không ép đồng thuận; không dùng đa số phiếu thay cho bằng chứng.
+- Không gửi transcript riêng tư, secret, dữ liệu cá nhân hoặc source code private tới provider chưa được phép.
+- Chỉ đưa brief/decision đã được Product Owner duyệt và làm sạch lên GitHub Public.
+- Không tạo API key, bật billing, cài extension hoặc cấp quyền browser chỉ bởi đặc tả này.
 
 ## 7. Tài liệu liên quan
 
 - [Quy trình vận hành Ban tham mưu AI](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
 - [Hướng dẫn sử dụng luồng nghiên cứu](../../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
-- [Đặc tả Tầng 2 — AI Conversation](tier-2-ai-conversation.md).
+- [Kiến trúc Tầng 2 — AI Conversation](tier-2-ai-conversation.md).
 - [Kiến trúc tổng thể năm tầng](../factory-architecture.md).
-- [AI Workflow](../../operations/ai-coordination/AI_WORKFLOW.md).

@@ -156,8 +156,8 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới năm tầng và dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC:** chatbot tạo đúng hai prompt; Prompt 1 cho NBLM tìm SRC, Prompt 2 cho AI Conversation và chỉ gửi sau Giai đoạn 1.
-- **Tầng 2 — AI Advisory Council:** PO chủ trì; ChatGPT phân tích sâu, Gemini phản biện, DeepSeek tham gia và tổng hợp. Membership do PO chọn.
+- **Tầng 1 — Idea & SRC:** chatbot tạo đồng thời P1 NBLM SRC Evidence Discovery và P2 AI Council Debate & Evidence Review; P1 chạy trước, P2 đặt ở Conversation Topic.
+- **Tầng 2 — AI Advisory Council:** Message to agents nhận SRC Evidence Pack ở Round 3; 4 rounds + Final Summary Round. ChatGPT, DeepSeek, Grok, Qwen tranh luận; Gemini Web tổng hợp cuối.
 - **Tầng 3 — Builder:** AI Studio Build tạo scaffold/prototype khi cần; PO review artifact.
 - **Tầng 4 — Platform Enablement:** chuẩn bị và kiểm chứng nền tảng cho Tầng 5; không làm backlog hoặc hoàn thiện sản phẩm.
 - **Tầng 5 — AI Organization & SDLC:** Paperclip quản trị organization/Agent; LangGraph điều phối workflow; Workforce thực thi; Runtime/AI Access kết nối model/tool; QA gates kiểm soát; Product Delivery bàn giao.

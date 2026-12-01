@@ -48,7 +48,7 @@ PO kiểm tra kết quả. Đây là danh sách nguồn ứng viên và thông t
 
 Prompt 2 dùng trong AI Conversation, gồm:
 - Câu hỏi, bối cảnh, mục tiêu, phạm vi, ràng buộc và tiêu chí giống Prompt 1.
-- Placeholder **[DÁN KẾT QUẢ SRC DISCOVERY TỪ NOTEBOOKLM VÀO ĐÂY]**.
+- Kết thúc toàn bộ phần chỉ dẫn Prompt 2 bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**. Đây là dòng kết cố định, không thay bằng placeholder hoặc diễn đạt lại; PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu này. Không đặt thêm chỉ dẫn nào sau câu kết.
 - Yêu cầu AI kiểm tra URL/tài liệu gốc nếu có thể truy cập; đánh dấu nguồn không truy cập được, không rõ ngày hoặc không đủ căn cứ.
 - Yêu cầu phân biệt FACT, INFERENCE, ASSUMPTION và RECOMMENDATION; tìm thêm nguồn khi cần và ghi rõ nguồn bổ sung.
 - Yêu cầu participant phân tích độc lập, phản biện chéo, trả lời phản biện và điều chỉnh kết luận.

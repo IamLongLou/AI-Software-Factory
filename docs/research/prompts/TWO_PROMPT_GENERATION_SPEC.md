@@ -2,63 +2,80 @@
 
 **Nguồn chuẩn:** chatbot Tầng 1–2 · **Quy tắc:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Writing Standard](../../governance/writing-standard.md).
 
-## 0. Chuẩn toàn cục
+## 1. Đầu ra và trình tự
 
-Mọi prompt phải truyền AI Rulebook cho chatbot nhận prompt bằng Global Instruction hoặc nội dung tương đương; không chỉ nêu tên triết lý. Không giả định AI đã đọc GitHub/history nếu chưa xác minh.
+Mỗi vấn đề tạo **đúng hai prompt cùng lúc**, cùng Research ID và Research Contract:
+1. **P1 — NBLM SRC Evidence Discovery:** tìm nguồn và trích xuất bằng chứng.
+2. **P2 — AI Council Debate & Evidence Review:** mở hội đồng trong AI Conversation.
 
-## 1. Đầu ra bắt buộc
+Chạy P1 trước. Sau khi PO kiểm tra SRC Evidence Pack, dùng P2 ở Conversation Topic và đặt toàn bộ SRC Evidence Pack vào Message to agents. Không tạo Prompt 3, Research Command thứ hai hoặc Council Handoff.
 
-Mỗi vấn đề tạo **đúng hai prompt trong cùng một lần**:
-1. **P1 — NBLM/Gemini Notebook:** SRC Discovery.
-2. **P2 — AI Conversation:** Hội đồng phân tích, phản biện và tiếp tục sau Giai đoạn 1.
+## 2. P1 — NBLM: Research Evidence Assistant
 
-Chỉ xuất hai khối theo thứ tự P1 → P2. Không thêm Research Contract, SRC Discovery Command, Research Command, Council Handoff, P3, lời giới thiệu hoặc phần tổng kết. Contract là dữ liệu nền tích hợp gọn vào hai prompt.
+NBLM chỉ làm nhiệm vụ nghiên cứu dựa trên nguồn, không phải hội đồng cố vấn hoặc người quyết định kiến trúc.
 
-## 2. Triết lý Tinh-gọn-mạnh
+- **Source Discovery:** ưu tiên nguồn sơ cấp/chính thức: documentation, specifications, standards, API/SDK docs, changelog/release notes, repository chính chủ và nghiên cứu gốc; bổ sung nguồn thứ cấp uy tín khi cần.
+- **Evidence Extraction:** trích xuất nội dung nguồn thực sự xác nhận, điều kiện, capability, version/status, giới hạn và trade-off; ghi vị trí trích dẫn/trang/heading nếu có.
+- **Claim–Source Mapping:** ánh xạ câu hỏi/claim → nguồn → bằng chứng hỗ trợ/phản bác/giới hạn → nội dung nguồn chưa chứng minh.
+- **Conflict & Gap Detection:** phát hiện nguồn mâu thuẫn, khác phiên bản/thời điểm/phạm vi, claim chưa đủ bằng chứng và truy vấn/domain cần tìm tiếp.
+- Không viết executive conclusion, proposal, ranking, lựa chọn kiến trúc hoặc recommendation cuối; không suy luận của mình thành nội dung nguồn; không ép các nguồn thành một kết luận thống nhất.
 
-**Viết ít, hiểu nhanh, giải quyết nhiều:** tối đa hóa vấn đề được giải quyết trên mỗi câu/dòng; không tối đa hóa độ dài. Nếu 10 dòng chỉ cần 1–2 dòng để truyền đủ ý thì dùng 1–2 dòng. Ngắn nhưng không mất nghĩa.
+**Đầu ra duy nhất: SRC Evidence Pack**
+A. Source Register: tên, tổ chức/tác giả, loại nguồn, URL trực tiếp, ngày/version/status, sơ cấp/thứ cấp, lý do liên quan.  
+B. Claim–Evidence Map: câu hỏi/claim, nguồn, bằng chứng hỗ trợ/phản bác/giới hạn, vị trí trích dẫn và điều nguồn chưa chứng minh.  
+C. Conflicts & Gaps: nguồn mâu thuẫn/khác version hoặc phạm vi, câu hỏi còn thiếu, search query/domain đề xuất.  
+D. Handoff Notes: tối đa 5 câu hỏi/bằng chứng đáng để hội đồng kiểm tra; không kết luận thay hội đồng.
 
-- **BLUF:** kết luận/nhiệm vụ lên đầu; sau đó mới nêu lý do, ràng buộc, dữ liệu và đầu ra.
-- **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → chi tiết cần thiết.
-- **Cắt chữ:** bỏ lời dẫn, từ đệm, ý lặp, định nghĩa hiển nhiên và tính từ/trạng từ rỗng; dùng động từ chủ động thay danh từ hóa.
-- **Mật độ:** mỗi câu mang dữ kiện, hành động, điều kiện, tiêu chí hoặc đầu ra; gộp ý liên quan nếu vẫn rõ.
-- **Scannability:** câu trực tiếp, đoạn ngắn, nhãn có nghĩa; dùng bảng khi cần so sánh, không biến prompt thành checklist dài.
-- **Giữ nghĩa:** không xóa scope, constraint, exception, evidence, dissent hoặc điều kiện nghiệm thu để đạt ít chữ.
-- **Rà từng câu:** không thêm giá trị thì bỏ; trùng ý thì gộp; còn mơ hồ thì viết lại.
+Không bịa nguồn, URL, quote, ngày, version hoặc capability. Ghi rõ khi không truy cập/xác minh được. PO kiểm tra nguồn và nội dung trước khi chuyển sang AI Conversation.
 
-Chỉ giữ context ảnh hưởng đến câu hỏi, tiêu chí hoặc quyết định; không bê nguyên project context vào prompt.
+### Ngưỡng P1
 
-## 3. P1 — NBLM: ngưỡng ký tự
+- Ngưỡng vận hành nội bộ: 3.200 ký tự; mục tiêu 2.500–2.700 để chừa 15–20% an toàn.
+- Đây là kinh nghiệm thử nghiệm của PO, không phải giới hạn chính thức của Google.
+- Ưu tiên claim quan trọng và nguồn có giá trị; bỏ diễn giải lặp, không bỏ metadata/evidence thiết yếu. Đếm ký tự trước khi xuất prompt.
 
-- **Ngưỡng nội bộ:** 3.200 ký tự cho toàn bộ P1; đây là thử nghiệm của PO, không phải giới hạn chính thức của Google.
-- **Mục tiêu:** 2.500–2.700 ký tự, chừa khoảng an toàn 15–20%; không viết sát trần.
-- Chỉ gồm: vấn đề/context cốt yếu; mục tiêu/câu hỏi; scope; tiêu chí chọn nguồn; format đầu ra.
-- Ưu tiên nguồn chính thức/sơ cấp; tìm cả bằng chứng ủng hộ/phản biện. Mỗi nguồn: tên, tổ chức/tác giả, ngày/phiên bản, URL, loại nguồn, giá trị và giới hạn.
-- Không tìm được nguồn trực tiếp: trả Search Brief có query/domain; không bịa nguồn/URL.
-- P1 chỉ làm SRC Discovery, không biến thành báo cáo nghiên cứu dài hoặc tách command.
-- Khi vượt ngưỡng, cắt context phụ/câu hỏi trùng/diễn giải; giữ vấn đề, tiêu chí nguồn và metadata bắt buộc. Đếm ký tự trước khi xuất.
+## 3. P2 — AI Conversation: Council Debate & Evidence Review
 
-## 4. P2 — AI Conversation: ngắn nhưng đủ lực
+P2 được tạo cùng P1 nhưng chỉ dùng sau khi P1 hoàn tất. P2 đặt trong **Conversation Topic**; không đặt SRC Evidence Pack ở trường này.
 
-Không có trần kỹ thuật; vẫn phải viết theo Tinh-gọn-mạnh. Tích hợp đủ các năng lực sau bằng câu lệnh ngắn, không cần giữ nguyên từng mục nếu có thể gộp:
+P2 phải truyền đủ vấn đề PO, mục tiêu, scope, context cần thiết, tiêu chí thành công, vai trò và quy tắc debate; yêu cầu hội đồng:
+- **Round 1–2 — Independent Position & Cross-Review:** hình thành nhận định, phân tích và phản biện độc lập dựa trên vấn đề/context; không giả định hoặc tự bịa nội dung SRC sẽ nhận sau.
+- **Round 3 — Evidence Review:** nhận SRC Evidence Pack từ trường Message to agents; kiểm tra xuất xứ, ngày/version/status, phạm vi và vị trí bằng chứng; đối chiếu từng claim, xác định supported/contradicted/limited/unverified.
+- **Round 4 — Rebuttal & Revision:** trả lời phản biện mạnh nhất; sửa, bổ sung hoặc giữ nhận định có căn cứ; giữ bất đồng chưa giải quyết, không ép đồng thuận.
+- **Final Summary Round:** Gemini Web tổng hợp toàn bộ kết quả; Summarizer không tham gia bốn round debate.
 
-- **Contract + timing:** cùng Research ID/scope với P1; tạo cùng lúc nhưng chỉ gửi sau Giai đoạn 1; không đoán SRC/transcript tương lai.
-- **Continuation:** đọc history thật; lập Continuity Map ngắn về SRC, luận điểm, evidence, dissent và open issues; tiếp tục phần còn thiếu, không reset/lặp.
-- **Roles:** ChatGPT phân tích sâu; Gemini độc lập phản biện; DeepSeek vừa debate vừa tổng hợp cuối; membership khác theo PO.
-- **Deep review:** kiểm claim, nguồn/ngày/phiên bản, giả định, phản ví dụ, phương án, trade-off và risk; ưu tiên điểm tác động cao/bằng chứng yếu.
-- **Evidence discipline:** tách FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED, RECOMMENDATION; giữ dissent, không dùng majority vote thay bằng chứng.
-- **Output:** kết luận/khuyến nghị + confidence, evidence, options/trade-offs, consensus/dissent, risk/open issues và quyết định cần PO.
-- **Missing context:** nêu chính xác phần thiếu, yêu cầu Continuation Packet; không giả vờ đã đọc.
+### Vai trò hiện tại
 
-P2 không có trần kỹ thuật, nhưng phải cô đọng như P1: không viết dài chỉ vì có chỗ; gộp yêu cầu liên quan, bỏ lời dẫn/lặp/checklist hình thức. Chỉ giữ độ dài cần thiết để AI hiểu vai trò, tiếp tục đúng history, phân tích sâu, phản biện và kiểm chứng; mỗi câu phải đóng góp trực tiếp vào kết quả.
+- **ChatGPT — Lead Analyst:** phân tích sâu, logic, giả định, kiến trúc, trade-off và rủi ro.
+- **DeepSeek — Critical Reviewer:** tìm lỗ hổng, phản ví dụ, mâu thuẫn và điểm thiếu căn cứ.
+- **Grok — Independent Challenger:** lập trường độc lập, thách thức đồng thuận, đề xuất phương án khác.
+- **Qwen — Technical Reviewer:** tính khả thi kỹ thuật, chi tiết triển khai, giới hạn và điều kiện vận hành.
+- **Gemini Web — Final Summarizer:** chỉ tổng hợp ở Final Summary Round; không là participant debate.
+- **Gemini Notebook/NBLM:** chỉ thực hiện P1; không đồng nhất với Gemini Web Summarizer.
+
+### Cấu hình UI đã thống nhất
+
+- Rounds = **4**: mỗi AI trả lời một lượt trong mỗi round, **cộng một Final Summary Round riêng**.
+- Message to agents = toàn bộ SRC Evidence Pack đã được PO kiểm tra.
+- Round in which the message is delivered = **3**: UI mô tả message được gửi cho tất cả agents ở đầu round đã chọn.
+- Conversation Topic = P2.
+- Participants = ChatGPT, DeepSeek, Grok, Qwen.
+- Summarizer = Gemini Web.
+
+Message to agents phải được điền trước khi bắt đầu cuộc họp; không giả định có thể sửa hoặc chèn thêm nội dung tùy ý sau khi phiên đã chạy. UI label không tự chứng minh delivery/history/payload đã hoạt động đúng; cần PoC.
+
+## 4. Bằng chứng, tổng hợp và quyết định
+
+Mọi AI phải phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; claim quan trọng gắn evidence cụ thể; không khẳng định quá nguồn. Hội đồng có thể bác bỏ hoặc giữ nhận định ban đầu nếu lập luận và bằng chứng cho phép. Majority vote không thay evidence.
+
+Gemini Summary phải nêu kết luận, căn cứ/SRC, đóng góp từng participant, consensus/dissent, claim đã thay đổi và lý do, trade-off, confidence, risk, open issues, PoC và quyết định cần PO. Summary là đề xuất; PO quyết định cuối cùng.
 
 ## 5. Kiểm tra trước khi xuất
 
-- Đúng 2 khối P1 → P2; không có đầu ra thứ ba.
-- Cùng Research ID, vấn đề, mục tiêu và scope.
+- Đúng hai prompt, cùng Research ID/Contract; không có command/handoff/P3.
+- P1 chỉ tạo SRC Evidence Pack, không tự kết luận hoặc chọn phương án.
 - P1 ≤ 3.200 ký tự; mục tiêu 2.500–2.700.
-- P2 không dự đoán SRC/history; chỉ gửi sau Giai đoạn 1.
-- P2 yêu cầu đọc history và continuation, không reset.
-- Hai prompt không có câu lặp, lời dẫn hoặc nội dung không phục vụ quyết định; P2 không được biến thành bài diễn giải dài.
-
-**Format:** tiêu đề P1 + nội dung; tiêu đề P2 + nội dung. Không thêm phần giải thích.
+- P2 là Council Debate & Evidence Review, không phải continuation sau phase 1.
+- P2 đặt ở Conversation Topic; P1 result đặt ở Message to agents, delivery Round 3.
+- Rounds = 4 cộng Final Summary Round; Gemini chỉ tổng hợp cuối.
+- Bảo toàn evidence, dissent, giới hạn và các điểm chưa xác minh.

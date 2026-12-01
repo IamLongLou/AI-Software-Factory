@@ -395,7 +395,7 @@ Phân biệt cấp độ:
 
 Dùng mô hình **Hybrid có kiểm soát (Phương án B)**: Paperclip + LangGraph + Integration Bridge + Execution Gateway + Agent Runtime cô lập. Web AI chỉ tham vấn ở Tầng 2 hoặc review thủ công ngoài luồng nếu PO chủ động yêu cầu.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     T2["Tầng 2: AI Advisory Council"] -->|"Product Brief / Decision"| P["Paperclip: Organization Control Plane"]
     T3["Tầng 3: Builder tùy chọn"] -.->|"Builder Artifact"| P
@@ -408,7 +408,7 @@ flowchart TD
     GH --> PO["Product Owner Approval"]
     L -->|"Execution Result + Audit Log"| B
     B --> P
-\`\`\`
+```
 
 ### 18.4. Ownership và nguồn trạng thái
 

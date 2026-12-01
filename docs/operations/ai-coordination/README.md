@@ -14,18 +14,18 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng chuẩn được đề xuất theo thứ tự **ChatGPT Web chuẩn bị hai prompt → NotebookLM nghiên cứu/trả lời → AI Conversation phản biện → ChatGPT tổng hợp → Product Owner phê duyệt**.
+Luồng manual-first được đề xuất: **ChatGPT Web chuẩn bị hai prompt → NotebookLM trả lời → AI Conversation tranh biện với membership do Product Owner chọn → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → Product Owner phê duyệt**.
 
-1. Product Owner đưa câu hỏi ban đầu lên ChatGPT Web.
-2. ChatGPT Web tạo NotebookLM Research Prompt và AI Advisory Council Prompt (có placeholder để chèn kết quả NotebookLM).
-3. Product Owner gửi Research Prompt cùng SRC phù hợp vào NotebookLM.
-4. NotebookLM trả lời trước, trích dẫn nguồn, nêu giới hạn/câu hỏi cần phản biện và đặt Council Handoff ngắn ở đầu câu trả lời.
-5. Product Owner sao chép Council Handoff, ghép với Council Prompt, rồi đưa vào AI Conversation.
-6. Product Owner quyết định số lượng và danh sách AI participant cho phiên; các participant phản biện độc lập, song song.
-7. ChatGPT tổng hợp tất cả phản hồi, xử lý bất đồng và viết kết luận/summary. Product Owner phê duyệt kết quả.
-8. Chỉ đưa claim trở lại NotebookLM khi cần kiểm tra SRC bổ sung.
+1. ChatGPT Web tạo NotebookLM Research Prompt và AI Advisory Council Prompt.
+2. Product Owner gửi Research Prompt và SRC vào NotebookLM; NotebookLM trả lời, nêu căn cứ/giới hạn/câu hỏi phản biện và đặt Council Handoff ngắn ở đầu.
+3. Product Owner ghép Council Handoff với Council Prompt và đưa vào AI Conversation.
+4. Product Owner chọn số lượng và danh sách AI participant cho từng phiên; các AI cùng đọc và phản biện lập luận của nhau qua các vòng có giới hạn.
+5. ChatGPT được giao lượt phân tích chuyên sâu hơn; DeepSeek vẫn tham gia tranh biện và đảm nhiệm Summary cuối.
+6. Product Owner xem xét, yêu cầu làm rõ nếu cần và phê duyệt.
 
-Đây là quy trình manual-first. Không giả định ChatGPT Web tự động tham gia Hội đồng; Product Owner phải chọn/bind ChatGPT trong AI Conversation nếu muốn nó vừa phản biện độc lập vừa tổng hợp. NotebookLM và AI Conversation chưa được coi là tích hợp tự động. Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
+Nếu ChatGPT hết phiên, DeepSeek có thể tổng hợp kết quả hiện có và phải ghi rõ phần phân tích sâu còn thiếu. Nếu DeepSeek không khả dụng, Product Owner chọn người tổng hợp thay thế. Không giả định NotebookLM và AI Conversation đã tích hợp tự động.
+
+Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
 
 ## Bộ nhớ vận hành AI Team
 

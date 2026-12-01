@@ -88,12 +88,11 @@ Cả bốn khối phải dùng chung câu hỏi, bối cảnh, phạm vi và ti�
 
 Khối A là **đặc tả nghiên cứu đầy đủ để tham chiếu**, không phải nội dung cần dán nguyên văn vào ô chat NotebookLM. Chỉ dán khối B (Discovery) hoặc C (Research) tại đúng giai đoạn; khối D gửi cho AI Advisory Council.
 
-Google không công bố giới hạn ký tự cố định cho ô chat prompt thông thường. Vì vậy, Factory dùng ngưỡng vận hành bảo thủ, không phải giới hạn chính thức của Google:
-- B – SRC Discovery: mục tiêu tối đa 700 ký tự.
-- C – mỗi Research Command: mục tiêu tối đa 700 ký tự.
-- Nếu NotebookLM báo quá dài: rút xuống 300–450 ký tự và chia thành các lượt nhỏ.
-- Chia nghiên cứu thành 3 lượt ngắn: phát hiện/so sánh; tình huống/luồng/trách nhiệm; khuyến nghị/rủi ro/Council Handoff.
-- Giữ nguyên yêu cầu nghiên cứu đầy đủ làm checklist; không cố nhồi toàn bộ checklist vào một prompt.
+PO đã thử nghiệm một đoạn văn bản dài khoảng 3.919 ký tự và NotebookLM chấp nhận. Vì vậy, áp dụng giới hạn nội bộ **tối đa 3.200 ký tự cho mỗi nội dung thực sự gửi vào ô chat NotebookLM**, tính cả dấu cách, dấu câu, tab, ký tự đặc biệt và xuống dòng. Ngưỡng này thấp hơn mẫu thử khoảng 18,35%, tạo khoảng an toàn 15–20%; đây là mức vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức do Google công bố.
+
+**Chỉ NotebookLM chịu giới hạn này.** Không áp dụng cho prompt do ChatGPT, Gemini, DeepSeek hoặc AI khác tạo/nhận; không áp dụng cho master research brief khối A hoặc Council Prompt. Các AI khác vẫn phải giữ đầy đủ cấu trúc và deliverables.
+
+Nếu nội dung gửi NotebookLM vượt 3.200 ký tự, chia thành nhiều lượt nối tiếp và giữ đủ yêu cầu bằng checklist. Không xóa tiêu chí hoặc đầu ra nghiên cứu để ép vừa một lượt. Nếu NotebookLM vẫn từ chối một lượt ngắn hơn giới hạn, tiếp tục chia nhỏ theo phản hồi thực tế.
 
 ## 3. Bước 2 — Tìm SRC khi NotebookLM chưa có nguồn
 

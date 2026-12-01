@@ -1,6 +1,6 @@
-# PoC — Scheduled Prompt 2 trong AI Conversation
+# LEGACY PoC — Scheduled Prompt 2 Continuation
 
-**Trạng thái:** Chưa xác minh · Chỉ thử nghiệm; manual-first vẫn là luồng chuẩn.
+**Trạng thái:** Đã superseded bởi [Scheduled SRC Evidence Pack PoC](scheduled-src-evidence-message-poc.md). Chỉ giữ để truy vết thiết kế continuation cũ; không dùng làm workflow hiện hành.
 
 ## 1. Giả thuyết
 

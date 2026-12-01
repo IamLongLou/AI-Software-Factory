@@ -219,3 +219,12 @@
 - Ghi rõ các hành vi AI Conversation extension chưa được xác minh và các tiêu chí PoC; không giả định resume/history/payload behavior.
 - Ghi nhận Google đổi tên NotebookLM thành Gemini Notebook ngày 2026-07-16; cập nhật thuật ngữ nhưng giữ tên cũ để tương thích Prompt 1 hiện có.
 - Chỉ cập nhật tài liệu/nghiên cứu/đặc tả; không triển khai extension, browser automation, API, credential, billing hoặc local execution.
+
+
+## 2026-12-01 — Chuẩn hóa độ cô đọng và đầu ra đúng hai prompt
+
+- Bổ sung nguồn chuẩn `TWO_PROMPT_GENERATION_SPEC.md`: mỗi vấn đề chỉ xuất Prompt 1 cho NBLM và Prompt 2 cho AI Conversation; không có Research Contract/command/handoff/prompt thứ ba thành khối riêng.
+- Đặt ngưỡng vận hành Prompt 1 là 3.200 ký tự, mục tiêu 2.500–2.700 để chừa 15–20% an toàn; ghi rõ đây là ngưỡng thử nghiệm nội bộ, không phải giới hạn chính thức của Google.
+- Prompt 2 không có trần kỹ thuật nhưng bắt buộc cô đọng, mật độ thông tin cao; giữ vai trò, continuation từ history thật, evidence, dissent và Summary cuối, bỏ lặp/lời dẫn/văn thừa.
+- Đồng bộ AI_CONTEXT, File Map, kiến trúc, operating model, runbook, hướng dẫn PO và Note-thao-luan; sửa chỉ dẫn cũ yêu cầu dán SRC sau Prompt 2.
+- Chỉ cập nhật tài liệu; không thay đổi runtime, extension, API, credential, billing hoặc source code sản phẩm.

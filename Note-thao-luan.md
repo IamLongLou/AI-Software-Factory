@@ -1,0 +1,329 @@
+# NOTE THẢO LUẬN – AI SOFTWARE FACTORY
+
+> **Mục đích:** Tập hợp và lưu giữ đầy đủ nội dung nghiên cứu từ NotebookLM và các cuộc trao đổi, phản biện của AI Advisory Council để Product Owner (PO) dễ dàng sao chép, đối chiếu và tiếp tục thảo luận.
+>
+> **Phạm vi:** Đây là working note phục vụ nghiên cứu và thảo luận. Nội dung trong file chưa phải quyết định kiến trúc chính thức. Chỉ PO mới có quyền phê duyệt quyết định.
+>
+> **Nguyên tắc quan trọng:** Lưu nguyên văn các câu trả lời; không cắt xén, tóm tắt hoặc viết lại nội dung gốc. Ghi chú biên tập của PO phải tách riêng và ghi rõ.
+
+---
+
+## 1. Quy tắc lưu trữ và sử dụng
+
+1. **Giữ nguyên nội dung AI trả lời:** Dán toàn bộ câu trả lời, gồm tiêu đề, bảng, sơ đồ, trích dẫn, URL, code block, phụ lục, cảnh báo và nội dung phản biện. Không chỉ giữ phần kết luận.
+2. **Lưu prompt đi cùng câu trả lời:** Mỗi đầu ra cần có prompt/yêu cầu đã gửi để có thể tái hiện bối cảnh.
+3. **Ghi rõ nguồn:** Ghi tên AI/công cụ, model hoặc phiên bản nếu biết, ngày giờ, vòng thảo luận và vai trò.
+4. **Không trộn đầu ra:** Mỗi AI có phần riêng. Không gộp nhiều câu trả lời thành một bản khiến mất dấu nguồn.
+5. **Giữ cả bất đồng:** Lưu các ý kiến trái chiều, phản ví dụ, giả định, rủi ro và câu hỏi chưa giải quyết; không chỉ lưu điểm đồng thuận.
+6. **Phân biệt candidate SRC và SRC đã được PO thêm:** Nguồn do AI đề xuất trong SRC Discovery chỉ là nguồn ứng viên. Chỉ ghi là SRC đã đưa vào NotebookLM sau khi PO kiểm tra và chủ động thêm.
+7. **Không biến đề xuất thành quyết định:** NotebookLM Report, ý kiến từng AI, ChatGPT Deep Analysis và DeepSeek Summary đều là đầu vào tham khảo, mang trạng thái PROPOSED. Không tự động cập nhật chúng thành quyết định chính thức.
+8. **PO quyết định cuối cùng:** Chỉ cập nhật mục quyết định sau khi PO xác nhận rõ ràng.
+9. **Không lưu bí mật:** Không dán API key, mật khẩu, token, cookie, private key hoặc thông tin xác thực. Kiểm tra và loại bỏ bí mật trước khi commit.
+10. **Lịch sử có thể truy vết:** Không âm thầm ghi đè nội dung của phiên cũ. Tạo phiên mới hoặc thêm đính chính có thời điểm và lý do.
+
+---
+
+## 2. Danh mục phiên thảo luận
+
+| Session ID | Ngày | Chủ đề | Trạng thái | Liên kết / ghi chú |
+|---|---|---|---|---|
+| ASF-RESEARCH-YYYYMMDD-01 | YYYY-MM-DD | | Đang nghiên cứu | |
+
+> Mỗi phiên mới nên có Session ID riêng. Sao chép mẫu từ mục 3 trở đi để tạo phiên mới; không ghi đè phiên đã hoàn thành.
+
+---
+
+# PHIÊN THẢO LUẬN
+
+## 3. Thông tin phiên
+
+| Trường | Nội dung |
+|---|---|
+| Session ID | ASF-RESEARCH-YYYYMMDD-01 |
+| Ngày bắt đầu | YYYY-MM-DD |
+| Chủ đề | |
+| Câu hỏi nghiên cứu | |
+| Phạm vi | |
+| Product Owner | |
+| NotebookLM Notebook | |
+| Trạng thái | Đang nghiên cứu / Chờ phản biện / Chờ PO quyết định / Đã kết thúc |
+| AI tham gia | ChatGPT / Gemini / DeepSeek / AI khác |
+| Tài liệu liên quan | URL, issue, PR hoặc file |
+
+## 4. Yêu cầu và prompt nghiên cứu ban đầu
+
+### 4.1. Bối cảnh, câu hỏi và yêu cầu nghiên cứu
+
+[Dán nguyên văn yêu cầu nghiên cứu ban đầu của PO tại đây.]
+
+### 4.2. NotebookLM Research Prompt
+
+[Dán nguyên văn prompt NotebookLM đầy đủ, bao gồm bối cảnh, vấn đề, yêu cầu nghiên cứu, tiêu chí lựa chọn và định dạng kết quả.]
+
+### 4.3. AI Advisory Council Prompt
+
+[Dán nguyên văn prompt dùng chung để gửi cho ChatGPT, Gemini, DeepSeek và các AI tham gia.]
+
+---
+
+## 5. SRC Discovery – Tìm nguồn
+
+### 5.1. Prompt / Discovery Command
+
+[Dán nguyên văn SRC Discovery Command.]
+
+### 5.2. NỘI DUNG NGUYÊN VĂN – KẾT QUẢ SRC DISCOVERY
+
+[Dán toàn bộ danh sách nguồn ứng viên, thông tin nguồn, URL, lý do đề xuất và ghi chú xác minh. Không tự suy đoán hoặc bổ sung metadata chưa được xác minh.]
+
+### 5.3. Nguồn PO đã kiểm tra và thêm vào NotebookLM
+
+| # | Tên nguồn | Tổ chức / Tác giả | Ngày xuất bản / cập nhật | URL | Primary / Secondary | Ngày PO thêm vào NotebookLM | Ghi chú |
+|---:|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+
+### 5.4. Nguồn bị loại hoặc cần xác minh
+
+| Nguồn | Lý do loại / điểm cần xác minh | Người kiểm tra | Ngày |
+|---|---|---|---|
+| | | | |
+
+---
+
+## 6. NotebookLM Research – Báo cáo nghiên cứu
+
+### 6.1. Thông tin lần chạy
+
+| Trường | Nội dung |
+|---|---|
+| Thời điểm chạy | |
+| Research Command | |
+| Notebook / SRC đã sử dụng | |
+| Số nguồn trong NotebookLM | |
+| Ghi chú giới hạn nghiên cứu | |
+
+### 6.2. NỘI DUNG NGUYÊN VĂN – NOTEBOOKLM
+
+> Dán toàn bộ câu trả lời của NotebookLM. Giữ nguyên Council Handoff, phân tích chi tiết, bảng so sánh, sơ đồ kiến trúc, trích dẫn, URL, phụ lục và mọi lưu ý về giới hạn nguồn.
+
+[ DÁN TOÀN BỘ CÂU TRẢ LỜI NOTEBOOKLM TẠI ĐÂY ]
+
+---
+
+## 7. AI Advisory Council – Thành phần và nguyên tắc phiên
+
+### 7.1. Thành phần tham gia
+
+| AI | Model / phiên bản | Vai trò | Ngày giờ nhận câu trả lời |
+|---|---|---|---|
+| ChatGPT | | Lead Deep Analyst | |
+| Gemini | | Council Participant | |
+| DeepSeek | | Lead Synthesizer | |
+| AI khác | | Council Participant | |
+
+### 7.2. Brief / prompt gửi chung
+
+[Dán nội dung brief chung và các ràng buộc đã gửi cho Council.]
+
+### 7.3. Nguyên tắc vận hành
+
+- Vòng đầu: từng AI phân tích độc lập cùng một brief, không bị dẫn dắt bởi câu trả lời của AI khác.
+- Các vòng tiếp theo: AI phản biện chéo các luận điểm, nêu bằng chứng, phản ví dụ, giả định và rủi ro.
+- ChatGPT tham gia độc lập, sau đó thực hiện phân tích sâu, kiểm tra logic, giả định, mâu thuẫn và các điểm còn thiếu.
+- DeepSeek tổng hợp toàn bộ ý kiến và các vòng tranh luận thành Summary cuối.
+- DeepSeek Summary và ChatGPT recommendation đều là đề xuất, không phải quyết định.
+- PO có quyền phê duyệt cuối cùng.
+
+---
+
+## 8. Vòng 1 – Ý kiến độc lập
+
+### 8.1. ChatGPT
+
+**Model / phiên bản:**  
+**Ngày giờ:**  
+**Prompt đã gửi:**
+
+[Dán nguyên văn prompt.]
+
+**NỘI DUNG NGUYÊN VĂN – CHATGPT**
+
+[Dán toàn bộ câu trả lời.]
+
+### 8.2. Gemini
+
+**Model / phiên bản:**  
+**Ngày giờ:**  
+**Prompt đã gửi:**
+
+[Dán nguyên văn prompt.]
+
+**NỘI DUNG NGUYÊN VĂN – GEMINI**
+
+[Dán toàn bộ câu trả lời.]
+
+### 8.3. DeepSeek
+
+**Model / phiên bản:**  
+**Ngày giờ:**  
+**Prompt đã gửi:**
+
+[Dán nguyên văn prompt.]
+
+**NỘI DUNG NGUYÊN VĂN – DEEPSEEK**
+
+[Dán toàn bộ câu trả lời.]
+
+### 8.4. AI khác
+
+Sao chép cấu trúc này cho từng AI bổ sung.
+
+**Tên AI / Model:**  
+**Ngày giờ:**  
+**Prompt đã gửi:**
+
+[Dán nguyên văn prompt.]
+
+**NỘI DUNG NGUYÊN VĂN**
+
+[Dán toàn bộ câu trả lời.]
+
+---
+
+## 9. Các vòng phản biện chéo
+
+> Tạo một mục riêng cho mỗi vòng. Lưu cả prompt phản biện lẫn toàn bộ câu trả lời của từng AI.
+
+### 9.1. Vòng phản biện 1
+
+**Bối cảnh / prompt đã gửi:**
+
+[Dán nguyên văn.]
+
+**ChatGPT – NỘI DUNG NGUYÊN VĂN**
+
+[Dán toàn bộ câu trả lời.]
+
+**Gemini – NỘI DUNG NGUYÊN VĂN**
+
+[Dán toàn bộ câu trả lời.]
+
+**DeepSeek – NỘI DUNG NGUYÊN VĂN**
+
+[Dán toàn bộ câu trả lời.]
+
+**AI khác – NỘI DUNG NGUYÊN VĂN**
+
+[Dán toàn bộ câu trả lời.]
+
+### 9.2. Vòng phản biện 2
+
+[Dùng lại cấu trúc vòng 1.]
+
+### 9.3. Các vòng tiếp theo
+
+Sao chép cấu trúc trên và đánh số liên tục. Không bỏ qua vòng tranh luận nào đã diễn ra.
+
+---
+
+## 10. ChatGPT – Lead Deep Analyst
+
+### 10.1. Prompt yêu cầu phân tích chuyên sâu
+
+[Dán nguyên văn prompt.]
+
+### 10.2. NỘI DUNG NGUYÊN VĂN – CHATGPT DEEP ANALYSIS
+
+[Dán toàn bộ phân tích chuyên sâu, bao gồm luận điểm độc lập, kiểm chứng, phản ví dụ, rủi ro, điểm đồng thuận/bất đồng và khuyến nghị.]
+
+---
+
+## 11. DeepSeek – Lead Synthesizer
+
+### 11.1. Prompt yêu cầu tổng hợp
+
+[Dán nguyên văn prompt tổng hợp, kèm những đầu vào đã gửi cho DeepSeek.]
+
+### 11.2. NỘI DUNG NGUYÊN VĂN – DEEPSEEK SUMMARY
+
+[Dán toàn bộ Summary cuối cùng. Không thay bằng bản tóm tắt do người khác viết.]
+
+---
+
+## 12. Đánh giá riêng của Product Owner
+
+> Đây là ghi chú của PO, không phải đầu ra nguyên văn của AI.
+
+### 12.1. Điểm đồng thuận
+
+- 
+
+### 12.2. Điểm bất đồng
+
+- 
+
+### 12.3. Luận điểm cần kiểm chứng thêm
+
+- 
+
+### 12.4. Giả định và rủi ro còn tồn tại
+
+- 
+
+### 12.5. Câu hỏi cần đưa sang vòng nghiên cứu / Council tiếp theo
+
+- 
+
+---
+
+## 13. Quyết định của Product Owner
+
+**Trạng thái:** Chưa quyết định / Chấp thuận / Chấp thuận có điều kiện / Bác bỏ / Cần nghiên cứu thêm
+
+### 13.1. Quyết định
+
+[Chỉ ghi sau khi PO xác nhận.]
+
+### 13.2. Căn cứ quyết định
+
+[Liệt kê các SRC, bằng chứng, phản biện và trade-off làm căn cứ.]
+
+### 13.3. Phạm vi ảnh hưởng
+
+[Liệt kê tầng, capability, quy trình hoặc tài liệu chịu ảnh hưởng.]
+
+### 13.4. Việc cần thực hiện tiếp
+
+| # | Công việc | Người phụ trách | Trạng thái | Liên kết |
+|---:|---|---|---|---|
+| 1 | | | | |
+
+### 13.5. Liên kết quyết định chính thức
+
+> Chỉ điền sau khi PO phê duyệt và cập nhật vào tài liệu kiến trúc / ADR chính thức.
+
+- Tài liệu kiến trúc:
+- ADR:
+- Issue / PR:
+- Commit:
+
+---
+
+## 14. Lịch sử cập nhật
+
+| Ngày giờ | Người cập nhật | Nội dung | Phiên / vòng |
+|---|---|---|---|
+| YYYY-MM-DD HH:mm | | Khởi tạo ghi chú | |
+
+---
+
+## 15. Kết thúc phiên
+
+- **Trạng thái phiên:** Đang mở / Tạm dừng / Đã kết thúc.
+- **Kết quả chính:** [Ghi ngắn gọn; không thay thế nội dung nguyên văn ở các mục trên.]
+- **Câu hỏi còn mở:** [Liệt kê.]
+- **Session tiếp theo:** [Session ID hoặc chủ đề tiếp theo.]
+
+---
+
+**Nhắc lại:** Đây là kho thảo luận và tư liệu làm việc, không phải nguồn quyết định chính thức. Không tự ý đưa đề xuất của bất kỳ AI nào thành quyết định kiến trúc đã được phê duyệt.

@@ -168,15 +168,16 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR, Issues/Projects và evidence.
 - **Execution Security:** policy xuyên tầng theo MEM-007; Gateway chưa triển khai. Paperclip approval/LangGraph interrupt không thay thế OS isolation.
 
-## 13. Chuẩn biên tập tài liệu
+## 13. Chuẩn viết Markdown — BLUF, cô đọng, dễ quét
 
-**Ngắn nhưng không mơ hồ; ít chữ nhưng không mất thông tin.**
+**Mục tiêu:** người đọc nắm kết luận và hành động trước; chi tiết đủ để hiểu, quyết định và kiểm chứng.
 
-- Đặt kết luận, quyết định hoặc hành động lên trước; một đoạn/mục chỉ phục vụ một mục đích.
-- Mỗi câu/bullet phải thêm thông tin hoặc ràng buộc; gộp ý liên quan, bỏ lời dẫn, câu hiển nhiên, lặp ý và kết luận nhắc lại.
-- Ưu tiên từ ngữ cụ thể, bảng cho dữ liệu cần so sánh và liên kết tới nguồn chuẩn thay vì sao chép nội dung.
-- Giữ nguyên dữ kiện, ID, ngày/phiên bản, ngưỡng, URL, điều kiện, rủi ro, bất đồng, trạng thái và bằng chứng. **Cô đọng không đồng nghĩa với khái quát hóa hoặc lược mất yêu cầu.**
-- Không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu gốc theo cách làm mất khả năng kiểm chứng; chỉ sửa phần diễn giải thừa.
-- Changelog, archive, ADR và hồ sơ quyết định là lịch sử truy vết: không viết lại để làm đẹp; chỉ đính chính sai sót có ghi nhận.
-- Mỗi tài liệu chỉ giữ nội dung thuộc trách nhiệm của nó; nội dung chi tiết đã có nguồn chuẩn thì dẫn link, không lặp lại.
+- **BLUF:** đưa kết luận/quyết định/yêu cầu lên đầu; sau đó mới nêu tác động, lý do, dữ liệu và phụ lục.
+- **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → phụ lục/nguồn. Không bắt người đọc đi qua quá trình suy luận mới thấy kết luận.
+- **Cắt chữ:** bỏ từ đệm, câu dẫn, tính từ/trạng từ rỗng, ý lặp và giải thích hiển nhiên. Chuyển danh từ hóa thành động từ chủ động; ưu tiên câu khẳng định trực diện, chủ thể rõ.
+- **Một câu = một ý có giá trị:** gộp các ý liên quan khi vẫn dễ hiểu; không kéo câu dài đến mức khó quét. Mỗi đoạn tối đa 2–3 câu, mỗi mục có một nhiệm vụ.
+- **Bố cục:** dùng heading mô tả đúng nội dung; bullet cho danh sách hành động/điều kiện; bảng cho dữ liệu cần so sánh; in đậm có chọn lọc từ khóa hoặc quyết định. Tránh tường văn bản và lạm dụng bảng/bold.
+- **Không mất nghĩa:** giữ nguyên quyết định, yêu cầu, ràng buộc, ngoại lệ, số liệu, ID, ngày/phiên bản, URL, risk, dissent, trạng thái và evidence. Ngắn hơn nhưng không được mơ hồ.
+- **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới tài liệu chi tiết thay vì chép lại.
+- **Ngoại lệ lịch sử/kỹ thuật:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn theo cách làm mất khả năng truy vết. Changelog/archive là hồ sơ lịch sử; không viết lại để làm đẹp, chỉ đính chính có ghi nhận.
 

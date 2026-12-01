@@ -16,13 +16,15 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 Luồng manual-first: **ChatGPT Web chuẩn bị SRC Discovery & Research Prompt + Council Prompt → NotebookLM/PO tìm, chọn và thêm SRC → NotebookLM nghiên cứu grounded → AI Conversation tranh biện với membership do PO chọn → ChatGPT phân tích sâu hơn → DeepSeek tổng hợp → PO phê duyệt**. Nếu Notebook trống, phải discovery nguồn trước; không yêu cầu báo cáo grounded khi chưa có SRC. Council Handoff mặc định 120–200 từ.
 
-1. ChatGPT Web tạo NotebookLM Research Prompt và AI Advisory Council Prompt.
-2. Nếu Notebook chưa có SRC, Product Owner dùng Discover sources/Web research nếu có hoặc Search Brief để tìm ứng viên; PO kiểm tra và tự thêm nguồn được chọn.
-3. Sau khi có SRC, Product Owner chạy Research Command; NotebookLM trả lời grounded, nêu căn cứ/giới hạn/câu hỏi phản biện và đặt Council Handoff 120–200 từ ở đầu.
-4. Product Owner ghép Council Handoff với Council Prompt và đưa vào AI Conversation.
-4. Product Owner chọn số lượng và danh sách AI participant cho từng phiên; các AI cùng đọc và phản biện lập luận của nhau qua các vòng có giới hạn.
-5. ChatGPT được giao lượt phân tích chuyên sâu hơn; DeepSeek vẫn tham gia tranh biện và đảm nhiệm Summary cuối.
-6. Product Owner xem xét, yêu cầu làm rõ nếu cần và phê duyệt.
+1. ChatGPT Web hoặc AI provider do PO chọn tạo bốn khối theo hợp đồng định dạng dùng chung: NotebookLM Research Prompt (5 mục), SRC Discovery Command, Research Command và AI Advisory Council Prompt.
+2. Nếu Notebook chưa có SRC, PO yêu cầu NotebookLM tìm nguồn qua Discover sources/Web research nếu có; nếu không, dùng Search Brief/truy vấn để tìm ứng viên.
+3. PO kiểm tra, chọn và tự thêm nguồn vào NotebookLM.
+4. Sau khi có SRC, PO chạy Research Command; NotebookLM trả lời theo đúng năm mục và deliverables, nêu căn cứ/giới hạn/câu hỏi phản biện, Council Handoff 120–200 từ ở đầu.
+5. PO ghép Council Handoff với Council Prompt và đưa vào AI Conversation; PO chọn membership theo từng phiên.
+6. Các AI cùng đọc và phản biện lẫn nhau qua các vòng có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối.
+7. PO xem xét, yêu cầu làm rõ nếu cần và phê duyệt.
+
+Lưu toàn bộ phản hồi gốc của NotebookLM và AI Council trong file làm việc riêng Note-thao-luan.md bên ngoài repository Public; không commit transcript thô hoặc nội dung chưa được duyệt.
 
 Nếu ChatGPT hết phiên, DeepSeek có thể tổng hợp kết quả hiện có và phải ghi rõ phần phân tích sâu còn thiếu. Nếu DeepSeek không khả dụng, Product Owner chọn người tổng hợp thay thế. Không giả định NotebookLM và AI Conversation đã tích hợp tự động.
 

@@ -14,17 +14,18 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng chuẩn hiện được đề xuất theo thứ tự **NotebookLM trước → ba AI phản biện độc lập song song → ChatGPT tổng hợp → Product Owner phê duyệt**.
+Luồng chuẩn được đề xuất theo thứ tự **ChatGPT Web chuẩn bị hai prompt → NotebookLM nghiên cứu/trả lời → AI Conversation phản biện → ChatGPT tổng hợp → Product Owner phê duyệt**.
 
-1. Product Owner đưa câu hỏi và SRC phù hợp vào NotebookLM.
-2. NotebookLM trả lời trước, nêu căn cứ/giới hạn/câu hỏi cần phản biện và đặt Council Handoff ngắn ở đầu câu trả lời.
-3. Product Owner ưu tiên sao chép Council Handoff, rồi ghép với câu hỏi ban đầu và câu hỏi NotebookLM thành một Council Brief.
-4. Gửi cùng brief tới ChatGPT, Gemini và DeepSeek để đánh giá độc lập, song song.
-5. Khi đủ ba báo cáo, chuyển hai báo cáo Gemini/DeepSeek vào ChatGPT sau khi ChatGPT đã hoàn tất quan điểm độc lập; ChatGPT đối chiếu và viết kết luận/summary.
-6. Product Owner xem xét, yêu cầu làm rõ nếu cần và phê duyệt kết quả.
-7. Chỉ đưa claim trở lại NotebookLM khi cần kiểm tra bổ sung bằng SRC; không cần chuyển toàn bộ transcript.
+1. Product Owner đưa câu hỏi ban đầu lên ChatGPT Web.
+2. ChatGPT Web tạo NotebookLM Research Prompt và AI Advisory Council Prompt (có placeholder để chèn kết quả NotebookLM).
+3. Product Owner gửi Research Prompt cùng SRC phù hợp vào NotebookLM.
+4. NotebookLM trả lời trước, trích dẫn nguồn, nêu giới hạn/câu hỏi cần phản biện và đặt Council Handoff ngắn ở đầu câu trả lời.
+5. Product Owner sao chép Council Handoff, ghép với Council Prompt, rồi đưa vào AI Conversation.
+6. Product Owner quyết định số lượng và danh sách AI participant cho phiên; các participant phản biện độc lập, song song.
+7. ChatGPT tổng hợp tất cả phản hồi, xử lý bất đồng và viết kết luận/summary. Product Owner phê duyệt kết quả.
+8. Chỉ đưa claim trở lại NotebookLM khi cần kiểm tra SRC bổ sung.
 
-Đây là quy trình manual-first. NotebookLM và AI Conversation chưa tích hợp trực tiếp; không giả định có tự động đồng bộ, broadcast hoặc gọi chéo giữa các tab. Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
+Đây là quy trình manual-first. Không giả định ChatGPT Web tự động tham gia Hội đồng; Product Owner phải chọn/bind ChatGPT trong AI Conversation nếu muốn nó vừa phản biện độc lập vừa tổng hợp. NotebookLM và AI Conversation chưa được coi là tích hợp tự động. Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
 
 ## Bộ nhớ vận hành AI Team
 
@@ -50,7 +51,7 @@ Các tệp chính:
 ## Tài liệu dùng chung
 
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — vai trò, vòng đời, Git, review, kiểm thử, bảo mật và tài nguyên.
-- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt theo thứ tự NotebookLM trước, sau đó mở Council.
+- [HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) — hướng dẫn tiếng Việt: ChatGPT tạo hai prompt, NotebookLM trả lời, sau đó mở Council.
 - [QUY_TRINH_BAN_THAM_MUU.md](QUY_TRINH_BAN_THAM_MUU.md) — runbook vai trò, vòng phản biện độc lập song song và tổng hợp cuối của ChatGPT.
 - [Đặc tả luồng nghiên cứu Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) — nguồn chuẩn về hai đầu ra, trình tự chuyển nội dung và vòng đối chiếu.
 - [../../reference/file-map.md](../../reference/file-map.md) — chức năng từng file Markdown và nguồn chuẩn theo loại thông tin.

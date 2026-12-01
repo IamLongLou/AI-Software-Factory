@@ -168,16 +168,18 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR, Issues/Projects và evidence.
 - **Execution Security:** policy xuyên tầng theo MEM-007; Gateway chưa triển khai. Paperclip approval/LangGraph interrupt không thay thế OS isolation.
 
-## 13. Chuẩn viết Markdown — BLUF, cô đọng, dễ quét
+## 13. Triết lý Tinh-gọn-mạnh — chuẩn viết Markdown
 
-**Mục tiêu:** người đọc nắm kết luận và hành động trước; chi tiết đủ để hiểu, quyết định và kiểm chứng.
+**Mục tiêu:** tối đa hóa thông tin và giá trị trong từng câu; người đọc nắm kết luận trong vài giây nhưng vẫn đủ dữ kiện để hiểu, quyết định và kiểm chứng.
 
-- **BLUF:** đưa kết luận/quyết định/yêu cầu lên đầu; sau đó mới nêu tác động, lý do, dữ liệu và phụ lục.
-- **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → phụ lục/nguồn. Không bắt người đọc đi qua quá trình suy luận mới thấy kết luận.
-- **Cắt chữ:** bỏ từ đệm, câu dẫn, tính từ/trạng từ rỗng, ý lặp và giải thích hiển nhiên. Chuyển danh từ hóa thành động từ chủ động; ưu tiên câu khẳng định trực diện, chủ thể rõ.
-- **Một câu = một ý có giá trị:** gộp các ý liên quan khi vẫn dễ hiểu; không kéo câu dài đến mức khó quét. Mỗi đoạn tối đa 2–3 câu, mỗi mục có một nhiệm vụ.
-- **Bố cục:** dùng heading mô tả đúng nội dung; bullet cho danh sách hành động/điều kiện; bảng cho dữ liệu cần so sánh; in đậm có chọn lọc từ khóa hoặc quyết định. Tránh tường văn bản và lạm dụng bảng/bold.
-- **Không mất nghĩa:** giữ nguyên quyết định, yêu cầu, ràng buộc, ngoại lệ, số liệu, ID, ngày/phiên bản, URL, risk, dissent, trạng thái và evidence. Ngắn hơn nhưng không được mơ hồ.
-- **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới tài liệu chi tiết thay vì chép lại.
-- **Ngoại lệ lịch sử/kỹ thuật:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn theo cách làm mất khả năng truy vết. Changelog/archive là hồ sơ lịch sử; không viết lại để làm đẹp, chỉ đính chính có ghi nhận.
+1. **BLUF — kết luận trước:** mở đầu bằng kết luận/yêu cầu/hành động; sau đó xếp tác động, lý do, dữ liệu và phụ lục.
+2. **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → nguồn/phụ lục. Không buộc người đọc đi qua quá trình suy luận mới thấy kết luận.
+3. **Cắt chữ mạnh tay:** bỏ từ đệm, lời dẫn, tính từ/trạng từ rỗng, ý lặp và giải thích hiển nhiên. Dùng động từ chủ động thay danh từ hóa; ưu tiên câu khẳng định, chủ thể rõ.
+4. **Mật độ thông tin:** mỗi câu/bullet phải thêm dữ kiện, quyết định, điều kiện, hành động hoặc bằng chứng. Gộp ý liên quan nếu vẫn dễ đọc; không kéo câu thành đoạn khó quét.
+5. **Bố cục dễ quét:** đoạn tối đa 2–3 câu; heading nêu kết luận/chủ đề; bullet cho hành động/điều kiện; bảng cho so sánh/tham số; in đậm có chọn lọc. Không lạm dụng bảng hoặc bold.
+6. **Giữ nguyên nghĩa:** không bỏ quyết định, yêu cầu, ngoại lệ, số liệu, ID, ngày/phiên bản, URL, risk, dissent, trạng thái hay evidence. Ngắn hơn nhưng không mơ hồ.
+7. **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới nguồn chi tiết thay vì sao chép.
+8. **Bảo toàn hồ sơ:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn làm mất khả năng truy vết. Changelog/archive là lịch sử; chỉ đính chính có ghi nhận.
+
+Áp dụng mặc định cho README, hướng dẫn, overview, architecture, workflow, policy và báo cáo. Với tài liệu kỹ thuật/kiểm chứng, ưu tiên tính chính xác và khả năng tái hiện; không ép giảm dung lượng nếu chi tiết là cần thiết.
 

@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 70 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
+**Phạm vi:** 75 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -19,7 +19,8 @@
 | Loại thông tin | File chịu trách nhiệm chính | Không dùng thay thế bằng |
 |---|---|---|
 | Ý đồ, mục đích và hướng phát triển Factory | [VISION_AND_DIRECTION.md](../overview/vision-and-direction.md) | Changelog hoặc tài liệu phiên |
-| Quy tắc bắt buộc cho AI trong toàn repository | [AI_CONTEXT.md](../../AI_CONTEXT.md) | README hoặc mô tả công cụ |
+| Quy tắc bắt buộc cho AI trong toàn repository | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md), [Global Writing Standard](../governance/writing-standard.md) | README hoặc mô tả công cụ |
+| Chuẩn viết cho mọi câu trả lời và artifact AI | [Global Writing Standard](../governance/writing-standard.md) | Chỉ dẫn riêng của provider hoặc prompt đơn lẻ |
 | Quyết định đã được Product Owner phê duyệt | [APPROVED_DECISIONS.md](../operations/ai-coordination/memory/APPROVED_DECISIONS.md) | OPEN_TOPICS, đề xuất hoặc biên bản nghiên cứu |
 | Trạng thái hiện tại toàn Factory | [docs/operations/factory-state.md](../operations/factory-state.md) | Changelog, session log hoặc PR chưa merge |
 | Trạng thái hiện tại của một project | [PROJECT_STATE.md](../../projects/telegram-auto-backup/PROJECT_STATE.md) của project đó | Handoff archive hoặc ROADMAP |

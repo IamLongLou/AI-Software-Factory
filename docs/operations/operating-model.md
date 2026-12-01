@@ -11,7 +11,7 @@ PO quyết định mục tiêu, scope, ưu tiên, kiến trúc trọng yếu, qu
 
 | Tầng | Việc chính | Đầu ra / cổng |
 |---|---|---|
-| **1 — Idea & SRC Research** | Chatbot tạo đồng thời P1 NBLM SRC Evidence Discovery + P2 AI Council Debate & Evidence Review. PO chạy P1 trước và kiểm tra SRC Evidence Pack. | Hai prompt + SRC Evidence Pack đã kiểm tra. |
+| **1 — Idea & SRC Research** | Chatbot tạo đồng thời P1 NotebookLM SRC Evidence Discovery + P2 AI Council Debate & Evidence Review. PO chạy P1 trước và kiểm tra SRC Evidence Pack. | Hai prompt + SRC Evidence Pack đã kiểm tra. |
 | **2 — AI Advisory Council** | Conversation Topic nhận P2; Message to agents nhận SRC Evidence Pack, delivery Round 3. 4 rounds + Final Summary Round; ChatGPT, DeepSeek, Grok, Qwen debate; Gemini Web tổng hợp cuối. | Advisory Report với evidence/dissent; PO duyệt brief/decision. |
 | **3 — Builder (tùy chọn)** | Tạo scaffold/prototype/initial source khi phù hợp; review source, dependency, license, secret và build/test. | Builder Artifact đã review hoặc bỏ qua. |
 | **4 — Platform Enablement** | Kiểm kê, cài/configure, bảo mật và kiểm chứng host, IDE, runtime, Paperclip, LangGraph, Bridge, Provider/Model, GitHub integration và Gateway. | Factory Operational Readiness Package; **không làm sản phẩm**. |
@@ -28,7 +28,7 @@ Không đồng nhất Product Handover với Operational Readiness. Tầng 4 ch�
 
 ## 4. NotebookLM, GitHub và artifact
 
-**NotebookLM/Gemini Notebook** thực hiện SRC Evidence Discovery và tạo Evidence Pack; không viết kết luận thay hội đồng, không phê duyệt, không tự sửa GitHub hoặc đồng bộ trực tiếp với AI Conversation. PO chuyển pack thủ công vào Message to agents. **Gemini Web Summarizer** là vai trò riêng, chỉ tổng hợp cuối phiên.
+**NotebookLM** thực hiện SRC Evidence Discovery và tạo Evidence Pack; không viết kết luận thay hội đồng, không phê duyệt, không tự sửa GitHub hoặc đồng bộ trực tiếp với AI Conversation. PO chuyển pack thủ công vào Message to agents. **Gemini Web Summarizer** là vai trò riêng, chỉ tổng hợp cuối phiên.
 
 **GitHub** là System of Record cho approved brief/decision, source, branch, commit, PR, Issues/Projects, Actions và evidence.
 

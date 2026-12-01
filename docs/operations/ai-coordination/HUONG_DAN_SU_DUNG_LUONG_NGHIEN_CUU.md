@@ -8,7 +8,7 @@
 
 ## 1. Luồng thao tác
 
-**Câu hỏi ban đầu → ChatGPT Web tạo hai prompt → NotebookLM trả lời → ghép kết quả NotebookLM với Council Prompt → AI Conversation tranh biện → DeepSeek tổng hợp → Product Owner phê duyệt.**
+**Câu hỏi ban đầu → ChatGPT Web tạo SRC Discovery & Research Prompt + Council Prompt → tìm/chọn/thêm SRC → NotebookLM nghiên cứu grounded → ghép Council Handoff → AI Conversation tranh biện → ChatGPT phân tích sâu → DeepSeek tổng hợp → PO phê duyệt.**
 
 Product Owner chọn số lượng và danh sách AI participant cho mỗi phiên. ChatGPT được giao phân tích sâu hơn; DeepSeek là người tổng hợp Summary cuối.
 
@@ -51,7 +51,7 @@ Không giả vờ đã đọc SRC hoặc xác minh dữ kiện chưa được cu
 
 Nếu NotebookLM báo sổ tay chưa có SRC, đừng yêu cầu nó tiếp tục viết báo cáo grounded. Dùng phần SRC Discovery trong prompt:
 
-1. Nếu có **Discover sources/Web research**, dán yêu cầu khám phá nguồn vào chức năng đó.
+1. Nếu có **Discover sources/Web research**, dán yêu cầu: “Hãy tìm 8–12 SRC cho [RESEARCH QUESTION], ưu tiên nguồn chính thức/sơ cấp, documentation/specification, tiêu chuẩn và nghiên cứu gốc. Với mỗi nguồn ghi tiêu đề, tổ chức/tác giả, ngày, URL, loại nguồn và lý do liên quan. Đánh dấu nguồn sơ cấp/thứ cấp; chỉ đề xuất ứng viên, không khẳng định đã thêm vào Notebook.”
 2. Nếu không có, dùng Search Brief và các truy vấn tìm kiếm mà prompt yêu cầu NotebookLM tạo ra để PO tự tìm nguồn.
 3. Xem danh sách ứng viên, kiểm tra tổ chức/tác giả, ngày, URL, tính sơ cấp, độ liên quan và khả năng truy cập.
 4. PO chọn nguồn và tự thêm chúng vào NotebookLM. Không cần thêm tất cả kết quả.
@@ -99,7 +99,7 @@ Quy trình khuyến nghị:
 
 Không để tranh luận vô hạn. Mặc định một vòng độc lập, một vòng phản biện, một vòng trả lời phản biện và một lượt phân tích sâu của ChatGPT. PO có thể mở thêm vòng nếu có finding cụ thể.
 
-## 8. Bước 7 — DeepSeek viết Summary cuối
+## 9. Bước 8 — DeepSeek viết Summary cuối
 
 DeepSeek phải đọc toàn bộ Council Brief và lịch sử tranh luận, rồi tổng hợp:
 

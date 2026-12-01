@@ -14,24 +14,18 @@ Thư mục này chứa các tài liệu điều phối dùng chung cho toàn Fac
 
 ## Quy trình nghiên cứu và tham mưu Tầng 1–2
 
-Luồng manual-first: **giữ nguyên Prompt 1 hiện có → PO kiểm tra SRC Discovery → chatbot chuẩn bị Prompt 2 → gửi Prompt 2 theo một hoặc nhiều phần → gửi nguyên văn SRC theo một hoặc nhiều phần → PO xác nhận đủ → AI nghiên cứu/phản biện → ChatGPT phân tích sâu → DeepSeek tổng hợp → PO phê duyệt**. NotebookLM chỉ làm SRC Discovery; không có Research Command lần hai hoặc Council Handoff.
+Luồng chuẩn: **PO Problem → chatbot tạo đồng thời Prompt 1 + Prompt 2 → Prompt 1 chạy SRC Discovery → đưa SRC vào AI Conversation → thảo luận Giai đoạn 1 → gửi Prompt 2 → tiếp tục Giai đoạn 2 → DeepSeek tổng hợp → PO quyết định**.
 
-1. Prompt 1 hiện có cho NotebookLM được giữ nguyên; không viết lại chỉ vì thay đổi cách gửi dữ liệu tới AI Conversation.
-2. PO chạy Prompt 1, kiểm tra SRC Discovery và giữ nguyên kết quả nguồn.
-3. Chatbot tạo Prompt 2 cho AI Advisory Council. Phần chỉ dẫn Prompt 2 kết thúc bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**.
-4. PO gửi Prompt 2 vào AI Conversation. Nếu dài, chia thành các tin nhắn `PROMPT 2 — PHẦN x/N`, giữ nguyên nội dung và thứ tự.
-5. PO gửi toàn bộ SRC Discovery nguyên văn thành các tin nhắn riêng `SRC DISCOVERY — PHẦN x/N`; không cần dán chung với Prompt 2.
-6. AI chỉ xác nhận đã nhận từng phần; không nghiên cứu hoặc tranh biện khi PO chưa xác nhận đủ.
-7. Sau khi các phần đã được xác nhận, PO gửi **“ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU”**. Tín hiệu này không phải prompt thứ ba.
-8. Các AI kiểm tra nguồn, phân tích độc lập, phản biện có giới hạn; ChatGPT phân tích sâu hơn, DeepSeek tổng hợp Summary cuối và PO phê duyệt.
+- Prompt 1 dành cho Gemini Notebook (NotebookLM/NBLM) SRC Discovery.
+- Prompt 2 dành cho AI Advisory Council Continuation; được tạo ngay từ đầu nhưng chỉ gửi sau khi Giai đoạn 1 đã hoàn tất.
+- Giai đoạn 1 nhận vấn đề/Research Contract và toàn bộ SRC trong Conversation Topic/ngữ cảnh khởi tạo. Không gửi Prompt 2 trước.
+- Prompt 2 không giả định biết SRC hoặc transcript; khi nhận, AI phải đọc history thực tế, lập Continuity Map và tiếp tục, không reset.
+- Nếu extension không cho gửi tiếp sau final summary hoặc không cấp đủ history, dùng Continuation Packet có Research Contract, SRC, transcript giai đoạn 1, summary và Prompt 2 nguyên văn.
+- Hội đồng hiện tại PO muốn dùng: ChatGPT (Lead Deep Researcher), Gemini/Gehihi (Independent Researcher/Challenger), DeepSeek (participant + Lead Synthesizer). Các user khác có thể chọn membership khác.
+- DeepSeek phải vừa là participant vừa là Summarizer nếu muốn nó tranh luận và viết kết luận.
 
-Mục tiêu khởi đầu 5.000–8.000 ký tự/tin nhắn là heuristic thận trọng, không phải giới hạn kỹ thuật chính thức đã xác minh của Extension/Atlas. Nếu partial input, mismatch hoặc timeout, dừng, kiểm tra lịch sử chat và gửi lại đúng phần lỗi; không retry mù. Ngưỡng 3.200 ký tự chỉ áp dụng cho nội dung gửi NotebookLM.
+Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [nghiên cứu thiết kế hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md), [đặc tả tạo Prompt 2](../../research/prompts/AI_ADVISORY_COUNCIL_CONTINUATION_PROMPT_SPEC.md), [runbook](QUY_TRINH_BAN_THAM_MUU.md) và [hướng dẫn PO](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
 
-Lưu toàn bộ Prompt 1, Prompt 2, nhật ký chia phần, phản hồi gốc của NotebookLM và AI Council trong Note-thao-luan.md ở vị trí PO quản lý bên ngoài project sản phẩm. Không commit transcript thô hoặc nội dung chưa được duyệt lên repository công khai.
-
-Nếu ChatGPT hết phiên, DeepSeek có thể tổng hợp kết quả hiện có và phải ghi rõ phần phân tích sâu còn thiếu. Nếu DeepSeek không khả dụng, PO chọn người tổng hợp thay thế. Không giả định NotebookLM và AI Conversation đã tích hợp tự động.
-
-Xem [đặc tả luồng Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md), [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) và [runbook Ban tham mưu](QUY_TRINH_BAN_THAM_MUU.md).
 
 ## Bộ nhớ vận hành AI Team
 

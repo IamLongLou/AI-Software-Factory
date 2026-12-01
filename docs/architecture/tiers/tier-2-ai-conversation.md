@@ -72,17 +72,25 @@ Người dùng có thể tham gia, ngắt lời, pause, stop hoặc kết thúc 
 
 ### 3.4 Membership linh hoạt, phân tích sâu và tổng hợp cuối
 
-- Product Owner chọn số lượng và danh sách AI participant cho từng room/session; không hard-code Hội đồng có đúng ba thành viên.
-- **ChatGPT — Lead Deep Analyst:** khi được chọn làm participant, ChatGPT tham gia vòng độc lập và các vòng tranh biện như các AI khác, đồng thời được giao một lượt phân tích chuyên sâu hơn về logic, giả định, phản ví dụ, trường hợp biên, trade-off và hệ quả/rủi ro bậc hai.
-- **DeepSeek — Lead Synthesizer:** DeepSeek cũng tham gia phân tích và phản biện; sau các vòng tranh biện, DeepSeek nhận toàn bộ nội dung được phép của phiên và viết báo cáo tổng hợp/Summary cuối.
-- Các AI participant khác vẫn phản biện bình đẳng, đọc và trả lời lập luận của nhau. Không chỉ thu ba báo cáo độc lập rồi ghép lại; cần có các lượt Cross-Review và Rebuttal có giới hạn.
-- ChatGPT Web ở bước chuẩn bị prompt không tự động là participant; Product Owner phải chọn/bind ChatGPT vào room nếu muốn nó tham gia phân tích sâu.
-- DeepSeek là đầu mối tổng hợp mặc định để phiên không phụ thuộc vào việc ChatGPT còn phiên. Nếu ChatGPT không khả dụng, DeepSeek vẫn có thể tổng hợp nhưng phải nêu rõ thiếu phần phân tích sâu của ChatGPT. Nếu DeepSeek không khả dụng, Product Owner chọn người thay thế.
-- Phân công “ChatGPT phân tích sâu hơn” là yêu cầu về độ sâu/đầu ra và một lượt xem xét bổ sung; không bảo đảm khả năng cấp compute/token nội bộ của provider.
-- Không dùng đa số phiếu để xác định đúng/sai. DeepSeek phải giữ lại bất đồng có căn cứ, không ưu tiên quan điểm của chính mình và không coi tổng hợp là quyết định được phê duyệt.
-- Membership, role, status và kết quả từng participant phải được ghi nhận theo phiên.
-- Runbook chi tiết: [QUY_TRINH_BAN_THAM_MUU.md](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
+- Product Owner chọn số lượng và danh sách AI participant cho từng room/session; không hard-code Hội đồng toàn Factory chỉ có ba thành viên.
+- Cấu hình cốt lõi PO hiện tại muốn dùng là **ChatGPT + Gemini (Gehihi) + DeepSeek**. Đây là profile của PO, không phải giới hạn membership cho người dùng khác.
+- **ChatGPT — Lead Deep Researcher / Lead Deep Analyst:** participant đầy đủ; được giao độ sâu nghiên cứu cao nhất, thêm một lượt phân tích chuyên sâu về logic, giả định, phản ví dụ, trường hợp biên, trade-off, hệ quả bậc hai, rủi ro và điều kiện khiến khuyến nghị thay đổi.
+- **Gemini (Gehihi) — Independent Researcher / Challenger:** participant đầy đủ; nghiên cứu độc lập, đưa phương án thay thế, chất vấn giả định và phản biện cả ChatGPT lẫn DeepSeek.
+- **DeepSeek — Council Participant & Lead Synthesizer:** phải tham gia các vòng phân tích/phản biện như một participant bình đẳng; sau các vòng, DeepSeek viết báo cáo tổng hợp cuối.
+- Nếu giao diện Summarizer hiển thị Cassiopeia (chat.deepseek.com), chọn Cassiopeia làm Summarizer và đồng thời thêm DeepSeek vào danh sách participant. Summarizer-only không chứng minh DeepSeek đã tham gia tranh luận.
+- AI khác có thể được thêm theo nhu cầu PO. Vai trò là hợp đồng nhiệm vụ, không phải bảo đảm kỹ thuật về compute/token hoặc chất lượng nội tại của model.
+- Các AI đọc và phản hồi lập luận của nhau; không chỉ tạo báo cáo độc lập rồi ghép lại. Không dùng đa số phiếu thay bằng chứng và không ép đồng thuận.
+- ChatGPT ở bước tạo prompt không tự động là participant; PO phải chọn/bind ChatGPT nếu muốn nó tham gia.
+- DeepSeek là đầu mối tổng hợp mặc định nếu được PO chọn. Nếu không khả dụng, PO chọn người tổng hợp thay thế và Summary phải ghi rõ thay đổi.
+- Membership, role, status và kết quả từng participant được ghi nhận theo phiên.
 
+### 3.5 Luồng nghiên cứu hai prompt, hai giai đoạn
+
+- Chatbot tạo Prompt 1 cho Gemini Notebook SRC Discovery và Prompt 2 cho AI Advisory Council Continuation **cùng lúc**, dựa trên một Research Contract.
+- PO chạy Prompt 1 trước; đưa vấn đề gốc/Research Contract cùng SRC Discovery Results vào Conversation Topic/ngữ cảnh khởi tạo AI Conversation. Giai đoạn đầu diễn ra **khi Prompt 2 chưa được gửi**.
+- Sau khi cuộc thảo luận đầu tiên kết thúc, PO gửi Prompt 2 đã được tạo từ đầu. Prompt 2 yêu cầu AI đọc history thực tế, lập Continuity Map và tiếp tục từ những gì đã có; không giả định nội dung SRC/thảo luận, không làm lại từ đầu.
+- Nếu extension không cho gửi tiếp sau final summary hoặc không cấp history đầy đủ cho participant, dùng continuation session mới và chuyển Research Contract + SRC + transcript Giai đoạn 1 + Summary + Prompt 2. Không chỉ dựa vào summary nếu cần truy vết chi tiết.
+- Chi tiết chuẩn nằm trong [Đặc tả luồng Tầng 1–2](tier-1-2-research-council-workflow.md) và [Thiết kế hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md).
 
 ## 4. Context chung và chuyển tiếp giữa các tab
 

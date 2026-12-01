@@ -206,3 +206,16 @@
 - Bắt buộc quy trình hai chặng: SRC Discovery → PO kiểm tra/thêm SRC → Research theo đúng cấu trúc và deliverables.
 - Mỗi AI chuẩn bị bốn khối: NotebookLM Research Prompt, SRC Discovery Command, Research Command và AI Advisory Council Prompt.
 - Bổ sung hướng dẫn dùng Note-thao-luan.md riêng bên ngoài repository Public để lưu nguyên văn phản hồi NotebookLM và toàn bộ AI Council; không commit transcript thô.
+
+
+## 2026-12-01 — Thiết kế luồng hai prompt, hai giai đoạn AI Council Continuation
+
+- Chuẩn hóa một Research Contract dùng chung; chatbot tạo Prompt 1 cho Gemini Notebook (NotebookLM/NBLM) và Prompt 2 cho AI Advisory Council cùng một lần.
+- Đổi trình tự vận hành: Prompt 1 chạy trước; SRC Discovery Results cùng vấn đề PO mở Giai đoạn 1 trong AI Conversation; chỉ sau khi Giai đoạn 1 hoàn tất mới gửi Prompt 2 đã được tạo từ đầu.
+- Đặc tả Prompt 2 theo continuation contract: không giả định SRC hoặc transcript, đọc lịch sử thực tế khi được gửi, lập Continuity Map, tiếp tục nghiên cứu/phản biện và không reset.
+- Ghi nhận profile Hội đồng PO hiện tại: ChatGPT + Gemini (Gehihi) + DeepSeek; ChatGPT Lead Deep Researcher, Gemini Challenger, DeepSeek là participant và final synthesizer. Membership khác do PO chọn.
+- Phân biệt participant với Summarizer; nếu chọn Cassiopeia/DeepSeek làm Summarizer vẫn phải thêm DeepSeek vào danh sách participant.
+- Bổ sung fallback khi extension không cho gửi tiếp sau final summary: continuation session phải có Research Contract, SRC, transcript đầy đủ, summary và Prompt 2; không dựa riêng vào summary.
+- Ghi rõ các hành vi AI Conversation extension chưa được xác minh và các tiêu chí PoC; không giả định resume/history/payload behavior.
+- Ghi nhận Google đổi tên NotebookLM thành Gemini Notebook ngày 2026-07-16; cập nhật thuật ngữ nhưng giữ tên cũ để tương thích Prompt 1 hiện có.
+- Chỉ cập nhật tài liệu/nghiên cứu/đặc tả; không triển khai extension, browser automation, API, credential, billing hoặc local execution.

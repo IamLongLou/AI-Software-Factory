@@ -70,23 +70,22 @@ Vì repository này là Public:
 - Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
 - Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
 - AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
-- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): chatbot chỉ chuẩn bị đúng hai prompt — Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council. NotebookLM chỉ tìm/đề xuất SRC; PO kiểm tra kết quả, sau đó đưa kết quả SRC cùng Prompt 2 vào AI Conversation. Không có Research Command lần hai hoặc Council Handoff từ NotebookLM. Các AI participant kiểm tra nguồn gốc, phân tích độc lập, phản biện qua lại; ChatGPT được giao phân tích sâu hơn và DeepSeek đảm nhiệm Summary cuối. Membership do PO quyết định; Product Owner vẫn phê duyệt kết quả. Đây là runbook manual-first, không hàm ý tích hợp tự động đã triển khai.
+- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract; Prompt 1 cho Gemini Notebook (NotebookLM) SRC Discovery, Prompt 2 cho AI Advisory Council Continuation. PO chạy Prompt 1, đưa vấn đề/Research Contract cùng kết quả SRC vào AI Conversation để thảo luận Giai đoạn 1; chỉ sau khi giai đoạn này kết thúc mới gửi Prompt 2 để tiếp tục từ history thực tế. ChatGPT là Lead Deep Researcher, Gemini là Independent Researcher/Challenger, DeepSeek vừa tham gia vừa tổng hợp cuối; membership có thể thay đổi theo PO. Nếu extension không giữ history, dùng continuation packet có transcript + SRC + Prompt 2. Manual-first; chưa khẳng định extension hỗ trợ resume tự động.
 - AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
 
-## Quy ước thực thi prompt NotebookLM và tiếp nhận AI Conversation
+## Quy ước thực thi hai prompt và AI Conversation
 
-- **Giữ nguyên Prompt 1 hiện có:** khi thay đổi cách truyền tải dữ liệu vào AI Conversation, không tự viết lại, rút gọn, mở rộng hoặc đổi cấu trúc Prompt 1 — NotebookLM SRC Discovery.
-- Chỉ có hai prompt: Prompt 1 dành cho SRC Discovery trong NotebookLM; Prompt 2 dành cho AI Advisory Council. Không tạo Research Command, Council Handoff, prompt trung gian hoặc prompt thứ ba.
-- **Quy tắc kết thúc Prompt 2:** mọi Prompt 2 — AI Advisory Council phải giữ nguyên câu **“Và đây là nghiên cứu của NotebookLM:”** làm dòng cuối của phần chỉ dẫn. Câu này vẫn là dòng cuối Prompt 2, nhưng PO không bắt buộc dán kết quả SRC trong cùng một tin nhắn; kết quả được gửi nguyên văn ở các tin nhắn kế tiếp, có đánh số nếu cần.
-- Prompt 2 và SRC Discovery Results có thể được chia thành các tin nhắn đánh số. Chia phần chỉ là phương thức truyền tải một tài liệu logic, không làm phát sinh prompt hoặc giai đoạn nghiên cứu mới.
-- Trong khi tiếp nhận, AI chỉ xác nhận đúng phần đã nhận; không phân tích, tóm tắt, lập trường hoặc tranh biện trước khi PO xác nhận đủ dữ liệu.
-- Chỉ bắt đầu khi PO gửi đúng tín hiệu **“ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU”**. Đây là tín hiệu điều khiển phiên, không phải prompt thứ ba.
-- Chia phần tại ranh giới mục/tiểu mục khi có thể. Mục tiêu khởi đầu 5.000–8.000 ký tự/tin nhắn là heuristic vận hành thận trọng, không phải giới hạn chính thức hoặc đã xác minh của Atlas/Extension/AI Conversation. Khi có lỗi thì giảm kích thước; kiểm tra để không gửi thiếu hoặc trùng.
-- Nếu Extension báo partial input, mismatch hoặc timeout, dừng phần tiếp theo, kiểm tra nội dung thực tế và lịch sử chat, rồi gửi lại đúng phần lỗi. Không retry mù.
-- **Chỉ nội dung thực sự gửi vào ô chat NotebookLM** có giới hạn nội bộ tối đa **3.200 ký tự mỗi lượt**, tính cả dấu cách, tab, dấu câu, ký tự đặc biệt và ký tự xuống dòng. Mức này được suy ra từ mẫu thử khoảng 3.919 ký tự mà PO xác nhận NotebookLM chấp nhận; 3.200 ký tự thấp hơn khoảng 18,35% để chừa khoảng an toàn 15–20%.
-- Đây là quy ước vận hành dựa trên thử nghiệm của PO, không phải giới hạn chính thức do Google công bố.
-- **Không áp dụng giới hạn 3.200 ký tự NotebookLM cho ChatGPT, Gemini, DeepSeek, Atlas hoặc AI Conversation.** Không có giới hạn kỹ thuật Atlas/Extension đã được xác minh từ log hiện có.
-- Nếu Prompt 1 vượt 3.200 ký tự, có thể chia riêng nội dung tìm SRC thành nhiều lượt liên tiếp; không tạo thêm prompt Research.
+- Chatbot phải tạo đúng hai prompt cùng một lúc từ cùng Research Contract: Prompt 1 cho Gemini Notebook (tên cũ NotebookLM/NBLM) SRC Discovery; Prompt 2 cho AI Advisory Council Continuation.
+- Prompt 2 được tạo sẵn nhưng chỉ được gửi sau khi kết thúc thảo luận Giai đoạn 1; không được giả định trước kết quả SRC hay transcript. Khi nhận, AI đọc history thực tế, lập Continuity Map và tiếp tục, không reset.
+- Giai đoạn 1 khởi tạo bằng vấn đề PO/Research Contract và toàn bộ kết quả SRC trong Conversation Topic/ngữ cảnh của AI Conversation. **Không gửi Prompt 2 trước Giai đoạn 1.**
+- Không tạo prompt thứ ba, Research Command thứ hai hoặc Council Handoff. Không dùng câu kết cũ “Và đây là nghiên cứu của NotebookLM:” để chờ SRC vì SRC được gửi trước Prompt 2.
+- Profile hiện tại của PO: ChatGPT + Gemini (Gehihi) + DeepSeek. ChatGPT thực hiện phân tích sâu nhất; Gemini nghiên cứu độc lập và phản biện; DeepSeek tham gia toàn bộ debate rồi viết Summary cuối. AI khác tùy lựa chọn PO.
+- Nếu chọn Cassiopeia (chat.deepseek.com) ở Summarizer, phải thêm DeepSeek làm participant riêng; Summarizer-only không phải bằng chứng DeepSeek đã tranh luận.
+- Nếu extension không nhận thêm Prompt 2 sau final summary hoặc không truyền đủ history, dùng continuation session với Research Contract, SRC Discovery Results, transcript đầy đủ Giai đoạn 1, Summary và Prompt 2 nguyên văn.
+- Theo giao diện hiện quan sát: Rounds là số lượt mỗi AI trả lời trong từng vòng rồi final summary; Message to agents có round delivery và chỉ có khi Rounds từ 3 trở lên. Không coi field này là kênh gửi Prompt 2 hậu phiên. Cần PoC để xác minh.
+- Mục tiêu 5.000–8.000 ký tự/tin nhắn là heuristic gửi nội dung dài, không phải giới hạn kỹ thuật chính thức của AI Conversation/Atlas. Log partial input 32.777/36.399 không đủ chứng minh hard limit 32.777.
+- Ngưỡng nội bộ 3.200 ký tự cho mỗi nội dung gửi vào Gemini Notebook vẫn chỉ là quy ước từ thử nghiệm PO, không phải giới hạn chính thức của Google; không áp dụng cho AI Conversation.
+
 
 ## 7. Kỹ thuật và bằng chứng
 

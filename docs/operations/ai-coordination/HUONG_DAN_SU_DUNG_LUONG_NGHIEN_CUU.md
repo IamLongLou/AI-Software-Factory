@@ -1,58 +1,84 @@
-# Hướng dẫn sử dụng luồng nghiên cứu: 2 prompt, tiếp nhận nhiều phần
+# Hướng dẫn sử dụng luồng nghiên cứu: hai prompt, hai giai đoạn Hội đồng
 
-**Luồng:** Giữ nguyên Prompt 1 NotebookLM → PO kiểm tra SRC → gửi Prompt 2 vào AI Conversation → gửi SRC thành các phần → PO xác nhận đã gửi đủ → AI nghiên cứu và tranh biện → DeepSeek tổng hợp → PO quyết định.
+**Trình tự:** Tạo sẵn 2 prompt → chạy Prompt 1 → đưa kết quả SRC vào AI Conversation → Hội đồng thảo luận lần đầu → gửi Prompt 2 → Hội đồng tiếp tục → DeepSeek kết luận → PO quyết định.
 
-## 1. Yêu cầu chatbot tạo đúng hai prompt
+## 1. Đưa vấn đề cho chatbot
 
-Đưa câu hỏi, chủ đề, mục tiêu, bối cảnh và ràng buộc cho chatbot đang dùng. Yêu cầu chatbot tạo đúng hai prompt:
+Cung cấp câu hỏi/vấn đề PO, bối cảnh, mục tiêu, phạm vi, ràng buộc và kết quả mong muốn.
 
-1. **Prompt 1 — NotebookLM SRC Discovery:** dùng prompt hiện có, giữ nguyên. Không viết lại chỉ vì thay đổi cách gửi dữ liệu sang AI Conversation.
-2. **Prompt 2 — AI Advisory Council:** dùng trong AI Conversation; phần chỉ dẫn kết thúc bằng đúng câu **“Và đây là nghiên cứu của NotebookLM:”**.
+Yêu cầu chatbot tạo đúng hai prompt cùng lúc:
+- Prompt 1 — SRC Discovery cho Gemini Notebook (tên cũ NotebookLM/NBLM).
+- Prompt 2 — AI Advisory Council Continuation cho Hội đồng.
 
-Không tạo Research Command, Council Handoff, prompt trung gian hoặc prompt thứ ba.
+Hai prompt phải dùng chung một Research Contract/Research ID. Prompt 2 được tạo sẵn nhưng chưa gửi và không được đoán trước kết quả NotebookLM hay thảo luận của AI Conversation.
 
-## 2. Chạy Prompt 1 trong NotebookLM
+## 2. Chạy Prompt 1
 
-Dùng nguyên văn Prompt 1 đang có. NotebookLM tìm khoảng 8–12 nguồn ứng viên; ưu tiên nguồn chính thức/sơ cấp, tài liệu kỹ thuật, documentation, tiêu chuẩn, nghiên cứu gốc và cả nguồn ủng hộ lẫn phản biện.
+1. Dán Prompt 1 vào Gemini Notebook.
+2. Yêu cầu tìm nguồn sơ cấp/thứ cấp, ngày/phiên bản, URL và lý do đề xuất; tìm cả nguồn ủng hộ lẫn phản biện.
+3. Lấy toàn bộ SRC Discovery Results hoặc Search Brief.
+4. Kiểm tra các nguồn/URL; loại nguồn không rõ xuất xứ, trùng, lỗi thời hoặc không liên quan.
 
-PO kiểm tra kết quả, metadata, URL và chất lượng nguồn. Không trình bày nguồn ứng viên như thể đã được kiểm chứng đầy đủ. Nếu NotebookLM chỉ trả tóm tắt nhưng không có danh mục/URL chi tiết, ghi nhận rõ kết quả nguồn chưa đầy đủ; không tự tạo danh sách nguồn.
+Google đổi tên NotebookLM thành Gemini Notebook ngày 16-07-2026; vẫn là sản phẩm nghiên cứu độc lập. Anh có thể tiếp tục gọi tắt là NBLM trong trao đổi. Xem [thông báo của Google](https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html).
 
-## 3. Chuẩn bị AI Conversation
+## 3. Mở AI Conversation và thảo luận lần đầu
 
-Mỗi AI participant cần dùng một cuộc trò chuyện riêng hoặc cùng một room đã xác minh là chia sẻ đủ context. Nếu gửi thủ công, gửi đủ cùng một bộ nội dung cho từng participant.
+Đưa vào Conversation Topic/ngữ cảnh khởi tạo:
+- Vấn đề PO/Research ID.
+- Bối cảnh và phạm vi.
+- Toàn bộ kết quả SRC Discovery từ Gemini Notebook.
 
-- Prompt 2 có thể gửi một tin nhắn hoặc chia thành các phần `PROMPT 2 — PHẦN x/N`.
-- Sau khi gửi hết Prompt 2, gửi kết quả NotebookLM nguyên văn thành các tin nhắn `SRC DISCOVERY — PHẦN x/N`.
-- Chia tại ranh giới mục/tiểu mục khi có thể; nếu cần, chia tiếp nhưng giữ nguyên thứ tự và toàn bộ nội dung.
-- Mục tiêu khởi đầu 5.000–8.000 ký tự mỗi tin nhắn là heuristic thận trọng để thử, không phải giới hạn kỹ thuật đã xác minh. Giảm nhỏ hơn nếu Extension gặp lỗi.
-- Không áp dụng giới hạn 3.200 ký tự của NotebookLM cho AI Conversation.
+**Không gửi Prompt 2 ở bước này.** Đây là đầu vào để mở cuộc thảo luận đầu tiên.
 
-## 4. Quy tắc AI tiếp nhận
+Cấu hình Hội đồng hiện tại:
+- ChatGPT — Lead Deep Researcher/Analyst.
+- Gemini (Gehihi) — Independent Researcher/Challenger.
+- DeepSeek — participant và Lead Synthesizer.
+- AI khác: tùy PO.
 
-Sau mỗi phần, AI chỉ xác nhận phần đã nhận. AI không được phân tích, tóm tắt, phản biện hoặc đưa ra kết luận khi còn đang nhận dữ liệu.
+Chọn 3 rounds nếu UI đang vận hành đúng semantics đã mô tả: vòng 1 nêu quan điểm độc lập; vòng 2 phản biện chéo; vòng 3 phản hồi và điều chỉnh. Đợi hết các vòng và final summary.
 
-PO kiểm tra đủ số phần đã gửi/đã nhận. Khi tất cả phần Prompt 2 và SRC đã được xác nhận, gửi chính xác:
+**Lưu ý:** Nếu chọn Cassiopeia (chat.deepseek.com) ở ô Summarizer, vẫn cần thêm DeepSeek vào danh sách AI participant để DeepSeek thực sự thảo luận.
 
-**ĐÃ GỬI ĐỦ — BẮT ĐẦU NGHIÊN CỨU**
+## 4. Gửi Prompt 2 để tiếp tục
 
-Đây là tín hiệu điều khiển, không phải prompt thứ ba. Chỉ sau tín hiệu này AI mới bắt đầu nghiên cứu.
+Sau khi cuộc thảo luận lần đầu kết thúc:
+1. Mở lại chính conversation đó nếu extension cho nhập tiếp.
+2. Gửi nguyên văn Prompt 2 đã được chatbot tạo từ đầu.
+3. Yêu cầu AI dùng lịch sử hiện tại để lập Continuity Map và tiếp tục.
+4. ChatGPT đào sâu và kiểm chứng; Gemini phản biện; DeepSeek tham gia và tổng hợp kết luận cuối.
 
-Nếu thiếu phần, trùng phần, sai thứ tự, bị cắt hoặc không đọc được, dừng và gửi lại chính phần bị lỗi. Không retry mù; kiểm tra lịch sử chat để tránh gửi trùng.
+Prompt 2 không được khiến Hội đồng làm lại từ đầu. Nó không chứa câu trả lời NotebookLM chưa biết; nó chỉ dùng nội dung thật đang có trong history.
 
-## 5. Tranh biện và quyết định
+## 5. Nếu không thể tiếp tục trong cùng conversation
 
-1. Các AI đưa ra ý kiến độc lập trên cùng câu hỏi và SRC đã nhận đủ.
-2. Các AI đọc và phản biện lập luận của nhau.
-3. Từng AI trả lời phản biện, bảo vệ hoặc điều chỉnh kết luận.
-4. ChatGPT đảm nhiệm Lead Deep Analyst và phân tích sâu hơn.
-5. DeepSeek đảm nhiệm Lead Synthesizer, vẫn tham gia tranh biện và tổng hợp Summary cuối.
+Khả năng gửi thêm prompt sau final summary chưa được xác minh. Nếu extension không hỗ trợ hoặc AI không nhìn thấy lịch sử cũ, tạo phiên tiếp nối mới và chuyển đủ:
+- Research Contract/Research ID.
+- Toàn bộ kết quả SRC Discovery.
+- Transcript đầy đủ giai đoạn đầu.
+- Summary giai đoạn đầu.
+- Prompt 2 nguyên văn.
 
-PO quyết định số lượng participant theo từng phiên. Không dùng đa số phiếu thay cho bằng chứng. PO là người quyết định cuối cùng.
+Đánh dấu rõ CONTINUATION. Không chỉ dùng Summary nếu cần truy vết nguồn và phản biện. Không yêu cầu AI giả vờ có dữ liệu không được cấp.
 
-## 6. Giới hạn và lưu trữ
+## 6. Lưu ý khi gửi nội dung dài
 
-- Nội dung thực sự gửi vào ô chat NotebookLM tối đa **3.200 ký tự mỗi lượt**, tính cả dấu cách, dấu câu, ký tự đặc biệt và xuống dòng. Đây là ngưỡng vận hành nội bộ, không phải giới hạn chính thức của Google.
-- Giới hạn 3.200 ký tự chỉ áp dụng cho NotebookLM; không áp dụng cho AI Conversation.
-- Với AI Conversation, chia nội dung theo phần đánh số và theo dõi acknowledgment; không có giới hạn Atlas/Extension chính thức được xác nhận từ lần lỗi vừa qua.
-- Khi Extension báo partial input, mismatch hoặc timeout, dừng, kiểm tra phần thực tế đã gửi, rồi gửi lại đúng phần bị lỗi.
-- Lưu nguyên văn Prompt 1, Prompt 2, từng phần đã gửi, kết quả SRC và toàn bộ câu trả lời/phản biện trong Note-thao-luan.md riêng ở vị trí PO quản lý bên ngoài project sản phẩm. Không commit transcript thô hoặc nội dung riêng tư vào repository công khai.
+- Chia ở ranh giới mục/tiểu mục, đánh số PHẦN x/N, giữ nguyên URL, bảng và metadata.
+- Mục tiêu 5.000–8.000 ký tự/tin nhắn chỉ là heuristic thử nghiệm, không phải giới hạn chính thức của extension.
+- Nếu báo partial input, mismatch hoặc timeout, dừng, kiểm tra phần thực tế đã nhận và gửi lại đúng phần lỗi. Không retry mù.
+- Ngưỡng 3.200 ký tự chỉ áp dụng cho nội dung gửi Gemini Notebook theo thử nghiệm nội bộ của PO; không áp dụng cho AI Conversation.
+
+## 7. Kết quả cuối
+
+DeepSeek viết Summary cuối với:
+- Kết quả nghiên cứu và chất lượng bằng chứng.
+- Quan điểm của từng AI.
+- Điểm đồng thuận và bất đồng.
+- Phản biện được giải quyết/chưa giải quyết.
+- So sánh phương án, trade-off và rủi ro.
+- Khuyến nghị, mức độ tin cậy, PoC tiếp theo.
+- Các quyết định cần PO đưa ra.
+
+PO là người quyết định cuối cùng. Không dùng số lượng AI đồng ý làm bằng chứng đúng.
+
+**Tài liệu chi tiết:** [Thiết kế hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md), [Runbook](QUY_TRINH_BAN_THAM_MUU.md), [Đặc tả luồng](../../architecture/tiers/tier-1-2-research-council-workflow.md).

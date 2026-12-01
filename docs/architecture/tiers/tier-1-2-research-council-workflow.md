@@ -10,7 +10,7 @@
 2. Chatbot tạo đúng **hai prompt**: Prompt 1 cho NotebookLM SRC Discovery và Prompt 2 cho AI Advisory Council.
 3. PO gửi Prompt 1 vào NotebookLM. NotebookLM tìm và đề xuất nguồn SRC; nếu không có Discover sources/Web research thì xuất Search Brief để PO tự tìm.
 4. PO kiểm tra kết quả SRC Discovery, chọn nguồn phù hợp và giữ lại thông tin nguồn/URL.
-5. PO dán kết quả SRC Discovery vào placeholder trong Prompt 2 và đưa cùng nội dung vào AI Conversation.
+5. PO dán nguyên văn toàn bộ kết quả SRC Discovery ngay bên dưới câu kết **“Và đây là nghiên cứu của NotebookLM:”** ở cuối phần chỉ dẫn Prompt 2, rồi đưa nội dung hoàn chỉnh vào AI Conversation.
 6. Các AI participant kiểm tra nguồn gốc, phân tích độc lập, phản biện chéo và trả lời phản biện.
 7. ChatGPT thực hiện phân tích chuyên sâu; DeepSeek tổng hợp toàn bộ phiên thành Summary cuối.
 8. PO đánh giá và quyết định cuối cùng.

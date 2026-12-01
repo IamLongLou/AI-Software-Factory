@@ -92,6 +92,12 @@ Người dùng có thể tham gia, ngắt lời, pause, stop hoặc kết thúc 
 - Nếu extension không cho gửi tiếp sau final summary hoặc không cấp history đầy đủ cho participant, dùng continuation session mới và chuyển Research Contract + SRC + transcript Giai đoạn 1 + Summary + Prompt 2. Không chỉ dựa vào summary nếu cần truy vết chi tiết.
 - Chi tiết chuẩn nằm trong [Đặc tả luồng Tầng 1–2](tier-1-2-research-council-workflow.md) và [Thiết kế hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md).
 
+### 3.6 Scheduled Prompt / Phase Transition (PoC)
+
+AI Conversation UI có trường **Message to the agents during the conversation** và **Round in which the message is delivered** theo giao diện PO đã cung cấp. Có thể đánh giá việc đặt Prompt 2 vào đây để tự chuyển từ Phase 1 sang Phase 2 trong cùng phiên. Ví dụ cấu hình thử nghiệm: 6 rounds, giao Prompt 2 ở Round 4.
+
+Không được coi đây là năng lực đã triển khai: semantics thời điểm giao, delivery tới participant, history visibility và vị trí final summary đều cần PoC. Xem [PoC Scheduled Message](../../research/ai-coordination/scheduled-message-phase2-poc.md). Manual-first continuation vẫn là fallback cho đến khi nghiệm thu.
+
 ## 4. Context chung và chuyển tiếp giữa các tab
 
 Các tab Web không tự chia sẻ context. Manager tạo context packet và đưa vào từng tab theo phạm vi được phép:

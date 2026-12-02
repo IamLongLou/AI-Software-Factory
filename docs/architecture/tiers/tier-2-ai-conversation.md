@@ -147,6 +147,24 @@ Trước khi triển khai phải chứng minh:
 - Không lưu credential; có human-mediated fallback.
 - Không gọi API/phát sinh chi phí khi chưa được duyệt.
 
+
+## 12. Universal Connector Layer — đề xuất nghiên cứu
+
+**Trạng thái:** OPEN / PROPOSED; không thay baseline Web-tab first và chưa được PO phê duyệt.
+
+Tool Tầng 2 cần một lõi điều phối độc lập provider và các adapter thay thế được:
+- **Browser/Web Connector:** chatbot website và notebook; chỉ thao tác tab/WebView do PO chọn.
+- **ACP Agent Connector:** coding agent tương thích ACP; một phiên agent qua client, không mặc nhiên là phiên chat đang mở trong IDE.
+- **IDE-native Connector:** chỉ dùng API/plugin/bridge được vendor hỗ trợ.
+- **Provider API Connector:** channel riêng, credential/billing/quota/data policy riêng.
+- **MCP Client:** gọi tools/resources/prompts; không coi MCP là giao thức chat tổng quát.
+
+Mỗi connector công bố capability, trạng thái kết nối, session, send/receive/completion/cancel, context/attachment, user-action, quota và lỗi. Phân biệt DISPATCHED, ACCEPTED và COMPLETED; không giả định các endpoint có năng lực giống nhau.
+
+Ưu tiên tái sử dụng workflow engine, host abstraction, bridge, provider adapters, persistence và recovery hiện có của [Multi-AI Chat Desktop](https://github.com/IamLongLou/multi-ai-chat-desktop/tree/feature/ai-advisory-council). Host API của ứng dụng là interface nội bộ, không phải public SDK; provider mapping với council pool Factory còn gap. Chi tiết và PoC tại [nghiên cứu Universal AI Connector Tầng 2](../../research/ai-coordination/tier-2-universal-ai-connectors.md).
+
+Junie Lite là endpoint PoC ban đầu, không phải dependency kiến trúc. ACP/Junie CLI có thể tạo phiên agent riêng; chưa có bằng chứng nó điều khiển được đúng phiên chat JetBrains AI đang mở. Connector Tầng 2 chỉ làm chat/handoff; nếu agent đọc/ghi workspace hoặc chạy CLI/build/test thì capability đó thuộc Tầng 5, phải tuân MEM-007, Execution Gateway và approval. ACP/MCP không tự thay thế sandbox hoặc Gateway.
+
 ## 11. Lộ trình
 
 1. **Discover:** extension/tab automation, side panel và browser orchestration có sẵn.

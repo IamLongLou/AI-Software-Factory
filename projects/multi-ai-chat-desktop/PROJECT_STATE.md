@@ -12,17 +12,16 @@
 - Các thay đổi gần đây trong source gồm cập nhật ghi công, URL NotebookLM và chuyển điều khiển provider/standby khỏi Settings.
 - Branch và PR cần được Product Owner review; chưa merge hoặc phát hành.
 
-## 2. Bằng chứng kiểm thử sẵn có
+## 2. Bằng chứng kiểm thử
 
-Theo kết quả được xác nhận trước khi import, trên source snapshot:
+Đã xác minh trên Windows trong project import, với `Node.js v26.14.0` và `pnpm 11.0.0`:
 
-- `pnpm test` — PASS, 73 test files và 843 tests.
-- `pnpm lint` — PASS.
-- `pnpm typecheck` — PASS.
-- `node scripts/check-adapters.mjs` — PASS.
-- Các test mục tiêu sau chỉnh sửa cuối — PASS, 16 tests.
+- `pnpm install --frozen-lockfile` — PASS.
+- `pnpm verify` — PASS trên source snapshot ở commit `83005fce734dbce987dddfc1163423f602d91b4d`: injected bundles, typecheck, lint, 73 Vitest files/843 tests, 22 agent contract tests và adapter schema/seed checks.
+- `git diff --cached --check` — PASS trước khi tạo commit import.
+- Secret-pattern scan trên source, adapters, scripts và docs — không phát hiện token theo các định dạng phổ biến đã kiểm tra.
 
-Các lệnh trên chưa được chạy lại trong checkout của branch import này. Source revision, commit SHA và runtime Node chính xác của lần chạy trước không được ghi nhận.
+Snapshot nguồn ban đầu không có `.git`, nên commit upstream gốc chưa thể xác minh.
 
 ## 3. Việc cần làm tiếp
 

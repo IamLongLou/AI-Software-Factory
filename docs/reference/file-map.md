@@ -18,7 +18,7 @@
 | Loại thông tin | File chịu trách nhiệm chính | Không dùng thay thế bằng |
 |---|---|---|
 | Ý đồ, mục đích và hướng phát triển Factory | [VISION_AND_DIRECTION.md](../overview/vision-and-direction.md) | Changelog hoặc tài liệu phiên |
-| Bối cảnh kỹ thuật, quyền hạn và ranh giới thực thi của Factory | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md) | Bộ quy tắc gốc |
+| Bối cảnh kỹ thuật, quyền hạn và ranh giới thực thi của Factory | [AI_CONTEXT.md](../../AI_CONTEXT.md), [AGENTS.md](../../AGENTS.md) | Tài liệu kiến trúc hoặc quyết định chi tiết |
 | Quyết định đã được Product Owner phê duyệt | [APPROVED_DECISIONS.md](../operations/ai-coordination/memory/APPROVED_DECISIONS.md) | OPEN_TOPICS, đề xuất hoặc biên bản nghiên cứu |
 | Trạng thái hiện tại toàn Factory | [docs/operations/factory-state.md](../operations/factory-state.md) | Changelog, session log hoặc PR chưa merge |
 | Trạng thái hiện tại của một project | [PROJECT_STATE.md](../../projects/telegram-auto-backup/PROJECT_STATE.md) của project đó | Handoff archive hoặc ROADMAP |

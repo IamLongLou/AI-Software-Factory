@@ -290,3 +290,10 @@
 - Paperclip/LangGraph chuyển sang đánh giá lại theo capability gap; MEM-016/017 được giữ làm lịch sử, không xóa.
 - Giữ P1/P2 manual-first cho tới khi NotebookLM/evidence handoff được PoC; không ghi connector/automation chưa xác minh là đã triển khai.
 - Không triển khai tool, tạo credential, bật billing, mở local execution hoặc thay đổi source code sản phẩm.
+
+
+## 2026-12-02 — Merge Workbench direction vào main
+
+- PR #48 đã được PO cho phép và squash-merge vào main.
+- Merge commit: dba5c0f783a400e0fb37ad76e7dca4a34e307428.
+- Đồng bộ Session State; các connector/Viewer/Gateway/SDLC automation vẫn cần PoC trước khi triển khai.

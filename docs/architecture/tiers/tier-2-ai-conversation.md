@@ -147,6 +147,18 @@ Trước khi triển khai phải chứng minh:
 - Không lưu credential; có human-mediated fallback.
 - Không gọi API/phát sinh chi phí khi chưa được duyệt.
 
+## 11. Lộ trình
+
+1. **Discover:** extension/tab automation, side panel và browser orchestration có sẵn.
+2. **Evaluate:** thử 2 tab rồi 3–5; đo send/receive, context, recovery, permission, policy, RAM và độ ổn định.
+3. **MVP:** room, bind/unbind, event log, Direct/Broadcast, manual handoff, pause/stop.
+4. **Multi-AI:** Sequential, Roundtable, Debate, Synthesis và provider pool.
+5. **Hardening:** permission, quota/status, context, redaction, audit, fallback.
+6. **API optional:** chỉ khi có use case/đo lường từ Web-tab MVP; tách channel và quota.
+
+Chưa chọn/cài extension/framework cụ thể. LangGraph, AutoGen, CrewAI, LiteLLM, OpenRouter và browser tools là ứng viên Discover/Evaluate, không phải stack đã chốt.
+
+**Tài liệu liên quan:** [Factory Architecture](../factory-architecture.md) · [Tier 1–2 Workflow](tier-1-2-research-council-workflow.md) · [Tooling Landscape](../../research/tooling-landscape.md) · [Runbook](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).
 
 ## 12. Universal Connector Layer — đề xuất nghiên cứu
 
@@ -164,16 +176,3 @@ Mỗi connector công bố capability, trạng thái kết nối, session, send/
 Ưu tiên tái sử dụng workflow engine, host abstraction, bridge, provider adapters, persistence và recovery hiện có của [Multi-AI Chat Desktop](https://github.com/IamLongLou/multi-ai-chat-desktop/tree/feature/ai-advisory-council). Host API của ứng dụng là interface nội bộ, không phải public SDK; provider mapping với council pool Factory còn gap. Chi tiết và PoC tại [nghiên cứu Universal AI Connector Tầng 2](../../research/ai-coordination/tier-2-universal-ai-connectors.md).
 
 Junie Lite là endpoint PoC ban đầu, không phải dependency kiến trúc. ACP/Junie CLI có thể tạo phiên agent riêng; chưa có bằng chứng nó điều khiển được đúng phiên chat JetBrains AI đang mở. Connector Tầng 2 chỉ làm chat/handoff; nếu agent đọc/ghi workspace hoặc chạy CLI/build/test thì capability đó thuộc Tầng 5, phải tuân MEM-007, Execution Gateway và approval. ACP/MCP không tự thay thế sandbox hoặc Gateway.
-
-## 11. Lộ trình
-
-1. **Discover:** extension/tab automation, side panel và browser orchestration có sẵn.
-2. **Evaluate:** thử 2 tab rồi 3–5; đo send/receive, context, recovery, permission, policy, RAM và độ ổn định.
-3. **MVP:** room, bind/unbind, event log, Direct/Broadcast, manual handoff, pause/stop.
-4. **Multi-AI:** Sequential, Roundtable, Debate, Synthesis và provider pool.
-5. **Hardening:** permission, quota/status, context, redaction, audit, fallback.
-6. **API optional:** chỉ khi có use case/đo lường từ Web-tab MVP; tách channel và quota.
-
-Chưa chọn/cài extension/framework cụ thể. LangGraph, AutoGen, CrewAI, LiteLLM, OpenRouter và browser tools là ứng viên Discover/Evaluate, không phải stack đã chốt.
-
-**Tài liệu liên quan:** [Factory Architecture](../factory-architecture.md) · [Tier 1–2 Workflow](tier-1-2-research-council-workflow.md) · [Tooling Landscape](../../research/tooling-landscape.md) · [Runbook](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md).

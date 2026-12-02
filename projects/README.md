@@ -2,7 +2,8 @@
 
 Mỗi thư mục con là một project độc lập; source, dependency, build, task, tài liệu và state không đặt ở root hoặc trộn giữa các project.
 
-## Project hiện tại
+## Danh mục
+- [Multi-AI Chat Desktop](multi-ai-chat-desktop/README.md) — desktop workbench đa AI.
 - [Telegram Auto Backup](telegram-auto-backup/README.md) — case study đầu tiên.
 
 ## Quy tắc

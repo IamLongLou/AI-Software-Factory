@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 78 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
+**Phạm vi:** các file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -97,13 +97,16 @@
 | [BRG-2026-11-30-execution-gateway-boundaries.md](../operations/ai-coordination/memory/bridge-records/BRG-2026-11-30-execution-gateway-boundaries.md) | Hồ sơ nguồn ghi nhận Product Owner đã xác nhận ba ranh giới MEM-007: Workspace isolation, Gateway-only execution và Restricted GUI; phân biệt nội dung đã duyệt với phần thiết kế chưa duyệt. | Hồ sơ lịch sử; chỉ bổ sung khi có bridge record mới, không sửa nội dung gốc để đổi ý nghĩa. |
 | [YANDEXGPT_ADVISOR_DESIGN.md](../operations/ai-coordination/providers/YANDEXGPT_ADVISOR_DESIGN.md) | Thiết kế YandexGPT như Independent API Reviewer qua GitHub: blind review, debate/counter-review, quyền và kiểm soát dữ liệu. Không phải thiết kế đầy đủ cho AI Advisor 02 dạng Web chat peer; API/workflow chưa hoạt động. | Khi có quyết định thiết kế hoặc PoC YandexGPT được phê duyệt. |
 
-## 7. Project registry và tài liệu Telegram Auto Backup
+## 7. Project registry và tài liệu project
 
 ### 7.1. Cấp thư mục project
 
 | File | Mục đích và chức năng | Khi nào cập nhật |
 |---|---|---|
 | [projects/README.md](../../projects/README.md) | Giới thiệu ranh giới thư mục project và quy ước đặt tên; dẫn tới từng project. | Khi thêm/đóng project hoặc đổi layout. |
+| [multi-ai-chat-desktop/README.md](../../projects/multi-ai-chat-desktop/README.md) | Trang sản phẩm upstream: tính năng, nền tảng, quyền riêng tư, phát triển, source launch và attribution; liên kết tới trạng thái/agent context của Factory. | Khi thay đổi mô tả sản phẩm, hướng dẫn phát triển hoặc entry point của Factory. |
+| [multi-ai-chat-desktop/AI_CONTEXT.md](../../projects/multi-ai-chat-desktop/AI_CONTEXT.md) | Ràng buộc bảo mật, kiến trúc và kiểm chứng riêng cho agent làm Multi-AI Chat Desktop. | Khi Product Owner duyệt thay đổi ranh giới riêng của project. |
+| [multi-ai-chat-desktop/PROJECT_STATE.md](../../projects/multi-ai-chat-desktop/PROJECT_STATE.md) | Trạng thái import source, bằng chứng kiểm thử, giới hạn provenance và các bước review tiếp theo. | Sau mỗi lần thực thi, kiểm thử, quyết định hoặc thay đổi trạng thái. |
 | [telegram-auto-backup/README.md](../../projects/telegram-auto-backup/README.md) | Mô tả sản phẩm Telegram Auto Backup, người dùng, tính năng, công nghệ, cấu trúc và cổng hiện tại. Là trang giới thiệu sản phẩm. | Khi scope/feature/stack hoặc trạng thái tóm tắt thay đổi. |
 | [telegram-auto-backup/AI_CONTEXT.md](../../projects/telegram-auto-backup/AI_CONTEXT.md) | Ràng buộc bắt buộc riêng cho agent làm Telegram: kiến trúc ba tầng, nguồn UI chuẩn, Bot Authentication, secrets và tài liệu cần đọc. | Khi Product Owner duyệt thay đổi ràng buộc riêng của project. |
 | [telegram-auto-backup/PROJECT_STATE.md](../../projects/telegram-auto-backup/PROJECT_STATE.md) | Nguồn trạng thái hiện tại của Telegram: đã chuẩn bị gì, chưa kiểm chứng gì, approval gate và việc tiếp theo. | Sau mỗi lần thực thi, kiểm thử, quyết định hoặc thay đổi trạng thái. |

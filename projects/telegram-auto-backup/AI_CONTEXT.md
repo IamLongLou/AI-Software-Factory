@@ -1,10 +1,6 @@
 # AI Context — Telegram Auto Backup
 
-**Phạm vi:** ràng buộc riêng cho AI/Agent làm trong project. Quy tắc Factory: [root AI_CONTEXT.md](../../AI_CONTEXT.md), [Global Writing Standard](../../docs/governance/writing-standard.md) và [AI_WORKFLOW.md](../../docs/operations/ai-coordination/AI_WORKFLOW.md). Global Writing Standard áp dụng cho mọi câu trả lời và artifact; project không được hạ mức hoặc ghi đè chuẩn này. Trạng thái: [PROJECT_STATE.md](PROJECT_STATE.md). File map: [docs/FILE_MAP.md](../../docs/reference/file-map.md).
-
-## Kế thừa quy tắc toàn Factory
-
-Bắt buộc tuân [AI Rulebook](../../docs/governance/AI_RULEBOOK.md) cho mọi câu trả lời, prompt, AI Conversation, thao tác và artifact; [Writing Standard](../../docs/governance/writing-standard.md) là hướng dẫn trình bày chi tiết. Quy tắc project chỉ được siết chặt, không được hạ chuẩn toàn cục.
+**Phạm vi:** context kỹ thuật và ranh giới thực thi cho Agent làm trong project. Nguồn Factory: [root AI_CONTEXT.md](../../AI_CONTEXT.md) và [AI_WORKFLOW.md](../../docs/operations/ai-coordination/AI_WORKFLOW.md). Trạng thái: [PROJECT_STATE.md](PROJECT_STATE.md). File map: [docs/FILE_MAP.md](../../docs/reference/file-map.md).
 
 ## 1. Định danh
 
@@ -21,7 +17,7 @@ Telegram Auto Backup – Desktop Edition: ứng dụng Windows desktop, sao lưu
 
 Không phát triển UI song song ngoài `apps/desktop/renderer/`. Loại `@google/genai`, `express`, `dotenv`, `GEMINI_API_KEY`, `APP_URL` khỏi package desktop.
 
-## 3. Product và security rules
+## 3. Product và security constraints
 
 - Chỉ Telegram Bot Authentication: Bot Token, API ID, API Hash, Group Chat ID; không personal login/phone/OTP.
 - Không commit/log token, API Hash, session, credential hoặc DB plaintext. Test credential lưu ngoài Git; không gửi qua chat.

@@ -1,3 +1,5 @@
-# Claude Repository Instructions
+# Claude — Technical Repository Context
 
-Before every task, read [AI Rulebook](docs/governance/AI_RULEBOOK.md), [AGENTS.md](AGENTS.md), [AI_CONTEXT.md](AI_CONTEXT.md) and the assigned project's context. The Rulebook governs every response, prompt, AI Conversation and artifact; [Writing Standard](docs/governance/writing-standard.md) provides detailed writing guidance. Preserve contracts, schemas, raw evidence and history. Project rules may tighten but never weaken global rules. If repository files are unavailable, request or include the Rulebook's Global Instruction; never assume it was loaded.
+Read [AGENTS.md](AGENTS.md), [AI_CONTEXT.md](AI_CONTEXT.md), [Factory State](docs/operations/factory-state.md) and the assigned project's README, AI_CONTEXT and PROJECT_STATE.
+
+Inspect relevant architecture, ADR, source, interfaces and tests before editing. Keep changes inside the assigned scope; preserve contracts, schemas, security boundaries and evidence. Run relevant checks and report exact results.

@@ -1,4 +1,4 @@
-# AI_CONTEXT.md — Quy tắc chung của Factory
+# AI_CONTEXT.md — Factory Technical Context
 
 Tài liệu này áp dụng cho mọi AI assistant, Orchestrator và Agent làm việc trong repository này. Đây là repository **Public**; mọi nội dung được commit phải được xem là công khai.
 
@@ -26,7 +26,7 @@ Với mỗi task:
 3. Đọc `docs/operations/ai-coordination/AI_WORKFLOW.md` và các quyết định đã duyệt có liên quan trong `docs/operations/ai-coordination/memory/`.
 4. Đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project được giao.
 5. Chỉ đọc tài liệu kiến trúc, ADR, triển khai và kiểm thử liên quan tới task.
-6. Đọc [AI Rulebook](docs/governance/AI_RULEBOOK.md), [Global Writing Standard](docs/governance/writing-standard.md) và file chỉ dẫn agent ở root; áp dụng cho mọi câu trả lời, prompt, AI Conversation và artifact.
+6. Đọc file chỉ dẫn agent phù hợp với công cụ đang dùng.
 7. Xác minh repository, branch, commit nền và phạm vi chính xác trước khi chỉnh sửa.
 
 Nếu chưa có project được giao, không tự giả định project và không sửa tệp project.
@@ -87,7 +87,7 @@ Vì repository này là Public:
 - NotebookLM phải phân biệt SOURCE SAYS, EXTRACTED EVIDENCE và NOTE; ghi URL, tác giả/tổ chức, ngày/version/status, vị trí bằng chứng và giới hạn. Không bịa nguồn, không chọn kiến trúc, xếp hạng hay kết luận thay hội đồng.
 - Hội đồng tự đánh giá từng nguồn; không mặc định NotebookLM đúng, không bỏ qua nguồn trái chiều và không ép đồng thuận. Phân biệt FACT, SRC-SUPPORTED, INFERENCE, ASSUMPTION, UNVERIFIED và RECOMMENDATION; giữ dissent có căn cứ.
 - PO duyệt nội dung trước khi gửi. Xác minh Message đã được nhập đầy đủ trước khi bắt đầu; khi partial input/mismatch/timeout thì dừng, không coi là đã gửi. Không khẳng định hard limit chưa được xác minh.
-- P1 theo ngưỡng vận hành nội bộ 3.200 ký tự, mục tiêu 2.500–2.700; đây không phải giới hạn chính thức của Google. P2 không có trần kỹ thuật nhưng phải cô đọng theo AI Rulebook.
+- P1 theo ngưỡng vận hành nội bộ 3.200 ký tự, mục tiêu 2.500–2.700; đây không phải giới hạn chính thức của Google. P2 không có trần kỹ thuật; phải đủ mục tiêu, phạm vi, vai trò, tiêu chí evidence và đầu ra.
 - Extension/UI semantics ngoài phần nhãn đã quan sát vẫn cần PoC; không tuyên bố automation, delivery integrity hoặc history visibility đã được xác minh.
 
 ## 7. Kỹ thuật và bằng chứng
@@ -128,17 +128,7 @@ Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation,
 
 Execution Gateway chưa triển khai; không mở L1–L3 trên máy thật trước khi có Gateway hoặc sandbox được kiểm chứng. Paperclip approval và LangGraph interrupt không thay thế OS-level isolation/Gateway. Git worktree không phải sandbox OS. Hết quota thì dừng hoặc chuyển sang provider đã allowlist; không tự bật billing hoặc né giới hạn.
 
-## 9. Kỷ luật thay đổi
-
-Trước khi thay đổi tài liệu dùng chung hoặc tài liệu project:
-- Xác định ai sử dụng tài liệu và các liên kết tham chiếu tới nó.
-- Cập nhật liên kết và hướng dẫn liên quan trong cùng thay đổi.
-- Giữ nguyên bằng chứng lịch sử và trạng thái quyết định.
-- Chỉ thêm quy tắc chung ở lớp Factory; yêu cầu sản phẩm chỉ thêm vào project tương ứng.
-- Thực hiện thay đổi cấu trúc qua Pull Request để Product Owner xem xét.
-
-
-## 10. Tận dụng trước, tự xây sau, hướng tới tự chủ
+## 9. Tận dụng trước, tự xây sau, hướng tới tự chủ
 
 Nguyên tắc tối thượng khi phát triển Factory là ưu tiên dùng những gì đã có và đã giải quyết tốt vấn đề. Trình tự mặc định: Adopt (dùng) → Adapt (tích hợp/tùy biến mỏng) → Build (chỉ tự xây phần thiếu) → Own (từng bước làm chủ và duy trì khả năng thay thế).
 
@@ -149,14 +139,14 @@ Tự chủ dài hạn không đồng nghĩa phải tự xây mọi thứ, tự h
 Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo mật/kiểm soát không được đáp ứng, hoặc tổng chi phí tích hợp và bảo trì công cụ có sẵn lớn hơn chi phí giải pháp riêng. Không xây trước những thành phần chưa cần.
 
 
-## 11. Mô tả file và comment trong source code
+## 10. Mô tả file và comment trong source code
 
 - Dùng `docs/reference/file-map.md` làm bản đồ chức năng các tài liệu Markdown; không suy ra chức năng file chỉ từ tên.
 - README của mỗi thư mục phải giải thích ranh giới thư mục và dẫn đến tài liệu chi tiết, không sao chép nội dung của tài liệu con.
 - Comment trong code phải nêu ý định, invariant, trade-off, side effect hoặc ràng buộc quan trọng; không chỉ lặp lại cú pháp. Khi code đổi, comment phải được rà soát cùng diff và test.
 
 
-## 12. Ranh giới năm tầng và dịch vụ xuyên suốt
+## 11. Ranh giới năm tầng và dịch vụ xuyên suốt
 
 - **Workbench:** Multi-AI Chat Desktop là desktop control surface xuyên năm tầng; không mặc nhiên là IDE hoặc SDLC engine hoàn chỉnh.
 - **Tầng 1 — Idea & SRC:** Idea/Research intake, NotebookLM, SRC và evidence; luồng hai prompt vẫn manual-first.
@@ -170,21 +160,3 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 - **Execution Security:** MEM-007 xuyên tầng; Gateway chưa được xác minh. Không mở local execution nếu chưa có Gateway/sandbox đạt yêu cầu.
 
 Chi tiết: [Multi-AI Chat Workbench](docs/architecture/multi-ai-chat-workbench.md) · [Factory Architecture](docs/architecture/factory-architecture.md).
-
-## 13. Triết lý Tinh-gọn-mạnh — chuẩn đầu ra toàn Factory
-
-**Mục tiêu:** tối đa hóa thông tin và giá trị trong từng câu; người đọc nắm kết luận trong vài giây nhưng vẫn đủ dữ kiện để hiểu, quyết định và kiểm chứng.
-
-1. **BLUF — kết luận trước:** mở đầu bằng kết luận/yêu cầu/hành động; sau đó xếp tác động, lý do, dữ liệu và phụ lục.
-2. **Phân tầng:** thông điệp cốt lõi → tác động/lý do → dữ liệu hỗ trợ → nguồn/phụ lục. Không buộc người đọc đi qua quá trình suy luận mới thấy kết luận.
-3. **Cắt chữ mạnh tay:** bỏ từ đệm, lời dẫn, tính từ/trạng từ rỗng, ý lặp và giải thích hiển nhiên. Dùng động từ chủ động thay danh từ hóa; ưu tiên câu khẳng định, chủ thể rõ.
-4. **Mật độ thông tin:** mỗi câu/bullet phải thêm dữ kiện, quyết định, điều kiện, hành động hoặc bằng chứng. Gộp ý liên quan nếu vẫn dễ đọc; không kéo câu thành đoạn khó quét.
-5. **Bố cục dễ quét:** đoạn tối đa 2–3 câu; heading nêu kết luận/chủ đề; bullet cho hành động/điều kiện; bảng cho so sánh/tham số; in đậm có chọn lọc. Không lạm dụng bảng hoặc bold.
-6. **Giữ nguyên nghĩa:** không bỏ quyết định, yêu cầu, ngoại lệ, số liệu, ID, ngày/phiên bản, URL, risk, dissent, trạng thái hay evidence. Ngắn hơn nhưng không mơ hồ.
-7. **Không lặp nguồn chuẩn:** mỗi file chỉ giữ phần thuộc trách nhiệm của nó; dẫn link tới nguồn chi tiết thay vì sao chép.
-8. **Bảo toàn hồ sơ:** không rút gọn transcript, log, test output, ADR, schema, cấu hình hoặc dữ liệu nguồn làm mất khả năng truy vết. Changelog/archive là lịch sử; chỉ đính chính có ghi nhận.
-
-Áp dụng bắt buộc cho **mọi câu trả lời của AI và mọi artifact do AI tạo/sửa** trong Factory: prompt, chat, giải thích, phân tích, báo cáo, Markdown, tài liệu, code comments, UI copy, email, slide và nội dung bàn giao. Đây không còn là chuẩn riêng cho Markdown. Bộ quy tắc gốc nằm tại [AI Rulebook](docs/governance/AI_RULEBOOK.md); hướng dẫn trình bày chi tiết nằm tại [Global Writing Standard](docs/governance/writing-standard.md).
-
-Với code, JSON/YAML/XML, schema, protocol, command, log, transcript, raw evidence và dữ liệu máy đọc: giữ đúng grammar, contract, nguyên văn và khả năng tái hiện; không ép văn phong hoặc rút gọn làm sai cấu trúc/mất dữ kiện. Khi xung đột, ưu tiên tính đúng, an toàn, đầy đủ và khả năng kiểm chứng.
-

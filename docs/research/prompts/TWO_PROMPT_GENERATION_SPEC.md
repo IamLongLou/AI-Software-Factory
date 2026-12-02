@@ -1,6 +1,6 @@
 # Chuẩn sinh đúng hai prompt — NotebookLM + AI Conversation
 
-**Nguồn chuẩn:** chatbot Tầng 1–2 · **Quy tắc:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Writing Standard](../../governance/writing-standard.md).
+**Nguồn chuẩn:** [AI Context](../../../AI_CONTEXT.md) · [AI Workflow](../../operations/ai-coordination/AI_WORKFLOW.md).
 
 ## 1. Đầu ra và trình tự
 

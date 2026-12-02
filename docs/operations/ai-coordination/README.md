@@ -35,7 +35,7 @@ PO Problem → tạo P1 + P2 → chạy P1/NotebookLM → kiểm tra SRC Evidenc
 
 ## Bắt đầu
 
-1. Đọc [AI Context](../../../AI_CONTEXT.md), [AI Rulebook](../../governance/AI_RULEBOOK.md), [README](../../../README.md) và [Factory State](../factory-state.md).
+1. Đọc [AI Context](../../../AI_CONTEXT.md), [README](../../../README.md) và [Factory State](../factory-state.md).
 2. Tra [File Map](../../reference/file-map.md); đọc workflow/decision liên quan.
 3. Xác định Project ID, repo, branch, base SHA, scope và acceptance.
 4. Đọc project README, AI_CONTEXT và PROJECT_STATE trước khi sửa source.

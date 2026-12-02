@@ -1,5 +1,5 @@
-# GitHub Copilot — Repository Instructions
+# GitHub Copilot — Technical Repository Context
 
-Read [AI Rulebook](../docs/governance/AI_RULEBOOK.md), [AGENTS.md](../AGENTS.md), [AI_CONTEXT.md](../AI_CONTEXT.md) and the assigned project's context before working.
+Read [AGENTS.md](../AGENTS.md), [AI_CONTEXT.md](../AI_CONTEXT.md) and the assigned project's README, AI_CONTEXT and PROJECT_STATE before editing.
 
-**Mandatory:** Apply the Rulebook to every chat response, prompt, AI Conversation and generated/edited artifact. Write little, convey much: lead with the result; remove filler, repetition and obvious explanation; merge related requirements; never write long merely because there is no character limit. Preserve reasoning needed to decide, all constraints, evidence, contracts, schemas, raw data and traceability. Correctness, safety and auditability outrank brevity. Project rules may tighten, never weaken, the global standard.
+Work only in the assigned project/workspace. Inspect relevant source, architecture, ADR, interfaces and tests before changing code. Preserve contracts, schemas, security boundaries and raw test evidence. Run relevant build/tests and report exact results; never claim an unrun check passed.

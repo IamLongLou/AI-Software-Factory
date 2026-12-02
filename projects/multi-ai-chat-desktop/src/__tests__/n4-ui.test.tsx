@@ -9,7 +9,7 @@ import {
   DEFAULT_ROUNDTABLE_ROLES,
 } from '../../shared/constants';
 import type { AIProvider, BridgeMessage, ProviderState } from '../../shared/types';
-import { t } from '../i18n/t';
+import { formatI18n, t } from '../i18n/t';
 import { PresetCatalog } from '../ui/PresetCatalog';
 import { ProcessTrace } from '../ui/ProcessTrace';
 import { createProcessTrace, reduceProcessTraceEvent } from '../ui/processTraceModel';
@@ -17,9 +17,13 @@ import { defaultRolesForPreset, PRESET_CATALOG } from '../ui/presetCatalogData';
 
 interface ElementProps {
   children?: ReactNode;
+  className?: string;
   id?: string;
   hidden?: boolean;
   onClick?: () => void;
+  role?: string;
+  'aria-describedby'?: string;
+  'aria-label'?: string;
   'aria-pressed'?: boolean;
 }
 
@@ -94,6 +98,46 @@ describe('N4 preset catalog', () => {
     );
   });
 
+  it('shows localized descriptions beside each mode without clipping wrapped labels', () => {
+    const tree = PresetCatalog({ mode: 'free', onSelectPreset: vi.fn(), locale: 'vi' });
+    const infoButtons = findAllElements(tree, (element) => element.type === 'button' && Boolean(propsOf(element)['aria-describedby']));
+
+    expect(t('mode.free.name', 'vi')).toBe('Hỏi nhanh');
+    expect(t('mode.consult.name', 'vi')).toBe('Xin Ý kiến');
+    expect(t('mode.debate.name', 'vi')).toBe('Tranh Luận');
+    expect(t('mode.coding.name', 'vi')).toBe('Viết Code');
+    expect(t('mode.roundtable.name', 'vi')).toBe('Bàn m.éo');
+    expect(t('preset.brainstorm.displayName', 'vi')).toBe('Lên ý tưởng');
+    expect(infoButtons).toHaveLength(PRESET_CATALOG.length);
+
+    for (const preset of PRESET_CATALOG) {
+      const displayName = t(preset.displayNameKey, 'vi');
+      const tooltipId = `preset-info-preset-${preset.id}`;
+      const infoButton = infoButtons.find((button) => propsOf(button)['aria-describedby'] === tooltipId);
+      const tooltip = firstElement(tree, (element) => propsOf(element).id === tooltipId);
+
+      expect(infoButton).toBeTruthy();
+      expect(propsOf(infoButton!)['aria-label']).toBe(formatI18n(t('preset.info.aria', 'vi'), { mode: displayName }));
+      expect(propsOf(tooltip).role).toBe('tooltip');
+      expect(textOf(tooltip)).toContain(displayName);
+      expect(textOf(tooltip)).toContain(t(preset.descriptionKey, 'vi'));
+      expect(propsOf(tooltip).className).toContain('group-hover:visible');
+      expect(propsOf(tooltip).className).toContain('group-focus-within:visible');
+    }
+
+    const cards = findAllElements(tree, (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined);
+    expect(cards).toHaveLength(PRESET_CATALOG.length);
+    expect(cards.every((card) => propsOf(card).className?.includes('min-w-0'))).toBe(true);
+    expect(renderToStaticMarkup(tree)).toContain('max-w-[calc(100vw_-_2rem)]');
+  });
+
+  it('defaults the standalone preset catalog to Vietnamese', () => {
+    const tree = PresetCatalog({ mode: 'free', onSelectPreset: vi.fn() });
+    const freeCard = firstElement(tree, (element) => element.type === 'button' && textOf(element).includes('Hỏi nhanh'));
+
+    expect(textOf(freeCard)).toContain('Hỏi nhanh');
+  });
+
   it('selects the clicked mode and exposes default roles for preset selection', () => {
     const onSelectPreset = vi.fn();
     const tree = PresetCatalog({
@@ -144,7 +188,7 @@ describe('N4 preset catalog', () => {
     });
 
     expect(findAllElements(tree, (element) => propsOf(element).id === 'advanced-workflow-controls')).toEqual([]);
-    expect(findAllElements(tree, (element) => element.type === 'button')).toHaveLength(PRESET_CATALOG.length);
+    expect(findAllElements(tree, (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined)).toHaveLength(PRESET_CATALOG.length);
     expect(renderToStaticMarkup(tree)).not.toContain('More');
     expect(renderToStaticMarkup(tree)).not.toContain('raw controls');
   });

@@ -7,6 +7,7 @@ export const en: Record<I18nKey, string> = {
   'mode.coding.name': 'Coding',
   'mode.roundtable.name': 'Roundtable',
   'preset.catalog.aria': 'Preset catalog',
+  'preset.info.aria': 'Explain {mode} mode',
   'preset.free.displayName': 'Free fan-out',
   'preset.free.meta': '< 1 min',
   'preset.free.description':

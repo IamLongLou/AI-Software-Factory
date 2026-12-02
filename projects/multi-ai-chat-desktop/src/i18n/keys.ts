@@ -5,6 +5,7 @@ export const I18N_KEYS = [
   'mode.coding.name',
   'mode.roundtable.name',
   'preset.catalog.aria',
+  'preset.info.aria',
   'preset.free.displayName',
   'preset.free.meta',
   'preset.free.description',

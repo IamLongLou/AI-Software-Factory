@@ -11,7 +11,7 @@ export function PresetCatalog({
   mode,
   selectedPresetId,
   onSelectPreset,
-  locale = 'en',
+  locale = 'vi',
   visiblePresetCount = PRESET_CATALOG.length,
   states,
   modeRoles,
@@ -106,33 +106,59 @@ function renderPresetGrid({
         const selected = activePresetId === preset.id;
         const displayName = t(preset.displayNameKey, locale);
         const readiness = states ? presetReadiness(preset, states, locale, modeRoles, activeProviders, selectedProviders) : undefined;
+        const infoId = `preset-info-${keyPrefix}-${preset.id}`;
+        const participants = selectedProviders?.length ?? activeProviders?.length ?? 0;
         return (
-          <button
-            key={`${keyPrefix}-${preset.id}`}
-            type="button"
-            onClick={() => onSelectPreset(preset.id)}
-            disabled={disabled}
-            className={`ai-sister-preset-card flex ${compact ? 'min-h-12 px-2 py-1.5' : 'min-h-14 px-3 py-2'} flex-col justify-center rounded border text-left transition ${
-              selected ? 'border-sky-500 bg-sky-50 dark:bg-sky-950 text-sky-900 dark:text-zinc-50' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600'
-            } disabled:cursor-not-allowed disabled:opacity-60`}
-            aria-pressed={selected}
-          >
-            <span className="flex w-full items-center justify-between gap-2">
-              <span className="truncate text-sm font-semibold">{displayName}</span>
-              {readiness ? (
-                <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${
-                    readiness.ready
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
-                      : 'bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'
-                  }`}
-                >
-                  {readiness.label}
+          <div key={`${keyPrefix}-${preset.id}`} className="relative min-w-0">
+            <button
+              type="button"
+              onClick={() => onSelectPreset(preset.id)}
+              disabled={disabled}
+              className={`ai-sister-preset-card flex w-full min-w-0 ${compact ? 'min-h-12 px-2 py-1.5 pr-8' : 'min-h-14 px-3 py-2 pr-9'} flex-col items-start justify-center rounded border text-left transition ${
+                selected ? 'border-sky-500 bg-sky-50 dark:bg-sky-950 text-sky-900 dark:text-zinc-50' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600'
+              } disabled:cursor-not-allowed disabled:opacity-60`}
+              aria-pressed={selected}
+            >
+              <span className="grid w-full min-w-0 gap-1">
+                <span className="min-w-0 whitespace-normal break-words text-sm font-semibold leading-tight">{displayName}</span>
+                {readiness ? (
+                  <span
+                    className={`w-fit max-w-full whitespace-normal break-words rounded-full px-2 py-0.5 text-[0.6875rem] font-medium leading-snug ${
+                      readiness.ready
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                        : 'bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'
+                    }`}
+                  >
+                    {readiness.label}
+                  </span>
+                ) : null}
+              </span>
+              {preset.metaKey ? <span className="mt-1 w-full min-w-0 whitespace-normal break-words text-[0.6875rem] leading-snug text-zinc-500 dark:text-zinc-400">{presetText(preset.metaKey, preset, locale, participants)}</span> : null}
+            </button>
+            <div className="group absolute right-1.5 top-1.5 z-30">
+              <button
+                type="button"
+                aria-label={formatI18n(t('preset.info.aria', locale), { mode: displayName })}
+                aria-describedby={infoId}
+                className="flex h-5 w-5 items-center justify-center rounded-full border border-zinc-300 bg-white text-[0.65rem] font-semibold leading-none text-zinc-600 shadow-sm transition hover:border-sky-500 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-sky-200"
+              >
+                i
+              </button>
+              <div
+                id={infoId}
+                role="tooltip"
+                className="pointer-events-auto invisible absolute bottom-full right-0 z-50 mb-2 w-72 max-w-[calc(100vw_-_2rem)] rounded border border-zinc-200 bg-white p-3 text-left opacity-0 shadow-xl transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 dark:border-zinc-700 dark:bg-zinc-900"
+              >
+                <span className="block break-words text-xs font-semibold text-zinc-900 dark:text-zinc-100">{displayName}</span>
+                <span className="mt-1 block whitespace-normal break-words text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                  {presetText(preset.descriptionKey, preset, locale, participants)}
                 </span>
-              ) : null}
-            </span>
-            {preset.metaKey ? <span className="mt-1 text-[0.6875rem] leading-none text-zinc-500 dark:text-zinc-400">{presetText(preset.metaKey, preset, locale, selectedProviders?.length ?? activeProviders?.length ?? 0)}</span> : null}
-          </button>
+                <span className="mt-2 block whitespace-normal break-words text-[0.6875rem] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {presetText(preset.costLabelKey, preset, locale, participants)}
+                </span>
+              </div>
+            </div>
+          </div>
         );
       })}
     </div>

@@ -3,6 +3,7 @@ import { applyProviderSelectionToLiveSettings, applyStandbyProviderToLiveSetting
 import { createSettingsPersistence } from '../ui/settingsPersistence';
 import {
   defaultSettings,
+  normalizeSettings,
   settingsWithEnabledProvider,
   settingsWithStandbyProvider,
   type AppSettings,
@@ -31,6 +32,11 @@ function storeWith(settings: AppSettings) {
 }
 
 describe('settings persistence', () => {
+  it('defaults new settings to Vietnamese while preserving a saved language choice', () => {
+    expect(defaultSettings().language).toBe('vi');
+    expect(normalizeSettings({ ...defaultSettings(), language: 'en' }).language).toBe('en');
+  });
+
   it('applies enabled-service and standby changes to live provider state', () => {
     const live = defaultSettings();
     live.openProviders = ['meta', 'chatgpt', 'claude', 'grok', 'deepseek'];

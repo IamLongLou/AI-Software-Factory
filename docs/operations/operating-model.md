@@ -1,68 +1,52 @@
-# Mô hình vận hành AI Software Factory — năm tầng
+# Mô hình vận hành AI Software Factory
 
-**Cập nhật:** 2026-12-01 · **Chủ trì:** Product Owner  
-Factory vận hành theo hai luồng hội tụ tại Tầng 5: **Product Intake** và **Operational Readiness**.
+**Cập nhật:** 2026-12-02 · **Chủ trì:** Product Owner.
 
-## 1. Quyền của Product Owner
+## 1. Mô hình
 
-PO quyết định mục tiêu, scope, ưu tiên, kiến trúc trọng yếu, quyền, ngân sách, ngoại lệ rủi ro, acceptance, merge, release và deploy. AI chỉ nghiên cứu/đề xuất/thực thi trong phạm vi được giao.
+Multi-AI Chat Desktop là workbench trung tâm xuyên năm tầng. PO điều hành; AI Web tư vấn; Builder tạo prototype; IDE Agents thực thi; GitHub lưu source/evidence; QA xác minh.
 
-## 2. Năm tầng vận hành
+## 2. Năm tầng
 
-| Tầng | Việc chính | Đầu ra / cổng |
+| Tầng | Hoạt động | Đầu ra |
 |---|---|---|
-| **1 — Idea & SRC Research** | Chatbot tạo đồng thời P1 NotebookLM SRC Evidence Discovery + P2 AI Council Debate & Evidence Review. PO chạy P1 trước và kiểm tra SRC Evidence Pack. | Hai prompt + SRC Evidence Pack đã kiểm tra. |
-| **2 — AI Advisory Council** | Conversation Topic nhận P2; Message to agents nhận SRC Evidence Pack, delivery Round 3. 4 rounds + Final Summary Round; ChatGPT, DeepSeek, Grok, Qwen debate; Gemini Web tổng hợp cuối. | Advisory Report với evidence/dissent; PO duyệt brief/decision. |
-| **3 — Builder (tùy chọn)** | Tạo scaffold/prototype/initial source khi phù hợp; review source, dependency, license, secret và build/test. | Builder Artifact đã review hoặc bỏ qua. |
-| **4 — Platform Enablement** | Kiểm kê, cài/configure, bảo mật và kiểm chứng host, IDE, runtime, Paperclip, LangGraph, Bridge, Provider/Model, GitHub integration và Gateway. | Factory Operational Readiness Package; **không làm sản phẩm**. |
-| **5 — AI Organization & SDLC** | Paperclip quản trị organization/Agent/task; LangGraph điều phối workflow; Workforce thực thi qua Runtime/AI Access; QA gates kiểm soát; Product Delivery nghiệm thu/phát hành/bàn giao. | Sản phẩm và evidence theo SDLC được PO duyệt. |
+| **1 — Idea & SRC** | Idea intake, research, NotebookLM, SRC/evidence | Research brief + evidence |
+| **2 — AI Advisory Council** | Multi-AI analysis, debate, review, synthesis | Advisory Report; PO-approved brief/decision |
+| **3 — Builder** | AI Studio Build/công cụ phù hợp, khi hữu ích | Reviewed Builder Artifact |
+| **4 — Platform Enablement** | Project Viewer, GitHub/IDE connector, workspace, runtime, Gateway | Operational readiness |
+| **5 — AI Organization & SDLC** | Agent Workforce, task orchestration, coding, QA, security, rework, delivery | Product increment + evidence |
 
-Chi tiết Tầng 1–2: [Workflow](../architecture/tiers/tier-1-2-research-council-workflow.md), [Runbook](ai-coordination/QUY_TRINH_BAN_THAM_MUU.md), [Hướng dẫn PO](ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md). Không coi thiết kế/PoC là triển khai đã hoàn tất.
+Chi tiết: [Workbench Architecture](../architecture/multi-ai-chat-workbench.md).
 
-## 3. Hai luồng bàn giao
+## 3. Vòng đời khép kín
 
-- **Product Intake → Tầng 5:** approved brief, scope, decision, acceptance criteria, SRC references, GitHub project/repo và Builder Artifact nếu có.
-- **Operational Readiness → Tầng 5:** host/environment inventory, component/version manifest, cấu hình không chứa secret, runtime/provider status, security posture, test evidence, runbook, rollback/recovery và giới hạn.
+Idea → SRC → Council → PO approval → Builder (optional) → GitHub → Project Viewer → IDE Agent → build/test → PR → AI/QA review → IDE rework → review lại → PO acceptance.
 
-Không đồng nhất Product Handover với Operational Readiness. Tầng 4 chỉ chuẩn bị nền tảng, không nhận backlog sản phẩm.
+Workbench chuyển Context Pack/Task Contract; không chuyển toàn bộ chat history. Mọi handoff gắn project, task, revision, permission và evidence.
 
-## 4. NotebookLM, GitHub và artifact
+## 4. Ranh giới công cụ
 
-**NotebookLM** thực hiện SRC Evidence Discovery và tạo Evidence Pack; không viết kết luận thay hội đồng, không phê duyệt, không tự sửa GitHub hoặc đồng bộ trực tiếp với AI Conversation. PO chuyển pack thủ công vào Message to agents. **Gemini Web Summarizer** là vai trò riêng, chỉ tổng hợp cuối phiên.
+- **Multi-AI Chat Desktop:** UI/workbench và workflow đa AI; không mặc nhiên là IDE hoặc SDLC engine hoàn chỉnh.
+- **Project Viewer:** đọc source, tree, preview, diff/history; không chạy/sửa code.
+- **IDE Agent:** coding/build/test trong workspace được cấp.
+- **GitHub:** source of truth cho approved brief/decision, source, branch, commit, PR, task references và evidence.
+- **NotebookLM:** SRC/knowledge; không phê duyệt.
+- **LangGraph/Paperclip:** ứng viên orchestration/organization cần đánh giá lại; không mặc định triển khai.
 
-**GitHub** là System of Record cho approved brief/decision, source, branch, commit, PR, Issues/Projects, Actions và evidence.
+## 5. Cổng PO
 
-| Artifact | Nội dung | Nơi quản lý |
-|---|---|---|
-| Raw SRC | Nguồn gốc đã chọn | Kho nguồn phù hợp / NotebookLM |
-| Research Notes | Ghi chú có trích dẫn và câu hỏi mở | NotebookLM / Knowledge Pack |
-| Raw Transcript | Nội dung thảo luận AI | Kho private phù hợp |
-| Advisory Report | Phân tích, phương án, dissent, rủi ro | PO review |
-| Approved Brief/Decision | Nội dung PO phê duyệt | GitHub sau khi làm sạch |
-| Builder Artifact | Scaffold/prototype/source ban đầu | GitHub branch/commit sau review |
-| Operational Readiness Package | Kết quả chuẩn bị nền tảng | Tầng 4 → Tầng 5 |
+PO duyệt scope, architecture trọng yếu, provider/data sharing, permission, budget, risk exception, acceptance, merge, release và deploy. AI không tự quyết định hoặc tự mở quyền.
 
-Không commit transcript, secret, dữ liệu cá nhân hoặc nội dung chưa được phép lên repository Public.
+## 6. Security và quota
 
-## 5. Kiểm soát thực thi
+Mọi local action tuân MEM-007: workspace isolation, Gateway-only execution, Restricted GUI. Execution Gateway chưa được xác minh; Git worktree không thay OS sandbox.
 
-Mọi thao tác local phải tuân MEM-007: Workspace Isolation, Gateway-only Execution, Restricted GUI; least privilege, allowlist, approval, audit, pause/stop/revoke. Execution Gateway chưa triển khai; Paperclip approval/LangGraph interrupt hoặc Git worktree không thay thế OS-level isolation.
+Least privilege, allowlist, audit, redaction, timeout, resource caps, pause/stop/revoke. Không tự nâng quyền, tắt Defender/Firewall/antivirus, bật billing hoặc né quota. Web, CLI/subscription và API có auth/quota/terms riêng.
 
-- Không chạy Administrator mặc định, tự nâng quyền, tắt Defender/Firewall/antivirus hoặc sửa ngoài workspace.
-- Không tự tạo credential/API key, bật billing, thực hiện giao dịch/tác động bên ngoài hoặc dùng dữ liệu thật khi chưa duyệt.
-- Hết quota/rate limit thì dừng hoặc dùng provider đã allowlist; không xoay account/bypass.
-- Không auto-merge, auto-release, auto-deploy; PO giữ cổng duyệt cuối.
+## 7. Handoff và evidence
 
-## 6. Nguyên tắc SDLC
+Mỗi task ghi Project/Task ID, goal, scope, acceptance, dependencies, repo/branch/base SHA, allowed paths, context refs, owner/agent, policy, stop conditions, outputs và evidence.
 
-Adopt → Adapt → Build → Own; ưu tiên công cụ có sẵn, adapter mỏng và dữ liệu/task state có thể thay thế. Mọi task phải có scope, acceptance criteria, owner, dependency, workspace/branch, quyền, test plan và điều kiện dừng.
+Trạng thái dispatch/accept/run/complete phải tách biệt. PASS chỉ khi có test evidence; preview không chứng minh build/runtime. Một writer mỗi branch/workspace.
 
-Task độc lập có thể chạy song song trên worktree riêng; mỗi branch/workspace chỉ có một writer. Worker takeover phải kiểm tra branch/commit, process, filesystem, side effect và evidence trước khi tiếp tục/retry.
-
-## 7. Tài liệu chuẩn
-
-- [Factory State](factory-state.md) — trạng thái thực tế và việc tiếp theo.
-- [AI Context](../../AI_CONTEXT.md) — quy tắc bắt buộc.
-- [Factory Architecture](../architecture/factory-architecture.md) — kiến trúc tổng thể.
-- [File Map](../reference/file-map.md) — nguồn chuẩn của từng file.
-- [AI Workflow](ai-coordination/AI_WORKFLOW.md) — phối hợp, Git, QA, security và handoff.
+**Tài liệu chuẩn:** [Factory State](factory-state.md) · [AI Context](../../AI_CONTEXT.md) · [Factory Architecture](../architecture/factory-architecture.md) · [AI Workflow](ai-coordination/AI_WORKFLOW.md).

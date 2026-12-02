@@ -56,3 +56,5 @@ Trước khi start, kiểm tra Message đã nhập đầy đủ. Nếu partial i
 Lưu P1/P2, Evidence Pack, transcript và summary trong kho PO kiểm soát; không commit transcript thô hoặc dữ liệu riêng lên repo Public. PO là người duyệt kết luận cuối; đồng thuận AI không thay evidence.
 
 [Runbook](QUY_TRINH_BAN_THAM_MUU.md) · [Pipeline hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md) · [Workflow Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md).
+
+> **Trạng thái tích hợp:** Multi-AI Chat Desktop là Workbench mục tiêu; quy trình thao tác trong tài liệu này vẫn là manual fallback cho tới khi NotebookLM connector, evidence delivery và workflow được PoC/PO nghiệm thu. Không giả định automation đã sẵn sàng.

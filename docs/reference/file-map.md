@@ -60,7 +60,7 @@
 | [docs/operations/projects-index.md](../operations/projects-index.md) | Danh mục project: ID, tên, đường dẫn, vai trò và trạng thái tóm tắt. Không chứa backlog chi tiết của từng project. | Khi thêm/đổi tên/đóng project hoặc thay đổi trạng thái tổng quan. |
 | [docs/archive/migrations/migration-map.md](../archive/migrations/migration-map.md) | Hồ sơ lịch sử ánh xạ đường dẫn cũ sang cấu trúc monorepo mới. Dùng để tra cứu lịch sử chuyển đổi, không dùng làm hướng dẫn cấu trúc hiện tại. | Chỉ bổ sung khi có đợt di chuyển cấu trúc mới. |
 | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Đặc tả Tầng 2 Web-tab first: participant/tab binding, modes, context, quota, security và PoC. Thiết kế không đồng nghĩa đã triển khai. | Khi thay đổi kiến trúc Tầng 2 hoặc có kết quả PoC. |
-| [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả luồng manual-first: tạo đúng 2 prompt; SRC mở Giai đoạn 1 trên AI Conversation; chỉ gửi Prompt 2 sau khi Giai đoạn 1 kết thúc. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
+| [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Đặc tả P1/P2 manual-first hiện hành và điểm tích hợp mục tiêu vào Multi-AI Chat Workbench. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
 
 ## 4. Tài liệu Factory — mục đích, nguyên tắc và kiến trúc
 

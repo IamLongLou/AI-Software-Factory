@@ -1,81 +1,56 @@
 # AI Software Factory — Ý đồ và định hướng
 
-**Phiên bản:** 1.1 · **Cập nhật:** 2026-12-01  
-**Trạng thái:** Định hướng đã được Product Owner chấp thuận. Trạng thái công cụ/triển khai xem [Factory State](../operations/factory-state.md).
+**Cập nhật:** 2026-12-02 · **Trạng thái:** Định hướng Workbench được PO chấp thuận; tích hợp/SDLC còn PoC.
 
-## Tóm tắt
+## Tầm nhìn
 
-AI Software Factory là workbench phát triển phần mềm **do con người chỉ huy**, phối hợp AI và công cụ để nghiên cứu, thiết kế, xây dựng, kiểm thử và cải tiến nhiều sản phẩm. Factory là lớp dùng chung; mỗi sản phẩm có source, tài liệu, test và trạng thái riêng trong `projects/<project-id>/`.
+AI Software Factory là workbench phát triển phần mềm **do PO điều hành**, dựa trên Multi-AI Chat Desktop và mở rộng thành trung tâm phối hợp toàn bộ vòng đời phần mềm.
 
-**Ưu tiên tối thượng: học hỏi và tích lũy năng lực.** Sản phẩm là kết quả cần tạo khi hữu ích, không phải nghĩa vụ của mọi thử nghiệm.
+Mục tiêu: giảm thao tác chuyển context thủ công giữa AI Web, Builder, GitHub và IDE Agents; giữ một luồng task/evidence có thể tiếp tục, kiểm tra và kiểm soát.
 
-## 1. Vấn đề cần giải quyết
+## Nguyên tắc
 
-Công việc đa AI dễ phân tán context, task, source, quyền và bằng chứng; phiên bị gián đoạn khiến khó tiếp tục chính xác. Factory chuẩn hóa bốn năng lực:
+- **Reuse-first:** Adopt → Adapt → Build → Own.
+- **Một workbench, năm tầng:** không tạo ứng dụng rời nếu module/connector đáp ứng.
+- **Đúng vai:** AI Web phân tích; Builder tạo scaffold; IDE Agent coding/build/test; reviewer kiểm chứng.
+- **GitHub là System of Record:** source, branch, commit, PR, approved brief/decision và evidence.
+- **PO giữ quyền:** scope, kiến trúc trọng yếu, dữ liệu, quyền, chi phí, acceptance, merge/release/deploy.
+- **Evidence-based:** không báo hoàn thành khi thiếu diff, test hoặc artifact phù hợp.
+- **Secure by design:** least privilege, workspace isolation, audit, pause/stop/revoke.
+- **Tinh-gọn-mạnh:** bỏ thao tác và thành phần trùng; không bỏ điều kiện, rủi ro hay bằng chứng.
 
-- **Điều phối:** mục tiêu, project, task, owner, trạng thái và bước tiếp theo rõ ràng.
-- **Phân vai:** advisor nghiên cứu/phản biện; builder tạo scaffold; coding agent thực thi; reviewer/QA kiểm chứng.
-- **Task Continuity:** tiếp tục từ issue, branch, commit, diff, artifact và test evidence — không dựa vào trí nhớ của model.
-- **Governance:** con người kiểm soát scope, quyền, dữ liệu, chi phí và quyết định.
+## Kiến trúc năm tầng
 
-## 2. Nguyên tắc công nghệ
-
-**Adopt → Adapt → Build → Own**
-
-1. **Adopt:** dùng công cụ/framework/dịch vụ có sẵn nếu đáp ứng yêu cầu.
-2. **Adapt:** cấu hình hoặc tích hợp bằng plugin/adapter/workflow mỏng.
-3. **Build:** chỉ tự xây phần thiếu đã được chứng minh.
-4. **Own:** làm chủ dữ liệu, task state, policy, interface và khả năng thay thế.
-
-Tự chủ không có nghĩa viết lại mọi framework, tự huấn luyện model hoặc self-host tất cả. Không xây phức tạp khi giải pháp sẵn có đáp ứng tốt hơn.
-
-## 3. Vai trò và mô hình năm tầng
-
-| Lớp | Trách nhiệm |
+| Tầng | Trách nhiệm |
 |---|---|
-| **Product Owner** | Khởi tạo, chủ trì AI Council, duyệt scope/decision/quyền/chi phí và nghiệm thu/merge/release/deploy. |
-| **Tầng 1 — Idea & SRC** | Chatbot tạo đúng 2 prompt; PO chọn SRC; NotebookLM nghiên cứu nguồn. |
-| **Tầng 2 — AI Advisory Council** | AI Conversation điều phối Web participants; phân tích, phản biện và đề xuất; PO quyết định. |
-| **Tầng 3 — Builder** | Google AI Studio Build hoặc công cụ phù hợp tạo scaffold/prototype khi cần. |
-| **Tầng 4 — Platform Enablement** | Chuẩn bị host, tool, runtime, provider, Bridge và security cho Tầng 5; không làm backlog sản phẩm. |
-| **Tầng 5 — AI Organization & SDLC** | Paperclip quản trị tổ chức/Agent; LangGraph điều phối SDLC; Workforce thực thi qua Runtime/AI Access; QA gates kiểm soát; Product Delivery bàn giao. |
+| **1 — Idea & SRC** | Intake, làm rõ vấn đề, research, NotebookLM và SRC evidence |
+| **2 — AI Advisory Council** | Multi-AI Chat Desktop điều phối AI Web, phân vai, debate và synthesis |
+| **3 — Builder** | Google AI Studio Build/công cụ phù hợp tạo prototype hoặc scaffold |
+| **4 — Platform Enablement** | Project Viewer, GitHub/IDE integration, workspace, runtime và Execution Gateway |
+| **5 — AI Organization & SDLC** | Agent Workforce, task/workflow orchestration, coding, QA, security, rework và delivery |
 
-NotebookLM là Knowledge & Memory Service; GitHub là System of Record; Execution Security là policy xuyên tầng. Chúng không phải tầng đánh số. Paperclip và LangGraph có trách nhiệm riêng, không thay thế nhau.
+Multi-AI Chat Desktop là **desktop workbench/control surface**, không mặc nhiên là IDE hoặc SDLC engine đã hoàn thiện. Chi tiết tại [Multi-AI Chat Workbench](../architecture/multi-ai-chat-workbench.md).
 
-## 4. Hai luồng hội tụ ở Tầng 5
+## Vòng lặp sản phẩm
 
-- **Luồng sản phẩm:** Tầng 1 research → Tầng 2 advisory/PO approval → GitHub → Tầng 3 nếu cần → Product Intake.
-- **Luồng nền tảng:** Tầng 4 chuẩn bị và kiểm chứng môi trường/security → Operational Readiness Handover.
+Idea → SRC → AI Council → PO approval → Builder (optional) → GitHub → Project Viewer/IDE Agent → build/test → GitHub PR → AI review/QA → IDE rework → review lại → PO acceptance.
 
-Tầng 4 không phát triển tính năng, sửa bug hoặc hoàn thiện source sản phẩm. Tầng 5 chỉ vận hành khi Product Intake và Operational Readiness đạt yêu cầu. Paperclip/LangGraph và các tích hợp liên quan chưa mặc nhiên được triển khai; xem [Factory State](../operations/factory-state.md).
+Không chuyển toàn bộ chat history; dùng Context Pack có nguồn, revision và quyền. Mỗi workspace/branch chỉ có một writer.
 
-## 5. Project và dữ liệu
+## Các ranh giới quan trọng
 
-- Root + `docs/`: quy tắc, kiến trúc, governance và vận hành Factory.
-- `docs/operations/ai-coordination/`: workflow, handoff và bộ nhớ AI dùng chung.
-- `projects/<project-id>/`: source, dependency, yêu cầu, kiến trúc, ADR, test và trạng thái riêng.
+- Project Viewer đọc/hiển thị source và diff; IDE Agent mới thực thi code.
+- AI Web không được tự chạy lệnh hoặc ghi source.
+- IDE Agent chỉ thao tác workspace/task được cấp qua Gateway/sandbox đã kiểm chứng.
+- LangGraph/Paperclip là các ứng viên cần đánh giá lại theo chức năng; không mặc định triển khai nếu Workbench đáp ứng.
+- NotebookLM là Knowledge & Evidence Service; không phê duyệt.
+- GitHub là source of truth; chat history không thay thế artifact/decision đã duyệt.
 
-Telegram Auto Backup là case study đầu tiên, không phải mục tiêu duy nhất. Không trộn dữ liệu/source giữa các project.
+## Trạng thái và tiêu chí thành công
 
-## 6. Task Continuity, tài nguyên và bảo mật
+**Đã chọn hướng:** Multi-AI Chat Desktop làm nền tảng trung tâm; tích hợp GitHub, Project Viewer và IDE Agents là mục tiêu thiết kế.  
+**Chưa xác minh:** connector, viewer, workspace execution, IDE/ACP/Junie control, AI Studio handoff, SDLC orchestration và security end-to-end.
 
-GitHub là nền tảng quản lý task/source/evidence hiện tại: Issues cho task; Projects cho portfolio/board; Git/PR cho source và review; Actions/PR checks cho build/test. Không tạo database task riêng khi chưa có nhu cầu.
+Thành công khi giảm copy/paste, không mất traceability, task tiếp tục được sau gián đoạn, reviewer xác minh được đúng revision và PO kiểm soát mọi cổng quan trọng.
 
-Khi tiếp quản task, đối chiếu issue, branch/base SHA, diff, filesystem/process, test và side effect trước khi sửa hoặc retry. Mỗi workspace/branch chỉ có một writer.
-
-Phân biệt Chat AI Web, coding CLI/subscription và Provider API: auth, quota, terms và billing riêng; không coi quota có thể chuyển đổi hoặc né giới hạn. Ưu tiên cloud inference để giảm tải máy, nhưng cloud inference không đồng nghĩa cloud execution. Không tự bật billing hoặc dùng local model mặc định.
-
-Không đưa secret, dữ liệu cá nhân, transcript riêng hoặc source private cho provider/repository khi chưa có quyền. Repository Factory Public chỉ nhận nội dung kỹ thuật đã làm sạch và được phép công bố; private context không tự động được cấp cho agent.
-
-## 7. Tiêu chí thành công
-
-- Task có mục tiêu, scope, acceptance criteria và owner rõ.
-- AI/tool đúng vai trò, không vượt quyền.
-- Công việc tiếp tục được sau gián đoạn nhờ state và evidence.
-- Chất lượng được xác minh bằng test/review/artifact.
-- Có thể thay công cụ mà không mất dữ liệu hoặc quy trình cốt lõi.
-- Giảm việc lặp lại, tăng thời gian cho sản phẩm và học hỏi; Factory không phình to hơn nhu cầu.
-
-## Đọc tiếp
-
-[Factory State](../operations/factory-state.md) · [Operating Model](../operations/operating-model.md) · [AI Context](../../AI_CONTEXT.md) · [File Map](../reference/file-map.md) · [Tooling Landscape](../research/tooling-landscape.md) · [Projects](../operations/projects-index.md).
+**Đọc tiếp:** [Workbench Architecture](../architecture/multi-ai-chat-workbench.md) · [Factory State](../operations/factory-state.md) · [Operating Model](../operations/operating-model.md) · [AI Context](../../AI_CONTEXT.md).

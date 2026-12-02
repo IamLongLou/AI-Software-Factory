@@ -1,7 +1,7 @@
 # Tầng 2 — Universal AI Connector: nghiên cứu kiến trúc
 
-**Ngày:** 2026-12-02 · **Trạng thái:** OPEN / PROPOSED · **Quyết định kiến trúc:** chưa được PO phê duyệt.  
-**Mục tiêu:** tool điều phối độc lập nền tảng, có thể kết nối chatbot Web, AI trong IDE, coding agent và AI service mà không phụ thuộc Junie Lite hay một provider cụ thể.
+**Ngày:** 2026-12-02 · **Trạng thái:** Định hướng connector được PO chấp thuận; thiết kế chi tiết và PoC còn mở.  
+**Mục tiêu:** mở rộng Multi-AI Chat Desktop thành workbench điều phối AI Web, GitHub, Project Viewer, IDE và coding agents; connector phải độc lập provider, công bố capability và có thể thay thế.
 
 ## 1. Yêu cầu đã làm rõ
 
@@ -148,3 +148,14 @@ Tất cả PoC trên hiện **NOT_RUN** trong hồ sơ này.
 - [ACP specification/project](https://github.com/agentclientprotocol/agent-client-protocol)
 - [MCP specification — Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [MCP specification — Architecture](https://modelcontextprotocol.io/specification/2026-07-28/architecture)
+
+
+## 9. Bổ sung theo Workbench direction
+
+- **Project Viewer Connector:** đọc project tree, source, preview, Git diff/history và trạng thái; mặc định read-only, không thực thi code.
+- **GitHub Connector:** repo/branch/commit/PR/Issue; tách read/write scopes, gắn revision và evidence; không tự merge.
+- **IDE/Agent Connector:** mở workspace, gửi Task Contract/Context Pack, nhận DISPATCHED/ACCEPTED/RUNNING/COMPLETED cùng diff/build/test evidence.
+- **SDLC Orchestration:** mở rộng workflow từ hội thoại sang task dependency/state/checkpoint/rework/quality gates. Built-in workflow, LangGraph và Paperclip phải được đánh giá theo capability gap, không triển khai trùng lặp.
+- **Execution Gateway:** mọi local action qua isolation/Gateway theo MEM-007; ACP/MCP hoặc IDE plugin không thay thế security boundary.
+
+Định hướng nền tảng đã được PO chấp thuận; chưa có nghĩa các connector, viewer, runtime hoặc automation đã được triển khai.

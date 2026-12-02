@@ -1,34 +1,40 @@
 # AI Software Factory
 
-**Workbench phát triển phần mềm do con người chỉ huy; ưu tiên tối thượng: học hỏi.** AI và công cụ phối hợp nghiên cứu, thiết kế, xây dựng, kiểm thử và cải tiến nhiều sản phẩm. Không phải mọi thử nghiệm đều phải tạo sản phẩm hoàn chỉnh.
+**Desktop workbench phát triển phần mềm do PO điều hành.** Nền tảng chính: [Multi-AI Chat Desktop](https://github.com/TED-H-com/multi-ai-chat-desktop), mở rộng để điều phối nghiên cứu, Builder, GitHub, IDE Agents và SDLC.
 
-## Nguyên tắc
+## Định hướng
 
-- PO giữ quyền quyết định cuối cùng.
-- Adopt → Adapt → Build → Own; không tự xây khi giải pháp sẵn có đáp ứng.
-- Ưu tiên cloud inference, quota hợp lệ và provider có thể thay thế.
-- Least privilege; không tự đổi scope, cấp quyền, merge hoặc deploy.
-- Chỉ báo hoàn thành khi có evidence.
-- Mọi AI tuân thủ [AI Rulebook](docs/governance/AI_RULEBOOK.md): viết ít, hiểu nhanh, giải quyết nhiều; không mất nghĩa, safety hoặc evidence. [Writing Standard](docs/governance/writing-standard.md) hướng dẫn trình bày chi tiết.
+- Một workbench xuyên suốt **5 tầng**; không tạo năm ứng dụng rời.
+- Tái sử dụng Multi-AI Chat Desktop; chỉ xây module/connector còn thiếu.
+- AI Web tư vấn và phản biện; Builder tạo prototype; IDE Agents thực thi code.
+- GitHub lưu source, decision đã duyệt, task và evidence chuẩn.
+- PO kiểm soát scope, dữ liệu, quyền, chi phí, acceptance, merge và release.
+- Mọi AI tuân [AI Rulebook](docs/governance/AI_RULEBOOK.md) và [Writing Standard](docs/governance/writing-standard.md).
 
-## Cấu trúc repository
+## Năm tầng
+
+1. **Idea & SRC:** intake, research, NotebookLM và evidence.
+2. **AI Advisory Council:** nhiều AI Web phân tích, debate và tổng hợp.
+3. **Builder:** Google AI Studio Build hoặc công cụ phù hợp.
+4. **Platform Enablement:** Project Viewer, GitHub/IDE connectors, workspace và security.
+5. **AI Organization & SDLC:** Agent Workforce, coding, QA, rework và delivery.
+
+[Kiến trúc Workbench](docs/architecture/multi-ai-chat-workbench.md) · [Factory Architecture](docs/architecture/factory-architecture.md) · [Factory State](docs/operations/factory-state.md).
+
+## Repository
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `docs/governance/AI_RULEBOOK.md` | Bộ quy tắc gốc cho mọi AI trong Factory |
-| `AI_CONTEXT.md` | Bối cảnh, quyền hạn và quy trình của Factory |
-| `docs/` | Vision, architecture, operations, governance, research |
-| `projects/<id>/` | Source, dependency, tài liệu, test và state riêng |
-| `platform/` | Chỉ thêm khi có thành phần platform triển khai thực tế |
+| `docs/governance/` | Rulebook, charter và writing standard |
+| `docs/architecture/` | Kiến trúc 5 tầng và Workbench |
+| `docs/operations/` | Workflow, state, handoff và memory |
+| `docs/research/` | Nghiên cứu/candidate chưa mặc nhiên được duyệt |
+| `projects/<id>/` | Source, docs, test và state riêng từng project |
 
-Bắt đầu: [Documentation Index](docs/README.md) → [AI Context](AI_CONTEXT.md) → tài liệu project được giao.
+Bắt đầu: [Documentation Index](docs/README.md) → [AI Context](AI_CONTEXT.md) → [Factory State](docs/operations/factory-state.md).
 
-## Project
+## Git và phê duyệt
 
-Xem [Projects Index](docs/operations/projects-index.md) hoặc [projects/](projects/README.md).
+Mọi thay đổi vào `main` qua branch/PR và PO approval. Không commit secret, private transcript hoặc dữ liệu người dùng thật. Không auto-merge, release hay deploy.
 
-## Thay đổi
-
-Mọi thay đổi vào `main` qua PR và PO approval. Không commit secret, dữ liệu người dùng thật hoặc nội dung chưa được phép công khai.
-
-**Repository:** `IamLongLou/AI-Software-Factory` · **Visibility:** Public · **Mô hình:** Factory monorepo.
+**Repository:** `IamLongLou/AI-Software-Factory` · **Visibility:** Public.

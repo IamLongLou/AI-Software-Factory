@@ -1,3 +1,12 @@
+## 2026-12-02 — Nghiên cứu tự động hóa Tầng 1 và Universal Connector Tầng 2
+
+- Thêm hồ sơ Tầng 1 về NotebookLM automation: API/MCP hiện có 7 công cụ quản lý notebook/source, chưa có hỏi đáp/đọc câu trả lời; browser PoC và PO gate là phần còn mở.
+- Thêm nghiên cứu Tầng 2 về Universal AI Connector: Browser/Web, ACP Agent, IDE-native, Provider API và MCP; phân biệt ACP/MCP, session, capability và execution boundary.
+- Đối chiếu Multi-AI Chat Desktop: có workflow/host/bridge/adapter để reuse; Host API là internal interface, provider lineup còn khác council Factory.
+- Ghi Junie Lite/IntelliJ là PoC endpoint, không phải dependency; phiên ACP riêng không được coi là chat session đang mở.
+- Giữ manual-first và mọi baseline hiện hành; các connector/automation là OPEN/PROPOSED, toàn bộ PoC NOT_RUN.
+- Chỉ thay đổi tài liệu/điều hướng; không đổi source code, credential, billing, runtime, permission hoặc execution policy.
+
 ## 2026-12-01 — Chuẩn hóa tên sản phẩm NotebookLM
 
 - Dùng tên **NotebookLM** nhất quán trong tài liệu hiện hành, prompt spec, kiến trúc, runbook, hướng dẫn và quyết định; không dùng viết tắt trong nội dung mới.

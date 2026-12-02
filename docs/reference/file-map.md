@@ -2,7 +2,7 @@
 
 **Mục đích của tài liệu:** giúp người đọc, người đóng góp và AI agent xác định đúng file cần đọc/sửa, hiểu file đó chịu trách nhiệm về nội dung gì và tránh tạo nội dung trùng lặp hoặc ghi trạng thái vào sai chỗ.
 
-**Phạm vi:** 76 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
+**Phạm vi:** 78 file Markdown theo cây repository hiện tại, cùng các file hỗ trợ khác. Bản đồ điều hướng tới nguồn chuẩn; không thay thế nội dung của chúng.
 
 ## 1. Cách đọc và nguyên tắc sử dụng
 
@@ -30,6 +30,8 @@
 | Task board thủ công hiện có của Telegram | [TASK_BOARD.md](../../projects/telegram-auto-backup/ai-coordination/TASK_BOARD.md) | Trạng thái của toàn Factory |
 | Kiến trúc tổng thể năm tầng: Tầng 1 Idea/SRC; Tầng 2 Advisory; Tầng 3 Builder; Tầng 4 chuẩn bị nền tảng; Tầng 5 AI Agent Organization & SDLC Execution gồm Paperclip, LangGraph, Workforce, Runtime/AI Access, QA và Delivery | [FACTORY_ARCHITECTURE.md](../architecture/factory-architecture.md) | Blueprint phòng ban hoặc tool shortlist |
 | Thiết kế chi tiết Tầng 5: Paperclip, LangGraph, Agent Workforce, Runtime & AI Access/Gateway Router, QA/Quality Gates, Product Delivery và Human/Governance/Quota capabilities | [TIER_5_PAPERCLIP_LANGGRAPH_DESIGN.md](../architecture/tiers/tier-5/architecture.md) | Mô hình phòng ban hoặc danh mục công cụ |
+| Tầng 1 — NotebookLM automation: API/MCP hiện có, giới hạn hỏi đáp, browser PoC, PO gate và fallback; manual-first vẫn là baseline | [tier-1-notebooklm-automation.md](../architecture/tiers/tier-1-notebooklm-automation.md) | Workflow Tầng 1–2 hiện hành; không dùng research proposal thay quyết định đã duyệt |
+| Tầng 2 — Universal AI Connector: browser, ACP, IDE-native, API/MCP, connector contract, reuse và PoC | [tier-2-universal-ai-connectors.md](../research/ai-coordination/tier-2-universal-ai-connectors.md) | Tier 2 architecture baseline; không coi endpoint/connector chưa PoC là đã hỗ trợ |
 | Đặc tả Tầng 2 AI Conversation Web-tab first, provider pool, room, context, quota, tab binding và modes | [docs/architecture/tiers/tier-2-ai-conversation.md](../architecture/tiers/tier-2-ai-conversation.md) | Kiến trúc tổng thể hoặc danh mục provider |
 | Quy trình Tầng 1–2: tạo đồng thời P1 NotebookLM Evidence Discovery + P2 Council Debate; P1 chạy trước; SRC Pack được giao qua Message to agents ở Round 3; 4 rounds + Final Summary | [tier-1-2-research-council-workflow.md](../architecture/tiers/tier-1-2-research-council-workflow.md) | Workflow manual-first: Conversation Topic = P2; Message to agents = SRC Evidence Pack; Round 1–2 debate, Round 3 evidence review, Round 4 rebuttal, Gemini Summary. | Khi thay đổi trình tự hoặc hợp đồng đầu ra của luồng nghiên cứu/tham mưu. |
 | Runbook Ban tham mưu: P1 NotebookLM → PO kiểm tra Evidence Pack → P2 ở Conversation Topic + Pack ở Message to agents (Round 3) → 4 rounds + Gemini Final Summary | [QUY_TRINH_BAN_THAM_MUU.md](../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) | Hướng dẫn vận hành hai prompt, cấu hình UI, vai trò ChatGPT/DeepSeek/Grok/Qwen và Gemini Summarizer-only. | Khi thay đổi luồng nghiên cứu/họp hội đồng. |

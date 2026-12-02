@@ -99,13 +99,12 @@ Không chuyển trạng thái chỉ vì UI báo thao tác hoàn tất; xác minh
 
 POC chưa đạt thì giữ human verification/manual fallback; không tuyên bố extension flow đã được nghiệm thu.
 
-
-## 11. Nghiên cứu mở: tự động hóa NotebookLM
-
-Manual-first vẫn là baseline hiện hành. Phương án tool tự gửi P1, thu nguyên văn câu trả lời/citations và chuyển Evidence Pack sang Tầng 2 đang ở trạng thái **OPEN / PROPOSED**, chưa được triển khai hoặc phê duyệt thay thế quy trình hiện tại. Nghiên cứu năng lực API/MCP, browser automation, PO gate và PoC tại [Tầng 1 — NotebookLM automation](tier-1-notebooklm-automation.md). Phần connector/orchestration dùng chung thuộc [nghiên cứu Universal AI Connector Tầng 2](../../research/ai-coordination/tier-2-universal-ai-connectors.md).
-
 ## 10. Phạm vi và tài liệu liên quan
 
 Chỉ thay đổi quy trình nghiên cứu và điều phối AI Conversation; không triển khai extension/browser automation/API/credential/billing/runtime.
 
 [Runbook](../../operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md) · [Hướng dẫn PO](../../operations/ai-coordination/HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) · [Tier 2 AI Conversation](tier-2-ai-conversation.md) · [Pipeline hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md).
+
+## 11. Nghiên cứu mở: tự động hóa NotebookLM
+
+Manual-first vẫn là baseline hiện hành. Phương án tool tự gửi P1, thu nguyên văn câu trả lời/citations và chuyển Evidence Pack sang Tầng 2 đang ở trạng thái **OPEN / PROPOSED**, chưa được triển khai hoặc phê duyệt thay thế quy trình hiện tại. Nghiên cứu năng lực API/MCP, browser automation, PO gate và PoC tại [Tầng 1 — NotebookLM automation](tier-1-notebooklm-automation.md). Phần connector/orchestration dùng chung thuộc [nghiên cứu Universal AI Connector Tầng 2](../../research/ai-coordination/tier-2-universal-ai-connectors.md).

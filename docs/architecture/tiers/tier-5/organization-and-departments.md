@@ -1,19 +1,19 @@
-# Tầng 5 — Paperclip, LangGraph & Functional Departments Blueprint
+# Tầng 5 — Organization & Functional Departments Blueprint
 
-**Cập nhật:** 2026-12-01 · **Trạng thái:** Paperclip + LangGraph đã được PO chọn về kiến trúc; chưa triển khai/tích hợp. Gateway, Runtime, Bridge và SDLC workflow cần PoC riêng.  
-**Ranh giới:** Tầng 4 chỉ chuẩn bị nền tảng; Tầng 5 mới vận hành SDLC và phát triển sản phẩm. NotebookLM/GitHub là dịch vụ hỗ trợ, không phải tầng.
+**Cập nhật:** 2026-12-02 · **Trạng thái:** Blueprint tham chiếu; Workbench direction yêu cầu đánh giá lại Paperclip/LangGraph trước triển khai.  
+**Ranh giới:** Tầng 4 chuẩn bị platform/connectors; Tầng 5 vận hành SDLC. NotebookLM/GitHub là dịch vụ xuyên tầng.
 
-> **Adopt → Adapt → Build → Own.** Paperclip quản lý tổ chức; LangGraph điều phối workflow; Runtime thực thi. Chỉ xây Bridge/Gateway khi PoC chứng minh có gap. Không tự xây task DB, coding agent hoặc workflow engine thứ ba khi giải pháp sẵn có đáp ứng.
+> **Reuse-first:** Multi-AI Chat Desktop là Workbench; IDE Agents là execution workers. Paperclip/LangGraph là candidate capabilities, không phải dependency bắt buộc. Không xây trùng workflow, task registry hoặc runtime khi công cụ sẵn có đáp ứng.
 
-## 1. Kiến trúc được chọn
+## 1. Kiến trúc tham chiếu — cần đánh giá lại
 
 | Tầng/lớp | Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|---|
 | 1 — Idea & SRC | ChatGPT Web + NotebookLM | Ý tưởng, chọn nguồn, nghiên cứu SRC | Manual-first |
-| 2 — AI Advisory Council | PO + AI Conversation + Web tabs | Phân tích, phản biện, duyệt brief/decision | Extension/provider cần kiểm chứng |
-| 3 — Builder | AI Studio Build hoặc tương đương | Scaffold/prototype khi hữu ích | Tùy project; output phải review |
-| 4 — Platform Enablement | IDE, local setup agents, Paperclip/LangGraph/Bridge/runtime/security | Chuẩn bị nền tảng Tầng 5; không làm sản phẩm | Setup, entitlement, quota, Gateway cần xác minh |
-| 5 — AI Organization & SDLC | Paperclip + LangGraph + Workforce + Runtime/AI Access + QA + Delivery | Tổ chức Agent, điều phối SDLC, QA và bàn giao | Khung kiến trúc đã hình thành; chi tiết cần PoC |
+| 2 — AI Advisory Council | Multi-AI Chat Desktop + AI Web adapters | Phân tích, phản biện, duyệt brief/decision | Provider mapping cần PoC |
+| 3 — Builder | AI Studio Build hoặc tương đương | Scaffold/prototype khi hữu ích | Handoff automation cần PoC |
+| 4 — Platform Enablement | Project Viewer, GitHub/IDE connectors, workspace, runtime/Gateway | Chuẩn bị platform; không nhận backlog sản phẩm | Chưa triển khai đầy đủ |
+| 5 — AI Organization & SDLC | Agent Workforce, orchestration, IDE Agent, QA, Delivery | Điều phối và thực thi SDLC | Workflow/runtime/engine cần PoC |
 | Security | MEM-007 / Gateway / sandbox | Isolation, Gateway-only execution, Restricted GUI | Đã duyệt; Gateway chưa triển khai |
 
 Tầng 5 nhận hai đầu vào:

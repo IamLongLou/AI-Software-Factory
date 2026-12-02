@@ -62,17 +62,19 @@ Vì repository này là Public:
 - Giới hạn retry, concurrency, thời gian thực thi và tài nguyên máy.
 - Không ghi credential hoặc payload có chứa secret vào log.
 
-### AI Conversation — Tầng 2 (Web-tab first)
-- Tầng 2 sử dụng AI Conversation; người dùng tự mở/đăng nhập và bind các tab Web AI làm participant.
-- Provider pool khởi đầu: ChatGPT, Gemini, DeepSeek, Qwen và Kimi. Một tab hợp lệ đã bind tương ứng một Web participant active; số participant thực tế phụ thuộc số tab đang mở/bind và còn khả dụng, không phải con số cố định.
-- Nhiều tab cùng account không nhân quota. Không dùng tab để né rate limit, quota, CAPTCHA hoặc anti-abuse.
-- API không phải channel mặc định; chỉ là bổ sung tùy chọn sau khi có approval, credential và xác minh quota/billing/data policy.
-- Các tab Web không tự chia sẻ context; Manager chuyển có chọn lọc Project Context, Live Discussion và Work State, ghi nguồn chuyển tiếp và không gửi toàn bộ private transcript mặc định.
-- Chỉ bind tab người dùng chủ động chọn; không lấy hoặc lưu password, cookie, token hay session secret. Quyền browser/extension phải tối thiểu và có thể revoke.
-- Khi provider yêu cầu user action, giới hạn quota hoặc tab lỗi, đánh dấu status tương ứng; không tự xoay account hoặc tiếp tục gửi để vượt giới hạn.
-- AI Debate là mode trong AI Conversation, có giới hạn vòng/concurrency/budget. AI không bỏ phiếu thay Product Owner.
-- Với luồng nghiên cứu/tham mưu manual-first, tham chiếu [QUY_TRINH_BAN_THAM_MUU.md](docs/operations/ai-coordination/QUY_TRINH_BAN_THAM_MUU.md): chatbot tạo đồng thời đúng hai prompt từ cùng Research Contract; P1 cho NotebookLM tìm SRC và tạo SRC Evidence Pack, P2 cho AI Conversation mở hội đồng. PO chạy P1 trước; sau khi kiểm tra kết quả, đưa P2 vào Conversation Topic và SRC Evidence Pack vào Message to agents trước khi bắt đầu phiên. Hội đồng hiện dùng ChatGPT, DeepSeek, Grok, Qwen; Gemini Web chỉ làm Summarizer, không tham gia debate. NotebookLM dùng cho SRC Discovery là vai trò/sản phẩm riêng. Manual-first; không giả định extension đã được PoC đầy đủ.
-- AI participant Tầng 2 không có quyền local execution/GitHub write mặc định; MEM-007 và approval gates ở các tầng sau vẫn giữ nguyên.
+### Multi-AI Chat Workbench — nền tảng điều hành xuyên tầng
+
+- Multi-AI Chat Desktop là desktop workbench được PO chọn làm nền tảng trung tâm cho cả năm tầng; ưu tiên reuse source, WebView/adapters, workflow engine, bridge, persistence và UI hiện có.
+- Tầng 2 dùng workbench điều phối AI Web: chat riêng/đa AI, phân vai, debate, review và synthesis. Provider lineup của upstream không đồng nhất với Factory; từng adapter phải mapping/PoC.
+- Tầng 1 dùng workbench cho Idea/Research intake, context và evidence; NotebookLM vẫn là SRC/Knowledge service. Luồng hai prompt manual-first tiếp tục áp dụng cho tới khi automation được nghiệm thu.
+- Tầng 3 dùng Google AI Studio Build hoặc Builder phù hợp; workbench quản lý brief, handoff, artifact và GitHub linkage. Không giả định AI Studio API/auto-sync đã có.
+- Tầng 4 bổ sung Project Viewer, GitHub Connector, IDE/Agent Connector, workspace/runtime và Execution Gateway. Viewer chỉ đọc/quan sát/review; IDE Agent mới thực thi code.
+- Tầng 5 mở rộng orchestration sang task/dependency/state/checkpoint/rework/QA/delivery. IDE Agents là workers; AI Web là advisor/reviewer. Workflow hội thoại hiện có không tự chứng minh SDLC engine hoàn chỉnh.
+- LangGraph/Paperclip là ứng viên orchestration/organization cần đánh giá lại theo Workbench; không mặc định triển khai hoặc thay core app.
+- Không chuyển toàn bộ chat history. Dùng Context Pack có nguồn, revision, quyền và artifact references; GitHub vẫn là System of Record.
+- Web AI không có local execution/GitHub write mặc định. IDE Agent chỉ thao tác workspace/task được cấp qua Gateway/sandbox đã kiểm chứng theo MEM-007.
+- Không lấy/lưu password, cookie, token hoặc session secret; không né quota, bật billing hoặc gửi private context khi chưa duyệt.
+- Tham chiếu [Workbench Architecture](docs/architecture/multi-ai-chat-workbench.md), [Tier 2](docs/architecture/tiers/tier-2-ai-conversation.md) và [Tier 3](docs/architecture/tiers/tier-3-builder.md).
 
 ## Quy ước thực thi hai prompt và AI Conversation
 
@@ -109,8 +111,8 @@ Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation,
 - **Không phát triển tính năng, sửa bug, xử lý backlog hoặc hoàn thiện source code của sản phẩm.** Công việc SDLC thuộc Tầng 5.
 
 ### Tầng 5 — AI Agent Organization & SDLC Execution
-- **Paperclip** là AI Company Management / Organization Control Plane: quản lý company, CEO/Manager, phòng ban, Agent Workforce profiles, reporting hierarchy, project/task, delegation, budget, approval và audit.
-- **LangGraph** là SDLC Orchestration: điều phối workflow/state, Agent/node invocation, dependency, branching/parallelism, checkpoint/resume, quality gates, rework và human-in-the-loop. SDLC cụ thể phải được Product Owner phê duyệt riêng.
+- **Paperclip** là ứng viên AI Organization Control Plane; chỉ tích hợp nếu PoC chứng minh Workbench thiếu org/Agent management cần thiết.
+- **LangGraph** là ứng viên workflow engine cho SDLC state/dependency/checkpoint/rework; ưu tiên đánh giá built-in Workbench trước. PO duyệt SDLC cụ thể.
 - **Agent Workforce** là pool Agent theo role/skill: Product/BA, Architecture, Development, Testing/QA, Security, DevOps/SRE và Documentation/Delivery. Role không đồng nghĩa một Agent instance cố định; reviewer cần độc lập đủ với người tạo output.
 - **Runtime & AI Access** gồm Agent Runtime (CLI/SDK/adapters/tools), Provider/Model và AI Provider Access Gateway/Router capability. Runtime/provider/model/quota cụ thể chưa chốt; Gemini, Qwen, DeepSeek, Kimi là pool khảo sát.
 - **QA + Quality Gates** là Quality Assurance xuyên SDLC: review, test, security/privacy/license checks, evidence, defect/rework, DoR/DoD và escalation.
@@ -118,7 +120,7 @@ Mọi hành động trên máy phải tuân theo MEM-007: **Workspace isolation,
 - Ba năng lực xuyên suốt: **Human-in-the-loop**, **Governance & Observability**, **Quota & Resource Management**.
 - **Integration Bridge**, AI Provider Access Gateway/Router implementation, Runtime wiring, GitHub task mapping và policy/schema cần thiết kế/PoC; không giả định adapter native hoặc tích hợp đã hoạt động.
 - Tầng 5 nhận Product Intake từ approved brief/decisions ở Tầng 2/GitHub và Builder Artifact tùy chọn từ Tầng 3; đồng thời cần Operational Readiness từ Tầng 4.
-- Không cần tìm một control plane khác chỉ để lấp chỗ trống trong kiến trúc này. Các lựa chọn Agent, Provider, Runtime, quota, gateway implementation và SDLC được quyết định trong khung hiện tại, không tự động làm thay đổi vai trò Paperclip/LangGraph.
+- Không mặc định triển khai Paperclip/LangGraph hoặc thêm control plane; chỉ tích hợp capability thiếu đã được PoC chứng minh.
 
 **Phân biệt Gateway:** Execution Gateway theo MEM-007 bảo vệ thao tác máy (filesystem/CLI/Git/package/GUI); AI Provider Access Gateway/Router định tuyến truy cập model và usage/cost policy. Hai chức năng không thay thế nhau. Không giả định API Router có thể đọc hoặc hợp nhất quota Web/CLI account.
 
@@ -156,14 +158,18 @@ Chỉ tự xây khi có khoảng trống rõ ràng, yêu cầu đặc thù/bảo
 
 ## 12. Ranh giới năm tầng và dịch vụ xuyên suốt
 
-- **Tầng 1 — Idea & SRC:** chatbot tạo đồng thời P1 NotebookLM SRC Evidence Discovery và P2 AI Council Debate & Evidence Review; P1 chạy trước, P2 đặt ở Conversation Topic.
-- **Tầng 2 — AI Advisory Council:** Message to agents nhận SRC Evidence Pack ở Round 3; 4 rounds + Final Summary Round. ChatGPT, DeepSeek, Grok, Qwen tranh luận; Gemini Web tổng hợp cuối.
-- **Tầng 3 — Builder:** AI Studio Build tạo scaffold/prototype khi cần; PO review artifact.
-- **Tầng 4 — Platform Enablement:** chuẩn bị và kiểm chứng nền tảng cho Tầng 5; không làm backlog hoặc hoàn thiện sản phẩm.
-- **Tầng 5 — AI Organization & SDLC:** Paperclip quản trị organization/Agent; LangGraph điều phối workflow; Workforce thực thi; Runtime/AI Access kết nối model/tool; QA gates kiểm soát; Product Delivery bàn giao.
-- **NotebookLM:** Knowledge & Memory Service, không phải tầng/source of truth và không có quyền phê duyệt.
-- **GitHub:** System of Record cho brief/decision đã duyệt, source, branch, commit, PR, Issues/Projects và evidence.
-- **Execution Security:** policy xuyên tầng theo MEM-007; Gateway chưa triển khai. Paperclip approval/LangGraph interrupt không thay thế OS isolation.
+- **Workbench:** Multi-AI Chat Desktop là desktop control surface xuyên năm tầng; không mặc nhiên là IDE hoặc SDLC engine hoàn chỉnh.
+- **Tầng 1 — Idea & SRC:** Idea/Research intake, NotebookLM, SRC và evidence; luồng hai prompt vẫn manual-first.
+- **Tầng 2 — AI Advisory Council:** AI Web adapters, role, debate, review và synthesis qua Workbench.
+- **Tầng 3 — Builder:** AI Studio Build/công cụ phù hợp; artifact được review và handoff GitHub.
+- **Tầng 4 — Platform Enablement:** Project Viewer, GitHub/IDE connectors, workspace, runtime và Gateway; không nhận backlog sản phẩm.
+- **Tầng 5 — AI Organization & SDLC:** Agent Workforce, orchestration, IDE Agent execution, QA, rework và Product Delivery.
+- **NotebookLM:** Knowledge & Evidence Service; không phê duyệt hoặc thay GitHub.
+- **GitHub:** System of Record cho approved brief/decision, source, branch, commit, PR, task references và evidence.
+- **LangGraph/Paperclip:** ứng viên cần đánh giá lại; MEM-016/017 giữ giá trị lịch sử, nhưng không mặc nhiên là implementation bắt buộc theo Workbench direction.
+- **Execution Security:** MEM-007 xuyên tầng; Gateway chưa được xác minh. Không mở local execution nếu chưa có Gateway/sandbox đạt yêu cầu.
+
+Chi tiết: [Multi-AI Chat Workbench](docs/architecture/multi-ai-chat-workbench.md) · [Factory Architecture](docs/architecture/factory-architecture.md).
 
 ## 13. Triết lý Tinh-gọn-mạnh — chuẩn đầu ra toàn Factory
 

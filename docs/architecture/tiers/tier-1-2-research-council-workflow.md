@@ -108,3 +108,10 @@ Chỉ thay đổi quy trình nghiên cứu và điều phối AI Conversation; k
 ## 11. Nghiên cứu mở: tự động hóa NotebookLM
 
 Manual-first vẫn là baseline hiện hành. Phương án tool tự gửi P1, thu nguyên văn câu trả lời/citations và chuyển Evidence Pack sang Tầng 2 đang ở trạng thái **OPEN / PROPOSED**, chưa được triển khai hoặc phê duyệt thay thế quy trình hiện tại. Nghiên cứu năng lực API/MCP, browser automation, PO gate và PoC tại [Tầng 1 — NotebookLM automation](tier-1-notebooklm-automation.md). Phần connector/orchestration dùng chung thuộc [nghiên cứu Universal AI Connector Tầng 2](../../research/ai-coordination/tier-2-universal-ai-connectors.md).
+
+
+## 12. Tích hợp vào Multi-AI Chat Workbench
+
+Workbench là nền tảng mục tiêu để host/điều phối workflow Tầng 1–2. Quy trình P1/P2 ở trên vẫn là baseline manual-first cho tới khi NotebookLM connector, evidence handoff và delivery integrity được PoC. Không coi hướng tích hợp mới là automation đã hoạt động.
+
+[Workbench Architecture](../multi-ai-chat-workbench.md) · [Tier 2](tier-2-ai-conversation.md).

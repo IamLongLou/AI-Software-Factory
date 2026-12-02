@@ -1,186 +1,91 @@
-# Tầng 5 — AI Agent Organization & SDLC Execution
+# Tầng 5 — AI Organization & SDLC Execution
 
-**Cập nhật:** 2026-12-01 · **Trạng thái:** Khung kiến trúc đã hình thành; Paperclip + LangGraph được chọn về kiến trúc. Chưa xác nhận cài đặt/tích hợp. Agent cụ thể, Runtime, Provider/Model, Bridge, Gateway/Router, quota và SDLC workflow vẫn cần PoC/approval.
+**Cập nhật:** 2026-12-02 · **Trạng thái:** Target design; SDLC workflow, runtime, connector và security cần PoC/approval.
 
-## 1. Mục tiêu và kiến trúc
+## 1. Mục tiêu
 
-Tầng 5 tiếp nhận Product Intake đã duyệt cùng Operational Readiness từ Tầng 4; tổ chức Agent Workforce, điều phối SDLC, kiểm soát chất lượng và chuẩn bị nghiệm thu/phát hành.
+Tầng 5 hoàn thiện sản phẩm từ Product Intake đã duyệt. Multi-AI Chat Workbench điều phối task và trạng thái; IDE Agents thực thi; QA/Security review độc lập; GitHub lưu source và evidence.
 
-Sáu nhóm thành phần:
+## 2. Thành phần
 
-1. **Paperclip:** AI Company Management / Organization Control Plane.
-2. **LangGraph:** SDLC Workflow & Agent Orchestration.
-3. **Agent Workforce:** Agent theo vai trò chuyên môn.
-4. **Runtime & AI Access:** runtime, tools, provider/model và Gateway/Router capability.
-5. **QA + Quality Gates:** review, test, security và evidence xuyên SDLC.
-6. **Product Delivery:** acceptance, release readiness, package và handover.
-
-Năng lực xuyên suốt: **Human-in-the-loop**, **Governance & Observability**, **Quota & Resource Management**.
-
-Nguyên tắc: Paperclip quản lý tổ chức; LangGraph chạy workflow. Role ≠ Agent instance ≠ Provider/Model ≠ Runtime ≠ Tool. QA/Security reviewer phải độc lập đủ; PO duyệt các cổng trọng yếu. Free-first, quota-resilient, least privilege, evidence-based; không auto-merge/release/deploy. Adopt → Adapt → Build → Own; chỉ xây Bridge/Gateway khi chứng minh có gap.
-
-## 2. Sơ đồ
-
-~~~mermaid
-flowchart TB
-  PO["Product Owner / Human Authority"]
-  IN["Product Intake + Operational Readiness"]
-  subgraph PC["PAPERCLIP — ORGANIZATION CONTROL PLANE"]
-    ORG["Company · Org Chart · Managers · Departments"]
-    AG["Agent Profiles · Skills · Runtime Binding"]
-    TASK["Projects · Tasks · Delegation · Budget · Approval"]
-    ORG --> AG --> TASK
-  end
-  subgraph LG["LANGGRAPH — WORKFLOW ORCHESTRATION"]
-    WF["Approved Workflow + Version"]
-    ST["State · Checkpoint · Resume"]
-    DEP["Dependency · Branching · Parallelism"]
-    QG["Quality Gates · Rework · Escalation"]
-    WF --> ST
-    WF --> DEP --> QG
-  end
-  subgraph ACCESS["RUNTIME & AI ACCESS"]
-    RT["Agent Runtime · CLI · SDK · Adapter"]
-    GW["Gateway/Router capability"]
-    MP["Provider / Model"]
-    TOOLS["GitHub · Workspace · Build · Test · Tools"]
-    RT --> GW --> MP
-    RT --> TOOLS
-  end
-  SEC["Execution Security"]
-  QA["QA · Independent Review · Evidence"]
-  DEL["Product Delivery"]
-  PO --> IN --> PC
-  PC <--> LG
-  LG --> ACCESS --> SEC --> QA
-  QA -->|"Pass"| DEL
-  QA -->|"Fail / rework"| LG
-  DEL --> PO
-  HITL["Human approval / intervention"]
-  GOV["Policy · Audit · Observability"]
-  RES["Quota · Budget · Resource limits"]
-  HITL -.-> PC
-  HITL -.-> LG
-  HITL -.-> DEL
-  GOV -.-> PC
-  GOV -.-> LG
-  GOV -.-> ACCESS
-  RES -.-> PC
-  RES -.-> ACCESS
-~~~
-
-Đây là sơ đồ trách nhiệm logic, không phải deployment topology hoặc bằng chứng tích hợp. QA và các năng lực xuyên suốt có thể được tổ hợp từ workflow, policy, tool và quy trình; không bắt buộc là service độc lập.
-
-## 3. Paperclip — AI Company Management
-
-Paperclip quản lý:
-- Company/workspace, mục tiêu, org chart, CEO/Executive, Manager, departments và reporting.
-- Agent profiles: role, responsibility, skills, manager, runtime/adapter binding, status.
-- Project, milestone, task/issue, assignment, delegation, blocker và progress.
-- Budget/approval trong phạm vi sản phẩm hỗ trợ.
-- Audit/history, pause/stop và điều hành.
-
-**Ranh giới:** Agent profile không tự tạo model, runtime hoặc quyền thực thi. Cần xác minh budget/usage theo từng provider/access mode; không giả định Paperclip nhìn thấy quota Web/CLI.
-
-## 4. LangGraph — SDLC Orchestration
-
-LangGraph điều phối workflow graph/state có version, Agent/node invocation, dependency, conditional routing, sequential/parallel execution, checkpoint/resume, timeout/retry, quality gates, rework, escalation và human interrupt.
-
-LangGraph không quản trị company/org chart/Agent hierarchy/budget của Paperclip. SDLC cụ thể — phase, artifact, gate, role, dependency, DoR/DoD và release flow — vẫn chờ PO phê duyệt.
-
-## 5. Agent Workforce
-
-| Nhóm | Vai trò điển hình | Trách nhiệm |
+| Thành phần | Trách nhiệm | Trạng thái |
 |---|---|---|
-| Product/BA | Product Manager, BA, Requirements Analyst | Intake, scope, requirement, acceptance, traceability |
-| Architecture/UX | System/Solution/Integration Architect, UX/UI Designer | Architecture, contract, ADR, interaction |
-| Development | Tech Lead, Frontend/Backend, Database/Integration Engineer | Code theo scope, contract, workspace và acceptance |
-| QA | QA/Test Engineer, Test Architect, Independent Reviewer | Test strategy/cases, execution, defect, independent verification |
-| Security | Security/Threat Model, Dependency/License, Privacy Reviewer | Threat model, secure review, policy/data/license, remediation |
-| DevOps/SRE | DevOps, CI/CD, Release Engineer, SRE | Pipeline, environment, observability, reliability, release/rollback |
-| Documentation/Delivery | Technical Writer, Documentation Engineer, Release Coordinator | Docs, release notes, package, runbook, handover |
+| **Workbench / SDLC Orchestrator** | Task graph, dependencies, state, checkpoint/resume, rework, approvals | Reuse workflow hiện có; mở rộng/engine cần PoC |
+| **Agent Workforce** | Product/BA, Architecture, Development, QA, Security, DevOps/SRE, Documentation/Delivery | Role model; instance/capability cần đánh giá |
+| **IDE Agent Runtime** | Coding, build, test, sửa lỗi trong workspace được cấp | Connector/runtime chưa chốt |
+| **GitHub Integration** | Issue, branch, commit, PR, diff, evidence | Target connector; flow cần PoC |
+| **QA + Quality Gates** | Review, test, security/privacy/license, evidence, defect/rework | Năng lực đã xác định; criteria chờ SDLC design |
+| **Product Delivery** | Acceptance, package, docs/runbook, rollback, release/handover | Workflow chưa chốt |
+| **Execution Gateway** | Workspace isolation, filesystem/CLI/Git/package/GUI policy | MEM-007 bắt buộc; implementation chưa xác minh |
 
-Role định nghĩa trách nhiệm; Agent instance là cấu hình cụ thể. Một Agent có thể kiêm role nếu không xung đột; một role có thể có nhiều Agent. Tạo Project Squad theo phase/task, không buộc mọi department tham gia. QA/Security reviewer phải độc lập đủ. Agent không tự cấp quyền hoặc sửa policy của chính nó.
+## 3. Orchestration và organization
 
-## 6. Runtime & AI Access
+Workflow engine của Multi-AI Chat Desktop là điểm reuse ban đầu, nhưng workflow hội thoại hiện có không chứng minh đã đáp ứng SDLC state/dependency/recovery.
 
-| Lớp | Trách nhiệm / điều phải xác minh |
+- **LangGraph:** ứng viên cho graph/state/checkpoint/resume và human interrupt.
+- **Paperclip:** ứng viên cho company/org chart, Agent profiles, assignment, budget và audit.
+- **Workbench Core:** giữ vai trò desktop console, project/session, connector registry và orchestration UI.
+
+MEM-016/017 đã ghi nhận Paperclip + LangGraph là lựa chọn kiến trúc. Theo định hướng Workbench mới, cần đánh giá lại capability, tích hợp và phần trùng lặp trước khi triển khai; không mặc định dùng cả hai. PO duyệt lựa chọn sau PoC.
+
+## 4. Agent Workforce
+
+| Nhóm | Trách nhiệm |
 |---|---|
-| **Agent Runtime** | CLI/SDK/adapter/harness/process/session, I/O, tool calls, timeout, stop/recovery. Gemini CLI là ứng viên PoC, không có nghĩa quota giống Gemini Web. |
-| **Provider/Model** | Model ID/version, capability, context/tool support, auth mode, quota/rate limit, telemetry, terms, retention/training, region, price/trial, date/source verification. |
-| **AI Gateway/Router** | Capability/policy routing, allowlist, fallback, concurrency, timeout/retry, usage/cost signal, budget cap, hard-stop và audit correlation. Chưa chọn giải pháp. |
-| **Tools** | GitHub, workspace/filesystem, shell, package manager, build/test, browser và connectors. |
+| Product/BA | Intake, scope, requirement, acceptance |
+| Architecture/UX | Architecture, contracts, ADR, UX |
+| Development | Source, integration, migration, refactor |
+| QA | Test strategy, execution, defect, independent verification |
+| Security | Threat model, secure review, dependency/license, privacy |
+| DevOps/SRE | CI/CD, environment, observability, reliability, release |
+| Documentation/Delivery | Docs, package, runbook, handover |
 
-Phân biệt Web account, CLI/subscription và Provider API: quota/billing không đồng nhất. Gateway có thể route/đo API khi provider hỗ trợ; không giả định có thể đọc/gộp quota Web/CLI. Khi telemetry không đáng tin, dùng cap thủ công/concurrency limit/hard-stop. Không tự chuyển sang route trả phí hoặc bật pay-as-you-go.
+Role ≠ Agent instance ≠ Provider/Model ≠ Runtime ≠ Tool. Reviewer phải độc lập đủ với người tạo output. Không bắt buộc mỗi role là một Agent cố định.
 
-**Execution policy:** workspace isolation, per-task scope, single-writer, Gateway-only execution, Restricted GUI, least privilege, allowlist, risk-based approval, audit, pause/stop/revoke và rollback. Không chạy Administrator mặc định, truy cập toàn ổ đĩa, sửa/xóa ngoài scope hoặc tắt Defender/Firewall/antivirus. Paperclip approval/LangGraph interrupt không thay OS sandbox/Gateway.
+## 5. Luồng SDLC
 
-## 7. QA + Quality Gates
+1. PO duyệt Product Intake, scope, acceptance và risk.
+2. Workbench tạo Task Contract, dependency, allowed paths và execution policy.
+3. Orchestrator phân công role/Agent; mỗi task có workspace/branch riêng.
+4. IDE Agent thực thi coding/build/test qua Gateway/sandbox.
+5. GitHub nhận commit/PR và evidence.
+6. QA/Security/AI Council review đúng revision; finding tạo task rework.
+7. Lặp đến khi quality gates đạt; PO nghiệm thu và quyết định merge/release/deploy.
 
-QA là năng lực xuyên SDLC, không chỉ là test cuối. Phạm vi:
-- Traceability từ goal/requirement/risk đến acceptance và test.
-- Review requirement, architecture, code, dependency/license, security/privacy, docs và release readiness.
-- Test unit/integration/API/E2E/regression/performance/accessibility/security theo scope.
-- Evidence: test result, redacted logs, report, coverage phù hợp, finding, commit/PR và artifact.
-- Rework: fail → finding → assignment → fix → retest; giới hạn retry/escalation.
-- Independent review; DoR/DoD theo workflow đã duyệt.
-- Finding không được xử lý phải chuyển PO quyết định; Agent không tự bỏ qua gate.
+Task state tối thiểu: CREATED, DISPATCHED, ACCEPTED, RUNNING, COMPLETED, FAILED, CANCELLED, BLOCKED. Không đồng nhất dispatch với nhận task hoặc completion với acceptance.
 
-Gate có thể chạy qua LangGraph, Paperclip approval/review, GitHub Actions/checks và reviewer. Tiêu chí PASS/FAIL cụ thể chờ SDLC design.
+## 6. Runtime, Provider và security
 
-## 8. Product Delivery
+Tách rõ:
+- **Agent Runtime:** CLI/SDK/ACP/IDE-native adapter, process/session, I/O, timeout và recovery.
+- **Provider/Model:** model ID, auth, capability, quota, terms, retention và billing.
+- **AI Provider Gateway/Router:** routing/usage policy khi provider hỗ trợ.
+- **Execution Gateway:** bảo vệ máy/workspace, không phải AI Provider Router.
 
-Product Delivery tích hợp build/artifact/revision/version, xác minh acceptance/test/security evidence/known issues, chuẩn bị package, release notes, docs, deployment/handover instructions, runbook và rollback. Ghi liên kết commit/PR, artifact, evidence và release metadata lên GitHub theo policy.
+Mọi local action tuân MEM-007: workspace isolation, Gateway-only execution, Restricted GUI, least privilege, allowlist, approval, audit, redaction, pause/stop/revoke và rollback. Không chạy admin mặc định, truy cập toàn ổ đĩa, sửa ngoài scope hoặc tắt security controls.
 
-PO/người có thẩm quyền duyệt acceptance, merge, release, deploy và production handover. Quality gate PASS không tự cấp quyền release/deploy.
+## 7. QA và Delivery
 
-## 9. Năng lực xuyên suốt
+QA xuyên SDLC: traceability, requirement/architecture/code review, unit/integration/API/E2E/non-functional tests, security/privacy/license checks, evidence và rework. Finding ghi severity, location, impact, evidence và retest.
 
-- **Human-in-the-loop:** PO duyệt Product Intake/DoR, scope/architecture change, permission/provider/budget, risk exception, acceptance, merge/release/deploy; có quyền pause/stop/reject/resume.
-- **Governance & Observability:** identity/role/permission, project boundary, data policy, audit, logs/metrics/traces, correlation ID, redaction, retention, dashboard, incident/recovery.
-- **Quota & Resource Management:** quota/usage theo provider/model/runtime/access mode, budget cap, rate/concurrency, queue, timeout/retry budget, fallback allowlist, hard-stop, CPU/RAM/disk/network/process và cost accounting.
+Delivery chuẩn bị integrated build, version, package, release notes, docs, runbook, known issues và rollback. Quality gate PASS không tự cấp quyền release; PO duyệt acceptance, merge, release và deploy.
 
-## 10. Luồng và nguồn trạng thái
+## 8. Source of truth
 
-**Luồng:** PO duyệt Intake → Paperclip phân công → Bridge yêu cầu LangGraph chạy workflow duyệt → Runtime/Tool thực thi trong Security Boundary → QA gate → rework hoặc Delivery → PO acceptance/release decision.
-
-| Nguồn | Dữ liệu chuẩn |
+| Hệ thống | Dữ liệu chuẩn |
 |---|---|
-| GitHub | Approved brief/decision, source, branch/commit, PR, Issues/Projects, evidence/release artifact |
-| Paperclip | Company/org, Agent profiles, assignment/delegation, budget/approval |
-| LangGraph | Workflow version, run/thread, node state, checkpoint, execution history |
-| Runtime | Process/session, tool call, execution result |
-| Gateway/Router | Routing decision, provider/model usage signals |
-| Bridge | ID mapping, correlation, delivery state tối thiểu |
-| NotebookLM | Knowledge service, không phải source of truth |
+| GitHub | Approved brief/decision, source, branch/commit, PR, task references, evidence |
+| Workbench | AI session, connector, orchestration run và context references |
+| Agent Runtime | Process/session, tool calls, execution result |
+| Gateway | Permission, execution audit và policy events |
+| NotebookLM | Research knowledge/evidence; không phải source of truth |
 
-Bridge cần PoC về ID mapping, event/state/approval/evidence, idempotency, timeout, retry, reconciliation và audit. Không giả định adapter native; không tạo business database song song. Task mapping Paperclip ↔ GitHub Issue cần ADR để tránh hai state source xung đột.
+Không tạo task database cạnh tranh. Mapping Paperclip/GitHub nếu dùng phải có ADR và reconcile strategy.
 
-## 11. Trạng thái kiến trúc
+## 9. PoC và trạng thái
 
-| Thành phần | Trạng thái |
-|---|---|
-| Khung Tầng 5 | Đã hình thành; đủ sang thiết kế chi tiết |
-| Paperclip + LangGraph | Đã chọn; vai trò phân định; chưa cài/PoC |
-| Agent Workforce | Role/department đã xác định; instance chưa chọn hết |
-| Runtime/Provider/Model/quota | Hướng đã xác định; lựa chọn cụ thể chưa chốt |
-| Gateway/Router | Nhu cầu xác định; giải pháp/telemetry chưa kiểm chứng |
-| QA/Quality Gates, Product Delivery | Năng lực xác định; criteria/workflow chưa chốt |
-| Integration Bridge | Chưa triển khai; cần PoC |
-| SDLC | Chờ PO nghiên cứu và phê duyệt |
+Cần chứng minh: IDE Agent dispatch/accept/complete; workspace isolation; task state recovery; single-writer; GitHub branch/PR flow; QA rework loop; audit/redaction; budget/quota stop; runtime halt khi interrupt.
 
-Không cần tìm control plane khác chỉ để lấp chỗ trống. Các lựa chọn Agent, Runtime, Provider, Gateway, quota và SDLC được quyết định trong khung này, không tự thay đổi vai trò Paperclip/LangGraph.
+**Chưa chốt:** LangGraph/Paperclip có cần thiết; runtime/Agent/Provider; SDLC workflow; Gateway implementation; task mapping; quality criteria. Chỉ pilot sau PO approval và security readiness.
 
-## 12. PoC và lộ trình
-
-1. **Paperclip:** org chart, Agent lifecycle, delegation, task, budget/approval, audit, pause/stop, recovery.
-2. **LangGraph:** version/state/checkpoint, branch/parallelism, interrupt/resume, retry, rework, gate primitives.
-3. **Workforce:** role catalog, capability, independence, runtime binding, evaluation, lifecycle.
-4. **Runtime/AI Access:** provider/model, auth, quota/telemetry, fallback, privacy, cost guard.
-5. **QA/Delivery:** traceability, evidence, review independence, rework limits, acceptance/release/handover.
-6. **Bridge:** mapping, idempotency, event delivery, correlation, reconciliation/recovery.
-7. **Pilot:** chỉ sau PO duyệt SDLC và Security Readiness; project nhỏ, synthetic/public data.
-
-Không cài công cụ, tạo credential/API key, bật billing, mở quyền hoặc triển khai production chỉ bởi tài liệu này.
-
-**Tài liệu liên quan:** [Factory Architecture](../../factory-architecture.md) · [Operating Model](../../../operations/operating-model.md) · [Organization Blueprint](organization-and-departments.md) · [Tooling Landscape](../../../research/tooling-landscape.md) · [Approved Decisions](../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md).
+**Tài liệu liên quan:** [Workbench](../../multi-ai-chat-workbench.md) · [Organization Blueprint](organization-and-departments.md) · [Factory Architecture](../../factory-architecture.md) · [MEM-016/017](../../../operations/ai-coordination/memory/APPROVED_DECISIONS.md).

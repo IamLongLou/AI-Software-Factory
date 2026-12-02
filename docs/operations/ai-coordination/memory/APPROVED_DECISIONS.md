@@ -332,3 +332,27 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 **Không phê duyệt:** sửa/triển khai extension, browser automation, API, credential, billing, runtime hoặc quyền thực thi. Các nội dung này cần approval riêng.
 
 **Tài liệu chuẩn:** [AI_CONTEXT.md](../../../../AI_CONTEXT.md), [AI Rulebook](../../../governance/AI_RULEBOOK.md), [Two-prompt Spec](../../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [Tier 1–2 Workflow](../../../architecture/tiers/tier-1-2-research-council-workflow.md), [Tier 2 AI Conversation](../../../architecture/tiers/tier-2-ai-conversation.md), [Runbook](../QUY_TRINH_BAN_THAM_MUU.md).
+
+
+## MEM-019 — Multi-AI Chat Desktop làm Workbench trung tâm cho năm tầng
+
+**Trạng thái:** ĐỊNH HƯỚNG NỀN TẢNG ĐÃ ĐƯỢC PRODUCT OWNER CHẤP THUẬN; MODULE/CONNECTOR/SDLC IMPLEMENTATION CÒN PoC.  
+**Ngày:** 2026-12-02  
+**Phạm vi:** Nền tảng desktop, điều phối năm tầng và vòng lặp AI Web–Builder–GitHub–IDE Agent.
+
+**Quyết định của Product Owner:**
+
+1. Dùng **Multi-AI Chat Desktop** làm desktop Workbench/control surface trung tâm xuyên cả năm tầng; ưu tiên reuse source, WebView/adapters, workflow engine, bridge, persistence và UI hiện có.
+2. **Tầng 1:** Workbench quản lý Idea/Research intake, context, prompt và evidence; NotebookLM tiếp tục là Knowledge/SRC service.
+3. **Tầng 2:** Workbench điều phối AI Web chat riêng/đa AI, phân vai, debate, review và synthesis. Provider mapping Factory phải được PoC; không giả định lineup upstream tương đương pool Factory.
+4. **Tầng 3:** Google AI Studio Build/công cụ phù hợp tạo prototype/scaffold. Workbench quản lý brief, handoff, artifact và GitHub linkage; không giả định API/auto-sync đã có.
+5. **Tầng 4:** bổ sung Project Viewer, GitHub Connector, IDE/Agent Connector, workspace/runtime và Execution Gateway. Project Viewer đọc/quan sát/review; không thay IDE.
+6. **Tầng 5:** mở rộng orchestration sang task/dependency/state/checkpoint/rework/QA/delivery. IDE Agents là execution workers; AI Web là advisor/reviewer. Vòng review → IDE fix → GitHub revision → review lại là luồng mục tiêu.
+7. GitHub tiếp tục là System of Record cho approved brief/decision, source, branch, commit, PR, task references và evidence. Workbench giữ session/orchestration state và artifact references.
+8. Ưu tiên Context Pack/Task Contract có nguồn, revision và quyền; không chuyển toàn bộ chat history. Mỗi workspace/branch chỉ có một writer.
+9. **MEM-016/017 được giữ làm hồ sơ lịch sử.** Việc chọn Paperclip + LangGraph làm kiến trúc Tầng 5 được chuyển sang đánh giá lại theo Workbench mới; hai công cụ là candidate capabilities, không phải dependency bắt buộc. Ưu tiên built-in workflow và tránh control plane/engine trùng lặp.
+10. Giữ nguyên các quyết định an toàn: PO duyệt scope, data sharing, permission, budget, acceptance, merge/release/deploy; mọi local execution tuân MEM-007; không auto-merge/release/deploy, tự bật billing hoặc né quota.
+
+**Không phê duyệt:** triển khai Project Viewer/connector/Bridge/Gateway, chọn IDE Agent/runtime/ACP/Junie, chọn SDLC engine cuối, tạo credential/API key, bật billing, mở quyền local execution hoặc chạy production. Mỗi hạng mục cần thiết kế/PoC và approval tương ứng.
+
+**Tài liệu chuẩn:** [Workbench Architecture](../../../../docs/architecture/multi-ai-chat-workbench.md), [Factory Architecture](../../../../docs/architecture/factory-architecture.md), [Tier 2](../../../../docs/architecture/tiers/tier-2-ai-conversation.md), [Tier 3](../../../../docs/architecture/tiers/tier-3-builder.md), [Tier 5](../../../../docs/architecture/tiers/tier-5/architecture.md), [Factory State](../../../../docs/operations/factory-state.md).

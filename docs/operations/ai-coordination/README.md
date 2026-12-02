@@ -1,56 +1,45 @@
-# Điều phối AI — AI Software Factory
+# AI Coordination — Factory
 
-Thư mục này chứa workflow, brief/handoff, template, bộ nhớ vận hành và thiết kế provider dùng chung. Không đặt source hoặc task board sản phẩm tại đây; tra [File Map](../../reference/file-map.md).
+Thư mục này chứa workflow, handoff, template và memory dùng chung. Source/task state riêng nằm trong projects.
 
-## Ranh giới
+## Mô hình hiện hành
 
-- Root + `docs/`: policy, kiến trúc, vận hành Factory.
-- `projects/<project-id>/`: source, dependency, yêu cầu, test, task board và trạng thái sản phẩm.
-- Repository Public: chỉ commit nội dung kỹ thuật đã làm sạch và được PO cho phép.
-- Mọi task/handoff phải nêu Project ID và phạm vi đường dẫn; không sửa project khác hoặc policy chung nếu chưa được giao.
+**Multi-AI Chat Desktop** là workbench trung tâm cho năm tầng. AI Web tư vấn; Builder tạo prototype; IDE Agents thực thi; GitHub lưu source/evidence; PO duyệt.
 
-## Tầng 1–2: đúng hai prompt
+- **Tầng 1:** Idea/Research intake, NotebookLM và SRC.
+- **Tầng 2:** Multi-AI Council, role, debate, review và synthesis.
+- **Tầng 3:** Builder handoff và artifact review.
+- **Tầng 4:** Project Viewer, GitHub/IDE connectors, workspace và Gateway.
+- **Tầng 5:** Agent Workforce, SDLC orchestration, QA, rework và delivery.
 
-**Luồng:** PO Problem → tạo P1 + P2 → chạy P1/NotebookLM → PO kiểm tra SRC Evidence Pack → Conversation Topic = P2; Message to agents = Evidence Pack, delivery Round 3 → 4 rounds debate + Final Summary Round → PO quyết định.
+Connector/Viewer/IDE execution/SDLC automation chưa được nghiệm thu. Manual handoff vẫn là fallback.
 
-- **P1 NotebookLM:** Research Evidence Assistant; Source Register, Claim–Evidence Map, Conflicts & Gaps, Handoff Notes. Không tự kết luận/đề xuất kiến trúc. Mục tiêu 2.500–2.700 ký tự; ngưỡng nội bộ 3.200.
-- **P2 AI Conversation:** Council Debate & Evidence Review; được tạo cùng P1 và đặt trong Conversation Topic.
-- **UI:** Rounds = 4 (mỗi AI một lượt/round) cộng Final Summary Round riêng; Message to agents chứa SRC Evidence Pack, giao đầu Round 3.
-- **Hội đồng:** ChatGPT (Lead Analyst), DeepSeek (Critical Reviewer), Grok (Independent Challenger), Qwen (Technical Reviewer); Gemini Web chỉ là Summarizer.
-- **Phân biệt:** NotebookLM làm P1; Gemini Web làm final summary. Đây là hai vai trò khác nhau.
-- Message phải nhập trước khi start; delivery/history/payload cần PoC. Kiểm tra partial input; không giả định đã gửi đủ.
+## Hai prompt hiện hành
 
-Áp dụng [AI Rulebook](../../governance/AI_RULEBOOK.md), [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) và [runbook](QUY_TRINH_BAN_THAM_MUU.md). Quy trình chi tiết: [Workflow Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) · [Hướng dẫn PO](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md).
+PO Problem → tạo P1 + P2 → chạy P1/NotebookLM → kiểm tra SRC Evidence Pack → P2 ở Conversation Topic + Evidence Pack ở Message to agents (Round 3) → 4 rounds + Final Summary → PO decision.
 
-## Bộ nhớ vận hành
+- P1 tạo Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes.
+- P2 hướng dẫn Council Debate & Evidence Review.
+- Participants hiện tại: ChatGPT, DeepSeek, Grok, Qwen; Gemini Web là Summarizer-only.
+- Chi tiết: [Two-prompt Spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) · [Runbook](QUY_TRINH_BAN_THAM_MUU.md).
 
-| File | Chức năng |
+## Memory
+
+| File | Vai trò |
 |---|---|
-| [memory/README.md](memory/README.md) | Quy tắc và cấu trúc bộ nhớ |
-| [SESSION_STATE.md](memory/SESSION_STATE.md) | Snapshot khôi phục phiên |
 | [APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) | Quyết định PO đã duyệt |
-| [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) | Làm sạch thông tin trước khi công bố |
-| [bridge-records/](memory/bridge-records/) | Hồ sơ cập nhật được phép công bố |
+| [SESSION_STATE.md](memory/SESSION_STATE.md) | Snapshot khôi phục phiên |
+| [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) | Làm sạch trước khi công bố |
+| [CHANGELOG.md](CHANGELOG.md) | Lịch sử thay đổi |
+| [handoff/](handoff/README.md) | Brief, artifact và handoff templates |
 
-Task state, ADR và evidence riêng nằm trong project tương ứng.
+## Bắt đầu
 
-## Vai trò và baseline
+1. Đọc [AI Context](../../../AI_CONTEXT.md), [AI Rulebook](../../governance/AI_RULEBOOK.md), [README](../../../README.md) và [Factory State](../factory-state.md).
+2. Tra [File Map](../../reference/file-map.md); đọc workflow/decision liên quan.
+3. Xác định Project ID, repo, branch, base SHA, scope và acceptance.
+4. Đọc project README, AI_CONTEXT và PROJECT_STATE trước khi sửa source.
 
-- **Product Owner:** chủ trì và quyết định cuối.
-- **AI Conversation:** Web-tab first; pool ChatGPT, Gemini, DeepSeek, Qwen, Kimi. Participant active phụ thuộc tab đã bind và khả dụng.
-- **AI Conversation Manager:** thiết kế mục tiêu, chưa triển khai.
-- **YandexGPT:** Independent API Reviewer theo MEM-009; chưa triển khai, không phải Web peer.
-- **Builder:** Google AI Studio Build, tùy chọn.
-- **Điều phối hiện tại:** manual/GitHub; Cline/Roo Code + Gemini Free là baseline PoC, Copilot fallback. Orchestrator riêng chưa triển khai.
-- **GitHub:** lưu source, decision đã duyệt, PR và evidence.
+## Quyền và an toàn
 
-## Bắt đầu phiên mới
-
-1. Đọc [AI Context](../../../AI_CONTEXT.md), [README](../../../README.md), [Projects Index](../projects-index.md) và [Factory State](../factory-state.md).
-2. Đọc [AI Workflow](AI_WORKFLOW.md), [Handoff](handoff/README.md) và [Memory](memory/README.md).
-3. Xác định Project ID; đọc README, AI_CONTEXT, PROJECT_STATE và task board của project đó.
-4. Đọc kiến trúc/ADR/test liên quan; xác minh branch, base SHA và scope trước khi sửa.
-
-## An toàn
-
-PO duyệt scope, kiến trúc trọng yếu, chi phí, tác động bên ngoài, merge và release. Không ghi thẳng `main`, force-push, auto-merge/deploy, lưu secret/dữ liệu riêng lên repo Public, thao tác Telegram thật hoặc làm yếu Windows Security. Chỉ báo test PASS khi có lệnh và evidence thực tế.
+PO duyệt scope, data sharing, permission, budget, acceptance, merge/release/deploy. Không commit secret/private transcript lên repo Public. Mọi local execution tuân MEM-007; không auto-merge, tự bật billing, né quota hoặc làm yếu Windows Security.

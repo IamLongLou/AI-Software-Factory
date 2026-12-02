@@ -76,3 +76,5 @@ Hội đồng không mặc định NotebookLM đúng/sai, không bỏ qua nguồ
 Lưu P1/P2, Evidence Pack, transcript và Gemini Summary trong kho do PO kiểm soát; không commit transcript thô, secret hoặc dữ liệu riêng lên repository Public. Gemini Summary phải có conclusion, evidence, vai trò, consensus/dissent, trade-off, confidence, risk, open issues và decision cần PO. Summary là đề xuất, không phải approval.
 
 **Tài liệu liên quan:** [Pipeline hai prompt](../../research/ai-coordination/two-prompt-council-pipeline.md) · [Workflow Tầng 1–2](../../architecture/tiers/tier-1-2-research-council-workflow.md) · [Hướng dẫn PO](HUONG_DAN_SU_DUNG_LUONG_NGHIEN_CUU.md) · [Tier 2 AI Conversation](../../architecture/tiers/tier-2-ai-conversation.md).
+
+> **Trạng thái tích hợp:** Multi-AI Chat Desktop là Workbench mục tiêu; quy trình thao tác trong tài liệu này vẫn là manual fallback cho tới khi NotebookLM connector, evidence delivery và workflow được PoC/PO nghiệm thu. Không giả định automation đã sẵn sàng.

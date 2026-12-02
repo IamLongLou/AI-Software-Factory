@@ -280,3 +280,13 @@
 - Định nghĩa PoC công bằng trên cùng synthetic Product Brief/acceptance criteria nhưng không ép stack; đo functionality, source quality, build/test, effort, quota, export/handoff và T5 residual effort.
 - Ghi nhận các claim free-tier/quota/export/GitHub chưa có nguồn/date/account conditions đủ để xác nhận; benchmark chưa chạy, không tuyên bố AI Studio thắng Bolt.
 - Cập nhật Note-thao-luan, File Map và tooling shortlist; không sửa baseline kiến trúc, Factory State hoặc APPROVED_DECISIONS; không tạo API key, bật billing hay dùng paid trial.
+
+
+## 2026-12-02 — Chuyển Workbench nền sang Multi-AI Chat Desktop
+
+- Ghi nhận MEM-019: Multi-AI Chat Desktop là Workbench trung tâm xuyên năm tầng; mở rộng Project Viewer, GitHub/IDE connectors và SDLC loop.
+- Bổ sung kiến trúc Workbench, Tier 3 Builder và cập nhật Tier 2/Tier 5, vision, charter, operating model, Factory State, AI Context, AI Workflow, Tooling Landscape và File Map.
+- Làm rõ Project Viewer không phải IDE; IDE Agent thực thi trong workspace; GitHub giữ source/evidence chuẩn.
+- Paperclip/LangGraph chuyển sang đánh giá lại theo capability gap; MEM-016/017 được giữ làm lịch sử, không xóa.
+- Giữ P1/P2 manual-first cho tới khi NotebookLM/evidence handoff được PoC; không ghi connector/automation chưa xác minh là đã triển khai.
+- Không triển khai tool, tạo credential, bật billing, mở local execution hoặc thay đổi source code sản phẩm.

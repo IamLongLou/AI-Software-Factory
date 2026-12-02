@@ -331,7 +331,7 @@ Tự chủ không đồng nghĩa tự viết lại mọi framework, huấn luy�
 
 **Không phê duyệt:** sửa/triển khai extension, browser automation, API, credential, billing, runtime hoặc quyền thực thi. Các nội dung này cần approval riêng.
 
-**Tài liệu chuẩn:** [AI_CONTEXT.md](../../../../AI_CONTEXT.md), [AI Rulebook](../../../governance/AI_RULEBOOK.md), [Two-prompt Spec](../../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [Tier 1–2 Workflow](../../../architecture/tiers/tier-1-2-research-council-workflow.md), [Tier 2 AI Conversation](../../../architecture/tiers/tier-2-ai-conversation.md), [Runbook](../QUY_TRINH_BAN_THAM_MUU.md).
+**Tài liệu chuẩn:** [AI_CONTEXT.md](../../../../AI_CONTEXT.md), [Two-prompt Spec](../../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md), [Tier 1–2 Workflow](../../../architecture/tiers/tier-1-2-research-council-workflow.md), [Tier 2 AI Conversation](../../../architecture/tiers/tier-2-ai-conversation.md), [Runbook](../QUY_TRINH_BAN_THAM_MUU.md).
 
 
 ## MEM-019 — Multi-AI Chat Desktop làm Workbench trung tâm cho năm tầng

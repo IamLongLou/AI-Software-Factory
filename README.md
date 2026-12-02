@@ -9,7 +9,6 @@
 - AI Web tư vấn và phản biện; Builder tạo prototype; IDE Agents thực thi code.
 - GitHub lưu source, decision đã duyệt, task và evidence chuẩn.
 - PO kiểm soát scope, dữ liệu, quyền, chi phí, acceptance, merge và release.
-- Mọi AI tuân [AI Rulebook](docs/governance/AI_RULEBOOK.md) và [Writing Standard](docs/governance/writing-standard.md).
 
 ## Năm tầng
 
@@ -25,7 +24,6 @@
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `docs/governance/` | Rulebook, charter và writing standard |
 | `docs/architecture/` | Kiến trúc 5 tầng và Workbench |
 | `docs/operations/` | Workflow, state, handoff và memory |
 | `docs/research/` | Nghiên cứu/candidate chưa mặc nhiên được duyệt |

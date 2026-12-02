@@ -24,10 +24,7 @@
 - [Tier 3 — Cloud Builder Research](research/ai-product-builder/tier-3-cloud-builder-research.md)
 - [Tier 1 — NotebookLM Automation](architecture/tiers/tier-1-notebooklm-automation.md)
 
-## Governance & reference
-- [AI Rulebook](governance/AI_RULEBOOK.md)
-- [Writing Standard](governance/writing-standard.md)
-- [Factory Charter](governance/charter.md)
+## Reference
 - [File Map](reference/file-map.md)
 - [Migration Map](archive/migrations/migration-map.md)
 

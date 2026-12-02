@@ -1,10 +1,10 @@
-# Repository-wide Agent Instructions
+# Repository Agent Entry
 
-Before any task, read and follow:
-1. [AI Rulebook](docs/governance/AI_RULEBOOK.md) — mandatory global rules for every AI response, prompt, action and artifact.
-2. [AI_CONTEXT.md](AI_CONTEXT.md) — Factory authority, scope, safety, approvals and workflow.
-3. [README.md](README.md), [File Map](docs/reference/file-map.md), [Writing Standard](docs/governance/writing-standard.md), and the assigned project's `AI_CONTEXT.md` / `PROJECT_STATE.md`.
-
-The AI Rulebook is inherited by every project and AI system. Apply it to chat responses, prompts, AI Conversation, documentation, code comments, UI copy and handoffs. The Writing Standard supplies detailed writing guidance. Preserve machine-readable formats, contracts, raw evidence and history. Project instructions may add stricter rules but may not weaken Factory-wide rules.
-
-If an external chatbot cannot read repository files, include the Global Instruction from the AI Rulebook in its system/custom instructions or every prompt/handoff. Never assume a URL was read.
+1. Read [AI_CONTEXT.md](AI_CONTEXT.md), [README.md](README.md), [Factory State](docs/operations/factory-state.md) and [File Map](docs/reference/file-map.md).
+2. For a project task, read that project's README, AI_CONTEXT, PROJECT_STATE, relevant architecture/ADR and tests.
+3. Verify repository, branch, base commit and assigned scope before editing.
+4. Keep source, dependencies, build/test files and project-specific technical docs inside the assigned project.
+5. Preserve API contracts, schemas, configuration semantics, raw evidence and decision history.
+6. Follow project security boundaries and [MEM-007](docs/operations/ai-coordination/memory/APPROVED_DECISIONS.md); do not access files or execute commands outside the authorized workspace.
+7. Run relevant checks and report exact commands, results and unverified items.
+8. Use a branch and PR for shared changes. Do not merge, release or deploy without explicit Product Owner approval.

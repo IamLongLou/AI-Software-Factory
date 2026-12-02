@@ -1,7 +1,7 @@
 # Runbook Ban tham mưu AI — NotebookLM Evidence Pack + AI Council
 
 **Chế độ:** Manual-first · **PO chủ trì và quyết định cuối.**  
-**Nguồn chuẩn:** [AI Rulebook](../../governance/AI_RULEBOOK.md) · [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
+**Nguồn chuẩn:** [AI Context](../../../AI_CONTEXT.md) · [Two-prompt spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md).
 
 ## Luồng chuẩn
 
@@ -13,7 +13,7 @@ Cung cấp vấn đề nguyên văn, context cần thiết, mục tiêu, scope, 
 - **P1 — NotebookLM SRC Evidence Discovery:** tìm SRC, trích xuất/map bằng chứng và phát hiện gap/conflict.
 - **P2 — AI Council Debate & Evidence Review:** prompt mở hội đồng, hướng dẫn 4 round và final summary.
 
-Chỉ nhận hai khối P1/P2; không command, handoff hoặc prompt thứ ba. P1 mục tiêu 2.500–2.700 ký tự; ngưỡng vận hành nội bộ 3.200, không phải giới hạn chính thức Google. P2 không có trần kỹ thuật nhưng phải cô đọng theo AI Rulebook.
+Chỉ nhận hai khối P1/P2; không command, handoff hoặc prompt thứ ba. P1 mục tiêu 2.500–2.700 ký tự; ngưỡng vận hành nội bộ 3.200, không phải giới hạn chính thức Google. P2 không có trần kỹ thuật; phải đủ mục tiêu, phạm vi, vai trò, tiêu chí evidence và đầu ra.
 
 ## 2. Chạy P1 — NotebookLM
 

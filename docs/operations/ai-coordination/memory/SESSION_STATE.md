@@ -13,28 +13,24 @@ Snapshot hỗ trợ resume; không thay Factory State, Approved Decisions, PROJE
 - P1/P2 vẫn manual-first đến khi NotebookLM/evidence handoff được PoC.
 - MEM-007 vẫn bắt buộc; Execution Gateway chưa xác minh triển khai.
 
-## 2. Công việc tài liệu
+## 2. Git handoff đã hoàn tất
 
-- Đã soạn Workbench architecture và Tier 3 Builder; đồng bộ README, Vision, Charter, AI_CONTEXT, Factory Architecture/State, Tier 2/5, Operating Model, AI Workflow, Tooling Landscape và File Map.
-- Ghi MEM-019 và changelog; giữ tài liệu lịch sử/nghiên cứu, không xóa tùy tiện.
-- AI Rulebook và Writing Standard được giữ nguyên vì đã đáp ứng chuẩn Tinh-gọn-mạnh.
-
-## 3. Git handoff
-
-- Branch: docs/multi-ai-chat-factory-direction-20261202
 - PR: https://github.com/IamLongLou/AI-Software-Factory/pull/48
-- Head commit: c486964f6b99f12baeaf16a8a45d6aecc0fd0735
-- Trạng thái tại snapshot: PR mở, chưa merge; main chưa thay đổi.
+- Trạng thái: MERGED.
+- Merge commit trên main: dba5c0f783a400e0fb37ad76e7dca4a34e307428.
+- PR gồm 24 file; thêm kiến trúc Workbench và Tier 3 Builder.
 - Thay đổi documentation-only; chưa chạy application tests.
 
-## 4. Next actions
+## 3. Next actions
 
-1. PO review PR #48 và xác nhận kiến trúc/tài liệu.
-2. Nếu cần, chỉnh theo review; không tự merge.
-3. Sau khi merge, cập nhật Session State/Factory State và ghi nhận SHA thực tế.
-4. PoC lần lượt GitHub read-only + Project Viewer, một IDE Agent connector và SDLC orchestration.
-5. Chỉ mở local execution sau khi Gateway/sandbox được kiểm chứng và PO duyệt.
+1. Audit Factory fork/commit, license/notices, workflow engine và provider adapters.
+2. PoC GitHub read-only + Project Viewer.
+3. PoC một IDE Agent connector với synthetic workspace.
+4. Chuẩn hóa Task/Context/Artifact/Evidence contracts.
+5. Đánh giá built-in workflow, LangGraph và Paperclip theo capability gap.
+6. Kiểm chứng Gateway, isolation, audit, recovery và stop/revoke.
+7. Trình PO duyệt pilot trước khi cấp quyền thực thi.
 
-## 5. Duy trì
+## 4. Duy trì
 
 Chỉ ghi milestone, kết quả xác minh, blocker, risk và next action. Không chép lại provider matrix/decision/project state. Không lưu secret, credential, private transcript hoặc dữ liệu người dùng thật.

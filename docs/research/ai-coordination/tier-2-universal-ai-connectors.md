@@ -82,7 +82,7 @@ Repo tham chiếu:
 
 - JetBrains cung cấp Junie CLI trên Windows, macOS và Linux.
 - Junie CLI hỗ trợ ACP qua `junie --acp true`; ACP dành cho editor/IDE kết nối coding agent.
-- Khi Junie CLI và JetBrains IDE cùng mở một project, tài liệu Junie mô tả khả năng dùng `/ide` để kiểm tra kết nối và IDE features.
+- Tài liệu Junie mô tả `/ide` để kiểm tra kết nối với JetBrains IDE cùng project. Tuy nhiên, danh sách lệnh ACP V2 không quảng bá lệnh TUI `/ide`; không giả định IDE context có trong phiên ACP nếu chưa PoC.
 - Junie Lite hiện được mô tả khả dụng trong JetBrains Air trong IDE và Junie CLI; tài liệu đồng thời ghi “not available inside JetBrains AI Assistant”.
 
 ### Điều chưa xác minh

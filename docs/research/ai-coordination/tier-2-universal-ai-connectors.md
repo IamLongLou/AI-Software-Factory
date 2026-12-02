@@ -104,7 +104,7 @@ Tài liệu Junie Lite hiện có điểm cần xác minh: cùng trang nói đâ
 
 ## 7. Ranh giới các tầng và an toàn
 
-- **Tầng 1:** NotebookLM P1, notebook/source và SRC Evidence Pack. Xem [Tầng 1 NotebookLM automation](tier-1-notebooklm-automation.md).
+- **Tầng 1:** NotebookLM P1, notebook/source và SRC Evidence Pack. Xem [Tầng 1 NotebookLM automation](../../architecture/tiers/tier-1-notebooklm-automation.md).
 - **Tầng 2:** chat/advisory orchestration, connector registry, prompt/context handoff, conversation response và PO approval. Connector chỉ có quyền hội thoại được cấp.
 - **Tầng 4:** chuẩn bị/kiểm chứng host, IDE, CLI và môi trường cần để các connector/agent chạy; không phát triển tính năng sản phẩm.
 - **Tầng 5:** coding agent thực sự đọc/ghi workspace, chạy CLI/build/test hoặc sửa source. Phải qua Runtime, Execution Gateway, workspace isolation, Restricted GUI và approval theo MEM-007.

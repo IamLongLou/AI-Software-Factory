@@ -1,10 +1,10 @@
-# AI Context — Multi-AI Chat Desktop
+# AI Context — MultiAiChat@LongLou
 
-**Phạm vi:** ràng buộc kỹ thuật và bảo mật riêng cho agent làm trong project này. Tuân theo [Factory AI Context](../../AI_CONTEXT.md), [AI Workflow](../../docs/operations/ai-coordination/AI_WORKFLOW.md) và [Approved Decisions](../../docs/operations/ai-coordination/memory/APPROVED_DECISIONS.md). Trạng thái: [PROJECT_STATE](PROJECT_STATE.md).
+**Phạm vi:** ràng buộc kỹ thuật và bảo mật riêng cho project. Hướng workflow chung nằm tại [Product Development Workflow](../../docs/product-development-workflow.md); bối cảnh repository tại [Factory AI Context](../../AI_CONTEXT.md).
 
-## 1. Định danh và kiến trúc
+## 1. Định danh và kiến trúc hiện có
 
-Multi-AI Chat Desktop là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
+MultiAiChat@LongLou là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
 
 | Thành phần | Vị trí chuẩn | Trách nhiệm |
 |---|---|---|
@@ -14,7 +14,15 @@ Multi-AI Chat Desktop là ứng dụng desktop Tauri 2 với giao diện React/T
 | Hợp đồng dùng chung | `shared/` | Kiểu và hằng số dùng chung giữa thành phần |
 | Kiểm thử | `src/__tests__/` và các thư mục test liên quan | Unit và integration checks |
 
-## 2. Bảo mật và dữ liệu
+## 2. Hướng phát triển
+
+Giữ MultiAiChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
+
+Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
+
+Các kết nối filesystem, GitHub write, IDE launch/control, terminal và build/run/test phải được PoC trước khi tuyên bố đã hỗ trợ.
+
+## 3. Bảo mật và dữ liệu
 
 - Không commit password, API key, token, cookie, profile WebView, transcript thật, debug bundle hoặc dữ liệu người dùng.
 - Không bypass đăng nhập, paywall, tuổi, rate limit, quota hoặc biện pháp bảo vệ của provider.
@@ -23,6 +31,6 @@ Multi-AI Chat Desktop là ứng dụng desktop Tauri 2 với giao diện React/T
 - Giữ nguyên `LICENSE` và `NOTICE.md`; rà soát provenance và nội dung công khai trước khi thêm code hoặc tài liệu mới.
 - Không đưa handover, ghi chú điều phối riêng, plan nội bộ hoặc file môi trường lên repository công khai.
 
-## 3. Kiểm chứng
+## 4. Kiểm chứng
 
 Các lệnh chuẩn nằm trong `package.json`: `pnpm test`, `pnpm lint`, `pnpm typecheck`, `node scripts/check-adapters.mjs` và `pnpm verify`. Chỉ ghi PASS khi lệnh đã thực sự chạy; phân biệt kết quả trước import với kết quả trên branch hiện tại.

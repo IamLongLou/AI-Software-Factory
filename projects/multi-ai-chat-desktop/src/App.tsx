@@ -536,7 +536,7 @@ export default function App() {
   }, [appSettings]);
 
   useEffect(() => {
-    document.documentElement.dataset.uiPalette = 'ocean';
+    document.documentElement.dataset.uiPalette = 'emerald';
     document.documentElement.classList.toggle('dark', appSettings.theme !== 'light');
     document.documentElement.classList.toggle('ai-sister', appSettings.theme === 'ai-sister');
   }, [appSettings.theme]);
@@ -2198,84 +2198,48 @@ export default function App() {
   return (
     <main className="workbench-shell ai-sister-app-shell app-shell flex h-[100dvh] min-w-0 flex-col overflow-hidden bg-[var(--app-page)] text-[var(--app-ink)]">
       {/* Edge 1: Top Header Bar */}
-      <header className="workbench-header flex h-[48px] shrink-0 items-center justify-between gap-3 border-b border-[var(--app-line)] bg-[var(--app-surface)] px-3">
+      <header className="workbench-header flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[var(--app-line)] bg-[var(--app-surface)] px-3.5">
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <div className="workbench-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 4h16v12H9l-5 4V4Z" />
+            <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none">
+              <path d="M4 9.5C4 6.46 6.46 4 9.5 4h9C21.54 4 24 6.46 24 9.5v6c0 3.04-2.46 5.5-5.5 5.5h-6.2L6.5 24.5V20.6C5 19.6 4 17.7 4 15.5v-6Z" fill="var(--app-accent)" opacity="0.34" />
+              <path d="M9 12.5C9 9.46 11.46 7 14.5 7h8C25.54 7 28 9.46 28 12.5v5.5c0 3.04-2.46 5.5-5.5 5.5h-5.2L12.5 27v-3.5H14.5C11.46 23.5 9 21.04 9 18v-5.5Z" fill="var(--app-accent)" />
             </svg>
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-[13.5px] font-semibold tracking-tight text-[var(--app-ink)]">
-              AI Software Factory
-            </h1>
-            <p className="truncate text-[11px] text-[var(--app-muted)]">
-              {activeSessionDisplayTitle}
-            </p>
+            <h1 className="truncate text-[14.5px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat@LongLou</h1>
+            <p className="truncate text-[11px] leading-tight text-[var(--app-muted)]">{activeSessionDisplayTitle}</p>
           </div>
         </div>
-
-        <button
-          type="button"
-          className="workbench-search-trigger flex h-8 min-w-[10rem] max-w-md flex-1 items-center gap-2 rounded-lg border border-[var(--app-line)] bg-[var(--app-page)] px-3 text-left text-xs text-[var(--app-muted)] transition-colors hover:border-[var(--app-muted)]/40 hover:text-[var(--app-ink)]"
-          onClick={() => setGlobalSearchOpen(true)}
-          aria-keyshortcuts="Control+K Meta+K"
-        >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
-          </svg>
+        <button type="button" className="workbench-search-trigger flex h-9 min-w-[10rem] max-w-md flex-1 items-center gap-2 rounded-full border border-[var(--app-line)] bg-[var(--app-soft)] px-3.5 text-left text-xs text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-ink)]" onClick={() => setGlobalSearchOpen(true)} aria-keyshortcuts="Control+K Meta+K">
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
           <span className="flex-1 truncate">{translate('search.placeholder')}</span>
-          <kbd className="rounded border border-[var(--app-line)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums">Ctrl K</kbd>
+          <kbd className="rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums text-[var(--app-ink)]/80">Ctrl K</kbd>
         </button>
-
         <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            className="workbench-readiness-btn inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--app-line)] bg-[var(--app-soft)] px-2.5 text-xs font-medium text-[var(--app-ink)] transition-colors hover:border-[var(--app-muted)]/40"
-            onClick={() => void checkWorkflowReadiness()}
-            disabled={isProcessing || !settingsLoaded}
-            aria-label={formatI18n(translate('header.providerReadiness'), { ready: readyProviderCount, total: activeProviders.length })}
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${modeSendBlocked || noSendableProviders ? 'bg-amber-400' : 'bg-emerald-400'}`} aria-hidden="true" />
-            <span>{modeSendBlocked || noSendableProviders ? (locale === 'vi' ? 'Cần kết nối' : 'Need connection') : (locale === 'vi' ? 'Sẵn sàng thực hiện' : 'Ready')}</span>
+          <button type="button" className="workbench-btn !h-9 !rounded-full whitespace-nowrap" onClick={() => void checkWorkflowReadiness()} disabled={isProcessing || !settingsLoaded} aria-label={formatI18n(translate('header.providerReadiness'), { ready: readyProviderCount, total: activeProviders.length })}>
+            <span className={modeSendBlocked || noSendableProviders ? "h-2 w-2 rounded-full bg-[var(--app-warning)]" : "h-2 w-2 rounded-full bg-[var(--app-success)]"} aria-hidden="true" />
+            <span>{modeSendBlocked || noSendableProviders ? (locale === 'vi' ? 'Cần kết nối' : 'Need connection') : (locale === 'vi' ? 'Sẵn sàng' : 'Ready')}</span>
+            <svg viewBox="0 0 16 16" className="h-3 w-3 opacity-60" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /></svg>
           </button>
-
-          <button
-            type="button"
-            className="workbench-btn h-8 whitespace-nowrap"
-            aria-expanded={replayDrawerOpen}
-            onClick={() => setReplayDrawerOpen((open) => !open)}
-          >
-            <HeaderIcon name="replay" />
-            <span className="hidden sm:inline">{locale === 'vi' ? 'Phát lại' : 'Replay'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="workbench-btn h-8 whitespace-nowrap disabled:opacity-45"
-            onClick={() => void exportConversation()}
-            disabled={messages.length === 0 || sharing}
-          >
-            <HeaderIcon name="export" />
-            <span className="hidden sm:inline">{locale === 'vi' ? 'Xuất' : 'Export'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="workbench-btn h-8 whitespace-nowrap"
-            onClick={() => setSettingsOpen(true)}
-          >
-            <HeaderIcon name="settings" />
-            <span className="hidden sm:inline">{translate('header.settings')}</span>
-          </button>
+          <button type="button" className="workbench-btn !h-9 !rounded-full whitespace-nowrap" aria-expanded={replayDrawerOpen} onClick={() => setReplayDrawerOpen((open) => !open)}><HeaderIcon name="replay" /><span className="hidden sm:inline">{locale === 'vi' ? 'Phát lại' : 'Replay'}</span></button>
+          <button type="button" className="workbench-btn !h-9 !rounded-full whitespace-nowrap disabled:opacity-45" onClick={() => void exportConversation()} disabled={messages.length === 0 || sharing}><HeaderIcon name="export" /><span className="hidden sm:inline">{locale === 'vi' ? 'Xuất' : 'Export'}</span></button>
+          <div className="flex items-center rounded-full border border-[var(--app-line)] bg-[var(--app-soft)] p-0.5">
+            <button type="button" aria-pressed={appSettings.theme === 'light'} aria-label={locale === 'vi' ? 'Chế độ Sáng' : 'Light Mode'} title={locale === 'vi' ? 'Chế độ Sáng' : 'Light Mode'} onClick={() => void persistSettingsPatch({ theme: 'light' })} className={appSettings.theme === 'light' ? "grid h-7 w-7 place-items-center rounded-full bg-[var(--app-surface)] text-[#f59e0b] shadow-sm" : "grid h-7 w-7 place-items-center rounded-full text-[var(--app-muted)] transition-colors hover:text-[var(--app-ink)]"}>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3" fill={appSettings.theme === 'light' ? 'currentColor' : 'none'} /><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1" /></svg>
+            </button>
+            <button type="button" aria-pressed={appSettings.theme === 'dark'} aria-label={locale === 'vi' ? 'Chế độ Tối' : 'Dark Mode'} title={locale === 'vi' ? 'Chế độ Tối' : 'Dark Mode'} onClick={() => void persistSettingsPatch({ theme: 'dark' })} className={appSettings.theme === 'dark' ? "grid h-7 w-7 place-items-center rounded-full bg-[var(--app-surface)] text-[#e2e8f0] shadow-sm" : "grid h-7 w-7 place-items-center rounded-full text-[var(--app-muted)] transition-colors hover:text-[var(--app-ink)]"}>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12.8 9.9A5.2 5.2 0 0 1 6.1 3.2a5.2 5.2 0 1 0 6.7 6.7Z" fill={appSettings.theme === 'dark' ? 'currentColor' : 'none'} /></svg>
+            </button>
+          </div>
+          <button type="button" className="workbench-btn !h-9 !rounded-full whitespace-nowrap" onClick={() => setSettingsOpen(true)}><HeaderIcon name="settings" /><span className="hidden sm:inline">{translate('header.settings')}</span></button>
         </div>
       </header>
 
       {/* Main Middle Row: Left Rail + Left Dock + Center Workbench + Right Tool Window + Right Rail */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Edge 2a: Left Rail (44px) — Every icon owns one distinct real action */}
-        <nav className="workbench-rail flex w-[44px] shrink-0 flex-col items-center gap-1 border-r border-[var(--app-line)] bg-[var(--app-surface)] py-2" aria-label={locale === 'vi' ? 'Thanh điều hướng trái' : 'Left Activity Rail'}>
+        <nav className="workbench-rail flex w-[48px] shrink-0 flex-col items-center gap-1.5 border-r border-[var(--app-line)] bg-[var(--app-surface)] py-2.5" aria-label={locale === 'vi' ? 'Thanh điều hướng trái' : 'Left Activity Rail'}>
           <button
             type="button"
             className={`workbench-rail-btn ${leftSidebarOpen ? 'is-active' : ''}`}
@@ -2384,21 +2348,8 @@ export default function App() {
           <section
             id="workflow-control-shelf"
             aria-label={translate('preset.catalog.aria')}
-            className="workbench-workflow-shelf shrink-0 border-b border-[var(--app-line)] bg-[color-mix(in_srgb,var(--app-surface)_75%,var(--app-page))] px-3.5 py-2.5"
+            className="workbench-workflow-shelf shrink-0 bg-[var(--app-page)] px-4 pt-3 pb-2"
           >
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <h2 className="text-xs font-semibold text-[var(--app-ink)]">
-                  {translate('preset.catalog.aria')}
-                </h2>
-                <span className="rounded-full bg-[var(--app-soft)] px-2 py-0.5 text-[11px] tabular-nums text-[var(--app-muted)]">
-                  {readyProviderCount}/{activeProviders.length} AI
-                </span>
-              </div>
-              {workflowStatus ? (
-                <span className="truncate text-xs text-[var(--app-muted)]">{workflowStatus}</span>
-              ) : null}
-            </div>
             <PresetCatalog
               mode={mode}
               selectedPresetId={presetId}
@@ -2444,7 +2395,7 @@ export default function App() {
           {/* Center 50/50 Split Workspace */}
           <div
             ref={gridRef}
-            className={`workbench-center-grid grid min-h-0 flex-1 overflow-hidden p-2.5 gap-0 ${panelsSwapped ? 'is-swapped' : ''}`}
+            className={`workbench-center-grid grid min-h-0 flex-1 overflow-hidden px-4 pb-3 pt-1 gap-0 ${panelsSwapped ? 'is-swapped' : ''}`}
             style={{
               gridTemplateColumns: splitGridTemplateColumns,
               gridTemplateRows: 'minmax(0, 1fr)',
@@ -2542,35 +2493,19 @@ export default function App() {
                   gridRow: 1,
                 }}
               >
-                <div className="workbench-pane-header flex shrink-0 items-center justify-between gap-2 px-3.5 py-2">
-                  <div
-                    draggable
-                    className="flex min-w-0 cursor-grab items-center gap-2"
-                    onDragStart={(event) => {
-                      event.dataTransfer.effectAllowed = 'move';
-                      event.dataTransfer.setData('application/x-multi-ai-panel', 'chat');
-                    }}
-                  >
-                    <h2 className="truncate text-xs font-semibold text-[var(--app-ink)]">
-                      {locale === 'vi' ? 'Hội thoại' : 'AI Chat'}
-                    </h2>
-                    <span className="text-[var(--app-muted)]/50" aria-hidden="true">·</span>
-                    <span className="truncate text-xs text-[var(--app-muted)]">
-                      {presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}
-                    </span>
+                <div className="workbench-pane-header flex shrink-0 items-center justify-between gap-2 px-4 py-2">
+                  <div draggable className="flex min-w-0 cursor-grab items-center gap-2" onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('application/x-multi-ai-panel', 'chat'); }}>
+                    <h2 className="truncate text-[13px] font-semibold tracking-tight text-[var(--app-ink)]">{locale === 'vi' ? 'Hội thoại' : 'AI Chat'}</h2>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--app-muted)]/60" aria-hidden="true" />
+                    <span className="truncate text-xs text-[var(--app-muted)]">{presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}</span>
                   </div>
-
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden max-w-[10rem] truncate text-[11.5px] text-[var(--app-muted)] sm:inline">
-                      {workflowStatus || translate('processTrace.settled')}
+                    <span className="hidden max-w-[11rem] items-center gap-1.5 truncate text-xs font-medium text-[var(--app-success)] sm:inline-flex">
+                      <span className="truncate">{workflowStatus || translate('processTrace.settled')}</span>
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="m5.5 8.1 1.7 1.7 3.3-3.5" /></svg>
                     </span>
                     <label className="sr-only" htmlFor="conversation-author-filter">{translate('conversation.filter')}</label>
-                    <select
-                      id="conversation-author-filter"
-                      value={chatFilter}
-                      onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)}
-                      className="h-7 max-w-32 rounded-md border border-[var(--app-line)] bg-[var(--app-page)] px-2 text-xs text-[var(--app-ink)] outline-none focus:border-[var(--app-accent)]"
-                    >
+                    <select id="conversation-author-filter" value={chatFilter} onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)} className="h-7 max-w-32 rounded-full border border-[var(--app-line)] bg-[var(--app-surface)] dark:bg-[var(--app-soft)] px-3 text-xs font-medium text-[var(--app-ink)] outline-none transition-colors hover:border-[var(--app-line-strong)] focus:border-[var(--app-accent)]">
                       <option value="all">{translate('conversation.filterAll')}</option>
                       <option value="user">{translate('conversation.filterUser')}</option>
                       {PROVIDERS.map((provider) => <option key={provider} value={provider}>{AI_PROVIDERS[provider].name}</option>)}
@@ -2872,31 +2807,40 @@ export const ChatMessage = memo(function ChatMessage({
 }) {
   const p = message.provider;
   const isProvider = typeof p === 'string' && p in AI_PROVIDERS;
+  const isUser = message.role === 'user';
   const statusLabel =
     message.role === 'ai' && !message.final ? translateKey(thinking ? 'chat.thinking' : 'chat.streaming', locale) : '';
+  const providerAccent = isProvider ? AI_PROVIDERS[p as AIProvider].color : undefined;
 
   return (
     <article
       id={`conversation-message-${message.id}`}
-      className="ai-sister-message border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3"
+      className={`ai-sister-message workbench-chat-msg ${isUser ? 'workbench-chat-msg-user px-3.5 py-2.5' : 'workbench-chat-msg-ai px-3.5 py-3'}`}
       data-provider={isProvider ? p : undefined}
+      style={providerAccent ? ({ '--msg-provider-accent': providerAccent } as React.CSSProperties) : undefined}
     >
-      <div className="mb-1 flex items-center gap-2">
-        {isProvider ? <AiSisterAvatar provider={p as AIProvider} active={thinking} size="md" /> : null}
-        <div className="text-xs uppercase text-zinc-500 dark:text-zinc-500">
+      <div className="mb-1.5 flex flex-wrap items-center gap-2">
+        {isProvider ? <AiSisterAvatar provider={p as AIProvider} active={thinking} size="sm" /> : null}
+        <span className="text-xs font-semibold text-[var(--app-ink)]">
           {bubbleAuthorLabel(message)}
-          {message.modeRole ? ` · ${message.modeRole}` : ''}
-          {statusLabel ? ` ${statusLabel}` : ''}
-        </div>
+        </span>
+        {message.modeRole ? (
+          <span className="rounded-md bg-[var(--app-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--app-muted)]">
+            {message.modeRole}
+          </span>
+        ) : null}
+        {statusLabel ? (
+          <span className="text-[11px] italic text-[var(--app-accent)]">{statusLabel}</span>
+        ) : null}
       </div>
       {thinking ? (
-        <div className="whitespace-pre-wrap text-sm italic text-zinc-500 dark:text-zinc-500">{translateKey('chat.thinking', locale)}</div>
+        <div className="whitespace-pre-wrap text-[13.5px] italic text-[var(--app-muted)]">{translateKey('chat.thinking', locale)}</div>
       ) : (
-        <div className="text-sm">
+        <div className="text-[13.5px] leading-[1.6] text-[var(--app-ink)]">
           <MarkdownText text={message.content} />
         </div>
       )}
-      {message.truncated ? <div className="mt-2 text-xs text-amber-700 dark:text-amber-300">{translateKey('chat.truncated', locale)}</div> : null}
+      {message.truncated ? <div className="mt-2 text-xs text-[var(--app-warning)]">{translateKey('chat.truncated', locale)}</div> : null}
     </article>
   );
 });
@@ -2914,12 +2858,30 @@ export const ChatArea = memo(function ChatArea({
 }) {
   if (messages.length === 0) {
     const anyReady = (Object.keys(states) as AIProvider[]).some((provider) => isSendable(states[provider]));
+    const isVi = locale === 'vi';
     return (
-      <div className="grid min-h-32 place-items-center p-6 text-center" role="status">
-        <div>
-          <div className="text-sm font-medium text-zinc-700 dark:text-zinc-200">{translateKey('chat.noMessages', locale)}</div>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            {translateKey(anyReady ? 'chat.readyPrompt' : 'chat.noProviders', locale)}
+      <div className="grid h-full min-h-48 place-items-center p-6 text-center" role="status">
+        <div className="max-w-sm space-y-3">
+          <div className="mx-auto flex h-24 w-36 items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 144 96" className="h-full w-full" fill="none">
+              <path d="M22 48l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="var(--app-accent)" opacity="0.22" />
+              <path d="M122 54l2.5-5.5 2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5Z" fill="var(--app-accent)" opacity="0.22" />
+              <path d="M111 19l2-5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f5b938" />
+              <path d="M35 20h46a9 9 0 0 1 9 9v24a9 9 0 0 1-9 9H52l-13 10v-10h-4a9 9 0 0 1-9-9V29a9 9 0 0 1 9-9Z" fill="var(--app-accent)" opacity="0.82" />
+              <path d="M41 34h32M41 42h24" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" opacity="0.55" />
+              <path d="M67 36h41a9 9 0 0 1 9 9v21a9 9 0 0 1-9 9h-4v9l-12-9H67a9 9 0 0 1-9-9V45a9 9 0 0 1 9-9Z" fill="var(--app-surface)" stroke="var(--app-line-strong)" strokeWidth="1.5" />
+              <path d="M72 51h29M72 58h24M72 65h16" stroke="var(--app-muted)" strokeWidth="2.8" strokeLinecap="round" opacity="0.65" />
+            </svg>
+          </div>
+          <div className="text-[15px] font-semibold tracking-tight text-[var(--app-ink)]">
+            {isVi ? 'Chào bạn! Bắt đầu cuộc trò chuyện với các AI.' : translateKey('chat.noMessages', locale)}
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--app-muted)]">
+            {anyReady
+              ? isVi
+                ? 'Bạn có thể đặt câu hỏi, yêu cầu phân tích hoặc để nhiều AI cùng tham gia trả lời.'
+                : translateKey('chat.readyPrompt', locale)
+              : translateKey('chat.noProviders', locale)}
           </p>
         </div>
       </div>
@@ -2929,10 +2891,10 @@ export const ChatArea = memo(function ChatArea({
     filter === 'all' ? true : filter === 'user' ? message.role === 'user' : message.provider === filter,
   );
   if (visibleMessages.length === 0) {
-    return <p className="p-6 text-center text-sm text-zinc-500 dark:text-zinc-400" role="status">{translateKey('conversation.filterNoResults', locale)}</p>;
+    return <p className="p-6 text-center text-sm text-[var(--app-muted)]" role="status">{translateKey('conversation.filterNoResults', locale)}</p>;
   }
   return (
-    <div className="space-y-3 p-2">
+    <div className="space-y-3">
       {visibleMessages.map((message) => {
         const p = message.provider;
         const isProvider = typeof p === 'string' && p in AI_PROVIDERS;

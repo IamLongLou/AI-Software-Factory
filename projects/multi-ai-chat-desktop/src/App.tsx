@@ -27,9 +27,13 @@ import {
   type ManualFocusPointerDown,
 } from './ui/autoFocus';
 import { CheckpointCard } from './ui/CheckpointCard';
-import { AiSisterAvatar, AiSisterEnsembleCard } from './ui/AiSisterTheme';
+import { AiSisterAvatar } from './ui/AiSisterTheme';
 import { ConversationSidebar } from './ui/ConversationSidebar';
+import { GlobalSearchDialog } from './ui/GlobalSearchDialog';
+import { ModalDialog } from './ui/ModalDialog';
+import { loadWorkspaceLayout, saveWorkspaceLayout } from './ui/workspaceLayout';
 import {
+  DEFAULT_CONVERSATION_SESSION_TITLE,
   beginNewConversationSession,
   createConversationSession,
   loadConversationSessions,
@@ -67,9 +71,9 @@ import { findScrollActiveProvider, isTranscriptNearEnd, scrollTranscriptToEnd, s
 import {
   DEFAULT_FOCUS_LAYOUT_CONSTRAINTS,
   clampFocusPaneWidth,
+  createLatestTaskQueue,
   dragFocusPaneWidth,
   driveCenteredProviderToStage as driveCenteredProviderToStageCommand,
-  focusGridTemplateColumns,
   nonEmptyRect,
   throttleWithFrame,
 } from './ui/focusLayout';
@@ -152,11 +156,19 @@ interface Bubble {
 }
 
 const PROVIDERS = Object.keys(AI_PROVIDERS) as AIProvider[];
-
 function initialConversationState(): { sessions: ConversationSession[]; active: ConversationSession } {
   const loaded = loadConversationSessions();
-  const active = loaded[0] ?? createConversationSession();
+  const active = loaded[0] ?? createConversationSession({ mode: 'debate', presetId: 'debate' });
   return { sessions: upsertConversationSession(loaded, active), active };
+}
+
+function HeaderIcon({ name }: { name: 'replay' | 'export' | 'settings' }) {
+  const paths = {
+    replay: <><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /><path d="m10 8 5 4-5 4Z" /></>,
+    export: <><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6" /></>,
+    settings: <><path d="m9 3-1 3-3 1-2 4 2 2v4l4 3 3-1 3 1 4-3v-4l2-2-2-4-3-1-1-3Z" /><circle cx="12" cy="12" r="3" /></>,
+  };
+  return <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
 function conversationMessages(messages: readonly Bubble[]): ConversationSessionMessage[] {
@@ -301,10 +313,10 @@ export default function App() {
   const [activeSessionId, setActiveSessionId] = useState(initialConversation.active.id);
   const [sessionSidebarCollapsed, setSessionSidebarCollapsed] = useState(loadSessionSidebarCollapsed);
   const [messages, setMessages] = useState<Bubble[]>(() => bubblesFromSession(initialConversation.active));
+  const [chatFilter, setChatFilter] = useState<'all' | 'user' | AIProvider>('all');
   const [workflowStatus, setWorkflowStatus] = useState('');
   const [mode, setMode] = useState<ChatMode>(initialConversation.active.mode);
   const [presetId, setPresetId] = useState<WorkflowPresetId>(initialConversation.active.presetId ?? initialConversation.active.mode);
-  const [presetDetailsId, setPresetDetailsId] = useState<WorkflowPresetId | undefined>();
   const [replayDrawerOpen, setReplayDrawerOpen] = useState(false);
   const [processTrace, setProcessTrace] = useState<ProcessTraceState | undefined>();
   const [processTraceDetailOpen, setProcessTraceDetailOpen] = useState(false);
@@ -320,6 +332,7 @@ export default function App() {
   const [preflight, setPreflight] = useState<{ mode: PreflightSubject; result: PreflightResult } | undefined>();
   const [stepTimeout, setStepTimeout] = useState<StepTimeoutDialogState | undefined>();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [sessionSwitcherOpen, setSessionSwitcherOpen] = useState(false);
   const [shareNotice, setShareNotice] = useState<{ kind: 'ok' | 'error'; text: string } | undefined>();
   const [sessionCheckpointNotice, setSessionCheckpointNotice] = useState<StartupSessionCheckpointNotice | undefined>();
   const [sessionCheckpointReplayBusy, setSessionCheckpointReplayBusy] = useState(false);
@@ -329,11 +342,16 @@ export default function App() {
   const [sharing, setSharing] = useState(false);
   const [appSettings, setAppSettings] = useState<AppSettings>(() => defaultSettings());
   const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [initialRestoreComplete, setInitialRestoreComplete] = useState(false);
   const [connectionSnapshotLoaded, setConnectionSnapshotLoaded] = useState(false);
   const [focusPaneWidth, setFocusPaneWidth] = useState(() => defaultSettings().focusPaneWidth);
-  const [stageExpanded, setStageExpanded] = useState(false);
-  const [messagesMaximized, setMessagesMaximized] = useState(false);
+  const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
+  const panelsSwapped = workspaceLayout.panelsSwapped;
+  const chatPaneHeight = workspaceLayout.chatPaneHeight;
+  const setPanelsSwapped = useCallback((next: boolean | ((current: boolean) => boolean)) => {
+    setWorkspaceLayout((current) => ({ ...current, panelsSwapped: typeof next === 'function' ? next(current.panelsSwapped) : next }));
+  }, []);
   const [scrollFocusedProvider, setScrollFocusedProvider] = useState<AIProvider | undefined>();
   const [presentation, setPresentation] = useState<PresentationByProvider>(() => defaultPresentation());
   const [centerSurface, setCenterSurface] = useState<CenterSurface>('text');
@@ -342,6 +360,17 @@ export default function App() {
   const [centerTransitionsInFlight, setCenterTransitionsInFlight] = useState<Set<AIProvider>>(() => new Set());
   const paneRefs = useRef<Record<string, HTMLElement | null>>({});
   const centerStageRef = useRef<HTMLDivElement | null>(null);
+  const queueCenterBounds = useMemo(
+    () => createLatestTaskQueue<AIProvider>((provider, reason) => {
+      recordEventLog({
+        kind: 'workflow-error',
+        provider,
+        summary: `${AI_PROVIDERS[provider].name} WebView layout update failed`,
+        detail: { operation: 'sync-bounds', error: reason instanceof Error ? reason.message : String(reason) },
+      });
+    }, 16),
+    [],
+  );
   const gridRef = useRef<HTMLDivElement | null>(null);
   const transcriptRef = useRef<HTMLDivElement | null>(null);
   const transcriptStickToEndRef = useRef(true);
@@ -402,16 +431,16 @@ export default function App() {
     if (modalHiddenProviders.has(centered)) return [];
     return [centered];
   }, [centerSurface, modalHiddenProviders, presentation, states]);
-  const requiredModeProviders = targets;
+  const selectedModeProviders = targets;
   const readyModeProviders = useMemo(
-    () => requiredModeProviders.filter((provider) => isSendable(states[provider])),
-    [requiredModeProviders, states],
+    () => selectedModeProviders.filter((provider) => isSendable(states[provider])),
+    [selectedModeProviders, states],
   );
-  const missingModeProviderCount = Math.max(0, requiredModeProviders.length - readyModeProviders.length);
   const noSendableProviders = !settingsLoaded || targets.length === 0 || readyModeProviders.length === 0;
   const modeSendBlocked =
     (mode !== 'free' || presetId === 'brainstorm') &&
-    (missingModeProviderCount > 0 || (presetId === 'consult' && targets.length < 2));
+    readyModeProviders.length < 2;
+  const additionalModeProvidersNeeded = Math.max(0, 2 - readyModeProviders.length);
   const openProviders = useMemo(
     () => activeProviders.filter((provider) => states[provider].webview === 'loaded'),
     [activeProviders, states],
@@ -428,7 +457,7 @@ export default function App() {
   const centerTextFinal = latestCenterBubble?.final === true;
 
   const overlayGuardOpen =
-    (Boolean(preflight) && !preflightLoginPending) || Boolean(stepTimeout?.timedOut) || settingsOpen || Boolean(reportPreview) || processTraceDetailOpen || messagesMaximized;
+    (Boolean(preflight) && !preflightLoginPending) || Boolean(stepTimeout?.timedOut) || settingsOpen || Boolean(reportPreview) || processTraceDetailOpen;
   const manualFocusIdlePaused = Boolean(checkpoint) || Boolean(stepTimeout);
   overlayGuardOpenRef.current = overlayGuardOpen;
 
@@ -475,6 +504,22 @@ export default function App() {
     document.documentElement.classList.toggle('dark', appSettings.theme !== 'light');
     document.documentElement.classList.toggle('ai-sister', appSettings.theme === 'ai-sister');
   }, [appSettings.theme]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => saveWorkspaceLayout(workspaceLayout), 160);
+    return () => window.clearTimeout(timer);
+  }, [workspaceLayout]);
+
+  useEffect(() => {
+    const handleSearchShortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setGlobalSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleSearchShortcut);
+    return () => window.removeEventListener('keydown', handleSearchShortcut);
+  }, []);
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${appSettings.fontSize}px`;
@@ -832,12 +877,63 @@ export default function App() {
     setTargetSelection((current) => markFreeTargetsTouched(current, nextTargets));
   }, []);
 
-  const boundsForProvider = useCallback((provider: AIProvider): DOMRectReadOnly | undefined => {
-    if (presentationRef.current[provider] === 'center') {
-      return nonEmptyRect(centerStageRef.current?.getBoundingClientRect());
-    }
-    return nonEmptyRect(paneRefs.current[provider]?.getBoundingClientRect());
+  const boundsForCenterStage = useCallback((): DOMRectReadOnly | undefined => {
+    const stage = centerStageRef.current;
+    const panel = stage?.closest<HTMLElement>('[data-workspace-panel="focus"]');
+    if (!stage || !panel) return nonEmptyRect(stage?.getBoundingClientRect());
+    const stageRect = stage.getBoundingClientRect();
+    const panelRect = panel.getBoundingClientRect();
+    const left = Math.max(0, stageRect.left, panelRect.left + panel.clientLeft);
+    const top = Math.max(0, stageRect.top, panelRect.top + panel.clientTop);
+    const right = Math.min(window.innerWidth, stageRect.right, panelRect.left + panel.clientLeft + panel.clientWidth);
+    const bottom = Math.min(window.innerHeight, stageRect.bottom, panelRect.top + panel.clientTop + panel.clientHeight);
+    if (right <= left || bottom <= top) return undefined;
+    return new DOMRect(left, top, right - left, bottom - top);
   }, []);
+
+  const boundsForProvider = useCallback((provider: AIProvider): DOMRectReadOnly | undefined => {
+    if (presentationRef.current[provider] === 'center') return boundsForCenterStage();
+    return nonEmptyRect(paneRefs.current[provider]?.getBoundingClientRect());
+  }, [boundsForCenterStage]);
+
+  const scheduleCenteredBounds = useCallback((provider: AIProvider, _bounds: DOMRectReadOnly) => {
+    queueCenterBounds(provider, async () => {
+      if (
+        presentationRef.current[provider] !== 'center' ||
+        centerSurfaceRef.current !== 'native' ||
+        userHiddenRef.current.has(provider) ||
+        overlayGuardOpenRef.current ||
+        statesRef.current[provider].webview !== 'loaded'
+      ) {
+        return;
+      }
+      const currentBounds = boundsForProvider(provider);
+      if (!currentBounds) {
+        await host.provider.park(provider, hiddenProviderLoadBounds());
+        return;
+      }
+      await host.layout.setBounds(provider, currentBounds);
+    });
+  }, [boundsForProvider, queueCenterBounds]);
+
+  const scheduleProviderPark = useCallback((provider: AIProvider) => {
+    queueCenterBounds(provider, async () => {
+      const shouldPaintCenter =
+        presentationRef.current[provider] === 'center' &&
+        centerSurfaceRef.current === 'native' &&
+        !userHiddenRef.current.has(provider) &&
+        !overlayGuardOpenRef.current &&
+        statesRef.current[provider].webview === 'loaded';
+      if (shouldPaintCenter) {
+        const bounds = boundsForProvider(provider);
+        if (bounds) {
+          await host.layout.setBounds(provider, bounds);
+          return;
+        }
+      }
+      await host.provider.park(provider, hiddenProviderLoadBounds());
+    });
+  }, [boundsForProvider, queueCenterBounds]);
 
   const fallbackBoundsForProvider = useCallback(
     (provider: AIProvider): DOMRectReadOnly => boundsForProvider(provider) ?? new DOMRect(24, 24, 420, 320),
@@ -845,10 +941,10 @@ export default function App() {
   );
 
   const boundsForPresentationTarget = useCallback((_provider: AIProvider, state: WebviewPresentationState): DOMRectReadOnly | undefined => {
-    if (state === 'center') return nonEmptyRect(centerStageRef.current?.getBoundingClientRect());
+    if (state === 'center') return boundsForCenterStage();
     if (state === 'side') return hiddenProviderLoadBounds();
     return undefined;
-  }, []);
+  }, [boundsForCenterStage]);
 
   const beginPresentationTransition = useCallback((provider: AIProvider): number => {
     const generation = presentationTransitionGenerations.current[provider] + 1;
@@ -962,13 +1058,16 @@ export default function App() {
       !userHiddenRef.current.has(provider) &&
       !overlayGuardOpenRef.current;
     if (!shouldPaintCenter) {
-      await host.provider.park(provider, hiddenProviderLoadBounds());
+      scheduleProviderPark(provider);
       return;
     }
     const rect = boundsForProvider(provider);
-    if (!rect) return;
-    await host.layout.setBounds(provider, rect);
-  }, [boundsForProvider]);
+    if (!rect) {
+      scheduleProviderPark(provider);
+      return;
+    }
+    scheduleCenteredBounds(provider, rect);
+  }, [boundsForProvider, scheduleCenteredBounds, scheduleProviderPark]);
 
   const syncAllBounds = useCallback(() => {
     for (const provider of PROVIDERS) {
@@ -981,14 +1080,19 @@ export default function App() {
     // overlay(設定、preflight 等)開啟時 guard 已 hide webview；此處若照常把
     // bounds 推回舞台，syncBounds 的 park→show 會讓 webview 重新蓋在 overlay 上。
     if (overlayGuardOpenRef.current) return;
+    const bounds = boundsForCenterStage();
+    if (!bounds) {
+      scheduleProviderPark(provider);
+      return;
+    }
     await driveCenteredProviderToStageCommand({
       provider,
       presentation: presentationRef.current[provider],
       webview: statesRef.current[provider].webview,
-      bounds: centerStageRef.current?.getBoundingClientRect(),
-      setBounds: host.layout.setBounds,
+      bounds,
+      setBounds: async (target, bounds) => scheduleCenteredBounds(target, bounds),
     });
-  }, []);
+  }, [boundsForCenterStage, scheduleCenteredBounds, scheduleProviderPark]);
 
   const setPaneRef = useCallback(
     (provider: AIProvider, el: HTMLElement | null) => {
@@ -1386,10 +1490,11 @@ export default function App() {
   useEffect(() => {
     const onResize = () => {
       const containerWidth = gridRef.current?.getBoundingClientRect().width ?? window.innerWidth;
-      setFocusPaneWidth((current) => clampFocusPaneWidth(current, containerWidth));
+      setFocusPaneWidth((current) => clampFocusPaneWidth(current, containerWidth - (sessionSidebarCollapsed ? 56 : 192)));
       resyncNativeBounds();
     };
     window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', resyncNativeBounds, { passive: true });
 
     const observers: ResizeObserver[] = [];
     if ('ResizeObserver' in window) {
@@ -1415,10 +1520,11 @@ export default function App() {
     onResize();
     return () => {
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', resyncNativeBounds);
       window.clearInterval(timer);
       for (const observer of observers) observer.disconnect();
     };
-  }, [centerSurface, centeredProvider, driveCenteredProviderToStage, resyncNativeBounds, syncBounds]);
+  }, [centerSurface, centeredProvider, driveCenteredProviderToStage, resyncNativeBounds, sessionSidebarCollapsed, syncBounds]);
 
   useEffect(() => {
     syncAllBounds();
@@ -1518,7 +1624,9 @@ export default function App() {
       : serialMode
         ? defaultRolesForPreset(serialMode, undefined, modeRoles)
         : undefined;
-    const participants = targets;
+    const participants = (mode !== 'free' || brainstorm)
+      ? targets.filter((provider) => isSendable(statesRef.current[provider]))
+      : targets;
 
     const providersToFreshen = pendingProviderSessionResets(
       pendingProviderResetRef.current,
@@ -1567,8 +1675,15 @@ export default function App() {
       }
     }
 
+    const readyWorkflowParticipants = targets.filter((provider) => isSendable(statesRef.current[provider]));
+    if ((brainstorm || serialMode) && readyWorkflowParticipants.length < 2) {
+      setWorkflowStatus(formatI18n(translate('input.modeNotReady'), { remaining: 2 - readyWorkflowParticipants.length }));
+      setIsProcessing(false);
+      return false;
+    }
+
     const selectedGraph = brainstorm || serialMode
-      ? workflowGraphForProviderSelection(presetId ?? serialMode!, targets, workflowRoles)
+      ? workflowGraphForProviderSelection(presetId ?? serialMode!, readyWorkflowParticipants, workflowRoles)
       : undefined;
     if (selectedGraph) {
       try {
@@ -1590,7 +1705,7 @@ export default function App() {
       }
     }
 
-    const workflowTargets = selectedGraph ? targets : freeModeTargets(targets, statesRef.current);
+    const workflowTargets = selectedGraph ? readyWorkflowParticipants : freeModeTargets(targets, statesRef.current);
     if (workflowTargets?.length === 0) {
       setWorkflowStatus(translate('input.sendFailed'));
       setIsProcessing(false);
@@ -1599,6 +1714,38 @@ export default function App() {
 
     void executeSend(trimmed, workflowTargets);
     return true;
+  };
+
+  const checkWorkflowReadiness = async () => {
+    const brainstorm = presetId === 'brainstorm';
+    const serialMode = isSerialMode(mode) ? mode as Exclude<ChatMode, 'free'> : undefined;
+    if (!brainstorm && !serialMode) {
+      setWorkflowStatus('Hỏi nhanh sẽ kiểm tra khả năng kết nối ngay trước khi gửi.');
+      return;
+    }
+    const workflowRoles = brainstorm
+      ? defaultRolesForPreset(mode, presetId, appSettings.modeRoles)
+      : defaultRolesForPreset(serialMode!, undefined, appSettings.modeRoles);
+    try {
+      const readyWorkflowParticipants = targets.filter((provider) => isSendable(statesRef.current[provider]));
+      if (readyWorkflowParticipants.length < 2) {
+        setWorkflowStatus(formatI18n(translate('input.modeNotReady'), { remaining: 2 - readyWorkflowParticipants.length }));
+        return;
+      }
+      const selectedGraph = workflowGraphForProviderSelection(presetId ?? serialMode!, readyWorkflowParticipants, workflowRoles);
+      const result = await preflightGraph(
+        selectedGraph.graph,
+        selectedGraph.roles,
+        activeProvidersForStandby(appSettings.standbyProvider, appSettings.enabledProviders),
+      );
+      if (!result.ok) {
+        setPreflight({ mode: brainstorm ? 'brainstorm' : serialMode!, result });
+        return;
+      }
+      setWorkflowStatus('Kiểm tra trước khi chạy: Sẵn sàng thực hiện.');
+    } catch {
+      setWorkflowStatus(translate('input.sendFailed'));
+    }
   };
 
   const dismissStartupSessionCheckpoint = useCallback(() => {
@@ -1653,7 +1800,6 @@ export default function App() {
     setMessages([]);
     setMode('free');
     setPresetId('free');
-    setPresetDetailsId(undefined);
     setWorkflowStatus('');
     setProcessTrace(undefined);
     setReplayDrawerOpen(false);
@@ -1672,7 +1818,6 @@ export default function App() {
       setMessages(bubblesFromSession(session));
       setMode(session.mode);
       setPresetId(session.presetId ?? session.mode);
-      setPresetDetailsId(undefined);
       setWorkflowStatus('');
       setProcessTrace(undefined);
       setReplayDrawerOpen(false);
@@ -1686,6 +1831,18 @@ export default function App() {
     },
     [activeProviders, activeSessionId, isProcessing],
   );
+
+  const selectGlobalSearchResult = (session: ConversationSession, messageId?: string) => {
+    if (isProcessing) return;
+    selectConversationSession(session);
+    setChatFilter('all');
+    setGlobalSearchOpen(false);
+    if (messageId) {
+      window.setTimeout(() => {
+        document.getElementById(`conversation-message-${messageId}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
+    }
+  };
 
   const deleteConversationSession = useCallback(
     (session: ConversationSession) => {
@@ -1702,6 +1859,15 @@ export default function App() {
       selectConversationSession(nextActive);
     },
     [activeSessionId, isProcessing, selectConversationSession, sessions],
+  );
+
+  const renameConversationSession = useCallback(
+    (session: ConversationSession, title: string) => {
+      if (isProcessing) return;
+      const renamed = sessions.map((item) => item.id === session.id ? { ...item, title } : item);
+      setSessions(persistConversationSessions(renamed));
+    },
+    [isProcessing, sessions],
   );
 
   const exportConversation = async () => {
@@ -1768,7 +1934,7 @@ export default function App() {
     const containerWidth = gridRef.current?.getBoundingClientRect().width ?? window.innerWidth;
     const maxWidth = Math.max(
       DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
-      containerWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
+      containerWidth - (sessionSidebarCollapsed ? 56 : 192) - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
     );
     const nextWidth = dragFocusPaneWidth(
       dragStartFocusPaneWidth.current,
@@ -1776,8 +1942,20 @@ export default function App() {
       DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
       maxWidth,
     );
+    const focusTrack = `${nextWidth}px`;
+    const gridColumns = panelsSwapped
+      ? `${sidebarTrackWidth}px minmax(${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth}px,1fr) ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px ${focusTrack}`
+      : `${sidebarTrackWidth}px ${focusTrack} ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px minmax(${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth}px,1fr)`;
+    if (phase === 'move') {
+      if (gridRef.current) gridRef.current.style.gridTemplateColumns = gridColumns;
+      return;
+    }
     setFocusPaneWidth(nextWidth);
     if (phase === 'end') void persistSettingsPatch({ focusPaneWidth: nextWidth });
+  };
+
+  const dragWorkspacePane = (delta: number, phase: 'start' | 'move' | 'end') => {
+    dragFocusPane(panelsSwapped ? -delta : delta, phase);
   };
 
   const enlargeCenter = useCallback(() => {
@@ -1804,7 +1982,6 @@ export default function App() {
       if (!activeProvidersForStandby(settingsRef.current.standbyProvider, settingsRef.current.enabledProviders).includes(provider)) {
         throw new Error(`${provider} is not enabled for this session`);
       }
-      setMessagesMaximized(false);
       for (let attempt = 0; attempt < 8 && overlayGuardOpenRef.current; attempt += 1) {
         await nextAnimationFrame();
       }
@@ -1892,7 +2069,6 @@ export default function App() {
       const nextPreset = presetForId(nextPresetId);
       setMode(nextPreset.graphId);
       setPresetId(nextPreset.id);
-      setPresetDetailsId((current) => (current === nextPreset.id ? undefined : nextPreset.id));
     },
     [isProcessing],
   );
@@ -1921,29 +2097,94 @@ export default function App() {
     setIsProcessing(processingAfterSettle());
   }, [setManualFocusLock]);
 
+  const activeSessionTitle = sessions.find((session) => session.id === activeSessionId)?.title ?? DEFAULT_CONVERSATION_SESSION_TITLE;
+  const activeSessionDisplayTitle = activeSessionTitle === DEFAULT_CONVERSATION_SESSION_TITLE ? translate('conversation.defaultTitle') : activeSessionTitle;
   const layoutWidth = gridRef.current?.getBoundingClientRect().width ?? (typeof window === 'undefined' ? 1280 : window.innerWidth);
+  const sidebarTrackWidth = sessionSidebarCollapsed ? 64 : layoutWidth >= 1600 ? 240 : 220;
   const focusPaneMaxWidth = Math.max(
     DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
-    layoutWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
+    layoutWidth - sidebarTrackWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
   );
   const modeBlockedMessage = modeSendBlocked
-    ? presetId === 'consult' && targets.length < 2
-      ? translate('input.modeRequiresTwoProviders')
-      : formatI18n(translate('input.modeNotReady'), { remaining: missingModeProviderCount })
+    ? formatI18n(translate('input.modeNotReady'), { remaining: additionalModeProvidersNeeded })
     : undefined;
 
   return (
-    <main className="app-shell h-screen overflow-hidden bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="ai-sister-app-shell app-shell flex min-h-screen min-w-0 flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <header className="ai-sister-app-header flex shrink-0 flex-wrap items-center gap-3 border-b border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950 sm:px-4">
+        <div className="flex min-w-0 shrink-0 items-center gap-3">
+          <div className="ai-sister-reference-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 4h16v12H9l-5 4V4Z" />
+            </svg>
+          </div>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-semibold tracking-tight">MultiAiChat<span className="ai-sister-reference-brand-subtitle">@LongLou</span></h1>
+            <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">Hội đồng AI · {activeSessionDisplayTitle}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="ai-sister-search-trigger flex min-w-[12rem] flex-1 items-center gap-2 rounded border border-zinc-300 bg-zinc-50 px-3 py-2 text-left text-xs text-zinc-600 hover:border-violet-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+          onClick={() => setGlobalSearchOpen(true)}
+          aria-keyshortcuts="Control+K Meta+K"
+        >
+          <span aria-hidden="true">⌕</span><span className="flex-1">{translate('search.placeholder')}</span><kbd className="rounded border border-current px-1.5 py-0.5">Ctrl K</kbd>
+        </button>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <button type="button" className={`ai-sister-readiness-status rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 ${(modeSendBlocked || noSendableProviders) ? 'is-not-ready' : ''}`} onClick={() => void checkWorkflowReadiness()} disabled={isProcessing || !settingsLoaded} aria-label={formatI18n(translate('header.providerReadiness'), { ready: activeProviders.filter((provider) => isSendable(states[provider])).length, total: activeProviders.length })}>
+            <span className={`h-1.5 w-1.5 rounded-full ${(modeSendBlocked || noSendableProviders) ? 'bg-amber-400' : 'bg-emerald-500'}`} aria-hidden="true" />{(modeSendBlocked || noSendableProviders) ? 'Cần kết nối' : 'Sẵn sàng thực hiện'}
+          </button>
+          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" aria-expanded={replayDrawerOpen} onClick={() => setReplayDrawerOpen((open) => !open)}><HeaderIcon name="replay" />Phát lại</button>
+          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800 disabled:opacity-50" onClick={() => void exportConversation()} disabled={messages.length === 0 || sharing}><HeaderIcon name="export" />Xuất</button>
+          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" onClick={() => setSettingsOpen(true)}><HeaderIcon name="settings" />{translate('header.settings')}</button>
+        </div>
+      </header>
+      <nav className="ai-sister-activity-rail" aria-label="Thanh công cụ ứng dụng">
+        <button type="button" className="ai-sister-activity-button is-active" aria-label="Phiên làm việc" title="Phiên làm việc">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Z"/><path d="M8 4v16M11 8h6M11 12h6M11 16h4"/></svg>
+        </button>
+        <button type="button" className="ai-sister-activity-button" aria-label="Tìm kiếm" title="Tìm kiếm" onClick={() => setGlobalSearchOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+        </button>
+        <button type="button" className="ai-sister-activity-button" aria-label="AI Focus" title="AI Focus" onClick={() => setSettingsOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </button>
+        <button type="button" className="ai-sister-activity-button" aria-label="Quản lý AI" title="Quản lý AI" onClick={() => setSettingsOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button type="button" className="ai-sister-activity-button" aria-label="Phát lại" title="Phát lại" aria-expanded={replayDrawerOpen} onClick={() => setReplayDrawerOpen((open) => !open)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 11V6M4 11h5"/></svg>
+        </button>
+        <button type="button" className="ai-sister-activity-button" aria-label="Cài đặt" title="Cài đặt" onClick={() => setSettingsOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12.8V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.8 14h-.2V11.8h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L8 8.8 9.8 7l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h2.2v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 9l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        </button>
+        <span className="ai-sister-activity-spacer" />
+        <button type="button" className="ai-sister-activity-button" aria-label="Xuất hội thoại" title="Xuất hội thoại" onClick={() => void exportConversation()} disabled={messages.length === 0 || sharing}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        </button>
+      </nav>
       <div
         ref={gridRef}
-        className="grid h-full min-h-0 grid-rows-[minmax(0,1fr)]"
-        style={{ gridTemplateColumns: messagesMaximized ? '0px 0px minmax(0,1fr)' : focusGridTemplateColumns(focusPaneWidth) }}
+        className={`ai-sister-app-grid grid min-h-0 flex-1 ${panelsSwapped ? 'ai-sister-panels-swapped' : ''}`}
+        style={{
+          gridTemplateColumns: panelsSwapped ? `${sidebarTrackWidth}px minmax(0,1fr) ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px ${focusPaneWidth}px` : `${sidebarTrackWidth}px ${focusPaneWidth}px ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px minmax(0,1fr)`,
+          gridTemplateRows: 'auto auto auto auto auto',
+        }}
+        onDragOver={(event) => {
+          if (Array.from(event.dataTransfer.types).includes('application/x-multi-ai-panel')) event.preventDefault();
+        }}
+        onDrop={(event) => {
+          const draggedPanel = event.dataTransfer.getData('application/x-multi-ai-panel');
+          const dropTarget = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-workspace-panel]')?.dataset.workspacePanel : undefined;
+          if ((draggedPanel === 'focus' || draggedPanel === 'chat') && (dropTarget === 'focus' || dropTarget === 'chat')) {
+            event.preventDefault();
+            setPanelsSwapped(draggedPanel !== dropTarget);
+          }
+        }}
       >
         <div
-          aria-hidden={messagesMaximized || undefined}
-          className={`ai-sister-left-shell flex min-h-0 min-w-0 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 ${
-            messagesMaximized ? 'invisible overflow-hidden pointer-events-none' : ''
-          }`}
+          className="ai-sister-left-shell flex min-h-0 min-w-0 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
         >
           <ConversationSidebar
             collapsed={sessionSidebarCollapsed}
@@ -1958,23 +2199,30 @@ export default function App() {
               empty: translate('conversation.empty'),
               deleteConversation: translate('conversation.delete'),
               confirmDeleteConversation: translate('conversation.deleteConfirm'),
+              renameConversation: translate('conversation.rename'),
+              saveName: translate('conversation.saveName'),
+              cancelRename: translate('conversation.cancelRename'),
+              defaultTitle: translate('conversation.defaultTitle'),
             }}
             onToggle={() => setSessionSidebarCollapsed((current) => !current)}
             onNewConversation={startNewConversation}
             onSelectSession={selectConversationSession}
             onDeleteSession={deleteConversationSession}
+            onRenameSession={renameConversationSession}
+            onSwitchSession={() => setSessionSwitcherOpen(true)}
           />
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            {/* 放大檢視時暫時收起選單區讓 webview 吃滿高度；checkpoint / 逾時對話框
-                是 inline 渲染在這個區塊內，出現時必須讓區塊重新顯示，否則使用者按不到。 */}
+          <div className="ai-sister-focus-column flex min-h-0 min-w-0 flex-1 flex-col">
             <section
               id="workflow-control-shelf"
               aria-label={translate('preset.catalog.aria')}
-              className={`ai-sister-workflow-shelf max-h-[42vh] shrink-0 overflow-auto border-b border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/70 ${
-                stageExpanded && !checkpoint && !(stepTimeout && !stepTimeout.timedOut) ? 'hidden' : ''
-              }`}
+              className="ai-sister-workflow-shelf shrink-0 border-b border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/70"
             >
-              <AiSisterEnsembleCard />
+              <div className="ai-sister-reference-workflow-heading">
+                <h2>Điều khiển quy trình</h2>
+                <button type="button" className="ai-sister-readiness-status" onClick={() => void checkWorkflowReadiness()} disabled={isProcessing} aria-label="Sẵn sàng thực hiện">
+                  Sẵn sàng thực hiện
+                </button>
+              </div>
               <PresetCatalog
                 mode={mode}
                 selectedPresetId={presetId}
@@ -1985,15 +2233,8 @@ export default function App() {
                 activeProviders={activeProviders}
                 selectedProviders={targets}
                 disabled={isProcessing}
-                detailsPresetId={presetDetailsId}
-                layout="sidebar"
+                layout="wide"
               />
-              <section className="mt-2 rounded border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="mb-2 text-xs font-semibold uppercase text-zinc-600 dark:text-zinc-400">{translate('input.sendSelectedProviders')}</div>
-                <div className="flex flex-wrap gap-1.5">
-                  <TargetChips providers={activeProviders} states={states} selected={targets} onChange={handleTargetsChange} disabled={isProcessing} locale={locale} />
-                </div>
-              </section>
               {checkpoint ? (
                 <details className="mt-2 border border-amber-300 bg-white dark:border-amber-900 dark:bg-zinc-950" open>
                   <summary className="cursor-pointer px-3 py-2 text-xs font-medium text-amber-800 hover:bg-amber-100 dark:text-amber-100 dark:hover:bg-amber-950">
@@ -2016,6 +2257,7 @@ export default function App() {
                 <StepTimeoutDialog event={stepTimeout} onClose={() => setStepTimeout(undefined)} locale={locale} />
               ) : null}
             </section>
+            <section className="ai-sister-workspace-toolbar" aria-hidden="true" style={{ display: 'none' }} />
             <FocusPane
               providers={activeProviders}
               centeredProvider={centeredProvider}
@@ -2044,32 +2286,50 @@ export default function App() {
                 const container = transcriptRef.current;
                 if (container) scrollTranscriptToProviderMessage(container, provider);
               }}
-              stageExpanded={stageExpanded}
-              onToggleStageExpanded={() => setStageExpanded((current) => !current)}
+              allProviders={PROVIDERS}
+              enabledProviders={appSettings.enabledProviders}
+              onOpenSettings={() => setSettingsOpen(true)}
+              connectionTools={<TargetChips providers={activeProviders} states={states} selected={targets} onChange={handleTargetsChange} disabled={isProcessing} locale={locale} />}
+              connectionHeaderAction={<ProviderSelectionPanel triggerLabel="Quản lý AI tham gia" settings={appSettings} disabled={!settingsLoaded || isProcessing} workflowRunning={isProcessing} onEnabledChange={updateEnabledProvider} onStandbyChange={updateStandbyProvider} />}
+              panelHeight={chatPaneHeight}
             />
           </div>
         </div>
 
         <div
-          aria-hidden={messagesMaximized || undefined}
-          className={`min-h-0 min-w-0 ${messagesMaximized ? 'invisible overflow-hidden pointer-events-none' : ''}`}
+          className="ai-sister-grid-resizer min-h-0 min-w-0"
         >
           <Resizer
             label={translate('layout.resizeFocusPane')}
-            onDrag={dragFocusPane}
+            axis="x"
+            onDrag={dragWorkspacePane}
             value={focusPaneWidth}
             min={DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth}
             max={focusPaneMaxWidth}
           />
         </div>
 
-        <section className="ai-sister-conversation-workspace flex min-h-0 min-w-0 flex-col border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4">
+        <section data-workspace-panel="chat" style={{ height: chatPaneHeight }} className="ai-sister-conversation-workspace workspace-panel flex min-h-0 min-w-0 flex-col border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4">
+          <div className="ai-sister-panel-heading">
+            <div
+              draggable
+              className="min-w-0 cursor-grab"
+              onDragStart={(event) => {
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('application/x-multi-ai-panel', 'chat');
+              }}
+            >
+              <h2 className="flex items-center gap-2 font-semibold"><span className="text-zinc-500" aria-hidden="true">⠿</span>Hội thoại</h2>
+              <p className="mt-1 pl-5 text-xs text-zinc-500 dark:text-zinc-400">Hội đồng AI</p>
+            </div>
+          </div>
           <div className="ai-sister-conversation-toolbar border-b border-zinc-200 dark:border-zinc-800 pb-3">
             <div className="flex flex-wrap items-start gap-3">
               {/* The floor is what makes the row wrap: at min-w-0 this block collapses instead, so the
                   buttons keep squeezing the badge and flex-wrap never fires. */}
               <div className="min-w-[11rem] flex-1">
                 <div className="flex flex-wrap items-center gap-2">
+                  <span className="ai-sister-current-session-title eyebrow max-w-full truncate">{activeSessionDisplayTitle.toLocaleUpperCase(locale)}</span>
                   <span className="ai-sister-mode-badge shrink-0 border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 px-2 py-1 text-xs font-medium text-sky-700 dark:text-sky-100">
                     <span className="mr-1">{presetId === 'brainstorm' ? '✨' : CHAT_MODES[mode].icon}</span>
                     {presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}
@@ -2079,68 +2339,17 @@ export default function App() {
               </div>
               {/* One group, so the controls wrap as a block and stay right-aligned on the new row. */}
               <div className="ml-auto flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  className={`flex h-7 items-center justify-center gap-1.5 border px-2 text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                    replayDrawerOpen ? 'border-sky-400 bg-sky-50 dark:border-sky-800 dark:bg-sky-950' : 'border-zinc-300 dark:border-zinc-700'
-                  }`}
-                  aria-label={translate('replay.historyToggle')}
-                  title={translate('replay.historyToggle')}
-                  aria-expanded={replayDrawerOpen}
-                  aria-controls="replay-history-panel"
-                  onClick={() => setReplayDrawerOpen((open) => !open)}
+                <label className="sr-only" htmlFor="conversation-author-filter">{translate('conversation.filter')}</label>
+                <select
+                  id="conversation-author-filter"
+                  value={chatFilter}
+                  onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)}
+                  className="max-w-40 border border-zinc-300 bg-zinc-50 px-2 py-1 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 12a9 9 0 1 0 3-6.7" />
-                    <path d="M3 4v5h5" />
-                    <path d="M12 7v5l3 2" />
-                  </svg>
-                  <span>{translate('replay.historyToggle')}</span>
-                </button>
-                <button
-                  type="button"
-                  className="border border-zinc-300 dark:border-zinc-700 px-2 py-1 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
-                  onClick={() => void exportConversation()}
-                  disabled={messages.length === 0 || sharing}
-                >
-                  {translate('header.exportMarkdown')}
-                </button>
-                <ProviderSelectionPanel
-                  settings={appSettings}
-                  disabled={!settingsLoaded || isProcessing}
-                  workflowRunning={isProcessing}
-                  onEnabledChange={updateEnabledProvider}
-                  onStandbyChange={updateStandbyProvider}
-                />
-                <button
-                  type="button"
-                  className={`flex h-7 w-7 items-center justify-center border text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                    messagesMaximized ? 'border-sky-400 bg-sky-50 dark:border-sky-800 dark:bg-sky-950' : 'border-zinc-300 dark:border-zinc-700'
-                  }`}
-                  aria-label={translate(messagesMaximized ? 'header.restoreMessages' : 'header.maximizeMessages')}
-                  title={translate(messagesMaximized ? 'header.restoreMessages' : 'header.maximizeMessages')}
-                  aria-pressed={messagesMaximized}
-                  onClick={() => setMessagesMaximized((current) => !current)}
-                >
-                  {messagesMaximized ? (
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9 3v4a2 2 0 0 1-2 2H3" />
-                      <path d="M21 9h-4a2 2 0 0 1-2-2V3" />
-                      <path d="M3 15h4a2 2 0 0 1 2 2v4" />
-                      <path d="M15 21v-4a2 2 0 0 1 2-2h4" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 9V3h6" />
-                      <path d="M21 9V3h-6" />
-                      <path d="M3 15v6h6" />
-                      <path d="M21 15v6h-6" />
-                    </svg>
-                  )}
-                </button>
-                <button type="button" className="border border-zinc-300 dark:border-zinc-700 px-2 py-1 text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800" onClick={() => setSettingsOpen(true)}>
-                  {translate('header.settings')}
-                </button>
+                  <option value="all">{translate('conversation.filterAll')}</option>
+                  <option value="user">{translate('conversation.filterUser')}</option>
+                  {PROVIDERS.map((provider) => <option key={provider} value={provider}>{AI_PROVIDERS[provider].name}</option>)}
+                </select>
               </div>
             </div>
           </div>
@@ -2189,13 +2398,14 @@ export default function App() {
           ) : null}
           <div
             ref={transcriptRef}
+            id="messages"
             className="ai-sister-conversation-transcript mt-3 min-h-0 flex-1 overflow-auto border-y border-zinc-200 dark:border-zinc-800 py-3"
             onScroll={(event) => {
               transcriptStickToEndRef.current = isTranscriptNearEnd(event.currentTarget);
               handleTranscriptScroll();
             }}
           >
-            <ChatArea messages={messages} locale={locale} states={states} />
+            <ChatArea messages={messages} locale={locale} states={states} filter={chatFilter} />
             {import.meta.env.DEV ? <EchoPanel /> : null}
           </div>
           <div className="ai-sister-conversation-composer shrink-0 border-t border-zinc-200 pt-2 dark:border-zinc-800">
@@ -2250,6 +2460,45 @@ export default function App() {
           locale={locale}
         />
       ) : null}
+      <GlobalSearchDialog
+        open={globalSearchOpen}
+        sessions={sessions}
+        disabled={isProcessing}
+        defaultSessionTitle={translate('conversation.defaultTitle')}
+        onClose={() => setGlobalSearchOpen(false)}
+        onSelect={selectGlobalSearchResult}
+      />
+      {sessionSwitcherOpen ? (
+        <ModalDialog
+          titleId="session-switcher-title"
+          descriptionId="session-switcher-description"
+          onEscape={() => setSessionSwitcherOpen(false)}
+          onBackdrop={() => setSessionSwitcherOpen(false)}
+          panelClassName="ai-sister-search-dialog max-h-[88vh] w-full max-w-lg overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-950"
+        >
+          <div className="border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+            <h2 id="session-switcher-title" className="font-semibold">Chuyển phiên</h2>
+            <p id="session-switcher-description" className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Chọn một phiên làm việc đã lưu</p>
+          </div>
+          <ol className="max-h-[65vh] divide-y divide-zinc-200 overflow-auto px-3 dark:divide-zinc-800">
+            {sessions.map((session) => (
+              <li key={session.id}>
+                <button type="button" className="w-full px-3 py-3 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900" aria-current={session.id === activeSessionId ? 'page' : undefined} disabled={isProcessing} onClick={() => { selectConversationSession(session); setSessionSwitcherOpen(false); }}>
+                  <span className="flex items-center justify-between gap-3 text-sm font-medium"><span className="min-w-0 truncate">{session.title === DEFAULT_CONVERSATION_SESSION_TITLE ? translate('conversation.defaultTitle') : session.title}</span><span className="shrink-0 text-xs text-zinc-500">{session.id === activeSessionId ? (locale === 'vi' ? 'Đang mở' : 'Open') : ''}</span></span>
+                  <span className="mt-1 block text-xs text-zinc-500">{new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(session.updatedAt)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="flex justify-end border-t border-zinc-200 px-4 py-3 dark:border-zinc-800"><button type="button" className="ai-sister-header-control" onClick={() => setSessionSwitcherOpen(false)}>{translate('settings.close')}</button></div>
+        </ModalDialog>
+      ) : null}
+      <footer className="ai-sister-status-bar" aria-label="Trạng thái ứng dụng">
+        <span className="ai-sister-status-item"><span className="ai-sister-status-dot" />{locale === 'vi' ? 'Sẵn sàng' : 'Ready'}</span>
+        <span className="ai-sister-status-item">{activeProviders.filter((provider) => isSendable(states[provider])).length}/{activeProviders.length} AI</span>
+        <span className="ai-sister-status-spacer" />
+        <span className="ai-sister-status-item">{activeSessionDisplayTitle}</span>
+      </footer>
     </main>
   );
 }
@@ -2286,6 +2535,7 @@ export const ChatMessage = memo(function ChatMessage({
 
   return (
     <article
+      id={`conversation-message-${message.id}`}
       className="ai-sister-message border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3"
       data-provider={isProvider ? p : undefined}
     >
@@ -2313,10 +2563,12 @@ export const ChatArea = memo(function ChatArea({
   messages,
   locale,
   states,
+  filter = 'all',
 }: {
   messages: Bubble[];
   locale: Locale;
   states: Record<AIProvider, ProviderState>;
+  filter?: 'all' | 'user' | AIProvider;
 }) {
   if (messages.length === 0) {
     const anyReady = (Object.keys(states) as AIProvider[]).some((provider) => isSendable(states[provider]));
@@ -2331,9 +2583,15 @@ export const ChatArea = memo(function ChatArea({
       </div>
     );
   }
+  const visibleMessages = messages.filter((message) =>
+    filter === 'all' ? true : filter === 'user' ? message.role === 'user' : message.provider === filter,
+  );
+  if (visibleMessages.length === 0) {
+    return <p className="p-6 text-center text-sm text-zinc-500 dark:text-zinc-400" role="status">{translateKey('conversation.filterNoResults', locale)}</p>;
+  }
   return (
     <div className="space-y-3 p-2">
-      {messages.map((message) => {
+      {visibleMessages.map((message) => {
         const p = message.provider;
         const isProvider = typeof p === 'string' && p in AI_PROVIDERS;
         const thinking = isProvider && !message.final && states[p as AIProvider]?.thinking === true;

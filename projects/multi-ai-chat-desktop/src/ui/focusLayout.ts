@@ -73,3 +73,36 @@ export async function driveCenteredProviderToStage<TProvider extends string>({
   if (presentation !== 'center' || webview !== 'loaded' || !rect) return;
   await setBounds(provider, rect);
 }
+
+export function createLatestTaskQueue<K>(
+  onError: (key: K, reason: unknown) => void,
+  delayMs = 16,
+): (key: K, task: () => Promise<void>) => void {
+  const timers = new Map<K, ReturnType<typeof globalThis.setTimeout>>();
+  const latestTasks = new Map<K, () => Promise<void>>();
+  const generations = new Map<K, number>();
+
+  return (key: K, task: () => Promise<void>) => {
+    latestTasks.set(key, task);
+    const generation = (generations.get(key) ?? 0) + 1;
+    generations.set(key, generation);
+
+    const existingTimer = timers.get(key);
+    if (existingTimer !== undefined) {
+      globalThis.clearTimeout(existingTimer);
+    }
+
+    const timer = globalThis.setTimeout(() => {
+      timers.delete(key);
+      const currentTask = latestTasks.get(key);
+      if (!currentTask || generations.get(key) !== generation) return;
+      void currentTask().catch((reason: unknown) => {
+        if (generations.get(key) === generation) {
+          onError(key, reason);
+        }
+      });
+    }, delayMs);
+
+    timers.set(key, timer);
+  };
+}

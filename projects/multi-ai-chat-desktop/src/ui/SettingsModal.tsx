@@ -142,12 +142,12 @@ export function SettingsModal({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<SettingsError | undefined>();
   const [updateCheck, setUpdateCheck] = useState<UpdateCheckState>({ status: 'idle' });
-  const closeTimerRef = useRef<number | undefined>();
+  const closeTimerRef = useRef<number | undefined>(undefined);
   const settingsPersistenceRef = useRef(createSettingsPersistence(host.settings));
   const fontSizeDebounceRef = useRef<TrailingDebounce<PendingFontSizeUpdate> | undefined>(undefined);
   const modalSessionRef = useRef(0);
   const updateCheckSeqRef = useRef(0);
-  const updateCheckAbortRef = useRef<AbortController | undefined>();
+  const updateCheckAbortRef = useRef<AbortController | undefined>(undefined);
   const draftUpdateSeqRef = useRef(0);
   const languageUpdateSeqRef = useRef(0);
   const fontSizeUpdateSeqRef = useRef(0);

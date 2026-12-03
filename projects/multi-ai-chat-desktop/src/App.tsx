@@ -4,7 +4,6 @@ import type { AIProvider, BridgeMessage, ChatMode, ProviderState, WorkflowPreset
 import { startBridgePull, resetProviderBootState } from './bridge/pull';
 import { isRenderableResponseMessage } from './bridge/render';
 import { publishBridgeMessage } from './bridge/bus';
-import { EchoPanel } from './dev/EchoPanel';
 import { getRuntimeAppVersion } from './appVersion';
 import { host } from './host';
 import { useI18n } from './i18n/context';
@@ -31,7 +30,14 @@ import { AiSisterAvatar } from './ui/AiSisterTheme';
 import { ConversationSidebar } from './ui/ConversationSidebar';
 import { GlobalSearchDialog } from './ui/GlobalSearchDialog';
 import { ModalDialog } from './ui/ModalDialog';
-import { loadWorkspaceLayout, saveWorkspaceLayout } from './ui/workspaceLayout';
+import { BottomToolWindow } from './ui/BottomToolWindow';
+import { RightToolWindow } from './ui/RightToolWindow';
+import {
+  loadWorkspaceLayout,
+  saveWorkspaceLayout,
+  type BottomToolId,
+  type RightToolId,
+} from './ui/workspaceLayout';
 import {
   DEFAULT_CONVERSATION_SESSION_TITLE,
   beginNewConversationSession,
@@ -60,13 +66,11 @@ import { MarkdownText } from './ui/MarkdownText';
 import { makeFileDragGuard } from './ui/fileDrop';
 import { PreflightDialog } from './ui/PreflightDialog';
 import { PresetCatalog } from './ui/PresetCatalog';
-import { ProviderSelectionPanel } from './ui/ProviderSelectionPanel';
 import { createProcessTrace, reduceProcessTraceEvent, settleProcessTrace, type ProcessTraceState } from './ui/processTraceModel';
 import { ReplayPanel, type ReplaySource } from './ui/ReplayPanel';
 import { SessionCheckpointNotice } from './ui/SessionCheckpointNotice';
-import { loadSessionSidebarCollapsed, saveSessionSidebarCollapsed } from './ui/sessionSidebarPreference';
+import { saveSessionSidebarCollapsed } from './ui/sessionSidebarPreference';
 import { StepTimeoutDialog, type StepTimeoutDialogState } from './ui/StepTimeoutDialog';
-import { TargetChips } from './ui/TargetChips';
 import { findScrollActiveProvider, isTranscriptNearEnd, scrollTranscriptToEnd, scrollTranscriptToProviderMessage } from './ui/transcriptScroll';
 import {
   DEFAULT_FOCUS_LAYOUT_CONSTRAINTS,
@@ -311,7 +315,6 @@ export default function App() {
   );
   const [sessions, setSessions] = useState<ConversationSession[]>(initialConversation.sessions);
   const [activeSessionId, setActiveSessionId] = useState(initialConversation.active.id);
-  const [sessionSidebarCollapsed, setSessionSidebarCollapsed] = useState(loadSessionSidebarCollapsed);
   const [messages, setMessages] = useState<Bubble[]>(() => bubblesFromSession(initialConversation.active));
   const [chatFilter, setChatFilter] = useState<'all' | 'user' | AIProvider>('all');
   const [workflowStatus, setWorkflowStatus] = useState('');
@@ -347,10 +350,33 @@ export default function App() {
   const [connectionSnapshotLoaded, setConnectionSnapshotLoaded] = useState(false);
   const [focusPaneWidth, setFocusPaneWidth] = useState(() => defaultSettings().focusPaneWidth);
   const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
+  const [stageExpanded, setStageExpanded] = useState(false);
   const panelsSwapped = workspaceLayout.panelsSwapped;
-  const chatPaneHeight = workspaceLayout.chatPaneHeight;
+  const centerSplitRatio = workspaceLayout.centerSplitRatio;
+  const focusStageHeight = workspaceLayout.focusStageHeight;
+  const leftSidebarOpen = workspaceLayout.leftSidebarOpen;
+  const rightTool = workspaceLayout.rightTool;
+  const rightPinned = workspaceLayout.rightPinned;
+  const bottomTool = workspaceLayout.bottomTool;
+  const bottomHeight = workspaceLayout.bottomHeight;
+
   const setPanelsSwapped = useCallback((next: boolean | ((current: boolean) => boolean)) => {
     setWorkspaceLayout((current) => ({ ...current, panelsSwapped: typeof next === 'function' ? next(current.panelsSwapped) : next }));
+  }, []);
+  const toggleLeftSidebar = useCallback(() => {
+    setWorkspaceLayout((current) => ({ ...current, leftSidebarOpen: !current.leftSidebarOpen }));
+  }, []);
+  const toggleRightTool = useCallback((tool: RightToolId) => {
+    setWorkspaceLayout((current) => ({ ...current, rightTool: current.rightTool === tool ? null : tool }));
+  }, []);
+  const openRightTool = useCallback((tool: RightToolId) => {
+    setWorkspaceLayout((current) => ({ ...current, rightTool: tool }));
+  }, []);
+  const toggleRightPinned = useCallback(() => {
+    setWorkspaceLayout((current) => ({ ...current, rightPinned: !current.rightPinned }));
+  }, []);
+  const toggleBottomTool = useCallback((tool: BottomToolId) => {
+    setWorkspaceLayout((current) => ({ ...current, bottomTool: current.bottomTool === tool ? null : tool }));
   }, []);
   const [scrollFocusedProvider, setScrollFocusedProvider] = useState<AIProvider | undefined>();
   const [presentation, setPresentation] = useState<PresentationByProvider>(() => defaultPresentation());
@@ -374,21 +400,21 @@ export default function App() {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const transcriptRef = useRef<HTMLDivElement | null>(null);
   const transcriptStickToEndRef = useRef(true);
-  const transcriptSessionRef = useRef<string>();
-  const transcriptLastMessageIdRef = useRef<string>();
+  const transcriptSessionRef = useRef<string | undefined>(undefined);
+  const transcriptLastMessageIdRef = useRef<string | undefined>(undefined);
   const statesRef = useRef(states);
   const userHiddenRef = useRef<Set<AIProvider>>(userHidden);
   const settingsRef = useRef<AppSettings>(appSettings);
   const providerSettingsPersistenceRef = useRef(createSettingsPersistence(host.settings));
   const localeRef = useRef(locale);
   const autoFollowEnabledRef = useRef(true);
-  const manualFocusLockRef = useRef<ManualFocusLock | undefined>();
-  const manualFocusPointerDownRef = useRef<ManualFocusPointerDown | undefined>();
+  const manualFocusLockRef = useRef<ManualFocusLock | undefined>(undefined);
+  const manualFocusPointerDownRef = useRef<ManualFocusPointerDown | undefined>(undefined);
   const manualFocusIdlePausedRef = useRef(false);
-  const manualFocusIdlePauseStartedAtRef = useRef<number | undefined>();
+  const manualFocusIdlePauseStartedAtRef = useRef<number | undefined>(undefined);
   const presentationRef = useRef<PresentationByProvider>(presentation);
   const centerSurfaceRef = useRef<CenterSurface>(centerSurface);
-  const forcedNativeCenterProviderRef = useRef<AIProvider | undefined>();
+  const forcedNativeCenterProviderRef = useRef<AIProvider | undefined>(undefined);
   const changeProviderPresentationRef = useRef<(provider: AIProvider, state: WebviewPresentationState) => Promise<void>>(async () => {});
   const centerHiddenRef = useRef<Set<AIProvider>>(centerHidden);
   const centerTransitionsInFlightRef = useRef<Set<AIProvider>>(centerTransitionsInFlight);
@@ -398,7 +424,9 @@ export default function App() {
   );
   const overlayGuardOpenRef = useRef(false);
   const pendingRestore = useRef<Set<AIProvider>>(new Set());
-  const dragStartFocusPaneWidth = useRef(defaultSettings().focusPaneWidth);
+  const dragStartSplitRatio = useRef(0.5);
+  const dragStartStageHeight = useRef(360);
+  const dragStartBottomHeight = useRef(220);
   const activeResponses = useRef(new Map<AIProvider, ActiveProviderResponse>());
   const replayContextSessionRef = useRef<string | undefined>(
     initialConversation.active.messages.length > 0 ? initialConversation.active.id : undefined,
@@ -457,7 +485,14 @@ export default function App() {
   const centerTextFinal = latestCenterBubble?.final === true;
 
   const overlayGuardOpen =
-    (Boolean(preflight) && !preflightLoginPending) || Boolean(stepTimeout?.timedOut) || settingsOpen || Boolean(reportPreview) || processTraceDetailOpen;
+    (Boolean(preflight) && !preflightLoginPending) ||
+    Boolean(stepTimeout?.timedOut) ||
+    settingsOpen ||
+    Boolean(reportPreview) ||
+    processTraceDetailOpen ||
+    globalSearchOpen ||
+    sessionSwitcherOpen ||
+    Boolean(rightTool && !rightPinned);
   const manualFocusIdlePaused = Boolean(checkpoint) || Boolean(stepTimeout);
   overlayGuardOpenRef.current = overlayGuardOpen;
 
@@ -501,6 +536,7 @@ export default function App() {
   }, [appSettings]);
 
   useEffect(() => {
+    document.documentElement.dataset.uiPalette = 'ocean';
     document.documentElement.classList.toggle('dark', appSettings.theme !== 'light');
     document.documentElement.classList.toggle('ai-sister', appSettings.theme === 'ai-sister');
   }, [appSettings.theme]);
@@ -511,15 +547,20 @@ export default function App() {
   }, [workspaceLayout]);
 
   useEffect(() => {
-    const handleSearchShortcut = (event: KeyboardEvent) => {
+    const handleShortcuts = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setGlobalSearchOpen(true);
+        return;
+      }
+      if (event.key === 'Escape' && !event.defaultPrevented && stageExpanded && !overlayGuardOpenRef.current) {
+        event.preventDefault();
+        setStageExpanded(false);
       }
     };
-    window.addEventListener('keydown', handleSearchShortcut);
-    return () => window.removeEventListener('keydown', handleSearchShortcut);
-  }, []);
+    window.addEventListener('keydown', handleShortcuts);
+    return () => window.removeEventListener('keydown', handleShortcuts);
+  }, [stageExpanded]);
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${appSettings.fontSize}px`;
@@ -530,8 +571,8 @@ export default function App() {
   }, [locale]);
 
   useEffect(() => {
-    saveSessionSidebarCollapsed(sessionSidebarCollapsed);
-  }, [sessionSidebarCollapsed]);
+    saveSessionSidebarCollapsed(!leftSidebarOpen);
+  }, [leftSidebarOpen]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -1490,7 +1531,7 @@ export default function App() {
   useEffect(() => {
     const onResize = () => {
       const containerWidth = gridRef.current?.getBoundingClientRect().width ?? window.innerWidth;
-      setFocusPaneWidth((current) => clampFocusPaneWidth(current, containerWidth - (sessionSidebarCollapsed ? 56 : 192)));
+      setFocusPaneWidth((current) => clampFocusPaneWidth(current, containerWidth - (!leftSidebarOpen ? 56 : 192)));
       resyncNativeBounds();
     };
     window.addEventListener('resize', onResize);
@@ -1524,11 +1565,12 @@ export default function App() {
       window.clearInterval(timer);
       for (const observer of observers) observer.disconnect();
     };
-  }, [centerSurface, centeredProvider, driveCenteredProviderToStage, resyncNativeBounds, sessionSidebarCollapsed, syncBounds]);
+  }, [centerSurface, centeredProvider, driveCenteredProviderToStage, leftSidebarOpen, resyncNativeBounds, syncBounds]);
 
   useEffect(() => {
-    syncAllBounds();
-  }, [focusPaneWidth, presentation, syncAllBounds]);
+    const raf = window.requestAnimationFrame(() => syncAllBounds());
+    return () => window.cancelAnimationFrame(raf);
+  }, [focusPaneWidth, presentation, stageExpanded, syncAllBounds]);
 
   useEffect(() => {
     const container = transcriptRef.current;
@@ -1926,36 +1968,80 @@ export default function App() {
     }
   };
 
-  const dragFocusPane = (deltaX: number, phase: 'start' | 'move' | 'end') => {
+  const dragWorkspacePane = (deltaX: number, phase: 'start' | 'move' | 'end') => {
     if (phase === 'start') {
-      dragStartFocusPaneWidth.current = focusPaneWidth;
+      dragStartSplitRatio.current = centerSplitRatio;
       return;
     }
-    const containerWidth = gridRef.current?.getBoundingClientRect().width ?? window.innerWidth;
-    const maxWidth = Math.max(
-      DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
-      containerWidth - (sessionSidebarCollapsed ? 56 : 192) - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
-    );
-    const nextWidth = dragFocusPaneWidth(
-      dragStartFocusPaneWidth.current,
-      deltaX,
-      DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
-      maxWidth,
-    );
-    const focusTrack = `${nextWidth}px`;
-    const gridColumns = panelsSwapped
-      ? `${sidebarTrackWidth}px minmax(${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth}px,1fr) ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px ${focusTrack}`
-      : `${sidebarTrackWidth}px ${focusTrack} ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px minmax(${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth}px,1fr)`;
+    const containerWidth = Math.max(480, gridRef.current?.getBoundingClientRect().width ?? window.innerWidth);
+    const ratioDelta = (panelsSwapped ? -deltaX : deltaX) / containerWidth;
+    const nextRatio = Math.max(0.28, Math.min(0.78, dragStartSplitRatio.current + ratioDelta));
     if (phase === 'move') {
-      if (gridRef.current) gridRef.current.style.gridTemplateColumns = gridColumns;
+      if (gridRef.current) {
+        const leftPct = Math.round((panelsSwapped ? 1 - nextRatio : nextRatio) * 1000) / 10;
+        const rightPct = Math.round((100 - leftPct) * 10) / 10;
+        gridRef.current.style.gridTemplateColumns = `minmax(0, ${leftPct}%) 10px minmax(0, ${rightPct}%)`;
+      }
       return;
     }
-    setFocusPaneWidth(nextWidth);
-    if (phase === 'end') void persistSettingsPatch({ focusPaneWidth: nextWidth });
+    setWorkspaceLayout((current) => ({ ...current, centerSplitRatio: nextRatio }));
+    if (phase === 'end') {
+      const nextWidth = clampFocusPaneWidth(Math.round(containerWidth * nextRatio), containerWidth - 260);
+      setFocusPaneWidth(nextWidth);
+      void persistSettingsPatch({ focusPaneWidth: nextWidth });
+    }
   };
 
-  const dragWorkspacePane = (delta: number, phase: 'start' | 'move' | 'end') => {
-    dragFocusPane(panelsSwapped ? -delta : delta, phase);
+  const resizeFocusStageCorner = (deltaX: number, deltaY: number, phase: 'start' | 'move' | 'end') => {
+    if (phase === 'start') {
+      dragStartSplitRatio.current = centerSplitRatio;
+      const stageContainer = centerStageRef.current?.closest('.ai-sister-focus-stage, .ai-sister-first-run') ?? centerStageRef.current;
+      const measuredHeight = stageContainer?.getBoundingClientRect().height;
+      dragStartStageHeight.current =
+        typeof measuredHeight === 'number' && measuredHeight > 120
+          ? Math.round(measuredHeight)
+          : focusStageHeight ?? 360;
+      return;
+    }
+    const containerWidth = Math.max(480, gridRef.current?.getBoundingClientRect().width ?? window.innerWidth);
+    const ratioDelta = (panelsSwapped ? -deltaX : deltaX) / containerWidth;
+    const nextRatio = Math.max(0.28, Math.min(0.78, dragStartSplitRatio.current + ratioDelta));
+    const nextHeight = Math.max(180, Math.min(1100, Math.round(dragStartStageHeight.current + deltaY)));
+    if (phase === 'move') {
+      if (gridRef.current && !stageExpanded) {
+        const leftPct = Math.round((panelsSwapped ? 1 - nextRatio : nextRatio) * 1000) / 10;
+        const rightPct = Math.round((100 - leftPct) * 10) / 10;
+        gridRef.current.style.gridTemplateColumns = `minmax(0, ${leftPct}%) 10px minmax(0, ${rightPct}%)`;
+      }
+      setWorkspaceLayout((current) => ({ ...current, focusStageHeight: nextHeight }));
+      return;
+    }
+    setWorkspaceLayout((current) => ({
+      ...current,
+      centerSplitRatio: nextRatio,
+      focusStageHeight: nextHeight,
+    }));
+    const nextWidth = clampFocusPaneWidth(Math.round(containerWidth * nextRatio), containerWidth - 260);
+    setFocusPaneWidth(nextWidth);
+    void persistSettingsPatch({ focusPaneWidth: nextWidth });
+    syncAllBounds();
+  };
+
+  const resetFocusStageSize = useCallback(() => {
+    setWorkspaceLayout((current) => ({
+      ...current,
+      centerSplitRatio: 0.5,
+      focusStageHeight: null,
+    }));
+  }, []);
+
+  const resizeBottomToolWindow = (deltaY: number, phase: 'start' | 'move' | 'end') => {
+    if (phase === 'start') {
+      dragStartBottomHeight.current = bottomHeight;
+      return;
+    }
+    const nextHeight = Math.max(150, Math.min(420, Math.round(dragStartBottomHeight.current - deltaY)));
+    setWorkspaceLayout((current) => ({ ...current, bottomHeight: nextHeight }));
   };
 
   const enlargeCenter = useCallback(() => {
@@ -2099,328 +2185,588 @@ export default function App() {
 
   const activeSessionTitle = sessions.find((session) => session.id === activeSessionId)?.title ?? DEFAULT_CONVERSATION_SESSION_TITLE;
   const activeSessionDisplayTitle = activeSessionTitle === DEFAULT_CONVERSATION_SESSION_TITLE ? translate('conversation.defaultTitle') : activeSessionTitle;
-  const layoutWidth = gridRef.current?.getBoundingClientRect().width ?? (typeof window === 'undefined' ? 1280 : window.innerWidth);
-  const sidebarTrackWidth = sessionSidebarCollapsed ? 64 : layoutWidth >= 1600 ? 240 : 220;
-  const focusPaneMaxWidth = Math.max(
-    DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth,
-    layoutWidth - sidebarTrackWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minCenterWidth - DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth,
-  );
+  const readyProviderCount = activeProviders.filter((provider) => isSendable(states[provider])).length;
   const modeBlockedMessage = modeSendBlocked
     ? formatI18n(translate('input.modeNotReady'), { remaining: additionalModeProvidersNeeded })
     : undefined;
+  const leftSplitPct = Math.round((panelsSwapped ? 1 - centerSplitRatio : centerSplitRatio) * 1000) / 10;
+  const rightSplitPct = Math.round((100 - leftSplitPct) * 10) / 10;
+  const splitGridTemplateColumns = stageExpanded
+    ? 'minmax(0, 1fr)'
+    : `minmax(0, ${leftSplitPct}%) 10px minmax(0, ${rightSplitPct}%)`;
 
   return (
-    <main className="ai-sister-app-shell app-shell flex min-h-screen min-w-0 flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-      <header className="ai-sister-app-header flex shrink-0 flex-wrap items-center gap-3 border-b border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950 sm:px-4">
-        <div className="flex min-w-0 shrink-0 items-center gap-3">
-          <div className="ai-sister-reference-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <main className="workbench-shell ai-sister-app-shell app-shell flex h-[100dvh] min-w-0 flex-col overflow-hidden bg-[var(--app-page)] text-[var(--app-ink)]">
+      {/* Edge 1: Top Header Bar */}
+      <header className="workbench-header flex h-[48px] shrink-0 items-center justify-between gap-3 border-b border-[var(--app-line)] bg-[var(--app-surface)] px-3">
+        <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <div className="workbench-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 4h16v12H9l-5 4V4Z" />
             </svg>
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-semibold tracking-tight">MultiAiChat<span className="ai-sister-reference-brand-subtitle">@LongLou</span></h1>
-            <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">Hội đồng AI · {activeSessionDisplayTitle}</p>
+            <h1 className="truncate text-[13.5px] font-semibold tracking-tight text-[var(--app-ink)]">
+              AI Software Factory
+            </h1>
+            <p className="truncate text-[11px] text-[var(--app-muted)]">
+              {activeSessionDisplayTitle}
+            </p>
           </div>
         </div>
+
         <button
           type="button"
-          className="ai-sister-search-trigger flex min-w-[12rem] flex-1 items-center gap-2 rounded border border-zinc-300 bg-zinc-50 px-3 py-2 text-left text-xs text-zinc-600 hover:border-violet-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+          className="workbench-search-trigger flex h-8 min-w-[10rem] max-w-md flex-1 items-center gap-2 rounded-lg border border-[var(--app-line)] bg-[var(--app-page)] px-3 text-left text-xs text-[var(--app-muted)] transition-colors hover:border-[var(--app-muted)]/40 hover:text-[var(--app-ink)]"
           onClick={() => setGlobalSearchOpen(true)}
           aria-keyshortcuts="Control+K Meta+K"
         >
-          <span aria-hidden="true">⌕</span><span className="flex-1">{translate('search.placeholder')}</span><kbd className="rounded border border-current px-1.5 py-0.5">Ctrl K</kbd>
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="m10.5 10.5 3 3" />
+          </svg>
+          <span className="flex-1 truncate">{translate('search.placeholder')}</span>
+          <kbd className="rounded border border-[var(--app-line)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums">Ctrl K</kbd>
         </button>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          <button type="button" className={`ai-sister-readiness-status rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 ${(modeSendBlocked || noSendableProviders) ? 'is-not-ready' : ''}`} onClick={() => void checkWorkflowReadiness()} disabled={isProcessing || !settingsLoaded} aria-label={formatI18n(translate('header.providerReadiness'), { ready: activeProviders.filter((provider) => isSendable(states[provider])).length, total: activeProviders.length })}>
-            <span className={`h-1.5 w-1.5 rounded-full ${(modeSendBlocked || noSendableProviders) ? 'bg-amber-400' : 'bg-emerald-500'}`} aria-hidden="true" />{(modeSendBlocked || noSendableProviders) ? 'Cần kết nối' : 'Sẵn sàng thực hiện'}
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            className="workbench-readiness-btn inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--app-line)] bg-[var(--app-soft)] px-2.5 text-xs font-medium text-[var(--app-ink)] transition-colors hover:border-[var(--app-muted)]/40"
+            onClick={() => void checkWorkflowReadiness()}
+            disabled={isProcessing || !settingsLoaded}
+            aria-label={formatI18n(translate('header.providerReadiness'), { ready: readyProviderCount, total: activeProviders.length })}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${modeSendBlocked || noSendableProviders ? 'bg-amber-400' : 'bg-emerald-400'}`} aria-hidden="true" />
+            <span>{modeSendBlocked || noSendableProviders ? (locale === 'vi' ? 'Cần kết nối' : 'Need connection') : (locale === 'vi' ? 'Sẵn sàng thực hiện' : 'Ready')}</span>
           </button>
-          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" aria-expanded={replayDrawerOpen} onClick={() => setReplayDrawerOpen((open) => !open)}><HeaderIcon name="replay" />Phát lại</button>
-          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800 disabled:opacity-50" onClick={() => void exportConversation()} disabled={messages.length === 0 || sharing}><HeaderIcon name="export" />Xuất</button>
-          <button type="button" className="ai-sister-header-control rounded border border-zinc-300 px-2.5 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800" onClick={() => setSettingsOpen(true)}><HeaderIcon name="settings" />{translate('header.settings')}</button>
+
+          <button
+            type="button"
+            className="workbench-btn h-8 whitespace-nowrap"
+            aria-expanded={replayDrawerOpen}
+            onClick={() => setReplayDrawerOpen((open) => !open)}
+          >
+            <HeaderIcon name="replay" />
+            <span className="hidden sm:inline">{locale === 'vi' ? 'Phát lại' : 'Replay'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="workbench-btn h-8 whitespace-nowrap disabled:opacity-45"
+            onClick={() => void exportConversation()}
+            disabled={messages.length === 0 || sharing}
+          >
+            <HeaderIcon name="export" />
+            <span className="hidden sm:inline">{locale === 'vi' ? 'Xuất' : 'Export'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="workbench-btn h-8 whitespace-nowrap"
+            onClick={() => setSettingsOpen(true)}
+          >
+            <HeaderIcon name="settings" />
+            <span className="hidden sm:inline">{translate('header.settings')}</span>
+          </button>
         </div>
       </header>
-      <nav className="ai-sister-activity-rail" aria-label="Thanh công cụ ứng dụng">
-        <button type="button" className="ai-sister-activity-button is-active" aria-label="Phiên làm việc" title="Phiên làm việc">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Z"/><path d="M8 4v16M11 8h6M11 12h6M11 16h4"/></svg>
-        </button>
-        <button type="button" className="ai-sister-activity-button" aria-label="Tìm kiếm" title="Tìm kiếm" onClick={() => setGlobalSearchOpen(true)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
-        </button>
-        <button type="button" className="ai-sister-activity-button" aria-label="AI Focus" title="AI Focus" onClick={() => setSettingsOpen(true)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-        </button>
-        <button type="button" className="ai-sister-activity-button" aria-label="Quản lý AI" title="Quản lý AI" onClick={() => setSettingsOpen(true)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        </button>
-        <button type="button" className="ai-sister-activity-button" aria-label="Phát lại" title="Phát lại" aria-expanded={replayDrawerOpen} onClick={() => setReplayDrawerOpen((open) => !open)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 11V6M4 11h5"/></svg>
-        </button>
-        <button type="button" className="ai-sister-activity-button" aria-label="Cài đặt" title="Cài đặt" onClick={() => setSettingsOpen(true)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12.8V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.8 14h-.2V11.8h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L8 8.8 9.8 7l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h2.2v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 9l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
-        </button>
-        <span className="ai-sister-activity-spacer" />
-        <button type="button" className="ai-sister-activity-button" aria-label="Xuất hội thoại" title="Xuất hội thoại" onClick={() => void exportConversation()} disabled={messages.length === 0 || sharing}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        </button>
-      </nav>
-      <div
-        ref={gridRef}
-        className={`ai-sister-app-grid grid min-h-0 flex-1 ${panelsSwapped ? 'ai-sister-panels-swapped' : ''}`}
-        style={{
-          gridTemplateColumns: panelsSwapped ? `${sidebarTrackWidth}px minmax(0,1fr) ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px ${focusPaneWidth}px` : `${sidebarTrackWidth}px ${focusPaneWidth}px ${DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.resizerWidth}px minmax(0,1fr)`,
-          gridTemplateRows: 'auto auto auto auto auto',
-        }}
-        onDragOver={(event) => {
-          if (Array.from(event.dataTransfer.types).includes('application/x-multi-ai-panel')) event.preventDefault();
-        }}
-        onDrop={(event) => {
-          const draggedPanel = event.dataTransfer.getData('application/x-multi-ai-panel');
-          const dropTarget = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-workspace-panel]')?.dataset.workspacePanel : undefined;
-          if ((draggedPanel === 'focus' || draggedPanel === 'chat') && (dropTarget === 'focus' || dropTarget === 'chat')) {
-            event.preventDefault();
-            setPanelsSwapped(draggedPanel !== dropTarget);
-          }
-        }}
-      >
-        <div
-          className="ai-sister-left-shell flex min-h-0 min-w-0 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
-        >
-          <ConversationSidebar
-            collapsed={sessionSidebarCollapsed}
-            sessions={sessions}
-            activeSessionId={activeSessionId}
-            disabled={isProcessing}
-            locale={locale}
-            labels={{
-              toggle: translate('conversation.toggle'),
-              newConversation: translate('conversation.new'),
-              history: translate('conversation.history'),
-              empty: translate('conversation.empty'),
-              deleteConversation: translate('conversation.delete'),
-              confirmDeleteConversation: translate('conversation.deleteConfirm'),
-              renameConversation: translate('conversation.rename'),
-              saveName: translate('conversation.saveName'),
-              cancelRename: translate('conversation.cancelRename'),
-              defaultTitle: translate('conversation.defaultTitle'),
-            }}
-            onToggle={() => setSessionSidebarCollapsed((current) => !current)}
-            onNewConversation={startNewConversation}
-            onSelectSession={selectConversationSession}
-            onDeleteSession={deleteConversationSession}
-            onRenameSession={renameConversationSession}
-            onSwitchSession={() => setSessionSwitcherOpen(true)}
-          />
-          <div className="ai-sister-focus-column flex min-h-0 min-w-0 flex-1 flex-col">
-            <section
-              id="workflow-control-shelf"
-              aria-label={translate('preset.catalog.aria')}
-              className="ai-sister-workflow-shelf shrink-0 border-b border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/70"
-            >
-              <div className="ai-sister-reference-workflow-heading">
-                <h2>Điều khiển quy trình</h2>
-                <button type="button" className="ai-sister-readiness-status" onClick={() => void checkWorkflowReadiness()} disabled={isProcessing} aria-label="Sẵn sàng thực hiện">
-                  Sẵn sàng thực hiện
-                </button>
+
+      {/* Main Middle Row: Left Rail + Left Dock + Center Workbench + Right Tool Window + Right Rail */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {/* Edge 2a: Left Rail (44px) — Every icon owns one distinct real action */}
+        <nav className="workbench-rail flex w-[44px] shrink-0 flex-col items-center gap-1 border-r border-[var(--app-line)] bg-[var(--app-surface)] py-2" aria-label={locale === 'vi' ? 'Thanh điều hướng trái' : 'Left Activity Rail'}>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${leftSidebarOpen ? 'is-active' : ''}`}
+            aria-label={locale === 'vi' ? 'Phiên làm việc' : 'Sessions'}
+            title={locale === 'vi' ? 'Phiên làm việc (ẩn/hiện)' : 'Toggle Sessions Dock'}
+            onClick={toggleLeftSidebar}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Z"/><path d="M8 4v16M11 8h6M11 12h6M11 16h4"/></svg>
+          </button>
+          <button
+            type="button"
+            className="workbench-rail-btn"
+            aria-label={locale === 'vi' ? 'Tìm kiếm' : 'Global Search'}
+            title={locale === 'vi' ? 'Tìm kiếm toàn cục (Ctrl+K)' : 'Global Search (Ctrl+K)'}
+            onClick={() => setGlobalSearchOpen(true)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          </button>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${stageExpanded ? 'is-active' : ''}`}
+            aria-label={locale === 'vi' ? 'Phóng to AI WebView' : 'Expand AI WebView'}
+            title={stageExpanded ? (locale === 'vi' ? 'Thu gọn AI WebView' : 'Restore Split View') : (locale === 'vi' ? 'Phóng to AI WebView' : 'Expand AI WebView')}
+            onClick={() => setStageExpanded((current) => !current)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+          </button>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${bottomTool === 'trace' ? 'is-active' : ''}`}
+            aria-label="Process Trace"
+            title={locale === 'vi' ? 'Process Trace (bật/tắt)' : 'Toggle Process Trace'}
+            onClick={() => toggleBottomTool('trace')}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>
+          </button>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${bottomTool === 'diagnostics' ? 'is-active' : ''}`}
+            aria-label={locale === 'vi' ? 'Chẩn đoán' : 'Diagnostics'}
+            title={locale === 'vi' ? 'Chẩn đoán hệ thống (bật/tắt)' : 'Toggle Diagnostics'}
+            onClick={() => toggleBottomTool('diagnostics')}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          </button>
+          <span className="flex-1" />
+          <button
+            type="button"
+            className={`workbench-rail-btn ${replayDrawerOpen ? 'is-active' : ''}`}
+            aria-label={locale === 'vi' ? 'Phát lại' : 'Replay'}
+            title={locale === 'vi' ? 'Phát lại workflow' : 'Toggle Replay Drawer'}
+            onClick={() => setReplayDrawerOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 11V6M4 11h5"/></svg>
+          </button>
+          <button
+            type="button"
+            className="workbench-rail-btn"
+            aria-label={locale === 'vi' ? 'Xuất hội thoại' : 'Export Markdown'}
+            title={locale === 'vi' ? 'Xuất Markdown' : 'Export Markdown'}
+            disabled={messages.length === 0 || sharing}
+            onClick={() => void exportConversation()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/></svg>
+          </button>
+          <button
+            type="button"
+            className="workbench-rail-btn"
+            aria-label={translate('header.settings')}
+            title={translate('header.settings')}
+            onClick={() => setSettingsOpen(true)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12.8V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.8 14h-.2V11.8h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L8 8.8 9.8 7l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h2.2v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 9l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+          </button>
+        </nav>
+
+        {/* Edge 2b: Left Dock (Session Manager) */}
+        <ConversationSidebar
+          collapsed={!leftSidebarOpen}
+          sessions={sessions}
+          activeSessionId={activeSessionId}
+          disabled={isProcessing}
+          locale={locale}
+          labels={{
+            toggle: translate('conversation.toggle'),
+            newConversation: translate('conversation.new'),
+            history: translate('conversation.history'),
+            empty: translate('conversation.empty'),
+            deleteConversation: translate('conversation.delete'),
+            confirmDeleteConversation: translate('conversation.deleteConfirm'),
+            renameConversation: translate('conversation.rename'),
+            saveName: translate('conversation.saveName'),
+            cancelRename: translate('conversation.cancelRename'),
+            defaultTitle: translate('conversation.defaultTitle'),
+          }}
+          onToggle={toggleLeftSidebar}
+          onNewConversation={startNewConversation}
+          onSelectSession={selectConversationSession}
+          onDeleteSession={deleteConversationSession}
+          onRenameSession={renameConversationSession}
+          onSwitchSession={() => setSessionSwitcherOpen(true)}
+        />
+
+        {/* Center Workbench Column + Bottom Tool Window */}
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          <section
+            id="workflow-control-shelf"
+            aria-label={translate('preset.catalog.aria')}
+            className="workbench-workflow-shelf shrink-0 border-b border-[var(--app-line)] bg-[color-mix(in_srgb,var(--app-surface)_75%,var(--app-page))] px-3.5 py-2.5"
+          >
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <h2 className="text-xs font-semibold text-[var(--app-ink)]">
+                  {translate('preset.catalog.aria')}
+                </h2>
+                <span className="rounded-full bg-[var(--app-soft)] px-2 py-0.5 text-[11px] tabular-nums text-[var(--app-muted)]">
+                  {readyProviderCount}/{activeProviders.length} AI
+                </span>
               </div>
-              <PresetCatalog
-                mode={mode}
-                selectedPresetId={presetId}
-                onSelectPreset={selectPreset}
-                locale={locale}
+              {workflowStatus ? (
+                <span className="truncate text-xs text-[var(--app-muted)]">{workflowStatus}</span>
+              ) : null}
+            </div>
+            <PresetCatalog
+              mode={mode}
+              selectedPresetId={presetId}
+              onSelectPreset={selectPreset}
+              locale={locale}
+              states={states}
+              modeRoles={appSettings.modeRoles}
+              activeProviders={activeProviders}
+              selectedProviders={targets}
+              disabled={isProcessing}
+              layout="compact"
+              onTargetsChange={handleTargetsChange}
+              onOpenInspector={() => openRightTool('inspector')}
+              onOpenProviders={() => openRightTool('providers')}
+            />
+          </section>
+
+          {checkpoint ? (
+            <details className="shrink-0 border-b border-amber-500/40 bg-amber-950/30" open>
+              <summary className="cursor-pointer px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-950/50">
+                {translate('checkpoint.confirmEachStep')}
+              </summary>
+              <div className="border-t border-amber-500/30 px-3 pb-3">
+                <CheckpointCard
+                  checkpoint={checkpoint}
+                  draft={checkpointDraft}
+                  onDraftChange={setCheckpointDraft}
+                  onNativeEdit={(provider) => {
+                    void forceProviderNativeCenter(provider);
+                  }}
+                  locale={locale}
+                />
+              </div>
+            </details>
+          ) : null}
+
+          {stepTimeout && !stepTimeout.timedOut ? (
+            <div className="shrink-0 border-b border-[var(--app-line)] px-3 py-2">
+              <StepTimeoutDialog event={stepTimeout} onClose={() => setStepTimeout(undefined)} locale={locale} />
+            </div>
+          ) : null}
+
+          {/* Center 50/50 Split Workspace */}
+          <div
+            ref={gridRef}
+            className={`workbench-center-grid grid min-h-0 flex-1 overflow-hidden p-2.5 gap-0 ${panelsSwapped ? 'is-swapped' : ''}`}
+            style={{
+              gridTemplateColumns: splitGridTemplateColumns,
+              gridTemplateRows: 'minmax(0, 1fr)',
+            }}
+            onDragOver={(event) => {
+              if (Array.from(event.dataTransfer.types).includes('application/x-multi-ai-panel')) event.preventDefault();
+            }}
+            onDrop={(event) => {
+              const draggedPanel = event.dataTransfer.getData('application/x-multi-ai-panel');
+              const dropTarget = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-workspace-panel]')?.dataset.workspacePanel : undefined;
+              if ((draggedPanel === 'focus' || draggedPanel === 'chat') && (dropTarget === 'focus' || dropTarget === 'chat')) {
+                event.preventDefault();
+                setPanelsSwapped(draggedPanel !== dropTarget);
+              }
+            }}
+          >
+            {/* Center-Left Slot: AI WebView / AI Focus (or true viewport fullscreen when expanded) */}
+            <div
+              className={
+                stageExpanded
+                  ? 'workbench-focus-fullscreen fixed inset-0 z-[60] flex min-h-0 flex-col bg-[var(--app-page)]'
+                  : 'flex min-h-0 min-w-0 flex-col'
+              }
+              style={
+                stageExpanded
+                  ? undefined
+                  : {
+                      gridColumn: panelsSwapped ? 3 : 1,
+                      gridRow: 1,
+                    }
+              }
+            >
+              <FocusPane
+                providers={activeProviders}
+                centeredProvider={centeredProvider}
+                scrollFocusedProvider={scrollFocusedProvider}
                 states={states}
-                modeRoles={appSettings.modeRoles}
-                activeProviders={activeProviders}
-                selectedProviders={targets}
-                disabled={isProcessing}
-                layout="wide"
+                presentation={presentation}
+                centerSurface={centerSurface}
+                centerText={centerText}
+                centerTextFinal={centerTextFinal}
+                userHidden={userHidden}
+                presentationHidden={presentationHidden}
+                setPaneRef={setPaneRef}
+                setCenterStageRef={setCenterStageRef}
+                changeProviderPresentation={changeProviderPresentationManually}
+                onManualFocusControl={markManualFocusControl}
+                onEnlargeCenter={enlargeCenter}
+                onCollapseCenter={collapseCenter}
+                onOpenLogin={openProviderLogin}
+                syncBounds={syncBounds}
+                onFocusScroll={handleFocusPaneScroll}
+                reportProvider={reportProvider}
+                reportBusy={reportBusy}
+                onChipClick={(provider) => {
+                  const container = transcriptRef.current;
+                  if (container) scrollTranscriptToProviderMessage(container, provider);
+                }}
+                allProviders={PROVIDERS}
+                enabledProviders={appSettings.enabledProviders}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onSwapPanels={() => setPanelsSwapped((current) => !current)}
+                onOpenProviders={() => {
+                  setStageExpanded(false);
+                  openRightTool('providers');
+                }}
+                stageExpanded={stageExpanded}
+                onToggleStageExpanded={() => setStageExpanded((current) => !current)}
+                stageHeight={stageExpanded ? null : focusStageHeight}
+                onResizeStageCorner={resizeFocusStageCorner}
+                onResetStageSize={resetFocusStageSize}
               />
-              {checkpoint ? (
-                <details className="mt-2 border border-amber-300 bg-white dark:border-amber-900 dark:bg-zinc-950" open>
-                  <summary className="cursor-pointer px-3 py-2 text-xs font-medium text-amber-800 hover:bg-amber-100 dark:text-amber-100 dark:hover:bg-amber-950">
-                    {translate('checkpoint.confirmEachStep')}
-                  </summary>
-                  <div className="border-t border-amber-300 px-3 pb-3 dark:border-amber-900">
-                    <CheckpointCard
-                      checkpoint={checkpoint}
-                      draft={checkpointDraft}
-                      onDraftChange={setCheckpointDraft}
-                      onNativeEdit={(provider) => {
-                        void forceProviderNativeCenter(provider);
-                      }}
+            </div>
+
+            {!stageExpanded ? (
+              <div className="workbench-resizer-slot flex min-h-0 min-w-0 items-stretch justify-center" style={{ gridColumn: 2, gridRow: 1 }}>
+                <Resizer
+                  label={translate('layout.resizeFocusPane')}
+                  axis="x"
+                  onDrag={dragWorkspacePane}
+                  value={Math.round(centerSplitRatio * 100)}
+                  min={28}
+                  max={78}
+                />
+              </div>
+            ) : null}
+
+            {/* Center-Right Slot: AI Chat & Composer */}
+            {!stageExpanded ? (
+              <section
+                data-workspace-panel="chat"
+                className="workbench-pane ai-sister-conversation-workspace flex h-full min-h-0 min-w-0 flex-col overflow-hidden"
+                style={{
+                  gridColumn: panelsSwapped ? 1 : 3,
+                  gridRow: 1,
+                }}
+              >
+                <div className="workbench-pane-header flex shrink-0 items-center justify-between gap-2 px-3.5 py-2">
+                  <div
+                    draggable
+                    className="flex min-w-0 cursor-grab items-center gap-2"
+                    onDragStart={(event) => {
+                      event.dataTransfer.effectAllowed = 'move';
+                      event.dataTransfer.setData('application/x-multi-ai-panel', 'chat');
+                    }}
+                  >
+                    <h2 className="truncate text-xs font-semibold text-[var(--app-ink)]">
+                      {locale === 'vi' ? 'Hội thoại' : 'AI Chat'}
+                    </h2>
+                    <span className="text-[var(--app-muted)]/50" aria-hidden="true">·</span>
+                    <span className="truncate text-xs text-[var(--app-muted)]">
+                      {presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}
+                    </span>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="hidden max-w-[10rem] truncate text-[11.5px] text-[var(--app-muted)] sm:inline">
+                      {workflowStatus || translate('processTrace.settled')}
+                    </span>
+                    <label className="sr-only" htmlFor="conversation-author-filter">{translate('conversation.filter')}</label>
+                    <select
+                      id="conversation-author-filter"
+                      value={chatFilter}
+                      onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)}
+                      className="h-7 max-w-32 rounded-md border border-[var(--app-line)] bg-[var(--app-page)] px-2 text-xs text-[var(--app-ink)] outline-none focus:border-[var(--app-accent)]"
+                    >
+                      <option value="all">{translate('conversation.filterAll')}</option>
+                      <option value="user">{translate('conversation.filterUser')}</option>
+                      {PROVIDERS.map((provider) => <option key={provider} value={provider}>{AI_PROVIDERS[provider].name}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                {replayDrawerOpen ? (
+                  <div id="replay-history-panel" className="shrink-0 border-b border-[var(--app-line)] bg-[var(--app-page)] px-3 py-2.5">
+                    <ReplayPanel
+                      ref={replayPanelRef}
+                      locale={locale}
+                      responseLanguagePolicy={createResponseLanguagePolicy(appSettings.responseLanguage, locale)}
+                      activeProviders={activeProviders}
+                      onReplayWillRun={prepareReplayTrace}
+                      onReplaySettled={settleReplayTrace}
+                      onSnapshotComplete={persistReplaySnapshot}
+                      onOpenLogin={openProviderLogin}
+                      onOpenSettings={() => setSettingsOpen(true)}
+                    />
+                  </div>
+                ) : null}
+
+                {sessionCheckpointNotice ? (
+                  <div className="shrink-0 px-3 pt-2">
+                    <SessionCheckpointNotice
+                      notice={sessionCheckpointNotice}
+                      replaying={sessionCheckpointReplayBusy}
+                      onDismiss={dismissStartupSessionCheckpoint}
+                      onReplay={sessionCheckpointNotice.replaySnapshot ? replayStartupSessionCheckpoint : undefined}
                       locale={locale}
                     />
                   </div>
-                </details>
-              ) : null}
-              {stepTimeout && !stepTimeout.timedOut ? (
-                <StepTimeoutDialog event={stepTimeout} onClose={() => setStepTimeout(undefined)} locale={locale} />
-              ) : null}
-            </section>
-            <section className="ai-sister-workspace-toolbar" aria-hidden="true" style={{ display: 'none' }} />
-            <FocusPane
-              providers={activeProviders}
-              centeredProvider={centeredProvider}
-              scrollFocusedProvider={scrollFocusedProvider}
-              states={states}
-              presentation={presentation}
-              centerSurface={centerSurface}
-              centerText={centerText}
-              centerTextFinal={centerTextFinal}
-              userHidden={userHidden}
-              presentationHidden={presentationHidden}
-              setPaneRef={setPaneRef}
-              setCenterStageRef={setCenterStageRef}
-              changeProviderPresentation={changeProviderPresentationManually}
-              onManualFocusControl={markManualFocusControl}
-              onEnlargeCenter={enlargeCenter}
-              onCollapseCenter={collapseCenter}
-              onOpenLogin={openProviderLogin}
-              syncBounds={syncBounds}
-              onFocusScroll={handleFocusPaneScroll}
-              reportProvider={reportProvider}
-              reportBusy={reportBusy}
+                ) : null}
+
+                {shareNotice ? (
+                  <div
+                    role={shareNotice.kind === 'error' ? 'alert' : 'status'}
+                    className={`mx-3 mt-2 shrink-0 rounded border px-3 py-1.5 text-xs ${
+                      shareNotice.kind === 'error'
+                        ? 'border-red-500/50 bg-red-950/40 text-red-200'
+                        : 'border-emerald-500/50 bg-emerald-950/40 text-emerald-200'
+                    }`}
+                  >
+                    {shareNotice.text}
+                  </div>
+                ) : null}
+
+                {adapterNotice ? (
+                  <div role={adapterNotice.kind.endsWith('failed') ? 'alert' : 'status'} className={`mx-3 mt-2 shrink-0 rounded border px-3 py-1.5 text-xs ${adapterNoticeClass(adapterNotice.kind)}`}>
+                    {adapterNoticeText(adapterNotice)}
+                  </div>
+                ) : null}
+
+                <div
+                  ref={transcriptRef}
+                  id="messages"
+                  className="ai-sister-conversation-transcript min-h-0 flex-1 overflow-y-auto px-3 py-3"
+                  onScroll={(event) => {
+                    transcriptStickToEndRef.current = isTranscriptNearEnd(event.currentTarget);
+                    handleTranscriptScroll();
+                  }}
+                >
+                  <ChatArea messages={messages} locale={locale} states={states} filter={chatFilter} />
+                </div>
+
+                <div className="ai-sister-conversation-composer shrink-0 border-t border-[var(--app-line)] bg-[var(--app-surface)] px-3 py-2.5">
+                  <InputBar
+                    onSend={send}
+                    onCancel={cancelWorkflow}
+                    disabled={noSendableProviders}
+                    sendBlocked={modeSendBlocked}
+                    blockedMessage={modeBlockedMessage}
+                    isProcessing={isProcessing}
+                    locale={locale}
+                  />
+                </div>
+              </section>
+            ) : null}
+          </div>
+
+          {/* Edge 4a: Bottom Tool Window (closed by default) */}
+          {bottomTool ? (
+            <BottomToolWindow
+              activeTool={bottomTool}
+              height={bottomHeight}
+              onSelectTool={(tool) => setWorkspaceLayout((current) => ({ ...current, bottomTool: tool }))}
+              onResizeHeight={resizeBottomToolWindow}
+              onClose={() => setWorkspaceLayout((current) => ({ ...current, bottomTool: null }))}
+              locale={locale}
               processTrace={processTrace}
               onTraceDetailOpenChange={setProcessTraceDetailOpen}
-              onChipClick={(provider) => {
-                const container = transcriptRef.current;
-                if (container) scrollTranscriptToProviderMessage(container, provider);
-              }}
-              allProviders={PROVIDERS}
-              enabledProviders={appSettings.enabledProviders}
-              onOpenSettings={() => setSettingsOpen(true)}
-              connectionTools={<TargetChips providers={activeProviders} states={states} selected={targets} onChange={handleTargetsChange} disabled={isProcessing} locale={locale} />}
-              connectionHeaderAction={<ProviderSelectionPanel triggerLabel="Quản lý AI tham gia" settings={appSettings} disabled={!settingsLoaded || isProcessing} workflowRunning={isProcessing} onEnabledChange={updateEnabledProvider} onStandbyChange={updateStandbyProvider} />}
-              panelHeight={chatPaneHeight}
+              onOpenSettingsDiagnostics={() => setSettingsOpen(true)}
             />
-          </div>
+          ) : null}
         </div>
 
-        <div
-          className="ai-sister-grid-resizer min-h-0 min-w-0"
-        >
-          <Resizer
-            label={translate('layout.resizeFocusPane')}
-            axis="x"
-            onDrag={dragWorkspacePane}
-            value={focusPaneWidth}
-            min={DEFAULT_FOCUS_LAYOUT_CONSTRAINTS.minFocusPaneWidth}
-            max={focusPaneMaxWidth}
+        {/* Edge 3a: Right Tool Window (closed by default, Dock or Unpin overlay) */}
+        {rightTool ? (
+          <RightToolWindow
+            activeTool={rightTool}
+            pinned={rightPinned}
+            onSelectTool={openRightTool}
+            onTogglePinned={toggleRightPinned}
+            onClose={() => setWorkspaceLayout((current) => ({ ...current, rightTool: null }))}
+            locale={locale}
+            settings={appSettings}
+            settingsLoaded={settingsLoaded}
+            isProcessing={isProcessing}
+            states={states}
+            activeProviders={activeProviders}
+            centeredProvider={centeredProvider}
+            targets={targets}
+            mode={mode}
+            presetId={presetId}
+            onTargetsChange={handleTargetsChange}
+            onEnabledChange={updateEnabledProvider}
+            onStandbyChange={updateStandbyProvider}
+            onModeRolesChange={(nextRoles) => persistSettingsPatch({ modeRoles: nextRoles })}
+            onActivateProvider={(provider) => changeProviderPresentationManually(provider, 'center')}
+            onOpenLogin={openProviderLogin}
           />
-        </div>
+        ) : null}
 
-        <section data-workspace-panel="chat" style={{ height: chatPaneHeight }} className="ai-sister-conversation-workspace workspace-panel flex min-h-0 min-w-0 flex-col border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4">
-          <div className="ai-sister-panel-heading">
-            <div
-              draggable
-              className="min-w-0 cursor-grab"
-              onDragStart={(event) => {
-                event.dataTransfer.effectAllowed = 'move';
-                event.dataTransfer.setData('application/x-multi-ai-panel', 'chat');
-              }}
-            >
-              <h2 className="flex items-center gap-2 font-semibold"><span className="text-zinc-500" aria-hidden="true">⠿</span>Hội thoại</h2>
-              <p className="mt-1 pl-5 text-xs text-zinc-500 dark:text-zinc-400">Hội đồng AI</p>
-            </div>
-          </div>
-          <div className="ai-sister-conversation-toolbar border-b border-zinc-200 dark:border-zinc-800 pb-3">
-            <div className="flex flex-wrap items-start gap-3">
-              {/* The floor is what makes the row wrap: at min-w-0 this block collapses instead, so the
-                  buttons keep squeezing the badge and flex-wrap never fires. */}
-              <div className="min-w-[11rem] flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="ai-sister-current-session-title eyebrow max-w-full truncate">{activeSessionDisplayTitle.toLocaleUpperCase(locale)}</span>
-                  <span className="ai-sister-mode-badge shrink-0 border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 px-2 py-1 text-xs font-medium text-sky-700 dark:text-sky-100">
-                    <span className="mr-1">{presetId === 'brainstorm' ? '✨' : CHAT_MODES[mode].icon}</span>
-                    {presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}
-                  </span>
-                  <span className="min-w-0 truncate text-xs text-zinc-600 dark:text-zinc-400">{workflowStatus || translate('processTrace.settled')}</span>
-                </div>
-              </div>
-              {/* One group, so the controls wrap as a block and stay right-aligned on the new row. */}
-              <div className="ml-auto flex flex-wrap items-center gap-2">
-                <label className="sr-only" htmlFor="conversation-author-filter">{translate('conversation.filter')}</label>
-                <select
-                  id="conversation-author-filter"
-                  value={chatFilter}
-                  onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)}
-                  className="max-w-40 border border-zinc-300 bg-zinc-50 px-2 py-1 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                >
-                  <option value="all">{translate('conversation.filterAll')}</option>
-                  <option value="user">{translate('conversation.filterUser')}</option>
-                  {PROVIDERS.map((provider) => <option key={provider} value={provider}>{AI_PROVIDERS[provider].name}</option>)}
-                </select>
-              </div>
-            </div>
-          </div>
-          <div
-            id="replay-history-panel"
-            hidden={!replayDrawerOpen}
-            className="mt-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 pb-3"
+        {/* Edge 3b: Right Rail (44px) */}
+        <nav className="workbench-rail flex w-[44px] shrink-0 flex-col items-center gap-1 border-l border-[var(--app-line)] bg-[var(--app-surface)] py-2" aria-label={locale === 'vi' ? 'Thanh công cụ phải' : 'Right Workbench Rail'}>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${rightTool === 'providers' ? 'is-active' : ''}`}
+            aria-label="AI Providers"
+            title={locale === 'vi' ? 'AI Providers & Targets' : 'AI Providers & Targets'}
+            onClick={() => toggleRightTool('providers')}
           >
-            <ReplayPanel
-              ref={replayPanelRef}
-              locale={locale}
-              responseLanguagePolicy={createResponseLanguagePolicy(appSettings.responseLanguage, locale)}
-              activeProviders={activeProviders}
-              onReplayWillRun={prepareReplayTrace}
-              onReplaySettled={settleReplayTrace}
-              onSnapshotComplete={persistReplaySnapshot}
-              onOpenLogin={openProviderLogin}
-              onOpenSettings={() => setSettingsOpen(true)}
-            />
-          </div>
-          {sessionCheckpointNotice ? (
-            <SessionCheckpointNotice
-              notice={sessionCheckpointNotice}
-              replaying={sessionCheckpointReplayBusy}
-              onDismiss={dismissStartupSessionCheckpoint}
-              onReplay={sessionCheckpointNotice.replaySnapshot ? replayStartupSessionCheckpoint : undefined}
-              locale={locale}
-            />
-          ) : null}
-          {shareNotice ? (
-            <div
-              role={shareNotice.kind === 'error' ? 'alert' : 'status'}
-              className={
-                shareNotice.kind === 'error'
-                  ? 'mt-3 border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-xs text-red-800 dark:text-red-200'
-                  : 'mt-3 border border-emerald-300 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-200'
-              }
-            >
-              {shareNotice.text}
-            </div>
-          ) : null}
-          {adapterNotice ? (
-            <div role={adapterNotice.kind.endsWith('failed') ? 'alert' : 'status'} className={`mt-3 border px-3 py-2 text-xs ${adapterNoticeClass(adapterNotice.kind)}`}>
-              {adapterNoticeText(adapterNotice)}
-            </div>
-          ) : null}
-          <div
-            ref={transcriptRef}
-            id="messages"
-            className="ai-sister-conversation-transcript mt-3 min-h-0 flex-1 overflow-auto border-y border-zinc-200 dark:border-zinc-800 py-3"
-            onScroll={(event) => {
-              transcriptStickToEndRef.current = isTranscriptNearEnd(event.currentTarget);
-              handleTranscriptScroll();
-            }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button
+            type="button"
+            className={`workbench-rail-btn ${rightTool === 'inspector' ? 'is-active' : ''}`}
+            aria-label={locale === 'vi' ? 'Workflow & Vai trò' : 'Workflow & Roles'}
+            title={locale === 'vi' ? 'Workflow & Vai trò' : 'Workflow & Roles'}
+            onClick={() => toggleRightTool('inspector')}
           >
-            <ChatArea messages={messages} locale={locale} states={states} filter={chatFilter} />
-            {import.meta.env.DEV ? <EchoPanel /> : null}
-          </div>
-          <div className="ai-sister-conversation-composer shrink-0 border-t border-zinc-200 pt-2 dark:border-zinc-800">
-            <InputBar
-              onSend={send}
-              onCancel={cancelWorkflow}
-              disabled={noSendableProviders}
-              sendBlocked={modeSendBlocked}
-              blockedMessage={modeBlockedMessage}
-              isProcessing={isProcessing}
-              locale={locale}
-            />
-          </div>
-        </section>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M4 12h16M7 7h10v10H7z"/></svg>
+          </button>
+        </nav>
       </div>
+
+      {/* Edge 4b: Bottom Status Bar (26px) */}
+      <footer className="workbench-status-bar flex h-[26px] shrink-0 items-center justify-between gap-3 border-t border-[var(--app-line)] bg-[var(--app-surface)] px-3 text-[11.5px] text-[var(--app-muted)]" aria-label={locale === 'vi' ? 'Thanh trạng thái Workbench' : 'Workbench Status Bar'}>
+        <div className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => openRightTool('providers')}
+            className="inline-flex shrink-0 items-center gap-1.5 tabular-nums hover:text-[var(--app-ink)]"
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${readyProviderCount > 0 ? 'bg-emerald-400' : 'bg-amber-400/80'}`} aria-hidden="true" />
+            <span>{readyProviderCount > 0 ? (locale === 'vi' ? 'Sẵn sàng' : 'Ready') : (locale === 'vi' ? 'Chưa sẵn sàng' : 'Idle')}</span>
+            <span className="opacity-80">{readyProviderCount}/{activeProviders.length} AI</span>
+          </button>
+          <span aria-hidden="true" className="opacity-45">·</span>
+          <span className="shrink-0 whitespace-nowrap font-medium text-[var(--app-ink)]/90">
+            {presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}
+          </span>
+          <span aria-hidden="true" className="opacity-45">·</span>
+          <button
+            type="button"
+            onClick={() => toggleBottomTool('trace')}
+            className={`shrink-0 whitespace-nowrap hover:text-[var(--app-ink)] ${bottomTool === 'trace' ? 'font-medium text-[var(--app-accent)]' : ''}`}
+          >
+            Process Trace{processTrace ? ` (${processTrace.steps.length})` : ''}
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleBottomTool('diagnostics')}
+            className={`shrink-0 whitespace-nowrap hover:text-[var(--app-ink)] ${bottomTool === 'diagnostics' ? 'font-medium text-[var(--app-accent)]' : ''}`}
+          >
+            {locale === 'vi' ? 'Chẩn đoán' : 'Diagnostics'}
+          </button>
+          {import.meta.env.DEV ? (
+            <button
+              type="button"
+              onClick={() => toggleBottomTool('echo')}
+              className={`shrink-0 whitespace-nowrap hover:text-[var(--app-ink)] ${bottomTool === 'echo' ? 'font-medium text-[var(--app-accent)]' : ''}`}
+            >
+              Dev Echo
+            </button>
+          ) : null}
+        </div>
+        <span
+          className="max-w-[35%] shrink truncate pl-2 text-[11px] tabular-nums"
+          title={activeSessionDisplayTitle}
+        >
+          {activeSessionDisplayTitle}
+        </span>
+      </footer>
+
       {preflight ? (
         <PreflightDialog
           model={buildPreflightDialogModel(preflight.mode, preflight.result, states, locale)}
@@ -2477,8 +2823,10 @@ export default function App() {
           panelClassName="ai-sister-search-dialog max-h-[88vh] w-full max-w-lg overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-950"
         >
           <div className="border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
-            <h2 id="session-switcher-title" className="font-semibold">Chuyển phiên</h2>
-            <p id="session-switcher-description" className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Chọn một phiên làm việc đã lưu</p>
+            <h2 id="session-switcher-title" className="font-semibold">{locale === 'vi' ? 'Chuyển phiên' : 'Switch session'}</h2>
+            <p id="session-switcher-description" className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              {locale === 'vi' ? 'Chọn một phiên làm việc đã lưu' : 'Choose a saved conversation session'}
+            </p>
           </div>
           <ol className="max-h-[65vh] divide-y divide-zinc-200 overflow-auto px-3 dark:divide-zinc-800">
             {sessions.map((session) => (
@@ -2490,15 +2838,9 @@ export default function App() {
               </li>
             ))}
           </ol>
-          <div className="flex justify-end border-t border-zinc-200 px-4 py-3 dark:border-zinc-800"><button type="button" className="ai-sister-header-control" onClick={() => setSessionSwitcherOpen(false)}>{translate('settings.close')}</button></div>
+          <div className="flex justify-end border-t border-zinc-200 px-4 py-3 dark:border-zinc-800"><button type="button" className="workbench-btn" onClick={() => setSessionSwitcherOpen(false)}>{translate('settings.close')}</button></div>
         </ModalDialog>
       ) : null}
-      <footer className="ai-sister-status-bar" aria-label="Trạng thái ứng dụng">
-        <span className="ai-sister-status-item"><span className="ai-sister-status-dot" />{locale === 'vi' ? 'Sẵn sàng' : 'Ready'}</span>
-        <span className="ai-sister-status-item">{activeProviders.filter((provider) => isSendable(states[provider])).length}/{activeProviders.length} AI</span>
-        <span className="ai-sister-status-spacer" />
-        <span className="ai-sister-status-item">{activeSessionDisplayTitle}</span>
-      </footer>
     </main>
   );
 }

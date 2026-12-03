@@ -26,25 +26,39 @@ export function TargetChips({
       {providers.map((provider) => {
         const sendable = isSendable(states[provider]);
         const active = selected.includes(provider);
+        const statusText = sendable
+          ? active
+            ? t('connection.readySelected', locale)
+            : t('connection.readyOff', locale)
+          : t('connection.notReady', locale);
+        const fullLabel = `${AI_PROVIDERS[provider].name}: ${statusText}`;
         return (
           <button
             key={provider}
             type="button"
             disabled={!sendable || disabled}
             onClick={() => onChange(toggleTarget(selected, provider))}
-            className={`ai-sister-target-chip border px-2 py-1 text-xs ${
+            title={fullLabel}
+            aria-label={fullLabel}
+            aria-pressed={active && sendable}
+            className={`ai-sister-target-chip inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
               active && sendable
-                ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200'
-                : 'border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 disabled:opacity-60'
+                ? 'border-emerald-500/40 bg-emerald-500/12 text-[var(--app-ink)]'
+                : 'border-[var(--app-line)] bg-[var(--app-soft)]/70 text-[var(--app-muted)] hover:text-[var(--app-ink)] disabled:cursor-not-allowed disabled:opacity-55'
             }`}
           >
-            <span className="flex items-center gap-2">
-              <AiSisterAvatar provider={provider} size="xs" active={states[provider].thinking} />
-              <span>
-                {AI_PROVIDERS[provider].name}:{' '}
-                {sendable ? (active ? t('connection.readySelected', locale) : t('connection.readyOff', locale)) : t('connection.notReady', locale)}
-              </span>
-            </span>
+            <AiSisterAvatar provider={provider} size="xs" active={states[provider].thinking} />
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                sendable
+                  ? active
+                    ? 'bg-emerald-400'
+                    : 'bg-emerald-500/50'
+                  : 'bg-amber-400/75'
+              }`}
+              aria-hidden="true"
+            />
+            <span className="truncate">{AI_PROVIDERS[provider].name}</span>
           </button>
         );
       })}

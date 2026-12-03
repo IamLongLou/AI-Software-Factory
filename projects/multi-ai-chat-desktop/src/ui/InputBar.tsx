@@ -48,7 +48,7 @@ export function InputBar({
     const textarea = textareaRef.current;
     if (!textarea) return;
     textarea.style.height = 'auto';
-    textarea.style.height = `${Math.min(textarea.scrollHeight, 120)}px`;
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 128)}px`;
   }, [text]);
 
   const commitAttachmentChips = (chips: AttachmentChip[]) => {
@@ -62,8 +62,6 @@ export function InputBar({
     if (files.length === 0) return;
     if (!canAddFilesFromRef()) return;
 
-    // Guard against a stale earlier batch settling after the composer was cleared or a newer
-    // batch was accepted, which would otherwise reattach stale content.
     const generation = (batchGeneration.current += 1);
     setAttachmentError(undefined);
 
@@ -170,18 +168,20 @@ export function InputBar({
 
   return (
     <div
-      className={`mt-3 space-y-2 rounded border p-2 transition-colors ${
-        showDropActive ? 'border-emerald-400 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20' : 'border-transparent'
+      className={`space-y-2 rounded-xl border p-2 transition-colors ${
+        showDropActive
+          ? 'border-emerald-400/70 bg-emerald-950/20'
+          : 'border-[var(--app-line)] bg-[var(--app-page)] focus-within:border-[color-mix(in_srgb,var(--app-accent)_50%,var(--app-line))]'
       }`}
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
-      <div className="flex gap-2">
+      <div className="flex items-end gap-2">
         <textarea
           ref={textareaRef}
-          className="min-h-12 flex-1 resize-none border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-2 text-sm outline-none focus:border-emerald-500 disabled:opacity-50"
+          className="min-h-10 flex-1 resize-none border-0 bg-transparent px-2 py-1.5 text-[13px] leading-relaxed text-[var(--app-ink)] placeholder:text-[var(--app-muted)]/75 outline-none disabled:opacity-50"
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
@@ -203,56 +203,63 @@ export function InputBar({
           multiple
           onChange={handleFileChange}
         />
-        <button
-          type="button"
-          className="border border-zinc-300 dark:border-zinc-700 px-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={insertDisabled}
-        >
-          {isReadingFile ? t('input.reading', locale) : t('input.insertFile', locale)}
-        </button>
-        {isProcessing ? (
-          <button type="button" className="border border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950 px-3 text-sm text-red-800 dark:text-red-100 hover:bg-red-100 dark:hover:bg-red-900" onClick={onCancel}>
-            {t('input.stop', locale)}
+        <div className="flex shrink-0 items-center gap-1.5 pb-0.5">
+          <button
+            type="button"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--app-line)] bg-[var(--app-soft)] px-2.5 text-xs font-medium text-[var(--app-muted)] transition-colors hover:text-[var(--app-ink)] disabled:cursor-not-allowed disabled:opacity-45"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={insertDisabled}
+          >
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11.5 5.5 6.8 10.2a1.6 1.6 0 0 1-2.3-2.3l5.2-5.2a2.7 2.7 0 0 1 3.8 3.8l-5.3 5.3a3.8 3.8 0 0 1-5.4-5.4L7.5 2" />
+            </svg>
+            <span>{isReadingFile ? t('input.reading', locale) : t('input.insertFile', locale)}</span>
           </button>
-        ) : null}
-        <button
-          type="button"
-          className="border border-emerald-300 dark:border-emerald-700 bg-emerald-600 text-white dark:bg-emerald-900 dark:text-zinc-100 px-4 text-sm hover:bg-emerald-700 dark:hover:bg-emerald-800 disabled:border-zinc-300 dark:disabled:border-zinc-700 disabled:bg-zinc-100 dark:disabled:bg-zinc-900 disabled:text-zinc-400 dark:disabled:text-zinc-600"
-          onClick={() => void submit()}
-          disabled={sendDisabled}
-        >
-          {isSubmitting ? t('input.preparing', locale) : t('input.send', locale)}
-        </button>
+          {isProcessing ? (
+            <button
+              type="button"
+              className="inline-flex h-8 items-center rounded-lg border border-red-500/40 bg-red-950/40 px-3 text-xs font-medium text-red-200 transition-colors hover:bg-red-900/50"
+              onClick={onCancel}
+            >
+              {t('input.stop', locale)}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="inline-flex h-8 items-center rounded-lg bg-[var(--app-accent)] px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[var(--app-soft)] disabled:text-[var(--app-muted)] disabled:opacity-60"
+            onClick={() => void submit()}
+            disabled={sendDisabled}
+          >
+            {isSubmitting ? t('input.preparing', locale) : t('input.send', locale)}
+          </button>
+        </div>
       </div>
       {attachmentChips.length > 0 ? (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5 px-1.5 pb-1">
           {attachmentChips.map((chip) => (
             <div
               key={chip.id}
-              className={`flex max-w-full items-center gap-2 border px-2 py-1 text-xs ${
+              className={`flex max-w-full items-center gap-2 rounded-md border px-2 py-1 text-xs ${
                 chip.phase === 'error'
-                  ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-200'
-                  : chip.phase === 'reading'
-                    ? 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-500 dark:text-zinc-500'
-                    : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300'
+                  ? 'border-red-500/40 bg-red-950/35 text-red-200'
+                  : 'border-[var(--app-line)] bg-[var(--app-soft)] text-[var(--app-ink)]'
               }`}
             >
               <span className="max-w-48 truncate" title={attachmentChipName(chip)}>
                 {attachmentChipName(chip)}
               </span>
-              <span className="shrink-0 text-zinc-500 dark:text-zinc-500">
+              <span className="shrink-0 text-[11px] tabular-nums text-[var(--app-muted)]">
                 {formatAttachmentSize(attachmentChipSize(chip), locale)}
               </span>
-              {chip.phase === 'reading' ? <span className="shrink-0 text-zinc-500 dark:text-zinc-500">{t('input.reading', locale)}</span> : null}
+              {chip.phase === 'reading' ? <span className="shrink-0 text-[var(--app-muted)]">{t('input.reading', locale)}</span> : null}
               {chip.phase === 'error' ? (
-                <span className="max-w-64 truncate text-red-700 dark:text-red-300" title={chip.message}>
+                <span className="max-w-64 truncate text-red-300" title={chip.message}>
                   {chip.message}
                 </span>
               ) : null}
               <button
                 type="button"
-                className="shrink-0 text-base leading-none text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
+                className="shrink-0 text-sm leading-none text-[var(--app-muted)] hover:text-[var(--app-ink)] disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => removeAttachmentChip(chip.id)}
                 disabled={isProcessing}
                 aria-label={`${t('input.removeFile', locale)} ${attachmentChipName(chip)}`}
@@ -264,7 +271,7 @@ export function InputBar({
         </div>
       ) : null}
       {attachmentError ? (
-        <div className="border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-xs text-red-800 dark:text-red-200" role="alert">
+        <div className="rounded-md border border-red-500/40 bg-red-950/35 px-3 py-1.5 text-xs text-red-200" role="alert">
           {attachmentError}
         </div>
       ) : null}

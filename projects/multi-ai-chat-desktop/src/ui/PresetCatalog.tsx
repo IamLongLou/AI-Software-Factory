@@ -1,11 +1,12 @@
 import type { AIProvider, ChatMode, ProviderState, WorkflowPresetId } from '../../shared/types';
-import { AI_PROVIDERS, DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
+import { AI_PROVIDERS, CHAT_MODES, DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
 import { formatI18n, t } from '../i18n/t';
 import type { I18nKey } from '../i18n/keys';
 import type { Locale } from '../i18n/resolve';
 import { isSendable } from '../workflow/sendability';
 import { PRESET_CATALOG, defaultRolesForPreset, type PresetCatalogEntry } from './presetCatalogData';
 import type { ModeRoleAssignments } from './modeRoleAssignment';
+import { TargetChips } from './TargetChips';
 
 export function PresetCatalog({
   mode,
@@ -19,6 +20,9 @@ export function PresetCatalog({
   selectedProviders,
   disabled = false,
   layout = 'wide',
+  onTargetsChange,
+  onOpenInspector,
+  onOpenProviders,
 }: {
   mode: ChatMode;
   selectedPresetId?: WorkflowPresetId;
@@ -30,13 +34,139 @@ export function PresetCatalog({
   activeProviders?: readonly AIProvider[];
   selectedProviders?: readonly AIProvider[];
   disabled?: boolean;
-  layout?: 'wide' | 'sidebar';
+  layout?: 'wide' | 'sidebar' | 'compact';
+  onTargetsChange?: (next: AIProvider[]) => void;
+  onOpenInspector?: () => void;
+  onOpenProviders?: () => void;
 }) {
   const visiblePresets = PRESET_CATALOG.slice(0, visiblePresetCount);
   const quickMode = visiblePresetCount < PRESET_CATALOG.length;
   const activePresetId = selectedPresetId ?? mode;
   const activePreset = PRESET_CATALOG.find((preset) => preset.id === activePresetId);
   const participants = selectedProviders ?? activeProviders ?? [];
+  const isVi = locale === 'vi';
+
+  if (layout === 'compact') {
+    const activeSummary = activePreset
+      ? presetText(activePreset.descriptionKey, activePreset, locale, participants.length)
+      : '';
+    const activeCost = activePreset
+      ? presetText(activePreset.costLabelKey, activePreset, locale, participants.length)
+      : '';
+
+    return (
+      <section aria-label={t('preset.catalog.aria', locale)} className="space-y-2">
+        <div className="workbench-preset-grid-compact grid gap-1.5">
+          {visiblePresets.map((preset) => {
+            const selected = activePresetId === preset.id;
+            const displayName = t(preset.displayNameKey, locale);
+            const readiness = states
+              ? presetReadiness(preset, states, locale, modeRoles, activeProviders, selectedProviders)
+              : undefined;
+            const participantCount = selectedProviders?.length ?? activeProviders?.length ?? 0;
+            const description = presetText(preset.descriptionKey, preset, locale, participantCount);
+            const eta = compactEta(preset, participantCount, locale);
+            return (
+              <button
+                key={`compact-${preset.id}`}
+                type="button"
+                onClick={() => onSelectPreset(preset.id)}
+                disabled={disabled}
+                className={`workbench-preset-btn flex min-w-0 flex-col items-start justify-between gap-1 rounded-lg border px-3 py-2 text-left transition-colors ${
+                  selected
+                    ? 'is-selected border-[color-mix(in_srgb,var(--app-accent)_55%,var(--app-line))] bg-[color-mix(in_srgb,var(--app-accent)_12%,var(--app-soft))] text-[var(--app-ink)]'
+                    : 'border-[var(--app-line)] bg-[var(--app-page)]/55 text-[var(--app-ink)]/85 hover:border-[var(--app-muted)]/35 hover:bg-[var(--app-soft)]/70'
+                } disabled:cursor-not-allowed disabled:opacity-55`}
+                aria-pressed={selected}
+                aria-label={`${displayName}. ${readiness?.label ?? ''} ${description}`}
+              >
+                <div className="flex w-full min-w-0 items-center justify-between gap-1.5">
+                  <span className="truncate text-xs font-semibold leading-tight">
+                    {displayName}
+                  </span>
+                  <span className="shrink-0 text-[11px] tabular-nums text-[var(--app-muted)]">
+                    {eta}
+                  </span>
+                </div>
+                {readiness ? (
+                  <span className="flex w-full min-w-0 items-center gap-1.5 truncate text-[11px] leading-tight text-[var(--app-muted)]">
+                    <span
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${readiness.ready ? 'bg-emerald-400' : 'bg-amber-400/70'}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{readiness.shortLabel}</span>
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+
+        {activePreset ? (
+          <div className="space-y-2 pt-0.5 text-xs text-[var(--app-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-medium text-[var(--app-ink)]">
+                  {t(activePreset.displayNameKey, locale)}
+                </span>
+                <span className="text-[var(--app-muted)]">{activeSummary}</span>
+                <span aria-hidden="true" className="opacity-45">·</span>
+                <span className="text-[11px] tabular-nums text-[var(--app-muted)]/90">{activeCost}</span>
+              </div>
+              {onOpenInspector ? (
+                <button
+                  type="button"
+                  onClick={onOpenInspector}
+                  className="shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[11.5px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-soft)] hover:text-[var(--app-ink)]"
+                >
+                  {isVi ? 'Vai trò & chi tiết' : 'Roles & details'}
+                </button>
+              ) : null}
+            </div>
+
+            {states && activeProviders ? (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5" aria-label={t('input.sendSelectedProviders', locale)}>
+                  <span className="mr-1 text-[11.5px] text-[var(--app-muted)]">
+                    {isVi ? 'Gửi tới' : 'Send to'}
+                  </span>
+                  {onTargetsChange ? (
+                    <TargetChips
+                      providers={[...activeProviders]}
+                      states={states}
+                      selected={[...participants]}
+                      onChange={onTargetsChange}
+                      disabled={disabled}
+                      locale={locale}
+                    />
+                  ) : (
+                    participants.map((provider) => {
+                      const ready = isSendable(states[provider]);
+                      return (
+                        <span key={provider} className={`ai-sister-selected-provider-chip ${ready ? 'ready' : 'not-ready'}`}>
+                          {AI_PROVIDERS[provider].name} · {t(ready ? 'connection.ready' : 'connection.notReady', locale)}
+                        </span>
+                      );
+                    })
+                  )}
+                </div>
+                {onOpenProviders ? (
+                  <button
+                    type="button"
+                    onClick={onOpenProviders}
+                    className="shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[11.5px] font-medium text-[var(--app-muted)] transition-colors hover:bg-[var(--app-soft)] hover:text-[var(--app-ink)]"
+                  >
+                    {isVi ? 'Quản lý AI' : 'Manage AIs'}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+    );
+  }
+
   return (
     <section aria-label={t('preset.catalog.aria', locale)} className="space-y-2">
       {renderPresetGrid({
@@ -155,6 +285,13 @@ function renderPresetGrid({
   );
 }
 
+function compactEta(preset: PresetCatalogEntry, participants: number, locale: Locale): string {
+  const est = Math.ceil((preset.estMinutes * Math.max(1, participants)) / 4);
+  if (preset.id === 'free') return locale === 'vi' ? '<1p' : '<1m';
+  if (preset.id === 'brainstorm') return `~${est}-${est * 2}${locale === 'vi' ? 'p' : 'm'}`;
+  return `~${est}${locale === 'vi' ? 'p' : 'm'}`;
+}
+
 function presetReadiness(
   preset: PresetCatalogEntry,
   states: Record<AIProvider, ProviderState>,
@@ -162,19 +299,28 @@ function presetReadiness(
   modeRoles?: ModeRoleAssignments,
   activeProviders?: readonly AIProvider[],
   selectedProviders?: readonly AIProvider[],
-): { label: string; ready: boolean } {
+): { label: string; shortLabel: string; ready: boolean } {
+  const isVi = locale === 'vi';
   if (selectedProviders) {
-    if (selectedProviders.length === 0) return { label: t('preset.readinessNone', locale), ready: false };
+    if (selectedProviders.length === 0) {
+      return {
+        label: t('preset.readinessNone', locale),
+        shortLabel: isVi ? 'Chưa chọn AI' : 'No AI selected',
+        ready: false,
+      };
+    }
     const readyCount = selectedProviders.filter((provider) => isSendable(states[provider])).length;
     if (preset.id !== 'free' && readyCount < 2) {
       return {
         label: formatI18n(t('input.modeNotReady', locale), { remaining: 2 - readyCount }),
+        shortLabel: isVi ? `Cần thêm ${2 - readyCount} AI` : `Need +${2 - readyCount} AI`,
         ready: false,
       };
     }
     return {
       label: formatI18n(t('preset.readinessSelected', locale), { ready: readyCount, total: selectedProviders.length }),
-      ready: preset.id === 'free' ? readyCount === selectedProviders.length : readyCount >= 2,
+      shortLabel: isVi ? `Sẵn sàng ${readyCount}/${selectedProviders.length}` : `Ready ${readyCount}/${selectedProviders.length}`,
+      ready: preset.id === 'free' ? readyCount > 0 : readyCount >= 2,
     };
   }
   const roles = defaultRolesForPreset(preset.graphId, preset.id, modeRoles);
@@ -184,6 +330,7 @@ function presetReadiness(
     const readyCount = providers.filter((provider) => isSendable(states[provider])).length;
     return {
       label: formatI18n(t('preset.readinessAny', locale), { ready: readyCount }),
+      shortLabel: isVi ? `Sẵn sàng ${readyCount}` : `Ready ${readyCount}`,
       ready: readyCount > 0,
     };
   }
@@ -191,6 +338,7 @@ function presetReadiness(
   const readyCount = required.filter((provider) => isSendable(states[provider])).length;
   return {
     label: formatI18n(t('preset.readinessRequired', locale), { ready: readyCount, total: required.length }),
+    shortLabel: `${readyCount}/${required.length}`,
     ready: readyCount === required.length,
   };
 }

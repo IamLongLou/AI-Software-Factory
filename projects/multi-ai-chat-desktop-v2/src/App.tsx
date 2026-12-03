@@ -26,14 +26,18 @@ import {
   type ManualFocusPointerDown,
 } from './ui/autoFocus';
 import { CheckpointCard } from './ui/CheckpointCard';
-import { AiSisterAvatar } from './ui/AiSisterTheme';
+import { AiSisterAvatar, AiSisterEnsembleCard } from './ui/AiSisterTheme';
 import { ConversationSidebar } from './ui/ConversationSidebar';
 import { GlobalSearchDialog } from './ui/GlobalSearchDialog';
 import { ModalDialog } from './ui/ModalDialog';
 import { BottomToolWindow } from './ui/BottomToolWindow';
 import { RightToolWindow } from './ui/RightToolWindow';
 import {
+  clampFocusStageHeightToAvailable,
+  clampLeftSidebarWidth,
   loadWorkspaceLayout,
+  MAX_LEFT_SIDEBAR_WIDTH,
+  MIN_LEFT_SIDEBAR_WIDTH,
   saveWorkspaceLayout,
   type BottomToolId,
   type RightToolId,
@@ -53,6 +57,7 @@ import {
 } from './ui/conversationSessions';
 import {
   buildConversationReplayContext,
+  canResetProviderSession,
   createActiveProviderResponse,
   createConversationMessageId,
   ensureFreshProviderSessions,
@@ -73,10 +78,8 @@ import { saveSessionSidebarCollapsed } from './ui/sessionSidebarPreference';
 import { StepTimeoutDialog, type StepTimeoutDialogState } from './ui/StepTimeoutDialog';
 import { findScrollActiveProvider, isTranscriptNearEnd, scrollTranscriptToEnd, scrollTranscriptToProviderMessage } from './ui/transcriptScroll';
 import {
-  DEFAULT_FOCUS_LAYOUT_CONSTRAINTS,
   clampFocusPaneWidth,
   createLatestTaskQueue,
-  dragFocusPaneWidth,
   driveCenteredProviderToStage as driveCenteredProviderToStageCommand,
   nonEmptyRect,
   throttleWithFrame,
@@ -299,10 +302,14 @@ function isGeneratedImageResponse(content: string): boolean {
 
 export default function App() {
   const { locale, t: translate, setLanguage } = useI18n();
+  const [runtimeAppVersion, setRuntimeAppVersion] = useState<string>();
   useEffect(() => {
     void Promise.resolve()
       .then(() => host.dev.log('[MAC_AGENT] READY control-pane'))
       .catch(() => undefined);
+  }, []);
+  useEffect(() => {
+    void getRuntimeAppVersion().then((version) => setRuntimeAppVersion(version));
   }, []);
   const initialConversation = useMemo(initialConversationState, []);
   const [states, setStates] = useState<Record<AIProvider, ProviderState>>(() =>
@@ -351,10 +358,13 @@ export default function App() {
   const [focusPaneWidth, setFocusPaneWidth] = useState(() => defaultSettings().focusPaneWidth);
   const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
   const [stageExpanded, setStageExpanded] = useState(false);
+  const [chatExpanded, setChatExpanded] = useState(false);
+  const [transcriptAtEnd, setTranscriptAtEnd] = useState(true);
   const panelsSwapped = workspaceLayout.panelsSwapped;
   const centerSplitRatio = workspaceLayout.centerSplitRatio;
   const focusStageHeight = workspaceLayout.focusStageHeight;
   const leftSidebarOpen = workspaceLayout.leftSidebarOpen;
+  const leftSidebarWidth = workspaceLayout.leftSidebarWidth;
   const rightTool = workspaceLayout.rightTool;
   const rightPinned = workspaceLayout.rightPinned;
   const bottomTool = workspaceLayout.bottomTool;
@@ -427,6 +437,7 @@ export default function App() {
   const dragStartSplitRatio = useRef(0.5);
   const dragStartStageHeight = useRef(360);
   const dragStartBottomHeight = useRef(220);
+  const dragStartLeftSidebarWidth = useRef(240);
   const activeResponses = useRef(new Map<AIProvider, ActiveProviderResponse>());
   const replayContextSessionRef = useRef<string | undefined>(
     initialConversation.active.messages.length > 0 ? initialConversation.active.id : undefined,
@@ -553,14 +564,15 @@ export default function App() {
         setGlobalSearchOpen(true);
         return;
       }
-      if (event.key === 'Escape' && !event.defaultPrevented && stageExpanded && !overlayGuardOpenRef.current) {
+      if (event.key === 'Escape' && !event.defaultPrevented && (stageExpanded || chatExpanded) && !overlayGuardOpenRef.current) {
         event.preventDefault();
         setStageExpanded(false);
+        setChatExpanded(false);
       }
     };
     window.addEventListener('keydown', handleShortcuts);
     return () => window.removeEventListener('keydown', handleShortcuts);
-  }, [stageExpanded]);
+  }, [chatExpanded, stageExpanded]);
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${appSettings.fontSize}px`;
@@ -1570,7 +1582,7 @@ export default function App() {
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => syncAllBounds());
     return () => window.cancelAnimationFrame(raf);
-  }, [focusPaneWidth, presentation, stageExpanded, syncAllBounds]);
+  }, [chatExpanded, focusPaneWidth, focusStageHeight, presentation, stageExpanded, syncAllBounds]);
 
   useEffect(() => {
     const container = transcriptRef.current;
@@ -1581,8 +1593,14 @@ export default function App() {
       latestMessage?.role === 'user' && transcriptLastMessageIdRef.current !== latestMessage.id;
     transcriptSessionRef.current = activeSessionId;
     transcriptLastMessageIdRef.current = latestMessage?.id;
-    if (sessionChanged || userSentMessage) transcriptStickToEndRef.current = true;
-    if (transcriptStickToEndRef.current) scrollTranscriptToEnd(container);
+    if (sessionChanged || userSentMessage) {
+      transcriptStickToEndRef.current = true;
+      setTranscriptAtEnd(true);
+    }
+    if (transcriptStickToEndRef.current) {
+      scrollTranscriptToEnd(container);
+      setTranscriptAtEnd(true);
+    }
   }, [activeSessionId, messages]);
 
   // overlay 關閉後立即把置中的 webview 推回舞台，不等 2.5 秒的定時同步。
@@ -1673,7 +1691,7 @@ export default function App() {
     const providersToFreshen = pendingProviderSessionResets(
       pendingProviderResetRef.current,
       participants,
-      (provider) => statesRef.current[provider].webview === 'loaded',
+      (provider) => canResetProviderSession(statesRef.current[provider]),
     );
     if (providersToFreshen.length > 0) {
       const resetAttempt = ++providerSessionResetAttemptRef.current;
@@ -1968,6 +1986,15 @@ export default function App() {
     }
   };
 
+  const dragLeftSidebar = (deltaX: number, phase: 'start' | 'move' | 'end') => {
+    if (phase === 'start') {
+      dragStartLeftSidebarWidth.current = leftSidebarWidth;
+      return;
+    }
+    const nextWidth = clampLeftSidebarWidth(dragStartLeftSidebarWidth.current + deltaX);
+    setWorkspaceLayout((current) => ({ ...current, leftSidebarWidth: nextWidth }));
+  };
+
   const dragWorkspacePane = (deltaX: number, phase: 'start' | 'move' | 'end') => {
     if (phase === 'start') {
       dragStartSplitRatio.current = centerSplitRatio;
@@ -2006,7 +2033,9 @@ export default function App() {
     const containerWidth = Math.max(480, gridRef.current?.getBoundingClientRect().width ?? window.innerWidth);
     const ratioDelta = (panelsSwapped ? -deltaX : deltaX) / containerWidth;
     const nextRatio = Math.max(0.28, Math.min(0.78, dragStartSplitRatio.current + ratioDelta));
-    const nextHeight = Math.max(180, Math.min(1100, Math.round(dragStartStageHeight.current + deltaY)));
+    const stageContainer = centerStageRef.current?.closest<HTMLElement>('.ai-sister-focus-stage, .ai-sister-first-run');
+    const availableHeight = stageContainer?.parentElement?.clientHeight;
+    const nextHeight = clampFocusStageHeightToAvailable(dragStartStageHeight.current + deltaY, availableHeight);
     if (phase === 'move') {
       if (gridRef.current && !stageExpanded) {
         const leftPct = Math.round((panelsSwapped ? 1 - nextRatio : nextRatio) * 1000) / 10;
@@ -2191,7 +2220,7 @@ export default function App() {
     : undefined;
   const leftSplitPct = Math.round((panelsSwapped ? 1 - centerSplitRatio : centerSplitRatio) * 1000) / 10;
   const rightSplitPct = Math.round((100 - leftSplitPct) * 10) / 10;
-  const splitGridTemplateColumns = stageExpanded
+  const splitGridTemplateColumns = stageExpanded || chatExpanded
     ? 'minmax(0, 1fr)'
     : `minmax(0, ${leftSplitPct}%) 10px minmax(0, ${rightSplitPct}%)`;
 
@@ -2207,11 +2236,27 @@ export default function App() {
             </svg>
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-[14.5px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat@LongLou</h1>
-            <p className="truncate text-[11px] leading-tight text-[var(--app-muted)]">{activeSessionDisplayTitle}</p>
+            <h1 className="truncate text-[14.5px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAIChat</h1>
+            <p className="truncate text-[11px] leading-tight text-[var(--app-muted)]">LongHaiVuong Corporation™</p>
           </div>
         </div>
-        <button type="button" className="workbench-search-trigger flex h-9 min-w-[10rem] max-w-md flex-1 items-center gap-2 rounded-full border border-[var(--app-line)] bg-[var(--app-soft)] px-3.5 text-left text-xs text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-ink)]" onClick={() => setGlobalSearchOpen(true)} aria-keyshortcuts="Control+K Meta+K">
+        <div
+          className="workbench-experiment-marquee"
+          role="note"
+          aria-label={locale === 'vi' ? 'Bản thử nghiệm' : 'Beta test build'}
+        >
+          <span className="workbench-experiment-track" aria-hidden="true">
+            {Array.from(locale === 'vi' ? 'BẢN THỬ NGHIỆM' : 'BETA TEST BUILD').map((character, index) => (
+              <span
+                className={character === ' ' ? 'workbench-experiment-space' : 'workbench-experiment-letter'}
+                key={`${index}-${character}`}
+              >
+                {character === ' ' ? '\u00a0' : character}
+              </span>
+            ))}
+          </span>
+        </div>
+        <button type="button" className="workbench-search-trigger flex h-9 min-w-[10rem] max-w-2xl flex-1 items-center gap-2 rounded-full border border-[var(--app-line)] bg-[var(--app-soft)] px-3.5 text-left text-xs text-[var(--app-muted)] transition-colors hover:border-[var(--app-line-strong)] hover:text-[var(--app-ink)]" onClick={() => setGlobalSearchOpen(true)} aria-keyshortcuts="Control+K Meta+K">
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
           <span className="flex-1 truncate">{translate('search.placeholder')}</span>
           <kbd className="rounded-md border border-[var(--app-line)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums text-[var(--app-ink)]/80">Ctrl K</kbd>
@@ -2263,7 +2308,10 @@ export default function App() {
             className={`workbench-rail-btn ${stageExpanded ? 'is-active' : ''}`}
             aria-label={locale === 'vi' ? 'Phóng to AI WebView' : 'Expand AI WebView'}
             title={stageExpanded ? (locale === 'vi' ? 'Thu gọn AI WebView' : 'Restore Split View') : (locale === 'vi' ? 'Phóng to AI WebView' : 'Expand AI WebView')}
-            onClick={() => setStageExpanded((current) => !current)}
+            onClick={() => {
+              setChatExpanded(false);
+              setStageExpanded((current) => !current);
+            }}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
           </button>
@@ -2319,6 +2367,7 @@ export default function App() {
         {/* Edge 2b: Left Dock (Session Manager) */}
         <ConversationSidebar
           collapsed={!leftSidebarOpen}
+          width={leftSidebarWidth}
           sessions={sessions}
           activeSessionId={activeSessionId}
           disabled={isProcessing}
@@ -2342,6 +2391,17 @@ export default function App() {
           onRenameSession={renameConversationSession}
           onSwitchSession={() => setSessionSwitcherOpen(true)}
         />
+        {leftSidebarOpen ? (
+          <Resizer
+            label={locale === 'vi' ? 'Điều chỉnh độ rộng sidebar hội thoại' : 'Resize conversation sidebar'}
+            axis="x"
+            onDrag={dragLeftSidebar}
+            value={leftSidebarWidth}
+            min={MIN_LEFT_SIDEBAR_WIDTH}
+            max={MAX_LEFT_SIDEBAR_WIDTH}
+            className="workbench-left-sidebar-resizer"
+          />
+        ) : null}
 
         {/* Center Workbench Column + Bottom Tool Window */}
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
@@ -2350,6 +2410,7 @@ export default function App() {
             aria-label={translate('preset.catalog.aria')}
             className="workbench-workflow-shelf shrink-0 bg-[var(--app-page)] px-4 pt-3 pb-2"
           >
+            <AiSisterEnsembleCard />
             <PresetCatalog
               mode={mode}
               selectedPresetId={presetId}
@@ -2415,12 +2476,14 @@ export default function App() {
             {/* Center-Left Slot: AI WebView / AI Focus (or true viewport fullscreen when expanded) */}
             <div
               className={
-                stageExpanded
+                chatExpanded
+                  ? 'hidden'
+                  : stageExpanded
                   ? 'workbench-focus-fullscreen fixed inset-0 z-[60] flex min-h-0 flex-col bg-[var(--app-page)]'
                   : 'flex min-h-0 min-w-0 flex-col'
               }
               style={
-                stageExpanded
+                stageExpanded || chatExpanded
                   ? undefined
                   : {
                       gridColumn: panelsSwapped ? 3 : 1,
@@ -2463,14 +2526,17 @@ export default function App() {
                   openRightTool('providers');
                 }}
                 stageExpanded={stageExpanded}
-                onToggleStageExpanded={() => setStageExpanded((current) => !current)}
+                onToggleStageExpanded={() => {
+                  setChatExpanded(false);
+                  setStageExpanded((current) => !current);
+                }}
                 stageHeight={stageExpanded ? null : focusStageHeight}
                 onResizeStageCorner={resizeFocusStageCorner}
                 onResetStageSize={resetFocusStageSize}
               />
             </div>
 
-            {!stageExpanded ? (
+            {!stageExpanded && !chatExpanded ? (
               <div className="workbench-resizer-slot flex min-h-0 min-w-0 items-stretch justify-center" style={{ gridColumn: 2, gridRow: 1 }}>
                 <Resizer
                   label={translate('layout.resizeFocusPane')}
@@ -2487,14 +2553,14 @@ export default function App() {
             {!stageExpanded ? (
               <section
                 data-workspace-panel="chat"
-                className="workbench-pane ai-sister-conversation-workspace flex h-full min-h-0 min-w-0 flex-col overflow-hidden"
-                style={{
+                className={`workbench-pane ai-sister-conversation-workspace flex min-h-0 min-w-0 flex-col overflow-hidden ${chatExpanded ? 'workbench-chat-fullscreen fixed inset-0 z-[60] h-screen bg-[var(--app-page)]' : 'h-full'}`}
+                style={chatExpanded ? undefined : {
                   gridColumn: panelsSwapped ? 1 : 3,
                   gridRow: 1,
                 }}
               >
                 <div className="workbench-pane-header flex shrink-0 items-center justify-between gap-2 px-4 py-2">
-                  <div draggable className="flex min-w-0 cursor-grab items-center gap-2" onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('application/x-multi-ai-panel', 'chat'); }}>
+                  <div draggable={!chatExpanded} className="flex min-w-0 cursor-grab items-center gap-2" onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('application/x-multi-ai-panel', 'chat'); }}>
                     <h2 className="truncate text-[13px] font-semibold tracking-tight text-[var(--app-ink)]">{locale === 'vi' ? 'Hội thoại' : 'AI Chat'}</h2>
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--app-muted)]/60" aria-hidden="true" />
                     <span className="truncate text-xs text-[var(--app-muted)]">{presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}</span>
@@ -2510,6 +2576,23 @@ export default function App() {
                       <option value="user">{translate('conversation.filterUser')}</option>
                       {PROVIDERS.map((provider) => <option key={provider} value={provider}>{AI_PROVIDERS[provider].name}</option>)}
                     </select>
+                    <button
+                      type="button"
+                      className="workbench-btn !h-8 !w-8 !shrink-0 !rounded-lg !p-0"
+                      aria-label={chatExpanded ? (locale === 'vi' ? 'Thu nhỏ Hội thoại' : 'Restore AI Chat') : (locale === 'vi' ? 'Toàn màn hình Hội thoại' : 'Expand AI Chat')}
+                      aria-expanded={chatExpanded}
+                      title={chatExpanded ? (locale === 'vi' ? 'Thu nhỏ Hội thoại' : 'Restore AI Chat') : (locale === 'vi' ? 'Toàn màn hình Hội thoại' : 'Expand AI Chat')}
+                      onClick={() => {
+                        setStageExpanded(false);
+                        setChatExpanded((current) => !current);
+                      }}
+                    >
+                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {chatExpanded
+                          ? <path d="M5.5 2.5v3h-3M10.5 2.5v3h3M5.5 13.5v-3h-3M10.5 13.5v-3h3" />
+                          : <path d="M2.5 5.5v-3h3M13.5 5.5v-3h-3M2.5 10.5v3h3M13.5 10.5v3h-3" />}
+                      </svg>
+                    </button>
                   </div>
                 </div>
 
@@ -2560,16 +2643,37 @@ export default function App() {
                   </div>
                 ) : null}
 
-                <div
-                  ref={transcriptRef}
-                  id="messages"
-                  className="ai-sister-conversation-transcript min-h-0 flex-1 overflow-y-auto px-3 py-3"
-                  onScroll={(event) => {
-                    transcriptStickToEndRef.current = isTranscriptNearEnd(event.currentTarget);
-                    handleTranscriptScroll();
-                  }}
-                >
-                  <ChatArea messages={messages} locale={locale} states={states} filter={chatFilter} />
+                <div className="relative min-h-0 flex-1">
+                  <div
+                    ref={transcriptRef}
+                    id="messages"
+                    className="ai-sister-conversation-transcript h-full min-h-0 overflow-y-auto px-3 py-3"
+                    onScroll={(event) => {
+                      const atEnd = isTranscriptNearEnd(event.currentTarget);
+                      transcriptStickToEndRef.current = atEnd;
+                      setTranscriptAtEnd(atEnd);
+                      handleTranscriptScroll();
+                    }}
+                  >
+                    <ChatArea messages={messages} locale={locale} states={states} filter={chatFilter} />
+                  </div>
+                  {!transcriptAtEnd && messages.length > 0 ? (
+                    <button
+                      type="button"
+                      className="workbench-btn absolute bottom-4 right-5 z-10 !h-9 !w-9 !rounded-full !p-0 shadow-md"
+                      aria-label={locale === 'vi' ? 'Cuộn đến tin nhắn mới nhất' : 'Scroll to latest message'}
+                      title={locale === 'vi' ? 'Cuộn đến tin nhắn mới nhất' : 'Scroll to latest message'}
+                      onClick={() => {
+                        const container = transcriptRef.current;
+                        if (!container) return;
+                        transcriptStickToEndRef.current = true;
+                        setTranscriptAtEnd(true);
+                        scrollTranscriptToEnd(container, 'smooth');
+                      }}
+                    >
+                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v10M4.5 9 8 12.5 11.5 9" /></svg>
+                    </button>
+                  ) : null}
                 </div>
 
                 <div className="ai-sister-conversation-composer shrink-0 border-t border-[var(--app-line)] bg-[var(--app-surface)] px-3 py-2.5">
@@ -2654,7 +2758,7 @@ export default function App() {
       </div>
 
       {/* Edge 4b: Bottom Status Bar (26px) */}
-      <footer className="workbench-status-bar flex h-[26px] shrink-0 items-center justify-between gap-3 border-t border-[var(--app-line)] bg-[var(--app-surface)] px-3 text-[11.5px] text-[var(--app-muted)]" aria-label={locale === 'vi' ? 'Thanh trạng thái Workbench' : 'Workbench Status Bar'}>
+      <footer className="workbench-status-bar relative flex h-[26px] shrink-0 items-center justify-between gap-3 border-t border-[var(--app-line)] bg-[var(--app-surface)] px-3 text-[11.5px] text-[var(--app-muted)]" aria-label={locale === 'vi' ? 'Thanh trạng thái Workbench' : 'Workbench Status Bar'}>
         <div className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto">
           <button
             type="button"
@@ -2694,6 +2798,14 @@ export default function App() {
             </button>
           ) : null}
         </div>
+        <span
+          className="workbench-version-chip"
+          title={locale === 'vi' ? 'Phiên bản thử nghiệm beta' : 'Beta release version'}
+          aria-label={`${locale === 'vi' ? 'Phiên bản thử nghiệm beta' : 'Beta release version'}${runtimeAppVersion ? ` v${runtimeAppVersion}` : ''}`}
+        >
+          <span className="workbench-version-beta">BETA</span>
+          <span>{runtimeAppVersion ? `v${runtimeAppVersion}` : 'v…'}</span>
+        </span>
         <span
           className="max-w-[35%] shrink truncate pl-2 text-[11px] tabular-nums"
           title={activeSessionDisplayTitle}

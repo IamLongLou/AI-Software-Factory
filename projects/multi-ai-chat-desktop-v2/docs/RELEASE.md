@@ -19,13 +19,13 @@ build, just delete the draft (and the tag). Nothing is public until you publish.
 
 ## Version From Tag
 
-The release workflow runs only for `v*` tag pushes. It strips the leading `v` and injects that version into `package.json` and `src-tauri/tauri.conf.json` inside the CI checkout before `pnpm tauri build`.
+The release workflow runs only for `v*` tag pushes. It accepts stable versions (`X.Y.Z`) and prereleases using `-pre` or `-beta` suffixes, strips the leading `v`, and injects that version into `package.json` and `src-tauri/tauri.conf.json` inside the CI checkout before `pnpm tauri build`. Prereleases are created as GitHub drafts marked as prereleases; they are not published automatically.
 
-The repository keeps development metadata at `0.0.0`; release builds receive their real version from the tag:
+The current public-testing candidate is `1.9.9-beta.1`. To build it, a maintainer can push the matching tag; the workflow creates a reviewable draft release:
 
 ```sh
-git tag -a v1.0.1 -m "v1.0.1: fix macOS Gatekeeper packaging"
-git push origin v1.0.1
+git tag -a v1.9.9-beta.1 -m "v1.9.9-beta.1: public testing beta"
+git push origin v1.9.9-beta.1
 ```
 
 ## What CI Produces

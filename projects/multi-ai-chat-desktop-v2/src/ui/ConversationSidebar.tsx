@@ -14,9 +14,21 @@ export interface ConversationSidebarLabels {
   defaultTitle?: string;
 }
 
+function formatSessionUpdatedAt(updatedAt: number, locale: string): string {
+  const timestamp = Number.isFinite(updatedAt) ? updatedAt : Date.now();
+  const elapsedSeconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+  const relativeTime = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  if (elapsedSeconds < 60) return relativeTime.format(-elapsedSeconds, 'second');
+  const elapsedMinutes = Math.floor(elapsedSeconds / 60);
+  if (elapsedMinutes < 60) return relativeTime.format(-elapsedMinutes, 'minute');
+  const elapsedHours = Math.floor(elapsedMinutes / 60);
+  if (elapsedHours < 24) return relativeTime.format(-elapsedHours, 'hour');
+  return relativeTime.format(-Math.floor(elapsedHours / 24), 'day');
+}
+
 export function ConversationSidebar({
   collapsed,
-  width = 240,
+  width,
   sessions,
   activeSessionId,
   disabled,
@@ -30,7 +42,7 @@ export function ConversationSidebar({
   onSwitchSession,
 }: {
   collapsed: boolean;
-  width?: number;
+  width: number;
   sessions: readonly ConversationSession[];
   activeSessionId: string;
   disabled: boolean;
@@ -68,15 +80,15 @@ export function ConversationSidebar({
     <nav
       aria-label={labels.history}
       style={{ width: `${width}px` }}
-      className="ai-sister-session-sidebar workbench-left-dock flex h-full min-h-0 shrink-0 flex-col border-r border-[var(--app-line)] bg-[var(--app-surface)]"
+      className="ai-sister-session-sidebar workbench-session-sidebar workbench-left-dock flex h-full min-h-0 shrink-0 flex-col border-r border-[var(--app-line)] bg-[var(--app-surface)]"
     >
-      <div className="flex min-h-[46px] items-center justify-between gap-2 px-3.5 py-2">
-        <h2 className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[var(--app-ink)]">
+      <div className="workbench-session-header">
+        <h2 className="sr-only">
           {isVi ? 'Cuộc trò chuyện' : 'Conversations'}
         </h2>
         <button
           type="button"
-          className="workbench-icon-btn"
+          className="workbench-icon-btn workbench-session-toggle"
           aria-label={labels.toggle}
           title={labels.toggle}
           onClick={onToggle}
@@ -87,16 +99,16 @@ export function ConversationSidebar({
         </button>
       </div>
 
-      <div className="px-3 pt-0.5 pb-3">
+      <div className="workbench-session-new-wrap">
         <button
           type="button"
-          className="ai-sister-new-chat flex h-9 w-full items-center justify-center gap-1.5 border border-[var(--app-accent)] bg-[var(--app-accent)] px-3 text-[12.5px] font-semibold text-[var(--app-accent-ink)] transition-all hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[color-mix(in_srgb,var(--app-accent)_75%,transparent)] dark:bg-[var(--app-accent-soft)] dark:text-[var(--app-ink)] dark:hover:bg-[color-mix(in_srgb,var(--app-accent)_24%,transparent)]"
+          className="ai-sister-new-chat workbench-session-new-chat"
           onClick={onNewConversation}
           disabled={disabled}
           aria-label={labels.newConversation}
           title={labels.newConversation}
         >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 dark:text-[var(--app-accent)]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg viewBox="0 0 16 16" className="workbench-session-plus" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M8 3v10M3 8h10" />
           </svg>
           <span className="min-w-0 truncate">{isVi ? 'Cuộc trò chuyện mới' : labels.newConversation}</span>
@@ -104,28 +116,27 @@ export function ConversationSidebar({
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-3.5 pb-1.5">
-          <h3 className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
+        <div className="workbench-session-section-heading">
+          <h3 className="workbench-session-section-label">
             {isVi ? 'Gần đây' : 'Recent'}
           </h3>
-          <span className="text-[11px] font-semibold tabular-nums text-[var(--app-muted)]">{sessions.length}</span>
+          <span className="workbench-session-count">{sessions.length}</span>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-2">
+        <div className="workbench-session-list min-h-0 flex-1 overflow-y-auto">
           {sessions.length === 0 ? (
-            <div className="px-2 py-3 text-xs text-[var(--app-muted)]">{labels.empty}</div>
+            <div className="workbench-session-empty">{labels.empty}</div>
           ) : (
-            <ol className="space-y-1">
+            <ol className="workbench-session-items">
               {sessions.map((session) => {
                 const isActive = session.id === activeSessionId;
+                const sessionTitle = session.title === DEFAULT_CONVERSATION_SESSION_TITLE
+                  ? labels.defaultTitle ?? labels.newConversation
+                  : session.title;
                 return (
                   <li
                     key={session.id}
-                    className={`group flex items-center gap-0.5 rounded-xl border transition-colors ${
-                      isActive
-                        ? 'border-[color-mix(in_srgb,var(--app-accent)_40%,transparent)] bg-[var(--app-accent-soft)]'
-                        : 'border-transparent hover:bg-[var(--app-soft)]/75'
-                    }`}
+                    className={`workbench-session-row group${isActive ? ' is-active' : ''}`}
                   >
                     {editingSessionId === session.id ? (
                       <form
@@ -158,40 +169,28 @@ export function ConversationSidebar({
                       <>
                         <button
                           type="button"
-                          className="flex min-w-0 flex-1 items-start gap-2.5 rounded-xl px-2.5 py-2 text-left"
+                          className="workbench-session-item"
                           onClick={() => onSelectSession(session)}
                           disabled={disabled}
                           aria-current={isActive ? 'page' : undefined}
+                          title={sessionTitle}
                         >
-                          <svg
-                            viewBox="0 0 16 16"
-                            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[var(--app-accent)]' : 'text-[var(--app-muted)]/75'}`}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H6l-3 2.2V4.5Z" />
-                            <path d="M6 6.2h4M6 8.2h2.5" />
-                          </svg>
-                          <span className="min-w-0 flex-1">
-                            <span id={`session-${session.id}`} tabIndex={-1} className={`block truncate text-[12px] leading-snug ${isActive ? 'font-semibold text-[var(--app-ink)]' : 'font-medium text-[var(--app-ink)]/90'}`}>
-                              {session.title === DEFAULT_CONVERSATION_SESSION_TITLE ? labels.defaultTitle ?? labels.newConversation : session.title}
+                          <span className="workbench-session-icon" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+                              <path d="M4 5.2a2.2 2.2 0 0 1 2.2-2.2h7.6A2.2 2.2 0 0 1 16 5.2v5.6a2.2 2.2 0 0 1-2.2 2.2H8l-4 3v-4.1a2.2 2.2 0 0 1-1-1.9V5.2Z" fill="currentColor" />
+                              <path d="M7 6.5h6M7 9h4" fill="none" stroke="var(--app-surface)" strokeWidth="1.2" strokeLinecap="round" />
+                            </svg>
+                          </span>
+                          <span className="workbench-session-copy">
+                            <span id={`session-${session.id}`} tabIndex={-1} className="workbench-session-title">
+                              {sessionTitle}
                             </span>
-                            <span className="mt-0.5 block text-[10.5px] tabular-nums text-[var(--app-muted)]">
-                              {new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(session.updatedAt)}
+                            <span className="workbench-session-time">
+                              {formatSessionUpdatedAt(session.updatedAt, locale)}
                             </span>
                           </span>
                         </button>
-                        <div className={`flex shrink-0 items-center gap-0.5 pr-1 transition-opacity ${
-                          pendingDeleteId === session.id
-                            ? 'opacity-100'
-                            : isActive
-                              ? 'opacity-70 group-hover:opacity-100 group-focus-within:opacity-100'
-                              : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
-                        }`}>
+                        <div className={`workbench-session-actions${pendingDeleteId === session.id ? ' is-confirming' : ''}`}>
                           <button
                             type="button"
                             className="flex h-6 w-6 items-center justify-center rounded-md text-[var(--app-muted)] transition-colors hover:bg-[var(--app-soft)] hover:text-[var(--app-ink)] disabled:opacity-50"
@@ -245,7 +244,7 @@ export function ConversationSidebar({
         </div>
 
         {activeSession ? (
-          <div className="flex shrink-0 items-center justify-between gap-1 border-t border-[var(--app-line)] px-3 py-2 text-[11px] text-[var(--app-muted)]">
+          <div className="workbench-session-footer flex shrink-0 items-center justify-between gap-1 border-t border-[var(--app-line)] px-3 py-2 text-[11px] text-[var(--app-muted)]">
             <button
               type="button"
               className="workbench-btn-quiet !h-6 !px-1.5 text-[11px]"

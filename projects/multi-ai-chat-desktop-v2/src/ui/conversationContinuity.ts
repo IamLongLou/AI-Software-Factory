@@ -1,5 +1,5 @@
 import { AI_PROVIDERS } from '../../shared/constants';
-import type { AIProvider } from '../../shared/types';
+import type { AIProvider, ProviderState } from '../../shared/types';
 import { createUniqueSuffix } from './uniqueId';
 
 const MAX_REPLAY_MESSAGES = 16;
@@ -55,6 +55,10 @@ export interface ProviderSessionResetFailure {
   reason: unknown;
 }
 
+export function canResetProviderSession(state: Pick<ProviderState, 'webview' | 'login'>): boolean {
+  return state.webview === 'loaded' && state.login !== 'logged_out' && state.login !== 'blocked';
+}
+
 export class ProviderSessionResetError extends Error {
   readonly completedProviders: AIProvider[];
   readonly failures: ProviderSessionResetFailure[];
@@ -95,9 +99,9 @@ export async function ensureFreshProviderSessions(
 export function pendingProviderSessionResets(
   pending: ReadonlySet<AIProvider>,
   participants: readonly AIProvider[],
-  isLoaded: (provider: AIProvider) => boolean,
+  isEligible: (provider: AIProvider) => boolean,
 ): AIProvider[] {
-  return [...new Set(participants)].filter((provider) => pending.has(provider) && isLoaded(provider));
+  return [...new Set(participants)].filter((provider) => pending.has(provider) && isEligible(provider));
 }
 
 export function questionWithConversationContext(question: string, context?: string): string {

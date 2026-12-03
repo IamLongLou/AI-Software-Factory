@@ -1,4 +1,4 @@
-# MultiAIChat-LongLou
+# MultiAIChat
 
 **English** · Tiếng Việt (switch in Settings)
 

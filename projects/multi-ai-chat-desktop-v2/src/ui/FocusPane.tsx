@@ -217,8 +217,9 @@ export function FocusPane({
           {onToggleStageExpanded ? (
             <button
               type="button"
-              className="workbench-icon-btn"
+              className={`workbench-icon-btn ${effectiveStageExpanded ? 'workbench-stage-restore-btn' : ''}`}
               aria-pressed={effectiveStageExpanded}
+              aria-expanded={effectiveStageExpanded}
               aria-label={effectiveStageExpanded ? t('provider.collapseStage') : t('provider.expandStage')}
               title={effectiveStageExpanded ? `${t('provider.collapseStage')} (Esc)` : t('provider.expandStage')}
               onClick={onToggleStageExpanded}
@@ -230,6 +231,7 @@ export function FocusPane({
                   <path d="M2.5 6V3a.5.5 0 0 1 .5-.5h3M13.5 10v3a.5.5 0 0 1-.5.5h-3M10 2.5h3a.5.5 0 0 1 .5.5v3M6 13.5H3a.5.5 0 0 1-.5-.5v-3" />
                 )}
               </svg>
+              {effectiveStageExpanded ? <span>{t('provider.collapseStage')}</span> : null}
             </button>
           ) : null}
           {onSwapPanels && !effectiveStageExpanded ? (
@@ -475,7 +477,7 @@ function FirstRunPanel({
       ref={setCenterStageRef}
       aria-labelledby="first-run-title"
       className="ai-sister-first-run relative grid min-h-[160px] flex-1 place-items-center overflow-auto bg-[radial-gradient(ellipse_at_top,var(--app-accent-soft),transparent_68%)] p-6"
-      style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', flex: '0 0 auto' } : undefined}
+      style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', maxHeight: '100%', flex: '0 0 auto' } : undefined}
     >
       <div className="w-full max-w-md text-center">
         <div className="ai-sister-onboarding-star mx-auto grid h-10 w-10 place-items-center rounded-xl border border-[color-mix(in_srgb,var(--app-accent)_26%,var(--app-line))] bg-[var(--app-accent-soft)] text-[var(--app-accent)]" aria-hidden="true">
@@ -595,7 +597,7 @@ function FocusStage({
   return (
     <section
       className="ai-sister-focus-stage relative flex min-h-[160px] flex-1 flex-col overflow-hidden bg-transparent"
-      style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', flex: '0 0 auto' } : undefined}
+      style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', maxHeight: '100%', flex: '0 0 auto' } : undefined}
       onPointerDownCapture={() => onManualFocusControl(provider)}
     >
       <div className="flex min-h-[38px] items-center justify-between gap-2 border-b border-[var(--app-line)] bg-[var(--app-page)]/60 px-3.5 py-1 text-xs">

@@ -1,5 +1,5 @@
 import type { AIProvider, ChatMode, ProviderState, WorkflowPresetId } from '../../shared/types';
-import { AI_PROVIDERS, CHAT_MODES, DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
+import { AI_PROVIDERS, DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
 import { formatI18n, t } from '../i18n/t';
 import type { I18nKey } from '../i18n/keys';
 import type { Locale } from '../i18n/resolve';

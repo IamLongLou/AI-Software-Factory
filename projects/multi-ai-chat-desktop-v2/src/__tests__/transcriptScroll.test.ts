@@ -19,6 +19,13 @@ describe('transcript scrolling', () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 2_400, behavior: 'auto' });
   });
 
+  it('supports smooth scrolling when jumping back to the latest messages', () => {
+    const scrollTo = vi.fn();
+    scrollTranscriptToEnd({ scrollHeight: 2_400, scrollTop: 200, clientHeight: 600, scrollTo }, 'smooth');
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2_400, behavior: 'smooth' });
+  });
+
   const fakeBubble = (top = 0) => ({
     getBoundingClientRect: () => ({ top }),
     classList: { add: vi.fn(), remove: vi.fn() },

@@ -1146,6 +1146,14 @@ class InactiveSendOperationError extends Error {
       if (!inserted) throw new InputInjectionError('execCommand insertText returned false');
       el.dispatchEvent(new Event('input', { bubbles: true }));
       assertCanMutate();
+      if (!composerTextMatches(el, text)) {
+        el.replaceChildren();
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        el.appendChild(paragraph);
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+        assertCanMutate();
+      }
     }
   }
 

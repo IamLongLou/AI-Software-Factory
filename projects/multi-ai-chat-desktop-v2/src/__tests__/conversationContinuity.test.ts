@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
+import type { AIProvider, ProviderState } from '../../shared/types';
 import {
   buildConversationReplayContext,
+  canResetProviderSession,
   createActiveProviderResponse,
   createConversationMessageId,
   ensureFreshProviderSessions,
@@ -92,5 +94,26 @@ describe('conversation continuity', () => {
         (provider) => provider !== 'chatgpt',
       ),
     ).toEqual(['grok']);
+  });
+
+  it('does not block a new conversation on providers that are signed out or blocked', () => {
+    const pending = new Set<AIProvider>(['chatgpt', 'claude', 'gemini', 'grok']);
+    const states: Partial<Record<AIProvider, Pick<ProviderState, 'webview' | 'login'>>> = {
+      chatgpt: { webview: 'loaded', login: 'logged_in' },
+      claude: { webview: 'loaded', login: 'logged_out' },
+      gemini: { webview: 'loaded', login: 'blocked' },
+      grok: { webview: 'loaded', login: 'unknown' },
+    } as const;
+
+    expect(
+      pendingProviderSessionResets(
+        pending,
+        ['chatgpt', 'claude', 'gemini', 'grok'],
+        (provider) => {
+          const state = states[provider];
+          return state ? canResetProviderSession(state) : false;
+        },
+      ),
+    ).toEqual(['chatgpt', 'grok']);
   });
 });

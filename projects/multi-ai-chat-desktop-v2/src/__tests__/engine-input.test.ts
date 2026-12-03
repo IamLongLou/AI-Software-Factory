@@ -1022,19 +1022,60 @@ describe('injected engine input hardening', () => {
     expect(errorDone(env)).toBeUndefined();
   });
 
-  it('routes assertInputLanded failure through error-as-DONE', async () => {
+  it.each(['meta', 'perplexity'] as const)('repairs mismatched contenteditable text before sending to %s', async (provider) => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'contenteditable' });
+    env.input.setAttribute('contenteditable', 'true');
+    env.document.execCommandResult = true;
+    env.document.execCommandMutates = true;
+    const prompt = 'ê';
+    let corruptNextInput = true;
+    env.input.onDispatch = (event) => {
+      if (event.type === 'input' && corruptNextInput) {
+        corruptNextInput = false;
+        env.input.setVisibleText(`${prompt}unexpected`);
+      }
+    };
+    let submitted = '';
+    if (env.sendButton) {
+      env.sendButton.onClick = () => {
+        submitted = env.input.textContent;
+        env.input.setVisibleText('');
+      };
+    }
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, { provider });
+
+    send(handler, prompt, provider);
+    await flushMicrotasks();
+
+    expect(env.input.textContent).toBe(prompt);
+    expect(errorDone(env)).toBeUndefined();
+
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
+
+    expect(submitted).toBe(prompt);
+    expect(env.sendButton?.clickCount).toBe(1);
+  });
+
+  it('repairs an empty contenteditable when execCommand reports success without inserting text', async () => {
     vi.useFakeTimers();
     const env = createEnv({ inputKind: 'contenteditable' });
     env.document.execCommandResult = true;
     env.document.execCommandMutates = false;
+    if (env.sendButton) env.sendButton.onClick = () => env.input.setVisibleText('');
     const handler = await installEngine(env);
     dispatchAdapter(handler);
 
     send(handler, 'hello');
     await flushMicrotasks();
 
-    expect(errorDone(env)?.payload).toBe('[Error: grok input injection failed: default left editor empty after injection]');
-    expect(env.sendButton?.clickCount).toBe(0);
+    expect(env.input.textContent).toBe('hello');
+    expect(errorDone(env)).toBeUndefined();
+
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
+
+    expect(env.sendButton?.clickCount).toBe(1);
   });
 
   it('routes execCommand injection failure through error-as-DONE', async () => {

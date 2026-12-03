@@ -59,6 +59,7 @@ function harness(
 ) {
   // Retain the parent hooks across renders; child components use React's SSR hooks.
   let actionState: unknown;
+  const headerMenu = { current: null as HTMLDivElement | null };
   const generation = { current: 0 };
   const reportInFlight = { current: false };
   const reloadInFlight = { current: new Set<AIProvider>() };
@@ -93,12 +94,19 @@ function harness(
       if (!mounted) updatesAfterUnmount();
       actionState = next;
     }]);
-    vi.mocked(useRef).mockReturnValueOnce(generation).mockReturnValueOnce(reportInFlight).mockReturnValueOnce(reloadInFlight).mockReturnValueOnce(loginInFlight);
+    vi.mocked(useState).mockReturnValueOnce([false, vi.fn()]);
+    vi.mocked(useRef)
+      .mockReturnValueOnce(headerMenu)
+      .mockReturnValueOnce(generation)
+      .mockReturnValueOnce(reportInFlight)
+      .mockReturnValueOnce(reloadInFlight)
+      .mockReturnValueOnce(loginInFlight);
     vi.mocked(useEffect).mockImplementationOnce((effect) => {
       if (effectRan) return;
       effectRan = true;
       cleanup = effect() || undefined;
     });
+    vi.mocked(useEffect).mockImplementationOnce(() => undefined);
     const tree = FocusPane({
       centeredProvider: provider, states,
       presentation: { ...defaultPresentation(), [provider]: 'center' },

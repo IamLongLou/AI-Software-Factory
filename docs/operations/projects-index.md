@@ -6,7 +6,7 @@ Mọi sản phẩm, prototype và thử nghiệm nằm dưới `projects/<projec
 
 | Project ID | Tên | Vai trò | Trạng thái |
 |---|---|---|---|
-| `multi-ai-chat-desktop` | Multi-AI Chat Desktop | Desktop workbench đa AI của Factory | Source import đang chờ review PR; xem [PROJECT_STATE](../../projects/multi-ai-chat-desktop/PROJECT_STATE.md) |
+| `multi-ai-chat-desktop` | Multi-AI Chat Desktop | Desktop workbench đa AI của Factory | Source import merged; UI được cập nhật theo hướng IDE; xem [PROJECT_STATE](../../projects/multi-ai-chat-desktop/PROJECT_STATE.md) |
 | `telegram-auto-backup` | Telegram Auto Backup – Desktop Edition | Case study đầu tiên | Technical Spike chờ PO approval; xem [PROJECT_STATE](../../projects/telegram-auto-backup/PROJECT_STATE.md) |
 
 ## Cấu trúc khuyến nghị

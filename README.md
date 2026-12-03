@@ -1,38 +1,40 @@
 # AI Software Factory
 
-**Desktop workbench phát triển phần mềm do PO điều hành.** Nền tảng chính: [Multi-AI Chat Desktop](https://github.com/TED-H-com/multi-ai-chat-desktop), mở rộng để điều phối nghiên cứu, Builder, GitHub, IDE Agents và SDLC.
+**AI Software Factory là repository định hướng và lưu trữ các dự án; MultiAiChat@LongLou là công cụ chính để phối hợp AI và khởi động quy trình phát triển sản phẩm.**
 
-## Định hướng
+## Hướng phát triển hiện tại
 
-- Một workbench xuyên suốt **5 tầng**; không tạo năm ứng dụng rời.
-- Tái sử dụng Multi-AI Chat Desktop; chỉ xây module/connector còn thiếu.
-- AI Web tư vấn và phản biện; Builder tạo prototype; IDE Agents thực thi code.
-- GitHub lưu source, decision đã duyệt, task và evidence chuẩn.
-- PO kiểm soát scope, dữ liệu, quyền, chi phí, acceptance, merge và release.
+Dùng chính MultiAiChat@LongLou làm trung tâm:
 
-## Năm tầng
+1. Người dùng nhập yêu cầu và dữ liệu dự án.
+2. Chọn các AI WebView/provider đã tích hợp.
+3. Phân công nhiệm vụ riêng cho từng AI.
+4. MultiAiChat điều phối, thu thập phản hồi và tổng hợp.
+5. Tạo tài liệu/artefact như DOCX, Markdown, đặc tả, thiết kế, kế hoạch và file dự án.
+6. Người dùng chọn nơi bàn giao: thư mục local hoặc repository GitHub.
+7. Mở dự án/tài liệu bằng IntelliJ IDEA hoặc VS Code; tiếp tục phát triển với AI coding assistant có sẵn trong IDE.
+8. Build, run, test và đưa kết quả trở lại MultiAiChat để cải tiến.
 
-1. **Idea & SRC:** intake, research, NotebookLM và evidence.
-2. **AI Advisory Council:** nhiều AI Web phân tích, debate và tổng hợp.
-3. **Builder:** Google AI Studio Build hoặc công cụ phù hợp.
-4. **Platform Enablement:** Project Viewer, GitHub/IDE connectors, workspace và security.
-5. **AI Organization & SDLC:** Agent Workforce, coding, QA, rework và delivery.
+**Không còn mô hình kiến trúc 5 tầng. Không xây Builder/Orchestrator tách rời hoặc IDE riêng.** Tận dụng ứng dụng và workflow hiện có; chỉ phát triển các chức năng còn thiếu.
 
-[Kiến trúc Workbench](docs/architecture/multi-ai-chat-workbench.md) · [Factory Architecture](docs/architecture/factory-architecture.md) · [Factory State](docs/operations/factory-state.md).
+Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md).
 
 ## Repository
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `docs/architecture/` | Kiến trúc 5 tầng và Workbench |
-| `docs/operations/` | Workflow, state, handoff và memory |
-| `docs/research/` | Nghiên cứu/candidate chưa mặc nhiên được duyệt |
-| `projects/<id>/` | Source, docs, test và state riêng từng project |
+| `projects/` | Source code và tài liệu của các dự án hiện có |
+| `docs/product-development-workflow.md` | Workflow phát triển sản phẩm mới |
+| `docs/operations/` | Chỉ dẫn vận hành còn hiệu lực và danh mục dự án |
 
-Bắt đầu: [Documentation Index](docs/README.md) → [AI Context](AI_CONTEXT.md) → [Factory State](docs/operations/factory-state.md).
+## Project hiện có
 
-## Git và phê duyệt
+- [MultiAiChat@LongLou](projects/multi-ai-chat-desktop/README.md) — ứng dụng desktop Tauri 2, React/TypeScript, Rust; các AI provider được tích hợp qua WebView.
+- Các project khác được giữ nguyên trong `projects/`; xem [Projects Index](docs/operations/projects-index.md).
 
-Mọi thay đổi vào `main` qua branch/PR và PO approval. Không commit secret, private transcript hoặc dữ liệu người dùng thật. Không auto-merge, release hay deploy.
+## Nguyên tắc thay đổi
 
-**Repository:** `IamLongLou/AI-Software-Factory` · **Visibility:** Public.
+- Giữ nguyên source code, lịch sử Git, cấu hình build và kiểm thử của các project.
+- Không ghi trực tiếp lên `main`; thay đổi được đưa qua branch/PR.
+- Repository public không chứa credential, cookie, token, session, dữ liệu cá nhân hoặc transcript riêng.
+- Không tuyên bố tích hợp IDE/GitHub automation đã hoạt động nếu chưa kiểm chứng.

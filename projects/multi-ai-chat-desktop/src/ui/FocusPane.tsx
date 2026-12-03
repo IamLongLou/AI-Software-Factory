@@ -474,7 +474,7 @@ function FirstRunPanel({
     <section
       ref={setCenterStageRef}
       aria-labelledby="first-run-title"
-      className="ai-sister-first-run relative grid min-h-[180px] flex-1 place-items-center overflow-auto bg-[radial-gradient(ellipse_at_top,var(--app-accent-soft),transparent_68%)] p-6"
+      className="ai-sister-first-run relative grid min-h-[160px] flex-1 place-items-center overflow-auto bg-[radial-gradient(ellipse_at_top,var(--app-accent-soft),transparent_68%)] p-6"
       style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', flex: '0 0 auto' } : undefined}
     >
       <div className="w-full max-w-md text-center">
@@ -594,7 +594,7 @@ function FocusStage({
 
   return (
     <section
-      className="ai-sister-focus-stage relative flex min-h-[180px] flex-1 flex-col overflow-hidden bg-transparent"
+      className="ai-sister-focus-stage relative flex min-h-[160px] flex-1 flex-col overflow-hidden bg-transparent"
       style={stageHeight ? { height: `${stageHeight}px`, minHeight: '180px', flex: '0 0 auto' } : undefined}
       onPointerDownCapture={() => onManualFocusControl(provider)}
     >

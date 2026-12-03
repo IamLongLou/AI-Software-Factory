@@ -1,10 +1,10 @@
 # AI Software Factory
 
-**AI Software Factory là repository định hướng và lưu trữ các dự án; MultiAiChat@LongLou là công cụ chính để phối hợp AI và khởi động quy trình phát triển sản phẩm.**
+**AI Software Factory là repository định hướng và lưu trữ các dự án; MultiAiChat là công cụ chính để phối hợp AI và khởi động quy trình phát triển sản phẩm.**
 
 ## Hướng phát triển hiện tại
 
-Dùng chính MultiAiChat@LongLou làm trung tâm:
+Dùng chính MultiAiChat làm trung tâm:
 
 1. Người dùng nhập yêu cầu và dữ liệu dự án.
 2. Chọn các AI WebView/provider đã tích hợp.

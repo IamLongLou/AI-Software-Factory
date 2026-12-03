@@ -22,6 +22,7 @@ interface ElementProps {
   hidden?: boolean;
   onClick?: () => void;
   role?: string;
+  title?: string;
   'aria-describedby'?: string;
   'aria-label'?: string;
   'aria-pressed'?: boolean;
@@ -70,6 +71,7 @@ describe('N4 preset catalog', () => {
       mode: 'free',
       onSelectPreset: vi.fn(),
       locale,
+      layout: 'compact',
       selectedProviders: [...DEFAULT_FREE_TARGET_PROVIDERS],
     });
     const cardButtons = findAllElements(
@@ -83,12 +85,13 @@ describe('N4 preset catalog', () => {
       const card = cardButtons.find((button) => textOf(button).includes(t(preset.displayNameKey, locale)));
       expect(card).toBeTruthy();
       if (!preset.metaKey) throw new Error(`Missing meta key for ${preset.id}`);
-      const meta = preset.id === 'brainstorm'
-        ? locale === 'vi'
-          ? '12 vòng · 4 AI · 48 đóng góp · 5 giai đoạn'
-          : '12 rounds · 4 AIs · 48 contributions · 5 phases'
-        : t(preset.metaKey, locale);
-      expect(textOf(card)).toContain(meta);
+      const estimatedMinutes = Math.ceil(preset.estMinutes * DEFAULT_FREE_TARGET_PROVIDERS.length / 4);
+      const eta = preset.id === 'free'
+        ? locale === 'vi' ? '<1p' : '<1m'
+        : preset.id === 'brainstorm'
+          ? `~${estimatedMinutes}-${estimatedMinutes * 2}${locale === 'vi' ? 'p' : 'm'}`
+          : `~${estimatedMinutes}${locale === 'vi' ? 'p' : 'm'}`;
+      expect(propsOf(card!).title).toContain(`(${eta})`);
       expect(textOf(card)).not.toContain(t(preset.descriptionKey, locale));
       expect(textOf(card)).not.toContain(t(preset.costLabelKey, locale));
       expect(textOf(card)).not.toContain('RAM');
@@ -106,7 +109,7 @@ describe('N4 preset catalog', () => {
     expect(t('mode.consult.name', 'vi')).toBe('Xin Ý kiến');
     expect(t('mode.debate.name', 'vi')).toBe('Tranh Luận');
     expect(t('mode.coding.name', 'vi')).toBe('Viết Code');
-    expect(t('mode.roundtable.name', 'vi')).toBe('Bàn m.éo');
+    expect(t('mode.roundtable.name', 'vi')).toBe('Bàn tròn');
     expect(t('preset.brainstorm.displayName', 'vi')).toBe('Lên ý tưởng');
     expect(infoButtons).toHaveLength(PRESET_CATALOG.length);
 
@@ -199,13 +202,10 @@ describe('N4 preset catalog', () => {
     );
 
     expect(html).toContain('grid-cols-2');
-    expect(html).toContain('min-h-12');
+    expect(html).toContain('min-h-[4.25rem]');
   });
 
-  it.each([
-    ['en', 'Select at least 2 AIs'],
-    ['vi', 'Chọn ít nhất 2 AI'],
-  ] as const)('shows the Consult participant minimum in %s', (locale, expected) => {
+  it.each(['en', 'vi'] as const)('shows the Consult participant minimum in %s', (locale) => {
     const states = Object.fromEntries(
       DEFAULT_FREE_TARGET_PROVIDERS.map((provider) => [
         provider,
@@ -223,7 +223,7 @@ describe('N4 preset catalog', () => {
       />,
     );
 
-    expect(html).toContain(expected);
+    expect(html).toContain(formatI18n(t('input.modeNotReady', locale), { remaining: 1 }));
   });
 
   it('shows live readiness before the user selects a workflow', () => {

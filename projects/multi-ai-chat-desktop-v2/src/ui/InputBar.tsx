@@ -293,10 +293,12 @@ export function InputBar({
             {isSubmitting ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
             ) : (
-              <span className="sr-only">{isSubmitting ? t('input.preparing', locale) : t('input.send', locale)}</span>
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M8 12.5V3.5M4 7.5 8 3.5l4 4" />
-              </svg>
+              <>
+                <span className="sr-only">{isSubmitting ? t('input.preparing', locale) : t('input.send', locale)}</span>
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M8 12.5V3.5M4 7.5 8 3.5l4 4" />
+                </svg>
+              </>
             )}
           </button>
         </div>

@@ -15,7 +15,7 @@ describe('M4c share export helpers', () => {
     const mode = 'debate';
     const { content, title } = buildMarkdown([], mode, fixedDate);
 
-    expect(title).toBe(`MultiAIChat-LongLou — ${CHAT_MODES[mode].icon} ${CHAT_MODES[mode].name}`);
+    expect(title).toBe(`MultiAIChat — ${CHAT_MODES[mode].icon} ${CHAT_MODES[mode].name}`);
     expect(content.split('\n')[0]).toBe(`# ${title}`);
     expect(content).toContain('> Exported: ');
     expect(content).toContain('> Exported (UTC): 2026-07-04T13:45:07.000Z');
@@ -57,9 +57,9 @@ describe('M4c share export helpers', () => {
     const preset = { id: 'brainstorm', icon: '✨', name: 'Brainstorm' };
     const { content, title } = buildMarkdown([], 'free', fixedDate, { preset });
 
-    expect(title).toBe('MultiAIChat-LongLou — ✨ Brainstorm');
-    expect(content.split('\n')[0]).toBe('# MultiAIChat-LongLou — ✨ Brainstorm');
-    expect(exportFilename('free', fixedDate, preset.id)).toBe('multiaichat-longlou-brainstorm-2026-07-04-13-45-07.md');
+    expect(title).toBe('MultiAIChat — ✨ Brainstorm');
+    expect(content.split('\n')[0]).toBe('# MultiAIChat — ✨ Brainstorm');
+    expect(exportFilename('free', fixedDate, preset.id)).toBe('multiaichat-brainstorm-2026-07-04-13-45-07.md');
   });
 
   it('renders app, workflow, snapshot, timing, and adapter provenance', () => {
@@ -95,7 +95,7 @@ describe('M4c share export helpers', () => {
   });
 
   it('builds deterministic markdown filenames from ISO timestamps', () => {
-    expect(exportFilename('debate', fixedDate)).toBe('multiaichat-longlou-debate-2026-07-04-13-45-07.md');
+    expect(exportFilename('debate', fixedDate)).toBe('multiaichat-debate-2026-07-04-13-45-07.md');
   });
 });
 

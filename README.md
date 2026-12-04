@@ -21,7 +21,7 @@ Dùng chính MultiAiChat làm trung tâm:
 
 **Quyền riêng tư mạng:** định hướng dùng VPN full-tunnel ở cấp Windows để bảo vệ đường truyền cho mọi workflow chạy cục bộ. Proton VPN Free là lựa chọn khuyến nghị ban đầu, không phải dependency bắt buộc; Network Privacy Manager trong ứng dụng chỉ đọc trạng thái và cảnh báo, không quản lý VPN. VPN không thay thế Egress Gateway/MEM-007 và không bao phủ executor chạy trên cloud. Xem [System-wide Network Privacy](docs/architecture/system-wide-network-privacy.md).
 
-Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md) · [Cloudflare Code Mode Integration](docs/architecture/cloudflare-code-mode-integration.md) · [Sổ tay công nghệ](docs/guides/technology-handbook.md).
+Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md) · [Cloudflare Code Mode Integration](docs/architecture/cloudflare-code-mode-integration.md) · [Tổng quan công nghệ và kiến trúc](docs/guides/technology-handbook.md).
 
 ## Repository
 

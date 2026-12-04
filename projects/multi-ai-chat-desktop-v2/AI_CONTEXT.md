@@ -22,8 +22,6 @@ Phân biệt tính năng đã có với định hướng sản phẩm. Source hi
 
 Nền tảng kỹ thuật tiếp tục tận dụng codebase hiện có: Multi-AI Chat, WebView/providers, adapter và workflow. Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
 
-Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
-
 ## 3. Bảo mật và dữ liệu
 
 - Không commit password, API key, token, cookie, profile WebView, transcript thật, debug bundle hoặc dữ liệu người dùng.

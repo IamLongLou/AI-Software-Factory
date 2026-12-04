@@ -4,17 +4,18 @@ Repository `IamLongLou/AI-Software-Factory` là nơi lưu tài liệu định h�
 
 ## Hướng sản phẩm hiện tại
 
-**MultiAiChat@LongLou là công cụ chính để điều phối quá trình phát triển sản phẩm bằng nhiều AI.** Workflow chuẩn nằm tại [docs/product-development-workflow.md](docs/product-development-workflow.md).
+**DevForge là định hướng sản phẩm: nền tảng phát triển phần mềm tích hợp AI, với thông điệp “Tri thức là tài sản chung của nhân loại”.** Multi-AI Chat là codebase/phân hệ nền tảng hiện có; các nhóm năng lực định hướng gồm Multi-AI Chat, Developer Workflows và Software Building. Workflow phối hợp AI hiện hành nằm tại [docs/product-development-workflow.md](docs/product-development-workflow.md).
 
-Luồng: người dùng nhập yêu cầu → chọn các AI WebView/provider đã tích hợp → giao nhiệm vụ riêng → điều phối và thu thập phản hồi → tổng hợp/đối chiếu → tạo tài liệu và artefact → bàn giao vào local folder hoặc GitHub → mở bằng IntelliJ IDEA/VS Code → dùng AI assistant trong IDE để phát triển → build/run/test → đưa kết quả về MultiAiChat để cải tiến.
+Luồng hiện có: người dùng nhập yêu cầu → chọn các AI WebView/provider đã tích hợp → giao nhiệm vụ riêng → điều phối và thu thập phản hồi → tổng hợp/đối chiếu → tạo tài liệu và artefact → bàn giao vào local folder hoặc GitHub → mở bằng IntelliJ IDEA/VS Code → dùng AI assistant trong IDE để phát triển → build/run/test → đưa kết quả về DevForge để cải tiến. Đây là mô tả workflow hiện hành; không hàm ý mọi bước bàn giao và IDE đã được triển khai.
 
 ## Nguyên tắc làm việc
 
-- Tận dụng MultiAiChat hiện có: WebView/providers, workflow modes, cơ chế gửi/nhận, UI và persistence. Không viết lại các phần đã có nếu không có yêu cầu cụ thể.
+- Tận dụng codebase Multi-AI Chat hiện có trong DevForge: WebView/providers, workflow modes, cơ chế gửi/nhận, UI và persistence. Không viết lại các phần đã có nếu không có yêu cầu cụ thể.
 - Không dùng mô hình 5 tầng hoặc các quy trình cũ làm kiến trúc hiện hành.
-- Không dựng một Builder, Factory Orchestrator hoặc IDE riêng để thay thế MultiAiChat và IDE người dùng đang sử dụng.
+- Không dựng một Builder, Factory Orchestrator hoặc IDE riêng để thay thế các năng lực hiện có và IDE người dùng đang sử dụng.
 - MCP được hỗ trợ khi một tích hợp cần giao thức này; mỗi connector phải có capability và phạm vi quyền rõ ràng.
 - Người dùng chọn AI, giao nhiệm vụ, kiểm tra kết quả và quyết định nơi bàn giao.
+- Phân biệt năng lực đã triển khai với định hướng tương lai; Website UI Clone hiện là workflow đề xuất, chưa tích hợp.
 - Giữ phản hồi gốc và nguồn gốc của từng kết quả; bản tổng hợp phải thể hiện mâu thuẫn, thiếu sót và nội dung chưa xác minh.
 - Phân biệt ý tưởng, đề xuất, quyết định đã chấp thuận và khả năng đã được kiểm chứng.
 - Mọi tích hợp local filesystem, GitHub write, IDE launch/control, terminal, build/run/test cần PoC thực tế và quyền rõ ràng. Không giả định WebView AI tự có quyền truy cập máy hoặc IDE.

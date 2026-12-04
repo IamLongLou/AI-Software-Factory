@@ -4,7 +4,7 @@ Mỗi thư mục con là một project độc lập; source, dependency, build, 
 
 ## Danh mục
 - [MultiAiChat@LongLou](Du-an-mau/README.md) — project gốc, ID `multi-ai-chat-desktop`; thư mục được đổi tên nhưng giữ source lineage.
-- [MultiAIChat Desktop V2](multi-ai-chat-desktop-v2/README.md) — project V2 riêng, ID `multi-ai-chat-desktop-v2`.
+- [DevForge](multi-ai-chat-desktop-v2/README.md) — nền tảng phát triển phần mềm tích hợp AI; codebase V2 hiện tại, ID `multi-ai-chat-desktop-v2`.
 - [Telegram Auto Backup](telegram-auto-backup/README.md) — case study đầu tiên.
 
 ## Quy tắc

@@ -14,6 +14,7 @@ Bản đồ điều hướng hiện hành sau khi thay mô hình kiến trúc t�
 | [Product Workbench Architecture](../architecture/multi-ai-chat-workbench.md) | Vai trò MultiAiChat và các nhóm năng lực |
 | [Factory Architecture](../architecture/factory-architecture.md) | Tóm tắt kiến trúc hiện hành |
 | [System-wide Network Privacy](../architecture/system-wide-network-privacy.md) | VPN full-tunnel cấp Windows, Network Privacy Manager, Proton VPN Free và ranh giới bảo vệ mạng |
+| [Browser Automation & Web Capture Research](../research/browser-automation-and-web-capture.md) | So sánh Ui.Vision RPA và PrprprWarp, phương án PoC, license, giới hạn và bảo mật |
 
 ## Project
 

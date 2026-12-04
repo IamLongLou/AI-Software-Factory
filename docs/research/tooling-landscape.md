@@ -1,6 +1,6 @@
 # Tooling Landscape — AI Software Factory
 
-**Cập nhật:** 2026-12-02 · **Vai trò:** danh mục công cụ, candidate và trạng thái xác minh.  
+**Cập nhật:** 2026-12-05 · **Vai trò:** danh mục công cụ, candidate và trạng thái xác minh.  
 **Định hướng nền tảng:** Multi-AI Chat Desktop làm Workbench trung tâm; xem [Workbench Architecture](../architecture/multi-ai-chat-workbench.md).
 
 ## 1. Nền tảng chính
@@ -38,6 +38,15 @@ Provider lineup upstream và Factory council khác nhau. Cần PoC từng adapte
 
 LangGraph/Paperclip đã được chọn trong MEM-016/017; định hướng Workbench mới yêu cầu đánh giá lại mức cần thiết và phần trùng lặp. Không mặc định cài hoặc xây thêm framework.
 
+## 3.1. Browser automation và web capture
+
+| Candidate | Vai trò | License | Trạng thái |
+|---|---|---|---|
+| [Ui.Vision RPA](https://github.com/A9T9/RPA) | Browser macro, OCR/image recognition, AI-assisted authoring và MCP bridge | Dual license: AGPLv3 / commercial | Candidate cho PoC; không nhúng/fork trước khi rà soát license |
+| [PrprprWarp](https://github.com/StarsailsClover/PrprprWarp) | Capture DOM, response assets, route graph, React hints và offline mirror | MIT | Candidate cho PoC; capture route đã truy cập, không tự crawl route chưa ghé |
+
+Hai công cụ bổ trợ nhau: Ui.Vision điều khiển luồng browser; PrprprWarp thu thập trạng thái và tài nguyên của các trang được truy cập. Chưa có benchmark trên SciSpace, chưa được chọn làm dependency của MultiAiChat. Xem [Browser Automation & Web Capture Research](browser-automation-and-web-capture.md) để biết capability, giới hạn, bảo mật, license và tiêu chí PoC.
+
 ## 4. Tầng 4–5: readiness và security
 
 Tầng 4 kiểm kê OS/IDE/SDK/Git/build tools; chuẩn bị Project Viewer, connectors, workspace, runtime, logging và Gateway. Tầng 5 sở hữu SDLC và product execution.
@@ -63,6 +72,7 @@ Mọi local action tuân MEM-007: workspace isolation, Gateway-only execution, R
 5. SDLC workflow, QA/rework, recovery và approval.
 6. Paperclip/LangGraph capability gap analysis.
 7. Gateway/security tests và PO-approved pilot.
+8. Browser automation/web capture PoC trên website public hoặc tài khoản test, có action allowlist và privacy review.
 
 Không tạo API key, bật billing, cài tool, cấp quyền hoặc chạy production chỉ bởi tài liệu này.
 

@@ -13,16 +13,7 @@ Bản đồ điều hướng hiện hành sau khi thay mô hình kiến trúc t�
 | [Projects Index](../operations/projects-index.md) | Danh mục project trong monorepo |
 | [Product Workbench Architecture](../architecture/multi-ai-chat-workbench.md) | Vai trò MultiAiChat và các nhóm năng lực |
 | [Factory Architecture](../architecture/factory-architecture.md) | Tóm tắt kiến trúc hiện hành |
-| [Cloudflare Code Mode Integration](../architecture/cloudflare-code-mode-integration.md) | Quyết định Option B, MCP/connector boundary, executor, Gateway, bảo mật và POC |
 | [System-wide Network Privacy](../architecture/system-wide-network-privacy.md) | VPN full-tunnel cấp Windows, Network Privacy Manager, Proton VPN Free và ranh giới bảo vệ mạng |
-
-## MultiAiChat@LongLou V2 — media workflows
-
-| File | Vai trò |
-|---|---|
-| [Shared Media Processing Architecture](../../projects/multi-ai-chat-desktop-v2/docs/MEDIA_PROCESSING_ARCHITECTURE.md) | Kiến trúc media dùng chung: extraction, processing, job lifecycle, artifacts và security |
-| [Video Downloader Workflow](../../projects/multi-ai-chat-desktop-v2/docs/VIDEO_DOWNLOADER_WORKFLOW.md) | Định hướng tải video/audio về local, định dạng và tiến trình |
-| [Video Analysis Workflow](../../projects/multi-ai-chat-desktop-v2/docs/VIDEO_ANALYSIS_WORKFLOW.md) | Định hướng subtitles, transcript, ASR và phân tích video |
 
 ## Project
 

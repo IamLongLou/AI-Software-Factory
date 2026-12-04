@@ -19,7 +19,6 @@ Khi VPN full-tunnel đang kết nối, không bật split tunneling hoặc loạ
 - AI Provider WebView: ChatGPT, Claude, Gemini, DeepSeek và các provider khác.
 - API, MCP và Universal Tool Connector chạy cục bộ.
 - GitHub và các dịch vụ Internet được workflow gọi từ máy.
-- Media workflow, downloader, yt-dlp, FFmpeg và các tiến trình cục bộ khác khi chúng sử dụng network stack của Windows.
 
 Việc này không yêu cầu từng workflow tự triển khai VPN. Ứng dụng không được giả định mọi traffic đã được bảo vệ chỉ vì phát hiện thấy một VPN adapter.
 
@@ -31,8 +30,8 @@ VPN bảo vệ đường truyền giữa thiết bị và VPN exit server; nó k
 - Nhà cung cấp VPN trở thành bên trung gian mạng và có thể nhìn thấy metadata/đích kết nối tại điểm thoát; cần đánh giá chính sách, bảo mật và mức độ tin cậy của nhà cung cấp.
 - AI provider, GitHub, website/API đích vẫn nhận nội dung, tài khoản, request và dữ liệu mà người dùng gửi cho họ.
 - VPN không thay thế HTTPS/TLS, mã hóa dữ liệu đầu cuối, bảo vệ tài khoản, quản lý secret hoặc quyền truy cập.
-- VPN chạy trên Windows **không bao phủ** Code Mode/Worker/agent thực thi trên Cloudflare hoặc máy chủ từ xa. Môi trường cloud phải có chính sách egress và bảo vệ riêng.
-- VPN không thay thế Egress Gateway của Media. VPN là lớp bảo vệ đường truyền tới VPN provider; Egress Gateway + network enforcement là lớp kiểm soát đích đến, chống SSRF và chống tiến trình tải media kết nối trực tiếp để bypass Gateway.
+- VPN chạy trên Windows **không bao phủ** dịch vụ hoặc tiến trình thực thi trên máy chủ từ xa. Mỗi môi trường từ xa cần chính sách egress và bảo vệ riêng.
+- VPN không thay thế chính sách kiểm soát outbound hoặc quyền thực thi của ứng dụng. VPN bảo vệ đường truyền tới VPN provider, không xác thực đích đến hay ngăn một tiến trình vượt qua policy riêng của ứng dụng.
 
 ## 4. Tích hợp trong MultiAiChat
 
@@ -74,10 +73,9 @@ Giữ riêng hai lớp bảo vệ:
 | Lớp | Mục tiêu |
 |---|---|
 | System VPN | Mã hóa đường truyền từ Windows tới VPN exit; giảm khả năng Wi-Fi/ISP quan sát hoạt động mạng trực tiếp |
-| Egress Gateway + network enforcement | Kiểm soát hostname/IP/redirect và ép tiến trình media đi qua Gateway; ngăn outbound bypass và SSRF |
 | Execution Gateway / MEM-007 | Quyền thực thi, workspace isolation, approval, audit, pause/stop/revoke và recovery |
 
-Không được dùng Proton VPN hoặc một VPN khác làm lý do bỏ Egress Gateway, network enforcement hay MEM-007. Ngược lại, Egress Gateway cũng không thay VPN toàn hệ thống nếu mục tiêu là bảo vệ đường truyền của tất cả workflow.
+Không được dùng Proton VPN hoặc một VPN khác làm lý do bỏ các biện pháp kiểm soát outbound và quyền thực thi cần thiết. VPN bảo vệ đường truyền nhưng không thay thế policy enforcement hoặc MEM-007.
 
 ## 7. Tiêu chí chấp nhận trước khi coi là đã tích hợp
 

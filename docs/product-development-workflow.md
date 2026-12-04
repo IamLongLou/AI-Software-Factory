@@ -1,6 +1,6 @@
 # Multi-AI Product Development Workflow
 
-**Trạng thái:** Hướng phát triển do Product Owner xác định ngày 2026-12-03; Code Mode được chọn làm định hướng kiến trúc ngày 2026-12-04. Đây là định hướng; các tích hợp và tự động hóa phải được PoC trước khi tuyên bố đã hoạt động.
+**Trạng thái:** Workflow phát triển sản phẩm hiện hành; các tích hợp và tự động hóa phải được PoC trước khi tuyên bố đã hoạt động.
 
 ## Mục tiêu
 
@@ -13,20 +13,19 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 1. **User Input** — Người dùng tạo yêu cầu/dự án, nhập mục tiêu, bối cảnh, dữ liệu, phạm vi và ràng buộc.
 2. **AI & Task Assignment** — Người dùng chọn các mô hình AI hiện có trong workspace và giao nhiệm vụ cụ thể cho từng AI. Mỗi nhiệm vụ có mục tiêu, đầu vào, đầu ra mong muốn và quan hệ phụ thuộc nếu có.
 3. **Multi-AI Execution** — MultiAiChat điều phối các AI qua WebView/adapters và workflow hiện có; theo dõi trạng thái, giữ nguyên phản hồi gốc và nhận biết lỗi/thiếu phản hồi. Có thể chạy song song hoặc theo thứ tự phù hợp.
-4. **Tool Orchestration (optional Code Mode)** — Khi tác vụ cần phối hợp nhiều công cụ, workflow có thể dùng Code Mode SDK/runtime phía sau connector boundary để AI sinh code điều phối các typed tools được cấp. MCP vẫn là giao thức connector; direct MCP tiếp tục dùng cho công cụ nhỏ/chuyên biệt. Code Mode không thay workflow engine và không tự cấp quyền.
-5. **Collect & Consolidate** — Thu thập câu trả lời, tài liệu, đề xuất, nội dung thiết kế và artefact từ từng AI/nhiệm vụ. Tổng hợp, đối chiếu mâu thuẫn, chỉ ra phần thiếu/chưa xác minh; phân biệt nội dung gốc, suy luận, đề xuất và nội dung người dùng chấp thuận.
-6. **Document & Artifact Output** — Tạo bộ đầu ra có cấu trúc, có thể gồm DOCX/Markdown, yêu cầu, đặc tả sản phẩm, kiến trúc, UI/UX, kế hoạch triển khai, test plan, source hoặc file hỗ trợ. Không mặc định mọi dự án đều cần mọi tài liệu.
-7. **Project Handoff** — Người dùng chọn đích bàn giao: thư mục local, repository GitHub mới hoặc repository hiện có. Hiển thị trước danh sách file/thay đổi và đích ghi. Không ghi đè, push, commit hay thay đổi branch từ một thao tác mơ hồ; yêu cầu xác nhận rõ khi có tác động lên repository.
-8. **IDE Development** — Người dùng mở project/tài liệu trong IDE như IntelliJ IDEA hoặc VS Code. AI coding assistant sẵn có trong IDE được dùng để đọc đặc tả, triển khai code, sửa lỗi và phát triển tiếp. MultiAiChat không giả định WebView AI tự có quyền truy cập filesystem hoặc điều khiển IDE.
-9. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
-10. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
+4. **Collect & Consolidate** — Thu thập câu trả lời, tài liệu, đề xuất, nội dung thiết kế và artefact từ từng AI/nhiệm vụ. Tổng hợp, đối chiếu mâu thuẫn, chỉ ra phần thiếu/chưa xác minh; phân biệt nội dung gốc, suy luận, đề xuất và nội dung người dùng chấp thuận.
+5. **Document & Artifact Output** — Tạo bộ đầu ra có cấu trúc, có thể gồm DOCX/Markdown, yêu cầu, đặc tả sản phẩm, kiến trúc, UI/UX, kế hoạch triển khai, test plan, source hoặc file hỗ trợ. Không mặc định mọi dự án đều cần mọi tài liệu.
+6. **Project Handoff** — Người dùng chọn đích bàn giao: thư mục local, repository GitHub mới hoặc repository hiện có. Hiển thị trước danh sách file/thay đổi và đích ghi. Không ghi đè, push, commit hay thay đổi branch từ một thao tác mơ hồ; yêu cầu xác nhận rõ khi có tác động lên repository.
+7. **IDE Development** — Người dùng mở project/tài liệu trong IDE như IntelliJ IDEA hoặc VS Code. AI coding assistant sẵn có trong IDE được dùng để đọc đặc tả, triển khai code, sửa lỗi và phát triển tiếp. MultiAiChat không giả định WebView AI tự có quyền truy cập filesystem hoặc điều khiển IDE.
+8. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
+9. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
 
 ## Bảo vệ quyền riêng tư mạng
 
 - Dùng VPN full-tunnel cấp hệ điều hành Windows làm lớp bảo vệ đường truyền dùng chung cho mọi workflow chạy cục bộ; không tạo VPN riêng cho từng workflow.
 - Proton VPN Free là lựa chọn ban đầu theo định hướng không phát sinh phí định kỳ, không phải dependency bắt buộc. Người dùng cài/cấu hình VPN độc lập; ứng dụng không bundle client, lưu credential hoặc tự thay đổi cấu hình mạng.
 - Network Privacy Manager là thành phần dùng chung, provider-neutral, mặc định chỉ đọc trạng thái VPN/route và cảnh báo. Không kết luận full-tunnel chỉ từ sự tồn tại của VPN adapter; trạng thái không xác minh được phải là Unknown.
-- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và media process chạy local sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ Worker/agent chạy trên cloud; cloud egress phải được bảo vệ riêng.
+- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và media process chạy local sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ dịch vụ hoặc tiến trình chạy trên hạ tầng từ xa; từng môi trường cần chính sách egress và bảo vệ riêng.
 - VPN không thay thế HTTPS, bảo vệ tài khoản, Egress Gateway, network enforcement hoặc MEM-007. VPN bảo vệ đường truyền tới VPN exit; Egress Gateway vẫn kiểm soát đích đến và chống bypass/SSRF.
 - Cho phép người dùng bật chính sách Require VPN để cảnh báo/chặn workflow local khi trạng thái không đạt điều kiện. Không tự bật chính sách này hoặc làm gián đoạn workflow ngoài lựa chọn của người dùng.
 - Chi tiết cấu hình, giới hạn, tiêu chí xác minh và lộ trình tại [System-wide Network Privacy](architecture/system-wide-network-privacy.md).
@@ -39,8 +38,6 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 | AI WebView/providers hiện có | Nghiên cứu, phân tích, thiết kế, phản biện và tạo nội dung theo nhiệm vụ |
 | Workflow Engine | Quản lý luồng công việc, task/run state và trải nghiệm người dùng hiện có |
 | Universal Tool Connector | Kết nối MCP, API và agent adapters bằng typed capabilities |
-| Code Mode Runtime (optional) | Điều phối nhiều typed tool calls bằng code sinh trong sandbox |
-| Executor | Thực thi code trong môi trường cô lập, có giới hạn; Cloudflare Dynamic Workers là ứng viên POC |
 | Execution Gateway | Enforce authorization từng operation, approval, audit, giới hạn tài nguyên, pause/cancel/revoke |
 | System VPN | Mã hóa đường truyền Internet của máy Windows cho các workflow chạy cục bộ |
 | Network Privacy Manager | Đọc trạng thái VPN/route, cảnh báo và thực hiện Privacy Preflight theo chính sách người dùng |
@@ -57,10 +54,10 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 - **Traceable outputs:** mỗi phần tổng hợp phải truy ngược được về AI/nhiệm vụ/phản hồi nguồn; không làm mất câu trả lời gốc.
 - **No false consensus:** phát hiện và thể hiện mâu thuẫn; không tự biến nhiều ý kiến khác nhau thành một kết luận giả.
 - **Human-controlled handoff:** xem trước nội dung và đích đến trước khi ghi file/push Git.
-- **MCP-compatible:** MCP vẫn được giữ; Code Mode là lớp tùy chọn phía trên connector, không phải giao thức thay thế.
-- **Least privilege:** code sinh chỉ gọi typed connector được inject; không có arbitrary network, shell, filesystem hoặc credential trực tiếp.
+- **Tool protocol support:** MCP được hỗ trợ khi một tích hợp cần giao thức này; connector phải dùng typed capabilities và phạm vi quyền rõ ràng.
+- **Least privilege:** mỗi connector chỉ nhận capability và phạm vi tài nguyên cần thiết cho operation hiện tại.
 - **Gateway-enforced:** Gateway xác thực từng operation; approval phải gắn với đúng user/workspace/task/run, kế hoạch, tham số và target. Thay đổi đáng kể phải xin duyệt lại.
-- **Cloud/local separation:** Cloudflare Worker không có quyền mặc định vào Windows, IntelliJ, terminal hoặc local Git workspace. Local execution cần trusted local Gateway/Agent riêng.
+- **Local execution boundary:** workflow không mặc định có quyền truy cập Windows, IntelliJ, terminal hoặc local Git workspace. Mọi tích hợp local cần quyền rõ ràng và kiểm thử riêng.
 - **MEM-007:** chưa cho local process/filesystem/IDE execution đến khi có workspace isolation, gateway-only execution, least privilege, approval, audit, pause/stop/revoke và recovery.
 - **System network privacy:** VPN full-tunnel là lớp bảo vệ đường truyền ở cấp OS; không phải Egress Gateway và không cấp thêm quyền thực thi.
 - **Capability honesty:** mọi khả năng kết nối, tự động ghi file, mở IDE, chạy lệnh hoặc lấy kết quả phải được PoC trên môi trường thật. Nếu chưa xác minh thì ghi rõ là chưa triển khai/chưa xác minh.
@@ -74,7 +71,6 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 3. Consolidation workspace: xem từng kết quả, so sánh, xử lý mâu thuẫn và tạo bản tổng hợp.
 4. Document/artifact generation: xuất DOCX/Markdown và các file dự án phù hợp.
 5. Universal Tool Connector: typed adapters cho MCP, API và agent runtime.
-6. Optional Code Mode: khám phá và phối hợp tool calls trong sandbox; giữ direct MCP fallback.
 7. Execution Gateway: policy enforcement, approval, audit, quotas, timeout, cancellation và revocation.
 8. Project destination: chọn local folder hoặc GitHub repo/branch, xem trước file thay đổi.
 9. IDE handoff: mở đúng project/thư mục/tài liệu trong IDE; xác minh phương thức tích hợp trên IntelliJ và VS Code.
@@ -83,7 +79,7 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 
 ## Phạm vi chưa được mặc định
 
-Code Mode SDK, Cloudflare Dynamic Worker, MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access, GitHub write và Network Privacy Manager chưa được xem là đã triển khai. Cần POC riêng về API maturity, security, cost, limits, failure handling và fallback. Cloudflare-specific executor phải nằm sau executor interface để có thể thay thế; direct MCP vẫn hoạt động khi Code Mode tắt.
+MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access, GitHub write và Network Privacy Manager chưa được xem là đã triển khai. Cần POC riêng về tính trưởng thành của API, quyền hạn, chi phí, giới hạn và xử lý lỗi.
 
 ## Tiêu chí hoàn thành một vòng phát triển
 
@@ -94,4 +90,3 @@ Code Mode SDK, Cloudflare Dynamic Worker, MCP/API adapters, Execution Gateway, l
 - Bàn giao đúng thư mục/repository/branch mà người dùng chọn.
 - Mở được project trong IDE mục tiêu và tiếp tục làm việc bằng AI assistant trong IDE.
 - Có thể chạy thử, ghi nhận kết quả và quay lại workspace để cải tiến.
-- Nếu bật Code Mode, mọi tool operation phải qua connector và Gateway; test được quyền hạn, approval, audit, cancellation, limits và direct-MCP fallback.

@@ -13,7 +13,6 @@ This snapshot describes code currently present in this project. The initial-desi
 - **Workflow runtime:** six built-in graphs are registered in `src/workflow/graph/` (Free, Debate, Consult, Coding, Roundtable and Brainstorm). They represent five `ChatMode` values plus the Brainstorm preset; the shipped graph sequences are fixed, while participants follow the selected targets.
 - **Provider bridge:** `injected/bootstrap.ts` and `injected/engine.ts` run in allowed provider pages. The control pane sends commands through the host boundary; provider responses are collected using callback-pull, while native title events are hints rather than completion evidence (`src/bridge/pull.ts`).
 - **Native services and local state:** `src-tauri/src/` owns WebView lifecycle, settings, snapshots, checkpoints, adapter refresh and native commands. Provider sessions and app state remain local; no model API-key integration is part of this edition.
-- **Media workflow status:** Video Downloader and Video Analysis are documented proposals only. Their specifications and the shared media architecture do not mean media extraction, transcription or analysis is implemented in this source tree.
 
 The repository-level product-development workflow is a direction for future development, not evidence that project handoff, GitHub writes, IDE control or build/run/test feedback is already implemented in this desktop app.
 

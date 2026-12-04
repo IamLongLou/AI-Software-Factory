@@ -21,6 +21,16 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 9. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
 10. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
 
+## Bảo vệ quyền riêng tư mạng
+
+- Dùng VPN full-tunnel cấp hệ điều hành Windows làm lớp bảo vệ đường truyền dùng chung cho mọi workflow chạy cục bộ; không tạo VPN riêng cho từng workflow.
+- Proton VPN Free là lựa chọn ban đầu theo định hướng không phát sinh phí định kỳ, không phải dependency bắt buộc. Người dùng cài/cấu hình VPN độc lập; ứng dụng không bundle client, lưu credential hoặc tự thay đổi cấu hình mạng.
+- Network Privacy Manager là thành phần dùng chung, provider-neutral, mặc định chỉ đọc trạng thái VPN/route và cảnh báo. Không kết luận full-tunnel chỉ từ sự tồn tại của VPN adapter; trạng thái không xác minh được phải là Unknown.
+- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và media process chạy local sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ Worker/agent chạy trên cloud; cloud egress phải được bảo vệ riêng.
+- VPN không thay thế HTTPS, bảo vệ tài khoản, Egress Gateway, network enforcement hoặc MEM-007. VPN bảo vệ đường truyền tới VPN exit; Egress Gateway vẫn kiểm soát đích đến và chống bypass/SSRF.
+- Cho phép người dùng bật chính sách Require VPN để cảnh báo/chặn workflow local khi trạng thái không đạt điều kiện. Không tự bật chính sách này hoặc làm gián đoạn workflow ngoài lựa chọn của người dùng.
+- Chi tiết cấu hình, giới hạn, tiêu chí xác minh và lộ trình tại [System-wide Network Privacy](architecture/system-wide-network-privacy.md).
+
 ## Vai trò của các thành phần
 
 | Thành phần | Vai trò |
@@ -32,6 +42,8 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 | Code Mode Runtime (optional) | Điều phối nhiều typed tool calls bằng code sinh trong sandbox |
 | Executor | Thực thi code trong môi trường cô lập, có giới hạn; Cloudflare Dynamic Workers là ứng viên POC |
 | Execution Gateway | Enforce authorization từng operation, approval, audit, giới hạn tài nguyên, pause/cancel/revoke |
+| System VPN | Mã hóa đường truyền Internet của máy Windows cho các workflow chạy cục bộ |
+| Network Privacy Manager | Đọc trạng thái VPN/route, cảnh báo và thực hiện Privacy Preflight theo chính sách người dùng |
 | Collector & Consolidator | Lưu phản hồi theo từng AI/nhiệm vụ, đối chiếu và tạo đầu ra hợp nhất |
 | Document/Artifact output | Tài liệu và file có thể kiểm tra, chỉnh sửa, xuất hoặc bàn giao |
 | Local folder / GitHub | Nơi lưu dự án, tài liệu, source và lịch sử phiên bản |
@@ -50,6 +62,7 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 - **Gateway-enforced:** Gateway xác thực từng operation; approval phải gắn với đúng user/workspace/task/run, kế hoạch, tham số và target. Thay đổi đáng kể phải xin duyệt lại.
 - **Cloud/local separation:** Cloudflare Worker không có quyền mặc định vào Windows, IntelliJ, terminal hoặc local Git workspace. Local execution cần trusted local Gateway/Agent riêng.
 - **MEM-007:** chưa cho local process/filesystem/IDE execution đến khi có workspace isolation, gateway-only execution, least privilege, approval, audit, pause/stop/revoke và recovery.
+- **System network privacy:** VPN full-tunnel là lớp bảo vệ đường truyền ở cấp OS; không phải Egress Gateway và không cấp thêm quyền thực thi.
 - **Capability honesty:** mọi khả năng kết nối, tự động ghi file, mở IDE, chạy lệnh hoặc lấy kết quả phải được PoC trên môi trường thật. Nếu chưa xác minh thì ghi rõ là chưa triển khai/chưa xác minh.
 - **Keep project code intact:** thay đổi định hướng Factory không được xóa, di chuyển hoặc viết lại source code của các project đang có.
 - **Security:** không đưa credential, cookie, token, session secret, dữ liệu cá nhân hoặc transcript riêng vào repository public. Tôn trọng quyền truy cập và điều khoản của từng AI provider.
@@ -66,10 +79,11 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 8. Project destination: chọn local folder hoặc GitHub repo/branch, xem trước file thay đổi.
 9. IDE handoff: mở đúng project/thư mục/tài liệu trong IDE; xác minh phương thức tích hợp trên IntelliJ và VS Code.
 10. Feedback import: đưa kết quả build/test, lỗi và diff trở lại workspace.
+11. Network Privacy Manager: hiển thị trạng thái VPN/route, cảnh báo và Privacy Preflight theo lựa chọn của người dùng.
 
 ## Phạm vi chưa được mặc định
 
-Code Mode SDK, Cloudflare Dynamic Worker, MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access và GitHub write chưa được xem là đã triển khai. Cần POC riêng về API maturity, security, cost, limits, failure handling và fallback. Cloudflare-specific executor phải nằm sau executor interface để có thể thay thế; direct MCP vẫn hoạt động khi Code Mode tắt.
+Code Mode SDK, Cloudflare Dynamic Worker, MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access, GitHub write và Network Privacy Manager chưa được xem là đã triển khai. Cần POC riêng về API maturity, security, cost, limits, failure handling và fallback. Cloudflare-specific executor phải nằm sau executor interface để có thể thay thế; direct MCP vẫn hoạt động khi Code Mode tắt.
 
 ## Tiêu chí hoàn thành một vòng phát triển
 

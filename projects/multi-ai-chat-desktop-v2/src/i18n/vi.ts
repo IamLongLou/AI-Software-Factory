@@ -133,7 +133,7 @@ export const vi: Record<I18nKey, string> = {
   'input.modeNotReady': 'Cần kết nối thêm {remaining} AI để dùng chế độ này',
   'input.modeRequiresTwoProviders': 'Tham vấn cần ít nhất hai kết nối AI được chọn và sẵn sàng',
   'input.preparing': 'Đang kiểm tra…',
-  'input.preparingSession': 'Đang chuẩn bị phiên AI mới…',
+  'input.preparingSession': 'AI đang tải phiên mới; tin nhắn sẽ được gửi khi sẵn sàng…',
   'input.sessionResetFailed': 'Không thể tạo phiên AI mới. Chưa gửi nội dung nào; vui lòng thử lại.',
   'input.sendFailed': 'Không thể bắt đầu gửi tin nhắn. Vui lòng thử lại.',
   'input.reading': 'Đang đọc…',

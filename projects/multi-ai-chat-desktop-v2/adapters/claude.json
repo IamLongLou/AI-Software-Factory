@@ -1,11 +1,11 @@
 {
   "$schema": "./schema.json",
   "schemaVersion": 1,
-  "adapterVersion": 5,
+  "adapterVersion": 6,
   "provider": "claude",
   "displayName": "Claude",
   "urls": {
-    "app": "https://claude.ai",
+    "app": "https://claude.ai/new",
     "login": "https://claude.ai/login",
     "match": ["claude.ai/*"],
     "ssoMatch": ["auth.anthropic.com/*", "accounts.google.com/*", "gsi.google.com/*", "https://www.google.com/accounts", "accounts.google.com.tw/*"]

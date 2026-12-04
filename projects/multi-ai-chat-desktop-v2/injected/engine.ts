@@ -281,6 +281,10 @@ class InactiveSendOperationError extends Error {
 
   let adapter: AdapterConfig | undefined;
   let statusInterval: number | undefined;
+  let statusMutationTimer: number | undefined;
+  let lastReportedStatusSignature: string | undefined;
+  let statusObserver: MutationObserver | undefined;
+  let statusObserverPending = false;
   let responseTimeout: number | undefined;
   let finishResponseTimeout: number | undefined;
   let checkDoneInterval: number | undefined;
@@ -394,8 +398,12 @@ class InactiveSendOperationError extends Error {
     adapter = next;
     state.adapterVersion = next.adapterVersion;
     if (statusInterval !== undefined) window.clearInterval(statusInterval);
+    if (statusMutationTimer !== undefined) window.clearTimeout(statusMutationTimer);
+    statusMutationTimer = undefined;
+    lastReportedStatusSignature = undefined;
     reportStatus();
     statusInterval = window.setInterval(reportStatus, timing('statusIntervalMs', 10_000));
+    observeProviderStatus();
     observeResponses();
   }
 
@@ -536,7 +544,7 @@ class InactiveSendOperationError extends Error {
     return false;
   }
 
-  function reportStatus() {
+  function reportStatus(force = true) {
     if (!adapter) {
       bridge.emit({ v: 1, action: 'STATUS_REPORT', payload: { dom: 'unknown', bootId: bridge.bootId } });
       return;
@@ -560,11 +568,46 @@ class InactiveSendOperationError extends Error {
     } else if (adapter.provider === 'gemini' && location.hostname === 'gemini.google.com') {
       login = 'blocked';
     }
+    const thinking = isGenerating();
+    const signature = `${login}:${thinking}`;
+    if (!force && signature === lastReportedStatusSignature) return;
+    lastReportedStatusSignature = signature;
     bridge.emit({
       v: 1,
       action: 'STATUS_REPORT',
       provider: adapter.provider,
-      payload: { dom: 'ready', login, thinking: isGenerating(), bootId: bridge.bootId },
+      payload: { dom: 'ready', login, thinking, bootId: bridge.bootId },
+    });
+  }
+
+  function scheduleStatusReport() {
+    if (!adapter || statusMutationTimer !== undefined) return;
+    statusMutationTimer = window.setTimeout(() => {
+      statusMutationTimer = undefined;
+      reportStatus(false);
+    }, 250);
+  }
+
+  function observeProviderStatus() {
+    if (statusObserver) return;
+    const body = document.body;
+    if (!body) {
+      if (!statusObserverPending) {
+        statusObserverPending = true;
+        document.addEventListener('DOMContentLoaded', () => {
+          statusObserverPending = false;
+          observeProviderStatus();
+        }, { once: true });
+      }
+      return;
+    }
+    statusObserver = new MutationObserver(scheduleStatusReport);
+    statusObserver.observe(body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['aria-label', 'class', 'data-testid', 'disabled', 'hidden', 'inert', 'style'],
     });
   }
 

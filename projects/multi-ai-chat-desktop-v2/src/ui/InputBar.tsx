@@ -23,6 +23,7 @@ export function InputBar({
   sendBlocked = false,
   blockedMessage,
   isProcessing,
+  preparingSession = false,
   locale = 'en',
 }: {
   onSend: (text: string) => boolean | void | Promise<boolean | void>;
@@ -31,6 +32,7 @@ export function InputBar({
   sendBlocked?: boolean;
   blockedMessage?: string;
   isProcessing: boolean;
+  preparingSession?: boolean;
   locale?: Locale;
 }) {
   const [text, setText] = useState('');
@@ -259,6 +261,12 @@ export function InputBar({
 
       <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-1">
         <div className="flex min-w-0 items-center gap-2">
+          {preparingSession ? (
+            <span role="status" className="inline-flex min-w-0 items-center gap-1.5 text-xs text-[var(--app-muted)]">
+              <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+              <span className="truncate">{t('input.preparingSession', locale)}</span>
+            </span>
+          ) : null}
           <button
             type="button"
             className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--app-line)] bg-[var(--app-surface)] dark:bg-[var(--app-page)]/65 px-3 text-xs font-medium text-[var(--app-ink)] transition-colors hover:border-[var(--app-line-strong)] hover:bg-[var(--app-soft)] disabled:cursor-not-allowed disabled:opacity-50"

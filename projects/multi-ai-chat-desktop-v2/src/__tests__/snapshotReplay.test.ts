@@ -14,7 +14,7 @@ import { host } from '../host';
 import { resetCancelState } from '../workflow/cancel';
 import { executeGraph, workflowGraphs } from '../workflow/graph';
 import { resetWorkflowRuntimeForTests } from '../workflow/runtime';
-import { createResponseLanguagePolicy, prependResponseLanguagePolicy } from '../workflow/responseLanguage';
+import { createResponseLanguagePolicy } from '../workflow/responseLanguage';
 import { flushSessionCheckpointForTests, resetSessionCheckpointForTests } from '../workflow/sessionCheckpoint';
 import { getLastSnapshot, resetSnapshotRecorderForTests } from '../workflow/snapshot/recorder';
 import {
@@ -296,9 +296,14 @@ describe('snapshot replay', () => {
     });
   });
 
-  it('applies the current response-language policy when replaying without changing the snapshot schema', async () => {
+  it('does not send the current response-language policy when replaying', async () => {
     const currentPolicy = createResponseLanguagePolicy('auto', 'en');
     const snapshot = buildSnapshot();
+    const sentPrompts: string[] = [];
+    vi.mocked(host.provider.send).mockImplementation(async (provider, prompt) => {
+      sentPrompts.push(prompt);
+      publishBridgeMessage(done(provider));
+    });
 
     await expect(replaySnapshot({ snapshot }, { responseLanguagePolicy: currentPolicy })).resolves.toMatchObject({ ok: true });
 
@@ -312,15 +317,25 @@ describe('snapshot replay', () => {
       },
       { onSnapshotComplete: undefined },
     );
+    expect(sentPrompts.length).toBeGreaterThan(0);
+    expect(sentPrompts.every((prompt) => !prompt.includes('<response-language-policy'))).toBe(true);
   });
 
-  it('restores a retained prompt policy before falling back to the current replay setting', async () => {
+  it('does not re-send a retained prompt policy when replaying a legacy snapshot', async () => {
     const retainedPolicy = createResponseLanguagePolicy('auto', 'vi');
     const currentPolicy = createResponseLanguagePolicy('auto', 'en');
+    const sentPrompts: string[] = [];
+    vi.mocked(host.provider.send).mockImplementation(async (provider, prompt) => {
+      sentPrompts.push(prompt);
+      publishBridgeMessage(done(provider));
+    });
     const snapshot = buildSnapshot({
       steps: [
         step('pro', {
-          input: inlineRef(prependResponseLanguagePolicy(PROMPTS.debate.pro('clean replay question'), retainedPolicy)),
+          input: inlineRef([
+            `<response-language-policy version="${retainedPolicy.version}" setting="${retainedPolicy.setting}" interface-locale="${retainedPolicy.interfaceLocale}">`,
+            PROMPTS.debate.pro('clean replay question'),
+          ].join('\n\n')),
         }),
       ],
     });
@@ -338,6 +353,8 @@ describe('snapshot replay', () => {
       },
       { onSnapshotComplete: undefined },
     );
+    expect(sentPrompts.length).toBeGreaterThan(0);
+    expect(sentPrompts.every((prompt) => !prompt.includes('<response-language-policy'))).toBe(true);
   });
 
   it('accepts caller-supplied questions for metadata-only snapshots and executes with derived roles', async () => {

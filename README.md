@@ -19,6 +19,8 @@ Dùng chính MultiAiChat làm trung tâm:
 
 **Không còn mô hình kiến trúc 5 tầng. Không xây Builder/Orchestrator tách rời hoặc IDE riêng.** Tận dụng ứng dụng và workflow hiện có; chỉ phát triển các chức năng còn thiếu.
 
+**Quyền riêng tư mạng:** định hướng dùng VPN full-tunnel ở cấp Windows để bảo vệ đường truyền cho mọi workflow chạy cục bộ. Proton VPN Free là lựa chọn khuyến nghị ban đầu, không phải dependency bắt buộc; Network Privacy Manager trong ứng dụng chỉ đọc trạng thái và cảnh báo, không quản lý VPN. VPN không thay thế Egress Gateway/MEM-007 và không bao phủ executor chạy trên cloud. Xem [System-wide Network Privacy](docs/architecture/system-wide-network-privacy.md).
+
 Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md) · [Cloudflare Code Mode Integration](docs/architecture/cloudflare-code-mode-integration.md).
 
 ## Repository
@@ -28,6 +30,7 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 | `projects/` | Source code và tài liệu của các dự án hiện có |
 | `docs/product-development-workflow.md` | Workflow phát triển sản phẩm mới |
 | `docs/architecture/cloudflare-code-mode-integration.md` | Định hướng tích hợp Code Mode, connector, executor và Gateway |
+| `docs/architecture/system-wide-network-privacy.md` | Định hướng VPN toàn hệ thống, Network Privacy Manager và ranh giới bảo vệ mạng |
 | `docs/operations/` | Chỉ dẫn vận hành còn hiệu lực và danh mục dự án |
 
 ## Project hiện có

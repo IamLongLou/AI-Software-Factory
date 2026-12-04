@@ -14,6 +14,7 @@ Bản đồ điều hướng hiện hành sau khi thay mô hình kiến trúc t�
 | [Product Workbench Architecture](../architecture/multi-ai-chat-workbench.md) | Vai trò MultiAiChat và các nhóm năng lực |
 | [Factory Architecture](../architecture/factory-architecture.md) | Tóm tắt kiến trúc hiện hành |
 | [Cloudflare Code Mode Integration](../architecture/cloudflare-code-mode-integration.md) | Quyết định Option B, MCP/connector boundary, executor, Gateway, bảo mật và POC |
+| [System-wide Network Privacy](../architecture/system-wide-network-privacy.md) | VPN full-tunnel cấp Windows, Network Privacy Manager, Proton VPN Free và ranh giới bảo vệ mạng |
 
 ## MultiAiChat@LongLou V2 — media workflows
 

@@ -1,45 +1,28 @@
-# AI Coordination — Factory
+# AI Coordination
 
-Thư mục này chứa workflow, handoff, template và memory dùng chung. Source/task state riêng nằm trong projects.
+Thư mục này lưu tài liệu phối hợp AI dùng chung ở cấp repository: workflow tham chiếu, handoff templates, memory/bridge records, ghi chú provider, changelog và mẫu review. Trạng thái và tài liệu riêng của từng sản phẩm nằm trong `projects/`.
 
-## Mô hình hiện hành
+## Workflow
 
-**Multi-AI Chat Desktop** là workbench trung tâm cho năm tầng. AI Web tư vấn; Builder tạo prototype; IDE Agents thực thi; GitHub lưu source/evidence; PO duyệt.
+[Product Development Workflow](../../product-development-workflow.md) là nguồn chuẩn cho quy trình phát triển sản phẩm. [AI_WORKFLOW.md](AI_WORKFLOW.md) là bản tóm tắt thao tác; không định nghĩa pipeline hoặc số vòng/model cố định.
 
-- **Tầng 1:** Idea/Research intake, NotebookLM và SRC.
-- **Tầng 2:** Multi-AI Council, role, debate, review và synthesis.
-- **Tầng 3:** Builder handoff và artifact review.
-- **Tầng 4:** Project Viewer, GitHub/IDE connectors, workspace và Gateway.
-- **Tầng 5:** Agent Workforce, SDLC orchestration, QA, rework và delivery.
+Các connector, handoff tự động, IDE/terminal execution và Gateway chỉ được coi là khả năng đã triển khai sau khi có PoC và bằng chứng phù hợp. Mọi local execution phải tuân MEM-007; không mặc định AI WebView có quyền truy cập máy.
 
-Connector/Viewer/IDE execution/SDLC automation chưa được nghiệm thu. Manual handoff vẫn là fallback.
+## Tài liệu trong thư mục
 
-## Hai prompt hiện hành
-
-PO Problem → tạo P1 + P2 → chạy P1/NotebookLM → kiểm tra SRC Evidence Pack → P2 ở Conversation Topic + Evidence Pack ở Message to agents (Round 3) → 4 rounds + Final Summary → PO decision.
-
-- P1 tạo Source Register, Claim–Evidence Map, Conflicts & Gaps và Handoff Notes.
-- P2 hướng dẫn Council Debate & Evidence Review.
-- Participants hiện tại: ChatGPT, DeepSeek, Grok, Qwen; Gemini Web là Summarizer-only.
-- Chi tiết: [Two-prompt Spec](../../research/prompts/TWO_PROMPT_GENERATION_SPEC.md) · [Runbook](QUY_TRINH_BAN_THAM_MUU.md).
-
-## Memory
-
-| File | Vai trò |
-|---|---|
-| [APPROVED_DECISIONS.md](memory/APPROVED_DECISIONS.md) | Quyết định PO đã duyệt |
-| [SESSION_STATE.md](memory/SESSION_STATE.md) | Snapshot khôi phục phiên |
-| [BRIDGE_CONTRACT.md](memory/BRIDGE_CONTRACT.md) | Làm sạch trước khi công bố |
-| [CHANGELOG.md](CHANGELOG.md) | Lịch sử thay đổi |
-| [handoff/](handoff/README.md) | Brief, artifact và handoff templates |
+- [Handoff](handoff/README.md) — quy trình và các mẫu brief/bàn giao.
+- [Memory](memory/README.md) — bridge contract, session state và bridge records.
+- [Providers](providers/YANDEXGPT_ADVISOR_DESIGN.md) — ghi chú thiết kế provider.
+- [Reports](reports/AGENT_REVIEW_TEMPLATE.md) — mẫu review.
+- [CHANGELOG](CHANGELOG.md) — lịch sử thay đổi.
 
 ## Bắt đầu
 
 1. Đọc [AI Context](../../../AI_CONTEXT.md), [README](../../../README.md) và [Factory State](../factory-state.md).
-2. Tra [File Map](../../reference/file-map.md); đọc workflow/decision liên quan.
-3. Xác định Project ID, repo, branch, base SHA, scope và acceptance.
-4. Đọc project README, AI_CONTEXT và PROJECT_STATE trước khi sửa source.
+2. Tra [File Map](../../reference/file-map.md).
+3. Xác định Project ID, repository, branch, base SHA, phạm vi và tiêu chí nghiệm thu.
+4. Đọc README, AI_CONTEXT và PROJECT_STATE của project trước khi sửa source.
 
 ## Quyền và an toàn
 
-PO duyệt scope, data sharing, permission, budget, acceptance, merge/release/deploy. Không commit secret/private transcript lên repo Public. Mọi local execution tuân MEM-007; không auto-merge, tự bật billing, né quota hoặc làm yếu Windows Security.
+PO giữ quyền quyết định scope, data sharing, permission, budget, acceptance, merge, release và deploy. Không commit secret, credential, cookie, private transcript hoặc dữ liệu người dùng thật vào repository Public. Không né quota, tự bật billing hoặc làm yếu Windows Security.

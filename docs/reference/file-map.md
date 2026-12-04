@@ -14,6 +14,14 @@ Bản đồ điều hướng hiện hành sau khi thay mô hình kiến trúc t�
 | [Product Workbench Architecture](../architecture/multi-ai-chat-workbench.md) | Vai trò MultiAiChat và các nhóm năng lực |
 | [Factory Architecture](../architecture/factory-architecture.md) | Tóm tắt kiến trúc hiện hành |
 
+## MultiAiChat@LongLou V2 — media workflows
+
+| File | Vai trò |
+|---|---|
+| [Shared Media Processing Architecture](../../projects/multi-ai-chat-desktop-v2/docs/MEDIA_PROCESSING_ARCHITECTURE.md) | Kiến trúc media dùng chung: extraction, processing, job lifecycle, artifacts và security |
+| [Video Downloader Workflow](../../projects/multi-ai-chat-desktop-v2/docs/VIDEO_DOWNLOADER_WORKFLOW.md) | Định hướng tải video/audio về local, định dạng và tiến trình |
+| [Video Analysis Workflow](../../projects/multi-ai-chat-desktop-v2/docs/VIDEO_ANALYSIS_WORKFLOW.md) | Định hướng subtitles, transcript, ASR và phân tích video |
+
 ## Project
 
 Mỗi project nằm dưới `projects/<project-id>/` và quản lý độc lập source code, tài liệu, kiến trúc, test và trạng thái. Trước khi sửa project, đọc README.md, AI_CONTEXT.md và PROJECT_STATE.md của project đó.

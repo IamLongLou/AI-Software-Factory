@@ -1,9 +1,9 @@
-# Sổ tay công nghệ — AI Software Factory & MultiAiChat@LongLou
+# Tổng quan công nghệ và kiến trúc — AI Software Factory / MultiAiChat
 
 **Phiên bản tài liệu:** 1.0  
 **Ngày rà soát:** 2026-12-04  
-**Đối tượng đọc:** Product Owner và người muốn hiểu công nghệ trong dự án sau khi các giai đoạn triển khai hoàn tất.  
-**Mục đích:** Giải thích công nghệ đang có, công nghệ đã chọn cho giai đoạn tiếp theo, công nghệ chỉ là ứng viên POC và công nghệ được hoãn; không phải danh sách tuyên bố mọi thứ đã được tích hợp.
+**Đối tượng đọc:** Nhà phát triển, người đóng góp và người vận hành dự án.  
+**Mục đích:** Cung cấp bản đồ tham khảo về công nghệ nền tảng, các tích hợp Media và bảo mật được định hướng, cùng những phương án đang ở mức POC hoặc được hoãn. Tài liệu giúp tra cứu kiến trúc, quan hệ giữa các thành phần và nguồn học tập; không hàm ý mọi công nghệ đã được tích hợp.
 
 > **Cách đọc:** Cột trạng thái là quan trọng nhất. “Đang có” nghĩa là được ghi nhận trong source/tài liệu dự án hiện tại; “Đã chọn hướng/POC” không có nghĩa đã triển khai hay vượt kiểm thử; “Ứng viên” cần nghiên cứu thêm; “Hoãn” không thuộc MVP.
 
@@ -35,7 +35,7 @@ Không phải tất cả chạy trong cùng một tiến trình hoặc cùng m�
 | Session / snapshot / replay | Đang có trong source V2 | Tiếp nối cuộc trò chuyện, lưu snapshot theo chính sách riêng tư và hỗ trợ replay/diagnostics |
 | Node.js + pnpm + Rust toolchain | Công cụ phát triển hiện dùng | Cài dependency, kiểm tra, build và chạy source; không phải runtime của media extractor |
 
-**Nên hiểu:** Tauri không phải trình duyệt AI; nó là khung desktop. React/TypeScript tạo giao diện. Rust quản lý những thao tác hệ thống cần tin cậy. WebView hiển thị website provider. Adapter/Bridge giúp workflow trao đổi với các website đó.
+**Tóm tắt kiến trúc:** Tauri cung cấp khung desktop; React/TypeScript tạo giao diện; Rust xử lý các thao tác hệ thống; WebView hiển thị trang của AI provider; Adapter và Bridge kết nối các trang này với workflow.
 
 ### 2.2 Media — tải và xử lý media
 
@@ -63,7 +63,7 @@ Video Analysis ───┘          |
                              └─ Temporary artifacts / Media references
 ```
 
-Downloader và Video Analysis là hai workflow riêng nhưng sử dụng chung lớp xử lý media. Downloader tập trung lấy tệp; Video Analysis ưu tiên phụ đề có sẵn, chỉ trích xuất âm thanh và chạy Whisper khi cần. Người dùng chủ động chuyển kết quả từ workflow này sang workflow kia.
+Downloader và Video Analysis là hai workflow riêng nhưng sử dụng chung lớp xử lý media. Downloader tập trung lấy tệp; Video Analysis ưu tiên phụ đề có sẵn, chỉ trích xuất âm thanh và chạy Whisper khi cần. Việc chuyển kết quả giữa hai workflow được thực hiện qua thao tác rõ ràng của người dùng.
 
 ### 2.3 Bảo mật Media trên Windows
 
@@ -158,7 +158,7 @@ Các giai đoạn có thể được nghiên cứu song song, nhưng các điề
 | Nâng cao | AppContainer, WFP ALE, process token/SID, fail-closed | Hiểu cô lập tiến trình và chứng minh không bypass |
 | Nâng cao | Code Mode, executor sandbox, Execution Gateway, MEM-007 | Hiểu thực thi code và authorization theo từng operation |
 
-**Thứ tự đọc đề xuất:** Phần 1 → 2.1 → 2.2 → 3 → 2.3 → 2.4 → 2.5. Không cần học WFP driver trước khi hiểu luồng Media và vai trò của Gateway.
+**Lộ trình đọc khuyến nghị:** Phần 1 → 2.1 → 2.2 → 3 → 2.3 → 2.4 → 2.5. Nên nắm luồng Media và vai trò của Gateway trước khi đi sâu vào WFP driver.
 
 ## 6. Từ điển thuật ngữ ngắn
 

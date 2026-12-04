@@ -36,6 +36,7 @@ Luồng: người dùng nhập yêu cầu → chọn các AI WebView/provider đ
 - Không tự cấp thêm quyền, bật billing hoặc gửi private context sang dịch vụ ngoài khi chưa được phép.
 - Code Mode chỉ được gọi typed connector được inject; không cấp arbitrary network, shell hoặc local filesystem. Gateway phải xác thực từng operation, phê duyệt side effect, audit, giới hạn tài nguyên và hỗ trợ pause/stop/revoke.
 - Không bật local process/filesystem/IDE execution trước khi Gateway đáp ứng MEM-007: workspace isolation và gateway-only execution cùng least privilege, approval, audit, pause/stop/revoke và recovery.
+- Quyền riêng tư mạng toàn hệ thống dùng VPN full-tunnel ở cấp Windows để bảo vệ đường truyền chung của các workflow local; MultiAiChat chỉ có thể bổ sung Network Privacy Manager theo hướng đọc trạng thái, độc lập nhà cung cấp, không tự cài/cấu hình VPN. VPN Windows không bao phủ executor chạy trên cloud và không thay thế Egress Gateway/MEM-007. Chi tiết: [System-wide Network Privacy](docs/architecture/system-wide-network-privacy.md).
 - Dùng dữ liệu giả lập trong kiểm thử nếu không có kế hoạch dữ liệu an toàn được duyệt.
 
 ## Cập nhật tài liệu

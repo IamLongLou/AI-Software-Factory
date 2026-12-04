@@ -5,8 +5,6 @@
 > Stable released baseline: `v1.9.8`; `package.json` currently identifies source as `1.9.9-beta.1`, which is not a published release. Feature development for the shipped desktop edition remains frozen after the final compatibility, Brainstorm, lifecycle, and provider-status hardening. Contract: `docs/SPEC.md`. Historical decisions: `docs/ARCHITECTURE.md`.
 > Working model: the web-session desktop edition remains zero-key and locally isolated. The code-defined catalog now has twelve providers; users may enable any subset of at least two and select one enabled standby. Meta AI is enabled by default, Claude is the default standby, and every workflow uses the user's selected enabled non-standby connections. The source-distribution work formalizes the existing Codex/Claude launch path as a tested Agent-Ready Source Release; it does not add an embedded agent runtime.
 
-The Video Downloader and Video Analysis documents describe proposed product scope only. They are not shipped workflows or active implementation milestones; implementation requires an explicit plan/contract update and approval.
-
 ## Final scope
 
 | Area | Decision |

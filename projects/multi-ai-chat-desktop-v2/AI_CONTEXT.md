@@ -22,8 +22,6 @@ Phân biệt tính năng đã có với định hướng sản phẩm. Source hi
 
 Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
 
-Video Downloader và Video Analysis hiện chỉ có tài liệu định hướng tại `docs/`; chưa có workflow xử lý media được triển khai trong source. Các kết nối filesystem, GitHub write, IDE launch/control, terminal và build/run/test phải được PoC trước khi tuyên bố đã hỗ trợ.
-
 ## 3. Bảo mật và dữ liệu
 
 - Không commit password, API key, token, cookie, profile WebView, transcript thật, debug bundle hoặc dữ liệu người dùng.

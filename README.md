@@ -1,10 +1,10 @@
 # AI Software Factory
 
-**AI Software Factory là repository định hướng và lưu trữ các dự án; MultiAiChat là công cụ chính để phối hợp AI và khởi động quy trình phát triển sản phẩm.**
+**AI Software Factory là repository định hướng và lưu trữ các dự án; DevForge là nền tảng phát triển phần mềm tích hợp AI đang được phát triển trong repository.**
 
 ## Hướng phát triển hiện tại
 
-Dùng chính MultiAiChat làm trung tâm:
+DevForge phát triển từ codebase Multi-AI Chat hiện có, đồng thời mở rộng theo các nhóm năng lực học tập, nghiên cứu, Developer Workflows và Software Building. Luồng phối hợp AI hiện có:
 
 1. Người dùng nhập yêu cầu và dữ liệu dự án.
 2. Chọn các AI WebView/provider đã tích hợp.

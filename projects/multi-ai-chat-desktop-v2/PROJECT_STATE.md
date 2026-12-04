@@ -2,7 +2,7 @@
 
 **Project ID:** `multi-ai-chat-desktop-v2`
 **Cập nhật:** 2026-12-04
-**Trạng thái:** SOURCE_IMPORT merged; UI_UPDATE merged and verified; technical docs reconciled; no V2 release generated.
+**Trạng thái:** SOURCE_IMPORT merged; UI_UPDATE merged and verified; technical docs reconciled; no V2 release generated. Technology inventory and learning guide: [Technology Handbook](../../docs/guides/technology-handbook.md).
 
 ## 1. Trạng thái hiện tại
 

@@ -13,6 +13,7 @@ Bản đồ điều hướng hiện hành sau khi thay mô hình kiến trúc t�
 | [Projects Index](../operations/projects-index.md) | Danh mục project trong monorepo |
 | [Product Workbench Architecture](../architecture/multi-ai-chat-workbench.md) | Vai trò MultiAiChat và các nhóm năng lực |
 | [Factory Architecture](../architecture/factory-architecture.md) | Tóm tắt kiến trúc hiện hành |
+| [Cloudflare Code Mode Integration](../architecture/cloudflare-code-mode-integration.md) | Quyết định Option B, MCP/connector boundary, executor, Gateway, bảo mật và POC |
 
 ## MultiAiChat@LongLou V2 — media workflows
 

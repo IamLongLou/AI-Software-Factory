@@ -1,8 +1,21 @@
 # Architecture Decision Record: Multi-AI Chat Desktop (Tauri)
 
-> Status: **v1.0 FINAL**，基於 4 份 study 報告定稿（docs/study/*.md）
-> Date: 2026-07-03
-> 決策者: Claude (orchestrator/plan master)，證據來源: codex feasibility study、codex multi-ai-chat study、grok tempo-term study、grok better-agent-terminal study
+> Status: **Historical initial-design ADR; not a current implementation inventory.** Use the current snapshot below and `docs/SPEC.md` for the shipped contract.
+> Original decision date: 2026-07-03
+> Original decision record: Claude; evidence: codex feasibility study, codex multi-ai-chat study, grok tempo-term study, grok better-agent-terminal study.
+
+## Current implementation snapshot (2026-12-04)
+
+This snapshot describes code currently present in this project. The initial-design record below is retained for provenance; provider counts, release assumptions and future-state statements in it are historical unless they match the current code and `docs/SPEC.md`.
+
+- **Desktop shell and trust boundary:** Tauri 2 hosts the React/TypeScript control pane. Provider pages run in separate child WebViews; Tauri commands are exposed through `src/host/`, and provider WebViews do not receive the control pane's Tauri permissions.
+- **Provider catalog:** twelve code-defined providers live in `shared/` and `adapters/`. Users can enable at least two; one enabled provider is the standby and the remaining enabled providers are active. Workflow targets are selected from those active providers. Meta AI is enabled by default and Claude is the default standby.
+- **Workflow runtime:** six built-in graphs are registered in `src/workflow/graph/` (Free, Debate, Consult, Coding, Roundtable and Brainstorm). They represent five `ChatMode` values plus the Brainstorm preset; the shipped graph sequences are fixed, while participants follow the selected targets.
+- **Provider bridge:** `injected/bootstrap.ts` and `injected/engine.ts` run in allowed provider pages. The control pane sends commands through the host boundary; provider responses are collected using callback-pull, while native title events are hints rather than completion evidence (`src/bridge/pull.ts`).
+- **Native services and local state:** `src-tauri/src/` owns WebView lifecycle, settings, snapshots, checkpoints, adapter refresh and native commands. Provider sessions and app state remain local; no model API-key integration is part of this edition.
+- **Media workflow status:** Video Downloader and Video Analysis are documented proposals only. Their specifications and the shared media architecture do not mean media extraction, transcription or analysis is implemented in this source tree.
+
+The repository-level product-development workflow is a direction for future development, not evidence that project handoff, GitHub writes, IDE control or build/run/test feedback is already implemented in this desktop app.
 
 ## 1. 產品定位（已拍板）
 

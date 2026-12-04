@@ -4,7 +4,7 @@
 
 Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, and NotebookLM. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
 
-> **Factory project:** This source is managed at `projects/multi-ai-chat-desktop/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
+> **Factory project:** This V2 copy is managed at `projects/multi-ai-chat-desktop-v2/` (Project ID `multi-ai-chat-desktop-v2`). Its source lineage is the original project at `projects/Du-an-mau/` (Project ID `multi-ai-chat-desktop`). See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
 [**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Download v1.9.8](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8) · [All releases](https://github.com/TED-H-com/multi-ai-chat-desktop/releases) · MIT · no API keys · no analytics
 

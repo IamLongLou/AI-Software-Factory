@@ -337,7 +337,7 @@ The feature is ready for Product Owner review only when:
 7. Run the real project verification commands.
 8. Report changed files, dependencies/licenses, test evidence, known limitations and Windows setup instructions.
 
-Do not modify the original project at `projects/multi-ai-chat-desktop/`. Do not merge, release, deploy or claim unverified support. Preserve all existing functionality.
+Do not modify the original project at `projects/Du-an-mau/`. Do not merge, release, deploy or claim unverified support. Preserve all existing functionality.
 
 **This document is product direction and implementation scope, not evidence that the feature has already been implemented.**
 

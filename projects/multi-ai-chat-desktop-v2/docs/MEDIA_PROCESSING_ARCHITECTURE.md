@@ -22,10 +22,10 @@ This document defines intended contracts and behavior, not existing code paths. 
 
 Before implementation:
 
-1. Confirm the checked-out repository, branch and working tree. Work only inside `projects/multi-ai-chat-desktop-v2/`; never modify the original project at `projects/multi-ai-chat-desktop/`.
+1. Confirm the checked-out repository, branch and working tree. Work only inside `projects/multi-ai-chat-desktop-v2/`; never modify the original project at `projects/Du-an-mau/`.
 2. Read repository `AI_CONTEXT.md`, `docs/product-development-workflow.md`, V2 `README.md`, `AI_CONTEXT.md`, `PROJECT_STATE.md`, this document and both workflow specifications.
 3. Inspect the actual source tree, package scripts, Tauri capabilities/permissions, Rust command conventions, host API bridge, workflow/preset registry, session persistence, event/progress patterns, process execution utilities, tests and packaging configuration.
-4. **Resolve stale documentation before coding:** the current V2 `PROJECT_STATE.md` contains references to `projects/multi-ai-chat-desktop/` and identifies the project as `multi-ai-chat-desktop`. Verify whether this is intentionally describing the imported source or is stale for V2. Do not infer V2 paths or current implementation state from it. Record the correct V2 source paths in the implementation plan and fix only the documentation that is demonstrably wrong.
+4. Confirm that `PROJECT_STATE.md` distinguishes the V2 project (`multi-ai-chat-desktop-v2`, at `projects/multi-ai-chat-desktop-v2/`) from its source lineage (the original project ID `multi-ai-chat-desktop`, now at `projects/Du-an-mau/`; previously `projects/multi-ai-chat-desktop/`). Treat the media workflows here as proposals until their implementation is verified in source.
 5. Search for existing media, file, job, process, event and workflow abstractions. Reuse them where appropriate; do not create parallel abstractions because a proposed name differs.
 6. Report exact integration points, reusable components, gaps, dependency/licensing findings and a short phased plan before making broad changes.
 

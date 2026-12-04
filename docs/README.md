@@ -9,6 +9,10 @@
 - [Factory State](operations/factory-state.md)
 - [Projects Index](operations/projects-index.md)
 
+## Research
+- [Browser Automation & Web Capture Research](research/browser-automation-and-web-capture.md)
+- [Tooling Landscape](research/tooling-landscape.md)
+
 ## Reference
 - [File Map](reference/file-map.md)
 - [Migration Map](archive/migrations/migration-map.md)

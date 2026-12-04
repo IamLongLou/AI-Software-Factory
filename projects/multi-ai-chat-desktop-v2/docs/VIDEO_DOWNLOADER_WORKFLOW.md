@@ -170,3 +170,8 @@ Before bundling yt-dlp, FFmpeg or any other executable:
 5. Add typed host contracts, input validation, SSRF defenses, process safety, cancellation, cleanup and tests before enabling arbitrary URL downloads.
 6. Run the project's actual verification commands and report exact results. Do not claim end-to-end platform support without tested fixtures.
 7. Update project documentation and file map as required. Do not merge, release or deploy unless the Product Owner explicitly authorizes it.
+
+
+## Shared media architecture
+
+Implementation must follow [Shared Media Processing Architecture](MEDIA_PROCESSING_ARCHITECTURE.md) for URL safety, extractor contracts, media references, job lifecycle, artifact retention, dependency boundaries, progress/cancellation and explicit workflow handoffs. Video Downloader remains responsible for format/quality selection, destination, transfer queue and completed local files; it must reuse the shared extractor, process runner and artifact manager rather than implementing parallel infrastructure. The handoff to Video Analysis must pass a validated media reference and require an explicit user action.

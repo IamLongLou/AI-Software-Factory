@@ -1,19 +1,21 @@
 # Project State — Multi-AI Chat Desktop
 
-**Project ID:** `multi-ai-chat-desktop`
-**Cập nhật:** 2026-12-03
-**Trạng thái:** SOURCE_IMPORT merged; UI_UPDATE verified; no release generated.
+**Project ID:** `multi-ai-chat-desktop-v2`
+**Cập nhật:** 2026-12-04
+**Trạng thái:** SOURCE_IMPORT merged; UI_UPDATE merged and verified; technical docs reconciled; no V2 release generated.
 
 ## 1. Trạng thái hiện tại
 
-- Source ứng dụng và tài liệu công khai đã được đưa vào project riêng dưới `projects/multi-ai-chat-desktop/`.
+- Source gốc được import vào `projects/multi-ai-chat-desktop/` qua PR #51; thư mục project gốc được đổi tên thành `projects/Du-an-mau/` ở commit `ffe507d`. Bản V2 độc lập hiện nằm tại `projects/multi-ai-chat-desktop-v2/`.
+- Project ID của bản gốc là `multi-ai-chat-desktop`; Project ID của bản V2 là `multi-ai-chat-desktop-v2`. Không dùng tên/thư mục của bản gốc làm đường dẫn hiện tại của V2.
 - Bản nguồn đầu vào không có `.git`, vì vậy không thể xác minh commit gốc hoặc đối chiếu lịch sử chính xác.
 - `LICENSE` và `NOTICE.md` được giữ nguyên. Dependency, build output, file môi trường và tài liệu nội bộ được loại khỏi import.
 - Các thay đổi gồm cập nhật ghi công, URL NotebookLM, chuyển chọn provider/standby ra ngoài Settings, nhãn tiếng Việt cho sáu chế độ và popover giải thích từng chế độ.
 - Source import PR #51 đã được merge vào `main` tại `337d5771316a449ed99e3f1c66f52a749cd9d8df`.
-- UI được cập nhật theo bố cục IDE: activity rail, status bar, responsive preset grid, điều chỉnh bố cục panel và JetBrains run configurations.
+- UI được cập nhật theo bố cục IDE: activity rail, status bar, responsive preset grid, điều chỉnh bố cục panel và JetBrains run configurations. PR #57 được merge vào `main` tại `72d781b`.
 - Sidebar bổ sung quản lý phiên (đổi tên, chuyển phiên, xóa); mô tả và trạng thái sẵn sàng của preset được hiển thị trực tiếp, với yêu cầu tối thiểu hai provider sẵn sàng cho các preset không phải Free.
 - Adapter và quyền provider không nằm trong phạm vi thay đổi; chưa tạo release.
+- `package.json` hiện ghi phiên bản source `1.9.9-beta.1`; release ổn định công khai gần nhất được README nêu là `v1.9.8`. Phiên bản beta không đồng nghĩa đã phát hành V2.
 
 ## 2. Bằng chứng kiểm thử
 

@@ -16,11 +16,13 @@ MultiAIChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript 
 
 ## 2. Hướng phát triển
 
-Giữ MultiAIChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
+Phân biệt tính năng đã có với định hướng sản phẩm. Source hiện tại có sáu preset trên năm `ChatMode` và catalog 12 provider; các workflow đã phát hành được mô tả trong README, `docs/PLAN.md` và `src/workflow/graph/`.
+
+Định hướng chung của repository là tiếp tục dùng MultiAIChat làm trung tâm: nhận yêu cầu, chọn AI, giao nhiệm vụ, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code. Đây là hướng phát triển, không phải khẳng định các khả năng bàn giao, điều khiển IDE hay vòng lặp build/run/test đã được triển khai.
 
 Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
 
-Các kết nối filesystem, GitHub write, IDE launch/control, terminal và build/run/test phải được PoC trước khi tuyên bố đã hỗ trợ.
+Video Downloader và Video Analysis hiện chỉ có tài liệu định hướng tại `docs/`; chưa có workflow xử lý media được triển khai trong source. Các kết nối filesystem, GitHub write, IDE launch/control, terminal và build/run/test phải được PoC trước khi tuyên bố đã hỗ trợ.
 
 ## 3. Bảo mật và dữ liệu
 

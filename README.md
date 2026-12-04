@@ -32,7 +32,8 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 
 ## Project hiện có
 
-- [MultiAiChat@LongLou](projects/multi-ai-chat-desktop/README.md) — ứng dụng desktop Tauri 2, React/TypeScript, Rust; các AI provider được tích hợp qua WebView.
+- [MultiAiChat@LongLou](projects/Du-an-mau/README.md) — ứng dụng desktop Tauri 2, React/TypeScript, Rust; các AI provider được tích hợp qua WebView.
+- [MultiAIChat Desktop V2](projects/multi-ai-chat-desktop-v2/README.md) — bản V2 riêng, gồm source ứng dụng và tài liệu định hướng Video Downloader/Video Analysis.
 - Các project khác được giữ nguyên trong `projects/`; xem [Projects Index](docs/operations/projects-index.md).
 
 ## Nguyên tắc thay đổi

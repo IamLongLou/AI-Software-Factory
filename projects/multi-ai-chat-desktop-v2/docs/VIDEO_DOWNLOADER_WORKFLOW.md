@@ -166,7 +166,7 @@ Before bundling yt-dlp, FFmpeg or any other executable:
 1. Read the current V2 README, AI_CONTEXT, project state (if present), workflow/preset catalog, host API, Rust command/process patterns, tests and the related Video Analysis direction before editing.
 2. Verify the actual repository tree; paths named in this document are conceptual boundaries, not guaranteed filenames.
 3. Audit yt-dlp, FFmpeg and shortlisted UI projects at current upstream revisions. Record verified licenses, maintenance signals, Windows packaging approach and known limitations.
-4. Implement the smallest MVP through existing V2 conventions. Keep changes inside `projects/multi-ai-chat-desktop-v2/`; do not modify the original project.
+4. Implement the smallest MVP through existing V2 conventions. Keep changes inside `projects/multi-ai-chat-desktop-v2/`; do not modify the original project at `projects/Du-an-mau/`.
 5. Add typed host contracts, input validation, SSRF defenses, process safety, cancellation, cleanup and tests before enabling arbitrary URL downloads.
 6. Run the project's actual verification commands and report exact results. Do not claim end-to-end platform support without tested fixtures.
 7. Update project documentation and file map as required. Do not merge, release or deploy unless the Product Owner explicitly authorizes it.

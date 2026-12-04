@@ -10,7 +10,7 @@ Không tổ chức hệ thống theo năm tầng. Không tạo Builder riêng, S
 
 ## 2. Workflow
 
-`User Input → AI Selection & Task Assignment → Multi-AI Execution → Response Collection → Consolidation → Document/Artifact Output → Local/GitHub Handoff → IDE Development → Build/Run/Test → Feedback to MultiAiChat`
+`User Input → AI Selection & Task Assignment → Multi-AI Execution → Optional Tool Orchestration → Response Collection → Consolidation → Document/Artifact Output → Local/GitHub Handoff → IDE Development → Build/Run/Test → Feedback to MultiAiChat`
 
 Chi tiết từng bước, vai trò và tiêu chí hoàn thành được mô tả tại [Product Development Workflow](../product-development-workflow.md).
 
@@ -22,30 +22,44 @@ Chi tiết từng bước, vai trò và tiêu chí hoàn thành được mô t�
 | AI selection | Chọn các provider/model đã tích hợp trong workspace |
 | Task assignment | Giao nhiệm vụ khác nhau cho từng AI; xác định đầu ra |
 | Execution tracking | Theo dõi tiến độ, lỗi, timeout và phản hồi |
-| Response collection | Lưu phản hồi đúng AI, task và lượt chạy |
+| Response collection | Lưu phản hồi đúng AI, task và run |
 | Consolidation | So sánh, đối chiếu, chỉ ra mâu thuẫn và tạo kết quả thống nhất |
 | Document/artifact output | Tạo DOCX, Markdown, đặc tả, thiết kế, kế hoạch và file dự án |
+| Universal Tool Connector | Kết nối typed capabilities qua MCP, API và agent adapters |
+| Optional Code Mode | Sinh và chạy code điều phối nhiều connector calls trong sandbox |
+| Execution Gateway | Enforce authorization, approval, audit, limits, pause/cancel/revoke |
 | Project handoff | Chọn local folder hoặc GitHub repo/branch; xem trước file thay đổi |
 | IDE handoff | Mở project/tài liệu trong IntelliJ IDEA hoặc VS Code |
 | Development feedback | Nhận kết quả build/run/test và lỗi để tiếp tục giao việc cho AI |
 
 ## 4. Vai trò thành phần
 
-- **MultiAiChat:** giao diện và điều phối trung tâm.
+- **MultiAiChat:** giao diện và workflow trung tâm; giữ nguyên providers, adapters và persistence hiện có.
 - **AI WebView/providers:** thực hiện nhiệm vụ theo phân công.
+- **Universal Tool Connector:** chuẩn hóa MCP, API và agent adapters thành các typed capabilities có phạm vi rõ.
+- **Code Mode Runtime (optional):** cho phép AI phối hợp nhiều tool calls bằng code sinh trong sandbox; không thay workflow engine hoặc MCP.
+- **Executor:** cung cấp môi trường cô lập; Cloudflare Dynamic Workers chỉ là ứng viên POC, sau executor interface.
+- **Execution Gateway:** kiểm soát quyền từng operation, phê duyệt side effect, audit và giới hạn tài nguyên.
 - **Collector/Consolidator:** thu nhận, truy xuất nguồn và tổng hợp.
-- **Document/Artifact output:** kết quả có thể kiểm tra, chỉnh sửa và bàn giao.
-- **GitHub/local project:** lưu tài liệu và source.
 - **IDE + AI assistant:** triển khai code, build, run, debug và test.
-- **Người dùng:** quyết định nhiệm vụ, kiểm tra kết quả, xác nhận ghi file/push và nghiệm thu.
+- **Người dùng/PO:** quyết định nhiệm vụ, kiểm tra kết quả, phê duyệt side effect và nghiệm thu.
 
-## 5. Tích hợp cần xác minh
+## 5. Security and execution boundaries
 
-Các phương thức kết nối IDE, local filesystem, GitHub, terminal và build/test chưa được xem là khả năng đã triển khai chỉ dựa trên tài liệu thiết kế. Mỗi tích hợp cần PoC, xác minh quyền và ghi nhận giới hạn thực tế.
+- Code sinh chỉ gọi typed connector được inject; không cấp arbitrary `fetch`, network egress, shell, filesystem path hoặc credential.
+- MCP tiếp tục được hỗ trợ; direct MCP là fallback khi Code Mode không phù hợp hoặc bị tắt.
+- Cloud executor không có quyền mặc định vào Windows, IntelliJ, terminal hoặc local Git workspace.
+- Local execution cần trusted local Gateway/Agent và chỉ được bật sau khi đạt MEM-007.
+- Approval phải ràng buộc với user/workspace/task/run, operation plan, arguments và target; thay đổi operation cần approval mới.
+- Không tự commit vào protected branch, merge, release hoặc deploy; PO giữ quyền review/approval/merge.
 
-## 6. Nguyên tắc
+## 6. Tích hợp cần xác minh
 
-- Reuse-first; giữ chức năng hiện có.
+Cloudflare Code Mode SDK/Dynamic Worker, connector adapters, Gateway, local agent, filesystem, GitHub write, terminal và build/test chưa được xem là khả năng đã triển khai chỉ dựa trên tài liệu thiết kế. Mỗi tích hợp cần POC, xác minh quyền, chi phí, giới hạn và fallback. Xem [Cloudflare Code Mode Integration](cloudflare-code-mode-integration.md).
+
+## 7. Nguyên tắc
+
+- Reuse-first; không tạo workflow engine hoặc orchestrator song song.
 - Không ép một model hoặc vai trò AI cố định.
 - Giữ nguyên phản hồi nguồn và traceability.
 - Không che giấu mâu thuẫn giữa các AI.

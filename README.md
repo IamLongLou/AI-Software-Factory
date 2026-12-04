@@ -15,9 +15,11 @@ Dùng chính MultiAiChat làm trung tâm:
 7. Mở dự án/tài liệu bằng IntelliJ IDEA hoặc VS Code; tiếp tục phát triển với AI coding assistant có sẵn trong IDE.
 8. Build, run, test và đưa kết quả trở lại MultiAiChat để cải tiến.
 
+**Code Mode (định hướng chọn: SDK/runtime tích hợp phía sau workflow và connector boundary)** là năng lực tùy chọn để AI phối hợp nhiều thao tác công cụ bằng code. MCP vẫn được hỗ trợ; Code Mode không thay thế MCP, không tạo workflow engine/Factory Orchestrator riêng. Cloudflare Dynamic Workers là executor ứng viên cho POC, chưa phải phụ thuộc production.
+
 **Không còn mô hình kiến trúc 5 tầng. Không xây Builder/Orchestrator tách rời hoặc IDE riêng.** Tận dụng ứng dụng và workflow hiện có; chỉ phát triển các chức năng còn thiếu.
 
-Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md).
+Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-workflow.md) · [Cloudflare Code Mode Integration](docs/architecture/cloudflare-code-mode-integration.md).
 
 ## Repository
 
@@ -25,6 +27,7 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 |---|---|
 | `projects/` | Source code và tài liệu của các dự án hiện có |
 | `docs/product-development-workflow.md` | Workflow phát triển sản phẩm mới |
+| `docs/architecture/cloudflare-code-mode-integration.md` | Định hướng tích hợp Code Mode, connector, executor và Gateway |
 | `docs/operations/` | Chỉ dẫn vận hành còn hiệu lực và danh mục dự án |
 
 ## Project hiện có
@@ -37,4 +40,4 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 - Giữ nguyên source code, lịch sử Git, cấu hình build và kiểm thử của các project.
 - Không ghi trực tiếp lên `main`; thay đổi được đưa qua branch/PR.
 - Repository public không chứa credential, cookie, token, session, dữ liệu cá nhân hoặc transcript riêng.
-- Không tuyên bố tích hợp IDE/GitHub automation đã hoạt động nếu chưa kiểm chứng.
+- Không tuyên bố tích hợp IDE/GitHub automation/Code Mode đã hoạt động nếu chưa kiểm chứng.

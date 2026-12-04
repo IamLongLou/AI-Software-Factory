@@ -13,6 +13,8 @@ Luồng: người dùng nhập yêu cầu → chọn các AI WebView/provider đ
 - Tận dụng MultiAiChat hiện có: WebView/providers, workflow modes, cơ chế gửi/nhận, UI và persistence. Không viết lại các phần đã có nếu không có yêu cầu cụ thể.
 - Không dùng mô hình 5 tầng hoặc các quy trình cũ làm kiến trúc hiện hành.
 - Không dựng một Builder, Factory Orchestrator hoặc IDE riêng để thay thế MultiAiChat và IDE người dùng đang sử dụng.
+- Code Mode (định hướng chọn: tích hợp SDK/runtime sau workflow và connector boundary) là năng lực thực thi/điều phối công cụ tùy chọn, không phải MCP replacement, workflow engine mới hay Factory Orchestrator riêng. Chi tiết: [Cloudflare Code Mode Integration](docs/architecture/cloudflare-code-mode-integration.md).
+- MCP vẫn là giao thức connector được hỗ trợ; giữ direct MCP cho công cụ nhỏ/chuyên biệt và dùng Code Mode khi cần phối hợp nhiều thao tác qua code.
 - Người dùng chọn AI, giao nhiệm vụ, kiểm tra kết quả và quyết định nơi bàn giao.
 - Giữ phản hồi gốc và nguồn gốc của từng kết quả; bản tổng hợp phải thể hiện mâu thuẫn, thiếu sót và nội dung chưa xác minh.
 - Phân biệt ý tưởng, đề xuất, quyết định đã chấp thuận và khả năng đã được kiểm chứng.
@@ -32,6 +34,8 @@ Luồng: người dùng nhập yêu cầu → chọn các AI WebView/provider đ
 - Không commit API key, password, token, cookie, private key, session, browser profile, transcript riêng, dữ liệu người dùng thật hoặc file backup chứa dữ liệu riêng.
 - Không bypass login, paywall, rate limit, quota hoặc cơ chế bảo vệ của provider.
 - Không tự cấp thêm quyền, bật billing hoặc gửi private context sang dịch vụ ngoài khi chưa được phép.
+- Code Mode chỉ được gọi typed connector được inject; không cấp arbitrary network, shell hoặc local filesystem. Gateway phải xác thực từng operation, phê duyệt side effect, audit, giới hạn tài nguyên và hỗ trợ pause/stop/revoke.
+- Không bật local process/filesystem/IDE execution trước khi Gateway đáp ứng MEM-007: workspace isolation và gateway-only execution cùng least privilege, approval, audit, pause/stop/revoke và recovery.
 - Dùng dữ liệu giả lập trong kiểm thử nếu không có kế hoạch dữ liệu an toàn được duyệt.
 
 ## Cập nhật tài liệu

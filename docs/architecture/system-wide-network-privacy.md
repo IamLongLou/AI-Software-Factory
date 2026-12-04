@@ -59,7 +59,7 @@ Giới hạn quyền:
 Đối với Proton VPN trên Windows:
 
 - Cài ứng dụng Windows chính thức riêng biệt và dùng gói Free nếu vẫn đáp ứng chính sách chi phí.
-- Bật VPN toàn hệ thống; không bật split tunneling hoặc loại trừ WebView, helper process, API client, MCP hay media process.
+- Bật VPN toàn hệ thống; không bật split tunneling hoặc loại trừ các ứng dụng/tiến trình của workflow.
 - Bật Kill Switch; ưu tiên Permanent/Always-on Kill Switch nếu người dùng chấp nhận việc Internet bị chặn khi VPN không kết nối.
 - Kiểm tra DNS và IPv6 leak; xác minh public IP và route sau khi kết nối.
 - Không coi VPN Connected đơn thuần là bằng chứng đã bật full-tunnel hoặc không có leak.

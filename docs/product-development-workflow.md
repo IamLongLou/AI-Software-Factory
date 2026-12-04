@@ -25,7 +25,7 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 - Dùng VPN full-tunnel cấp hệ điều hành Windows làm lớp bảo vệ đường truyền dùng chung cho mọi workflow chạy cục bộ; không tạo VPN riêng cho từng workflow.
 - Proton VPN Free là lựa chọn ban đầu theo định hướng không phát sinh phí định kỳ, không phải dependency bắt buộc. Người dùng cài/cấu hình VPN độc lập; ứng dụng không bundle client, lưu credential hoặc tự thay đổi cấu hình mạng.
 - Network Privacy Manager là thành phần dùng chung, provider-neutral, mặc định chỉ đọc trạng thái VPN/route và cảnh báo. Không kết luận full-tunnel chỉ từ sự tồn tại của VPN adapter; trạng thái không xác minh được phải là Unknown.
-- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và media process chạy local sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ dịch vụ hoặc tiến trình chạy trên hạ tầng từ xa; từng môi trường cần chính sách egress và bảo vệ riêng.
+- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và các tiến trình cục bộ khác sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ dịch vụ hoặc tiến trình chạy trên hạ tầng từ xa; từng môi trường cần chính sách egress và bảo vệ riêng.
 - VPN không thay thế HTTPS, bảo vệ tài khoản, Egress Gateway, network enforcement hoặc MEM-007. VPN bảo vệ đường truyền tới VPN exit; Egress Gateway vẫn kiểm soát đích đến và chống bypass/SSRF.
 - Cho phép người dùng bật chính sách Require VPN để cảnh báo/chặn workflow local khi trạng thái không đạt điều kiện. Không tự bật chính sách này hoặc làm gián đoạn workflow ngoài lựa chọn của người dùng.
 - Chi tiết cấu hình, giới hạn, tiêu chí xác minh và lộ trình tại [System-wide Network Privacy](architecture/system-wide-network-privacy.md).

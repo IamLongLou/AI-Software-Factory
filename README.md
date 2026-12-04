@@ -9,11 +9,11 @@ DevForge phát triển từ codebase Multi-AI Chat hiện có, đồng thời m�
 1. Người dùng nhập yêu cầu và dữ liệu dự án.
 2. Chọn các AI WebView/provider đã tích hợp.
 3. Phân công nhiệm vụ riêng cho từng AI.
-4. MultiAiChat điều phối, thu thập phản hồi và tổng hợp.
+4. Phân hệ Multi-AI Chat của DevForge điều phối, thu thập phản hồi và tổng hợp.
 5. Tạo tài liệu/artefact như DOCX, Markdown, đặc tả, thiết kế, kế hoạch và file dự án.
 6. Người dùng chọn nơi bàn giao: thư mục local hoặc repository GitHub.
 7. Mở dự án/tài liệu bằng IntelliJ IDEA hoặc VS Code; tiếp tục phát triển với AI coding assistant có sẵn trong IDE.
-8. Build, run, test và đưa kết quả trở lại MultiAiChat để cải tiến.
+8. Build, run, test và đưa kết quả trở lại DevForge để cải tiến.
 
 **Không còn mô hình kiến trúc 5 tầng. Không xây Builder/Orchestrator tách rời hoặc IDE riêng.** Tận dụng ứng dụng và workflow hiện có; chỉ phát triển các chức năng còn thiếu.
 

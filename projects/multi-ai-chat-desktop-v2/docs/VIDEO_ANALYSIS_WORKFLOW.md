@@ -340,3 +340,7 @@ The feature is ready for Product Owner review only when:
 Do not modify the original project at `projects/multi-ai-chat-desktop/`. Do not merge, release, deploy or claim unverified support. Preserve all existing functionality.
 
 **This document is product direction and implementation scope, not evidence that the feature has already been implemented.**
+
+## Shared media architecture
+
+Implementation must follow [Shared Media Processing Architecture](MEDIA_PROCESSING_ARCHITECTURE.md) for URL safety, media references, job lifecycle, artifact retention, dependency boundaries, progress/cancellation and explicit workflow handoffs. Video Analysis remains responsible for transcript acquisition, ASR, timestamped analysis and synthesis; it must reuse shared extraction/process primitives rather than implementing a separate media engine. In particular, use captions first and audio-only extraction when possible; do not download the full video by default.

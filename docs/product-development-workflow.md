@@ -1,6 +1,6 @@
 # Multi-AI Product Development Workflow
 
-**Trạng thái:** Hướng phát triển mới do Product Owner xác định ngày 2026-12-03. Đây là định hướng sản phẩm; các tích hợp IDE/GitHub và tự động hóa phải được xác minh trước khi tuyên bố đã hoạt động.
+**Trạng thái:** Hướng phát triển do Product Owner xác định ngày 2026-12-03; Code Mode được chọn làm định hướng kiến trúc ngày 2026-12-04. Đây là định hướng; các tích hợp và tự động hóa phải được PoC trước khi tuyên bố đã hoạt động.
 
 ## Mục tiêu
 
@@ -13,12 +13,13 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 1. **User Input** — Người dùng tạo yêu cầu/dự án, nhập mục tiêu, bối cảnh, dữ liệu, phạm vi và ràng buộc.
 2. **AI & Task Assignment** — Người dùng chọn các mô hình AI hiện có trong workspace và giao nhiệm vụ cụ thể cho từng AI. Mỗi nhiệm vụ có mục tiêu, đầu vào, đầu ra mong muốn và quan hệ phụ thuộc nếu có.
 3. **Multi-AI Execution** — MultiAiChat điều phối các AI qua WebView/adapters và workflow hiện có; theo dõi trạng thái, giữ nguyên phản hồi gốc và nhận biết lỗi/thiếu phản hồi. Có thể chạy song song hoặc theo thứ tự phù hợp.
-4. **Collect & Consolidate** — Thu thập câu trả lời, tài liệu, đề xuất, nội dung thiết kế và artefact từ từng AI. Tổng hợp, đối chiếu mâu thuẫn, chỉ ra phần thiếu/chưa xác minh; phân biệt nội dung gốc, suy luận, đề xuất và nội dung người dùng chấp thuận.
-5. **Document & Artifact Output** — Tạo bộ đầu ra có cấu trúc, có thể gồm DOCX/Markdown, yêu cầu, đặc tả sản phẩm, kiến trúc, UI/UX, kế hoạch triển khai, test plan, source hoặc file hỗ trợ. Không mặc định mọi dự án đều cần mọi tài liệu.
-6. **Project Handoff** — Người dùng chọn đích bàn giao: thư mục local, repository GitHub mới hoặc repository hiện có. Hiển thị trước danh sách file/thay đổi và đích ghi. Không ghi đè, push, commit hay thay đổi branch từ một thao tác mơ hồ; yêu cầu xác nhận rõ khi có tác động lên repository.
-7. **IDE Development** — Người dùng mở project/tài liệu trong IDE như IntelliJ IDEA hoặc VS Code. AI coding assistant sẵn có trong IDE được dùng để đọc đặc tả, triển khai code, sửa lỗi và phát triển tiếp. MultiAiChat không giả định WebView AI tự có quyền truy cập filesystem hoặc điều khiển IDE.
-8. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
-9. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
+4. **Tool Orchestration (optional Code Mode)** — Khi tác vụ cần phối hợp nhiều công cụ, workflow có thể dùng Code Mode SDK/runtime phía sau connector boundary để AI sinh code điều phối các typed tools được cấp. MCP vẫn là giao thức connector; direct MCP tiếp tục dùng cho công cụ nhỏ/chuyên biệt. Code Mode không thay workflow engine và không tự cấp quyền.
+5. **Collect & Consolidate** — Thu thập câu trả lời, tài liệu, đề xuất, nội dung thiết kế và artefact từ từng AI/nhiệm vụ. Tổng hợp, đối chiếu mâu thuẫn, chỉ ra phần thiếu/chưa xác minh; phân biệt nội dung gốc, suy luận, đề xuất và nội dung người dùng chấp thuận.
+6. **Document & Artifact Output** — Tạo bộ đầu ra có cấu trúc, có thể gồm DOCX/Markdown, yêu cầu, đặc tả sản phẩm, kiến trúc, UI/UX, kế hoạch triển khai, test plan, source hoặc file hỗ trợ. Không mặc định mọi dự án đều cần mọi tài liệu.
+7. **Project Handoff** — Người dùng chọn đích bàn giao: thư mục local, repository GitHub mới hoặc repository hiện có. Hiển thị trước danh sách file/thay đổi và đích ghi. Không ghi đè, push, commit hay thay đổi branch từ một thao tác mơ hồ; yêu cầu xác nhận rõ khi có tác động lên repository.
+8. **IDE Development** — Người dùng mở project/tài liệu trong IDE như IntelliJ IDEA hoặc VS Code. AI coding assistant sẵn có trong IDE được dùng để đọc đặc tả, triển khai code, sửa lỗi và phát triển tiếp. MultiAiChat không giả định WebView AI tự có quyền truy cập filesystem hoặc điều khiển IDE.
+9. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
+10. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
 
 ## Vai trò của các thành phần
 
@@ -26,12 +27,16 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 |---|---|
 | MultiAiChat@LongLou | Trung tâm nhập yêu cầu, chọn AI, giao việc, điều phối, thu thập và tổng hợp |
 | AI WebView/providers hiện có | Nghiên cứu, phân tích, thiết kế, phản biện và tạo nội dung theo nhiệm vụ |
+| Workflow Engine | Quản lý luồng công việc, task/run state và trải nghiệm người dùng hiện có |
+| Universal Tool Connector | Kết nối MCP, API và agent adapters bằng typed capabilities |
+| Code Mode Runtime (optional) | Điều phối nhiều typed tool calls bằng code sinh trong sandbox |
+| Executor | Thực thi code trong môi trường cô lập, có giới hạn; Cloudflare Dynamic Workers là ứng viên POC |
+| Execution Gateway | Enforce authorization từng operation, approval, audit, giới hạn tài nguyên, pause/cancel/revoke |
 | Collector & Consolidator | Lưu phản hồi theo từng AI/nhiệm vụ, đối chiếu và tạo đầu ra hợp nhất |
 | Document/Artifact output | Tài liệu và file có thể kiểm tra, chỉnh sửa, xuất hoặc bàn giao |
 | Local folder / GitHub | Nơi lưu dự án, tài liệu, source và lịch sử phiên bản |
 | IntelliJ IDEA / VS Code | IDE thực thi phát triển, build, run, debug và test |
-| AI assistant trong IDE | Hỗ trợ coding trực tiếp trong ngữ cảnh dự án |
-| Người dùng | Chọn nhiệm vụ, kiểm tra kết quả, quyết định bàn giao và nghiệm thu |
+| Người dùng / Product Owner | Chọn nhiệm vụ, kiểm tra kết quả, phê duyệt side effect và nghiệm thu |
 
 ## Nguyên tắc thiết kế
 
@@ -40,7 +45,11 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 - **Traceable outputs:** mỗi phần tổng hợp phải truy ngược được về AI/nhiệm vụ/phản hồi nguồn; không làm mất câu trả lời gốc.
 - **No false consensus:** phát hiện và thể hiện mâu thuẫn; không tự biến nhiều ý kiến khác nhau thành một kết luận giả.
 - **Human-controlled handoff:** xem trước nội dung và đích đến trước khi ghi file/push Git.
-- **IDE is the development environment:** tận dụng IDE và AI assistant người dùng đang có; không xây IDE thay thế.
+- **MCP-compatible:** MCP vẫn được giữ; Code Mode là lớp tùy chọn phía trên connector, không phải giao thức thay thế.
+- **Least privilege:** code sinh chỉ gọi typed connector được inject; không có arbitrary network, shell, filesystem hoặc credential trực tiếp.
+- **Gateway-enforced:** Gateway xác thực từng operation; approval phải gắn với đúng user/workspace/task/run, kế hoạch, tham số và target. Thay đổi đáng kể phải xin duyệt lại.
+- **Cloud/local separation:** Cloudflare Worker không có quyền mặc định vào Windows, IntelliJ, terminal hoặc local Git workspace. Local execution cần trusted local Gateway/Agent riêng.
+- **MEM-007:** chưa cho local process/filesystem/IDE execution đến khi có workspace isolation, gateway-only execution, least privilege, approval, audit, pause/stop/revoke và recovery.
 - **Capability honesty:** mọi khả năng kết nối, tự động ghi file, mở IDE, chạy lệnh hoặc lấy kết quả phải được PoC trên môi trường thật. Nếu chưa xác minh thì ghi rõ là chưa triển khai/chưa xác minh.
 - **Keep project code intact:** thay đổi định hướng Factory không được xóa, di chuyển hoặc viết lại source code của các project đang có.
 - **Security:** không đưa credential, cookie, token, session secret, dữ liệu cá nhân hoặc transcript riêng vào repository public. Tôn trọng quyền truy cập và điều khoản của từng AI provider.
@@ -48,16 +57,19 @@ Không xây một Factory Orchestrator tách rời, không thay thế AI WebView
 ## Các năng lực cần phát triển trong MultiAiChat
 
 1. Task assignment UI: chọn AI, tạo nhiệm vụ riêng, xác định đầu ra và theo dõi trạng thái.
-2. Response collection: thu thập phản hồi đầy đủ, gắn với đúng AI, nhiệm vụ và lượt chạy.
+2. Response collection: thu thập phản hồi đầy đủ, gắn với đúng AI, task và lượt chạy.
 3. Consolidation workspace: xem từng kết quả, so sánh, xử lý mâu thuẫn và tạo bản tổng hợp.
 4. Document/artifact generation: xuất DOCX/Markdown và các file dự án phù hợp.
-5. Project destination: chọn local folder hoặc GitHub repo/branch, xem trước thay đổi.
-6. IDE handoff: mở đúng project/thư mục/tài liệu trong IDE; xác minh phương thức tích hợp trên IntelliJ và VS Code.
-7. Feedback import: đưa kết quả build/test, lỗi và yêu cầu sửa trở lại workspace.
+5. Universal Tool Connector: typed adapters cho MCP, API và agent runtime.
+6. Optional Code Mode: khám phá và phối hợp tool calls trong sandbox; giữ direct MCP fallback.
+7. Execution Gateway: policy enforcement, approval, audit, quotas, timeout, cancellation và revocation.
+8. Project destination: chọn local folder hoặc GitHub repo/branch, xem trước file thay đổi.
+9. IDE handoff: mở đúng project/thư mục/tài liệu trong IDE; xác minh phương thức tích hợp trên IntelliJ và VS Code.
+10. Feedback import: đưa kết quả build/test, lỗi và diff trở lại workspace.
 
 ## Phạm vi chưa được mặc định
 
-Chưa chốt công nghệ kết nối IDE, giao thức extension/agent, cách tự động mở IDE, quyền filesystem/terminal, cơ chế tạo/sửa file trực tiếp, đồng bộ GitHub hay cách lấy trạng thái chạy thử. Những điểm này cần được nghiên cứu và thử nghiệm riêng; không được coi là tính năng đã có chỉ vì đã mô tả trong workflow.
+Code Mode SDK, Cloudflare Dynamic Worker, MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access và GitHub write chưa được xem là đã triển khai. Cần POC riêng về API maturity, security, cost, limits, failure handling và fallback. Cloudflare-specific executor phải nằm sau executor interface để có thể thay thế; direct MCP vẫn hoạt động khi Code Mode tắt.
 
 ## Tiêu chí hoàn thành một vòng phát triển
 
@@ -68,3 +80,4 @@ Chưa chốt công nghệ kết nối IDE, giao thức extension/agent, cách t�
 - Bàn giao đúng thư mục/repository/branch mà người dùng chọn.
 - Mở được project trong IDE mục tiêu và tiếp tục làm việc bằng AI assistant trong IDE.
 - Có thể chạy thử, ghi nhận kết quả và quay lại workspace để cải tiến.
+- Nếu bật Code Mode, mọi tool operation phải qua connector và Gateway; test được quyền hạn, approval, audit, cancellation, limits và direct-MCP fallback.

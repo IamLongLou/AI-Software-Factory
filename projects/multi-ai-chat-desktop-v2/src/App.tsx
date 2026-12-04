@@ -62,6 +62,7 @@ import {
   createConversationMessageId,
   ensureFreshProviderSessions,
   pendingProviderSessionResets,
+  providerSessionResetPlan,
   ProviderSessionResetError,
   type ActiveProviderResponse,
 } from './ui/conversationContinuity';
@@ -89,7 +90,6 @@ import {
   centerHiddenProviders,
   centerPresentationProvider,
   defaultPresentation,
-  restorableOpenProviders,
   setProviderPresentation,
   type PresentationByProvider,
   type WebviewPresentationState,
@@ -113,6 +113,7 @@ import {
   defaultSettings,
   mergeSettings,
   normalizeSettings,
+  providersToOpenAtStartup,
   reconcileEnabledTargets,
   settingsWithEnabledProvider,
   settingsWithStandbyProvider,
@@ -443,6 +444,8 @@ export default function App() {
     initialConversation.active.messages.length > 0 ? initialConversation.active.id : undefined,
   );
   const pendingProviderResetRef = useRef<Set<AIProvider>>(new Set());
+  const providerSessionResetPromisesRef = useRef(new Map<AIProvider, Promise<void>>());
+  const providerSessionGenerationRef = useRef(0);
   const providerSessionResetAttemptRef = useRef(0);
   const workflowExecutionGenerationRef = useRef(0);
   const workflowExecutionTailRef = useRef<Promise<void>>(Promise.resolve());
@@ -758,7 +761,7 @@ export default function App() {
         setLanguage(loaded.language);
         setFocusPaneWidth(loaded.focusPaneWidth);
         setPresentation(loaded.presentation);
-        pendingRestore.current = new Set(restorableOpenProviders(loaded.openProviders, loaded.presentation));
+        pendingRestore.current = new Set(providersToOpenAtStartup(loaded));
         setInitialRestoreComplete(pendingRestore.current.size === 0);
       })
       .catch(() => {
@@ -769,7 +772,8 @@ export default function App() {
         setAppSettings(defaults);
         setLanguage(defaults.language);
         setPresentation(defaults.presentation);
-        setInitialRestoreComplete(true);
+        pendingRestore.current = new Set(providersToOpenAtStartup(defaults));
+        setInitialRestoreComplete(pendingRestore.current.size === 0);
       })
       .finally(() => {
         if (!disposed) setSettingsLoaded(true);
@@ -1081,7 +1085,14 @@ export default function App() {
   const restoreProvider = useCallback(
     async (provider: AIProvider) => {
       const target = presentationRef.current[provider];
-      if (target === 'chip') return;
+      if (target === 'chip') {
+        await ensureProviderLoadedHidden(
+          provider,
+          hiddenProviderLoadBounds(),
+          () => presentationRef.current[provider] === 'chip',
+        );
+        return;
+      }
       if (target === 'side') {
         await ensureProviderLoadedHidden(
           provider,
@@ -1215,10 +1226,6 @@ export default function App() {
 
     for (const provider of Array.from(pendingRestore.current)) {
       const state = presentation[provider];
-      if (state === 'chip') {
-        pendingRestore.current.delete(provider);
-        continue;
-      }
       const hasPlaceholder = state === 'center' ? Boolean(centerStageRef.current) : Boolean(paneRefs.current[provider]);
       if (!hasPlaceholder) continue;
       pendingRestore.current.delete(provider);
@@ -1609,6 +1616,40 @@ export default function App() {
     if (centeredProvider && centerSurfaceRef.current === 'native') void driveCenteredProviderToStage(centeredProvider);
   }, [overlayGuardOpen, centeredProvider, driveCenteredProviderToStage]);
 
+  const startPendingProviderSessionResets = useCallback((providers: readonly AIProvider[], generation: number) => {
+    const providersToFreshen = pendingProviderSessionResets(
+      pendingProviderResetRef.current,
+      providers,
+      (provider) => canResetProviderSession(statesRef.current[provider]),
+    );
+    if (providersToFreshen.length === 0) return;
+
+    for (const provider of providersToFreshen) {
+      void ensureFreshProviderSessions(
+        [provider],
+        {
+          resetBootState: resetProviderBootState,
+          newSession: (resetProvider) => host.provider.newSession(resetProvider),
+        },
+        providerSessionResetPromisesRef.current,
+      )
+        .then(() => {
+          if (providerSessionGenerationRef.current === generation) pendingProviderResetRef.current.delete(provider);
+        })
+        .catch((reason) => {
+          if (providerSessionGenerationRef.current !== generation) return;
+          const resetError = reason instanceof ProviderSessionResetError ? reason : undefined;
+          const failure = resetError?.failures[0] ?? { provider, reason };
+          recordEventLog({
+            kind: 'workflow-error',
+            provider: failure.provider,
+            summary: `${AI_PROVIDERS[failure.provider].name} background session reset failed`,
+            detail: { failure: failure.reason instanceof Error ? failure.reason.message : String(failure.reason) },
+          });
+        });
+    }
+  }, []);
+
   const executeSend = async (trimmed: string, preparedWorkflowTargets?: AIProvider[]) => {
     if (!trimmed) return;
     const brainstorm = presetId === 'brainstorm';
@@ -1701,7 +1742,7 @@ export default function App() {
         await ensureFreshProviderSessions(providersToFreshen, {
           resetBootState: resetProviderBootState,
           newSession: (provider) => host.provider.newSession(provider),
-        });
+        }, providerSessionResetPromisesRef.current);
         if (providerSessionResetAttemptRef.current !== resetAttempt) return false;
         for (const provider of providersToFreshen) pendingProviderResetRef.current.delete(provider);
         // 重置後頁面重新導航，login 狀態要等下一輪 STATUS_REPORT 才回穩；
@@ -1845,6 +1886,7 @@ export default function App() {
 
   const startNewConversation = useCallback(() => {
     if (isProcessing) return;
+    providerSessionGenerationRef.current += 1;
     const now = Date.now();
     const transition = beginNewConversationSession({
       sessions,
@@ -1865,14 +1907,18 @@ export default function App() {
     setReplayDrawerOpen(false);
     setTargetSelection({ targets: [...activeProviders], defaultsInitialized: true, userTouched: false });
     activeResponses.current.clear();
-    pendingProviderResetRef.current = new Set(
-      activeProviders.filter((provider) => statesRef.current[provider].webview === 'loaded'),
+    const resetPlan = providerSessionResetPlan(
+      activeProviders,
+      (provider) => statesRef.current[provider].webview === 'loaded',
+      true,
     );
+    pendingProviderResetRef.current = new Set(resetPlan.pending);
   }, [activeProviders, activeSessionId, isProcessing, messages, mode, presetId, sessions]);
 
   const selectConversationSession = useCallback(
-    (session: ConversationSession) => {
+    (session: ConversationSession, deferProviderResetUntilSend = false) => {
       if (isProcessing || session.id === activeSessionId) return;
+      const sessionGeneration = ++providerSessionGenerationRef.current;
       setActiveSessionId(session.id);
       replayContextSessionRef.current = session.messages.length > 0 ? session.id : undefined;
       setMessages(bubblesFromSession(session));
@@ -1885,11 +1931,17 @@ export default function App() {
       activeResponses.current.clear();
       // 切換歷史只換本地畫面，保留 provider webview 原連線（不重連）讓使用者能繼續瀏覽；
       // 遠端 thread 仍屬於前一個 session，真正送出前 executeSend 會先建立乾淨 provider session。
-      pendingProviderResetRef.current = new Set(
-        activeProviders.filter((provider) => statesRef.current[provider].webview === 'loaded'),
+      const resetPlan = providerSessionResetPlan(
+        activeProviders,
+        (provider) => statesRef.current[provider].webview === 'loaded',
+        deferProviderResetUntilSend,
       );
+      pendingProviderResetRef.current = new Set(resetPlan.pending);
+      if (resetPlan.immediate.length > 0) {
+        startPendingProviderSessionResets(resetPlan.immediate, sessionGeneration);
+      }
     },
-    [activeProviders, activeSessionId, isProcessing],
+    [activeProviders, activeSessionId, isProcessing, startPendingProviderSessionResets],
   );
 
   const selectGlobalSearchResult = (session: ConversationSession, messageId?: string) => {
@@ -1916,7 +1968,7 @@ export default function App() {
       const nextActive = remaining[0] ?? createConversationSession();
       const next = upsertConversationSession(remaining, nextActive);
       setSessions(persistConversationSessions(next));
-      selectConversationSession(nextActive);
+      selectConversationSession(nextActive, true);
     },
     [activeSessionId, isProcessing, selectConversationSession, sessions],
   );
@@ -2566,9 +2618,13 @@ export default function App() {
                     <span className="truncate text-xs text-[var(--app-muted)]">{presetId === 'brainstorm' ? translate(presetForId(presetId).displayNameKey) : translate(MODE_NAME_KEYS[mode])}</span>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden max-w-[11rem] items-center gap-1.5 truncate text-xs font-medium text-[var(--app-success)] sm:inline-flex">
-                      <span className="truncate">{workflowStatus || translate('processTrace.settled')}</span>
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="m5.5 8.1 1.7 1.7 3.3-3.5" /></svg>
+                    <span className={`hidden max-w-[11rem] items-center gap-1.5 truncate text-xs font-medium sm:inline-flex ${isProcessing ? 'text-[var(--app-accent)]' : 'text-[var(--app-success)]'}`}>
+                      <span className="truncate">{workflowStatus || translate(isProcessing ? 'processTrace.active' : 'processTrace.settled')}</span>
+                      {isProcessing ? (
+                        <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+                      ) : (
+                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="m5.5 8.1 1.7 1.7 3.3-3.5" /></svg>
+                      )}
                     </span>
                     <label className="sr-only" htmlFor="conversation-author-filter">{translate('conversation.filter')}</label>
                     <select id="conversation-author-filter" value={chatFilter} onChange={(event) => setChatFilter(event.currentTarget.value as 'all' | 'user' | AIProvider)} className="h-7 max-w-32 rounded-full border border-[var(--app-line)] bg-[var(--app-surface)] dark:bg-[var(--app-soft)] px-3 text-xs font-medium text-[var(--app-ink)] outline-none transition-colors hover:border-[var(--app-line-strong)] focus:border-[var(--app-accent)]">
@@ -2684,6 +2740,7 @@ export default function App() {
                     sendBlocked={modeSendBlocked}
                     blockedMessage={modeBlockedMessage}
                     isProcessing={isProcessing}
+                    preparingSession={isProcessing && workflowStatus === translate('input.preparingSession')}
                     locale={locale}
                   />
                 </div>

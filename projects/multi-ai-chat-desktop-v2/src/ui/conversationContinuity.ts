@@ -50,13 +50,15 @@ export interface ProviderSessionResetHost {
   newSession: (provider: AIProvider) => Promise<void>;
 }
 
+export type ProviderSessionResetInFlight = Map<AIProvider, Promise<void>>;
+
 export interface ProviderSessionResetFailure {
   provider: AIProvider;
   reason: unknown;
 }
 
-export function canResetProviderSession(state: Pick<ProviderState, 'webview' | 'login'>): boolean {
-  return state.webview === 'loaded' && state.login !== 'logged_out' && state.login !== 'blocked';
+export function canResetProviderSession(state: Pick<ProviderState, 'webview' | 'dom' | 'login'>): boolean {
+  return state.webview === 'loaded' && state.dom === 'ready' && state.login === 'logged_in';
 }
 
 export class ProviderSessionResetError extends Error {
@@ -79,17 +81,25 @@ export class ProviderSessionResetError extends Error {
 export async function ensureFreshProviderSessions(
   providers: readonly AIProvider[],
   host: ProviderSessionResetHost,
+  inFlight: ProviderSessionResetInFlight = new Map(),
 ): Promise<void> {
   const completedProviders: AIProvider[] = [];
   const failures: ProviderSessionResetFailure[] = [];
   await Promise.all(
     [...new Set(providers)].map(async (provider) => {
+      let reset = inFlight.get(provider);
       try {
-        host.resetBootState(provider);
-        await host.newSession(provider);
+        if (!reset) {
+          host.resetBootState(provider);
+          reset = host.newSession(provider);
+          inFlight.set(provider, reset);
+        }
+        await reset;
         completedProviders.push(provider);
       } catch (reason) {
         failures.push({ provider, reason });
+      } finally {
+        if (reset && inFlight.get(provider) === reset) inFlight.delete(provider);
       }
     }),
   );
@@ -102,6 +112,20 @@ export function pendingProviderSessionResets(
   isEligible: (provider: AIProvider) => boolean,
 ): AIProvider[] {
   return [...new Set(participants)].filter((provider) => pending.has(provider) && isEligible(provider));
+}
+
+export interface ProviderSessionResetPlan {
+  pending: AIProvider[];
+  immediate: AIProvider[];
+}
+
+export function providerSessionResetPlan(
+  providers: readonly AIProvider[],
+  isLoaded: (provider: AIProvider) => boolean,
+  deferUntilSend = false,
+): ProviderSessionResetPlan {
+  const pending = [...new Set(providers)];
+  return { pending, immediate: deferUntilSend ? [] : pending.filter(isLoaded) };
 }
 
 export function questionWithConversationContext(question: string, context?: string): string {

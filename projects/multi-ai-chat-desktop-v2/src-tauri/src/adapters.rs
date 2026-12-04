@@ -755,6 +755,13 @@ mod tests {
     }
 
     #[test]
+    fn claude_app_url_opens_a_new_conversation() {
+        let claude = adapters().get("claude").expect("Claude adapter is bundled");
+
+        assert_eq!(claude.urls.app, "https://claude.ai/new");
+    }
+
+    #[test]
     fn app_hosts_cover_the_app_surface_but_never_sso_hosts() {
         let hosts = app_hosts_for_provider("chatgpt").unwrap();
         assert!(hosts.contains(&"chatgpt.com".to_string()));

@@ -151,7 +151,7 @@ export const en: Record<I18nKey, string> = {
   'input.modeNotReady': 'Connect {remaining} more AI(s) to use this mode',
   'input.modeRequiresTwoProviders': 'Consult needs at least two selected, connected AI connections',
   'input.preparing': 'Checking…',
-  'input.preparingSession': 'Preparing fresh AI sessions…',
+  'input.preparingSession': 'The AI is loading a fresh session; your message will send when it’s ready…',
   'input.sessionResetFailed': "Couldn't start a clean AI session. Nothing was sent; please try again.",
   'input.sendFailed': "Couldn't start this message. Please try again.",
   'input.reading': 'Reading...',

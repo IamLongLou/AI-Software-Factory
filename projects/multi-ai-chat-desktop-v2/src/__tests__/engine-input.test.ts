@@ -319,6 +319,30 @@ describe('injected engine input hardening', () => {
     });
   });
 
+  it('updates provider readiness promptly when the composer appears after navigation', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    const handler = await installEngine(env);
+
+    dispatchAdapter(handler, grokAdapterWithoutTextarea());
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider: 'grok',
+      payload: { login: 'logged_out' },
+    });
+
+    env.detectorElements.set(LEGACY_GROK_EDITOR_SELECTOR, [new FakeElement(env.document, 'div')]);
+    FakeMutationObserver.notify();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider: 'grok',
+      payload: { login: 'logged_in' },
+    });
+  });
+
   it('reports localized Grok login buttons before a stale composer', async () => {
     const env = createEnv({ inputKind: 'textarea' });
     env.detectorElements.set('button', [new FakeElement(env.document, 'button', '請先登入')]);

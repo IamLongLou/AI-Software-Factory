@@ -49,6 +49,8 @@ Install the desktop update to receive the engine and bridge repairs; refreshing 
 
 [v1.9.8 release notes](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8)
 
+For a Vietnamese overview of the technologies currently used and planned for this project, see the [AI Software Factory Technology Handbook](../../docs/guides/technology-handbook.md). It distinguishes shipped source capabilities from planned media/security integrations and fallback options.
+
 ## What's new in v1.9.6
 
 - **ChatGPT's Chat/Work layout.** Some ChatGPT accounts now get a newer page layout without the markers the app used to follow a conversation. The app now confirms the send from your message bubble, reads only the final answer, and waits for the answer's action row before finishing. Controls on your own message never count as a finished answer.

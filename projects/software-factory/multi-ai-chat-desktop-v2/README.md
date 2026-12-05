@@ -1,4 +1,4 @@
-# MultiAIChat
+# MultiAiChat
 
 **English** · Tiếng Việt (switch in Settings)
 

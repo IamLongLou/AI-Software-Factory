@@ -1,92 +1,39 @@
-# Multi-AI Product Development Workflow
+# Quy trình phát triển sản phẩm bằng MultiAiChat
 
-**Trạng thái:** Workflow phát triển sản phẩm hiện hành; các tích hợp và tự động hóa phải được PoC trước khi tuyên bố đã hoạt động.
+**MultiAiChat@LongLou** là workbench thuộc phân hệ Software Factory. Ứng dụng phối hợp các AI WebView/provider hiện có, thu thập kết quả và hỗ trợ người dùng phát triển sản phẩm.
 
-## Mục tiêu
+## Luồng làm việc
 
-Phát triển chính ứng dụng **MultiAiChat@LongLou** thành trung tâm phối hợp để người dùng dùng các AI WebView/provider đã tích hợp, giao việc riêng cho từng AI, thu nhận và tổng hợp kết quả thành bộ tài liệu/artefact, sau đó bàn giao sang repository và IDE để tiếp tục lập trình, chạy thử và hoàn thiện sản phẩm.
+1. **User Input:** nhập mục tiêu, bối cảnh, dữ liệu và yêu cầu.
+2. **AI & Task Assignment:** chọn AI và giao nhiệm vụ cụ thể.
+3. **Multi-AI Execution:** chạy workflow qua WebView/adapters hiện có.
+4. **Collect & Consolidate:** thu thập phản hồi, so sánh kết quả và nhận diện điểm khác biệt.
+5. **Document & Artifact Output:** tạo tài liệu, đặc tả, thiết kế, kế hoạch, mã nguồn hoặc tệp hỗ trợ.
+6. **Project Handoff:** bàn giao sản phẩm vào thư mục hoặc repository.
+7. **IDE Development:** tiếp tục phát triển bằng IntelliJ IDEA, VS Code hoặc IDE phù hợp.
+8. **Build, Run & Test:** biên dịch, chạy và kiểm thử dự án.
+9. **Feedback Loop:** đưa lỗi, kết quả và yêu cầu mới về MultiAiChat để tiếp tục cải tiến.
 
-Không xây một Factory Orchestrator tách rời, không thay thế AI WebView hiện có bằng API model mới, không tạo thêm tầng kiến trúc và không dựng một IDE mới bên trong ứng dụng.
-
-## Luồng làm việc đầu-cuối
-
-1. **User Input** — Người dùng tạo yêu cầu/dự án, nhập mục tiêu, bối cảnh, dữ liệu, phạm vi và ràng buộc.
-2. **AI & Task Assignment** — Người dùng chọn các mô hình AI hiện có trong workspace và giao nhiệm vụ cụ thể cho từng AI. Mỗi nhiệm vụ có mục tiêu, đầu vào, đầu ra mong muốn và quan hệ phụ thuộc nếu có.
-3. **Multi-AI Execution** — MultiAiChat điều phối các AI qua WebView/adapters và workflow hiện có; theo dõi trạng thái, giữ nguyên phản hồi gốc và nhận biết lỗi/thiếu phản hồi. Có thể chạy song song hoặc theo thứ tự phù hợp.
-4. **Collect & Consolidate** — Thu thập câu trả lời, tài liệu, đề xuất, nội dung thiết kế và artefact từ từng AI/nhiệm vụ. Tổng hợp, đối chiếu mâu thuẫn, chỉ ra phần thiếu/chưa xác minh; phân biệt nội dung gốc, suy luận, đề xuất và nội dung người dùng chấp thuận.
-5. **Document & Artifact Output** — Tạo bộ đầu ra có cấu trúc, có thể gồm DOCX/Markdown, yêu cầu, đặc tả sản phẩm, kiến trúc, UI/UX, kế hoạch triển khai, test plan, source hoặc file hỗ trợ. Không mặc định mọi dự án đều cần mọi tài liệu.
-6. **Project Handoff** — Người dùng chọn đích bàn giao: thư mục local, repository GitHub mới hoặc repository hiện có. Hiển thị trước danh sách file/thay đổi và đích ghi. Không ghi đè, push, commit hay thay đổi branch từ một thao tác mơ hồ; yêu cầu xác nhận rõ khi có tác động lên repository.
-7. **IDE Development** — Người dùng mở project/tài liệu trong IDE như IntelliJ IDEA hoặc VS Code. AI coding assistant sẵn có trong IDE được dùng để đọc đặc tả, triển khai code, sửa lỗi và phát triển tiếp. MultiAiChat không giả định WebView AI tự có quyền truy cập filesystem hoặc điều khiển IDE.
-8. **Build, Run & Test** — Chạy ứng dụng trong IDE/môi trường dự án, quan sát kết quả, thực hiện test và ghi nhận lỗi/bằng chứng.
-9. **Feedback Loop** — Người dùng có thể đưa lỗi, kết quả chạy, diff hoặc yêu cầu mới trở lại MultiAiChat; phân công lại cho các AI phân tích, phản biện và đề xuất vòng cải tiến tiếp theo.
-
-## Bảo vệ quyền riêng tư mạng
-
-- Dùng VPN full-tunnel cấp hệ điều hành Windows làm lớp bảo vệ đường truyền dùng chung cho mọi workflow chạy cục bộ; không tạo VPN riêng cho từng workflow.
-- Proton VPN Free là lựa chọn ban đầu theo định hướng không phát sinh phí định kỳ, không phải dependency bắt buộc. Người dùng cài/cấu hình VPN độc lập; ứng dụng không bundle client, lưu credential hoặc tự thay đổi cấu hình mạng.
-- Network Privacy Manager là thành phần dùng chung, provider-neutral, mặc định chỉ đọc trạng thái VPN/route và cảnh báo. Không kết luận full-tunnel chỉ từ sự tồn tại của VPN adapter; trạng thái không xác minh được phải là Unknown.
-- Khi VPN full-tunnel hoạt động, WebView, API, MCP, GitHub và các tiến trình cục bộ khác sử dụng đường truyền hệ điều hành. VPN Windows không bao phủ dịch vụ hoặc tiến trình chạy trên hạ tầng từ xa; từng môi trường cần chính sách egress và bảo vệ riêng.
-- VPN không thay thế HTTPS, bảo vệ tài khoản, Egress Gateway, network enforcement hoặc MEM-007. VPN bảo vệ đường truyền tới VPN exit; Egress Gateway vẫn kiểm soát đích đến và chống bypass/SSRF.
-- Cho phép người dùng bật chính sách Require VPN để cảnh báo/chặn workflow local khi trạng thái không đạt điều kiện. Không tự bật chính sách này hoặc làm gián đoạn workflow ngoài lựa chọn của người dùng.
-- Chi tiết cấu hình, giới hạn, tiêu chí xác minh và lộ trình tại [System-wide Network Privacy](architecture/system-wide-network-privacy.md).
-
-## Vai trò của các thành phần
+## Thành phần
 
 | Thành phần | Vai trò |
 |---|---|
-| MultiAiChat@LongLou | Trung tâm nhập yêu cầu, chọn AI, giao việc, điều phối, thu thập và tổng hợp |
-| AI WebView/providers hiện có | Nghiên cứu, phân tích, thiết kế, phản biện và tạo nội dung theo nhiệm vụ |
-| Workflow Engine | Quản lý luồng công việc, task/run state và trải nghiệm người dùng hiện có |
-| Universal Tool Connector | Kết nối MCP, API và agent adapters bằng typed capabilities |
-| Execution Gateway | Enforce authorization từng operation, approval, audit, giới hạn tài nguyên, pause/cancel/revoke |
-| System VPN | Mã hóa đường truyền Internet của máy Windows cho các workflow chạy cục bộ |
-| Network Privacy Manager | Đọc trạng thái VPN/route, cảnh báo và thực hiện Privacy Preflight theo chính sách người dùng |
-| Collector & Consolidator | Lưu phản hồi theo từng AI/nhiệm vụ, đối chiếu và tạo đầu ra hợp nhất |
-| Document/Artifact output | Tài liệu và file có thể kiểm tra, chỉnh sửa, xuất hoặc bàn giao |
-| Local folder / GitHub | Nơi lưu dự án, tài liệu, source và lịch sử phiên bản |
-| IntelliJ IDEA / VS Code | IDE thực thi phát triển, build, run, debug và test |
-| Người dùng / Product Owner | Chọn nhiệm vụ, kiểm tra kết quả, phê duyệt side effect và nghiệm thu |
+| MultiAiChat@LongLou | Workbench phối hợp AI |
+| AI WebView/providers | Nghiên cứu, phân tích, thiết kế và phản biện |
+| Workflow Engine | Quản lý task và trạng thái workflow |
+| Universal Tool Connector | Kết nối MCP, API và agent adapters |
+| Collector & Consolidator | Thu thập, so sánh và tổng hợp phản hồi |
+| Document/Artifact output | Tạo tài liệu và tệp dự án |
+| Local folder / GitHub | Nơi lưu dự án và lịch sử phiên bản |
+| IntelliJ IDEA / VS Code | Môi trường phát triển, build, run và test |
 
-## Nguyên tắc thiết kế
+## Các năng lực đang được nghiên cứu
 
-- **Reuse-first:** giữ nguyên ứng dụng, WebView/provider adapters, các chế độ workflow, cơ chế gửi/nhận và UI hiện có; chỉ bổ sung phần còn thiếu.
-- **User-directed assignment:** người dùng chọn AI và phân công; hệ thống không tự áp đặt danh sách mô hình hay vai trò cố định.
-- **Traceable outputs:** mỗi phần tổng hợp phải truy ngược được về AI/nhiệm vụ/phản hồi nguồn; không làm mất câu trả lời gốc.
-- **No false consensus:** phát hiện và thể hiện mâu thuẫn; không tự biến nhiều ý kiến khác nhau thành một kết luận giả.
-- **Human-controlled handoff:** xem trước nội dung và đích đến trước khi ghi file/push Git.
-- **Tool protocol support:** MCP được hỗ trợ khi một tích hợp cần giao thức này; connector phải dùng typed capabilities và phạm vi quyền rõ ràng.
-- **Least privilege:** mỗi connector chỉ nhận capability và phạm vi tài nguyên cần thiết cho operation hiện tại.
-- **Gateway-enforced:** Gateway xác thực từng operation; approval phải gắn với đúng user/workspace/task/run, kế hoạch, tham số và target. Thay đổi đáng kể phải xin duyệt lại.
-- **Local execution boundary:** workflow không mặc định có quyền truy cập Windows, IntelliJ, terminal hoặc local Git workspace. Mọi tích hợp local cần quyền rõ ràng và kiểm thử riêng.
-- **MEM-007:** chưa cho local process/filesystem/IDE execution đến khi có workspace isolation, gateway-only execution, least privilege, approval, audit, pause/stop/revoke và recovery.
-- **System network privacy:** VPN full-tunnel là lớp bảo vệ đường truyền ở cấp OS; không phải Egress Gateway và không cấp thêm quyền thực thi.
-- **Capability honesty:** mọi khả năng kết nối, tự động ghi file, mở IDE, chạy lệnh hoặc lấy kết quả phải được PoC trên môi trường thật. Nếu chưa xác minh thì ghi rõ là chưa triển khai/chưa xác minh.
-- **Keep project code intact:** thay đổi định hướng Factory không được xóa, di chuyển hoặc viết lại source code của các project đang có.
-- **Security:** không đưa credential, cookie, token, session secret, dữ liệu cá nhân hoặc transcript riêng vào repository public. Tôn trọng quyền truy cập và điều khoản của từng AI provider.
+- Giao nhiệm vụ riêng cho từng AI và theo dõi tiến độ.
+- Thu thập phản hồi, lưu nguồn gốc và tạo bản tổng hợp.
+- Xuất DOCX/Markdown và các định dạng dự án.
+- Kết nối MCP, API và coding agent.
+- Bàn giao dự án và đồng bộ với IDE.
+- Nhập kết quả build/test và tiếp tục vòng cải tiến.
 
-## Các năng lực cần phát triển trong MultiAiChat
-
-1. Task assignment UI: chọn AI, tạo nhiệm vụ riêng, xác định đầu ra và theo dõi trạng thái.
-2. Response collection: thu thập phản hồi đầy đủ, gắn với đúng AI, task và lượt chạy.
-3. Consolidation workspace: xem từng kết quả, so sánh, xử lý mâu thuẫn và tạo bản tổng hợp.
-4. Document/artifact generation: xuất DOCX/Markdown và các file dự án phù hợp.
-5. Universal Tool Connector: typed adapters cho MCP, API và agent runtime.
-7. Execution Gateway: policy enforcement, approval, audit, quotas, timeout, cancellation và revocation.
-8. Project destination: chọn local folder hoặc GitHub repo/branch, xem trước file thay đổi.
-9. IDE handoff: mở đúng project/thư mục/tài liệu trong IDE; xác minh phương thức tích hợp trên IntelliJ và VS Code.
-10. Feedback import: đưa kết quả build/test, lỗi và diff trở lại workspace.
-11. Network Privacy Manager: hiển thị trạng thái VPN/route, cảnh báo và Privacy Preflight theo lựa chọn của người dùng.
-
-## Phạm vi chưa được mặc định
-
-MCP/API adapters, Execution Gateway, local agent, filesystem/terminal/IDE access, GitHub write và Network Privacy Manager chưa được xem là đã triển khai. Cần POC riêng về tính trưởng thành của API, quyền hạn, chi phí, giới hạn và xử lý lỗi.
-
-## Tiêu chí hoàn thành một vòng phát triển
-
-- Người dùng giao được các nhiệm vụ riêng cho các AI đã chọn.
-- Workspace thu được phản hồi đúng AI/nhiệm vụ và giữ được nguồn gốc.
-- Có bản tổng hợp thể hiện điểm chung, khác biệt, mâu thuẫn và phần còn mở.
-- Xuất được tài liệu/artefact để người dùng kiểm tra.
-- Bàn giao đúng thư mục/repository/branch mà người dùng chọn.
-- Mở được project trong IDE mục tiêu và tiếp tục làm việc bằng AI assistant trong IDE.
-- Có thể chạy thử, ghi nhận kết quả và quay lại workspace để cải tiến.
+Các tích hợp đang ở giai đoạn nghiên cứu hoặc thử nghiệm được ghi trạng thái tương ứng trong tài liệu dự án.

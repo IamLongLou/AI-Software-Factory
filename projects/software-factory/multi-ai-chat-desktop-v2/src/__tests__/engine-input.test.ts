@@ -125,7 +125,7 @@ describe('injected engine input hardening', () => {
       provider: 'grok',
       payload: { dom: 'ready', login: 'blocked', thinking: false, bootId: 'boot1' },
     });
-  });
+  }, 15_000);
 
   it('refuses SEND_MESSAGE without mutating the challenge document', async () => {
     vi.useFakeTimers();

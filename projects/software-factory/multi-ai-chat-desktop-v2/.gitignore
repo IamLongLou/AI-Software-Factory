@@ -27,5 +27,9 @@ docs/VISION-ALIGNMENT.md
 # local debug bundles exported from the app — contain environment details, never commit
 multi-ai-chat-debug-*.txt
 
+# Tauri updater signing keys — private material must never be committed
+src-tauri/updater.key
+src-tauri/updater.key.pub
+
 # Internal study note references local source snapshots and plans not included in this project.
 docs/study/reusables-m2-m4.md

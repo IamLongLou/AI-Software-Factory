@@ -32,7 +32,7 @@ Trong Claude Code, `/launch-multi-ai-chat` chạy cùng quy trình và bổ sung
 
 ### Dùng bản cài đặt
 
-Tải bản phù hợp từ [GitHub Releases](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/latest): Windows `.zip`/`x64-setup.exe`, macOS `.dmg`, hoặc Linux `.AppImage`.
+Tải bản phù hợp từ [GitHub Releases](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2): Windows `x64-setup.exe`, macOS `.dmg`, hoặc Linux `.AppImage`.
 
 ## Cập nhật
 
@@ -58,15 +58,19 @@ pnpm typecheck
 pnpm test
 ```
 
-Bản cài đặt có thể kiểm tra GitHub Releases và mở trang tải xuống; ứng dụng không tự tải hoặc cài bản cập nhật. Cấu hình và hồ sơ đăng nhập provider được giữ cục bộ.
+Bản cài Windows/macOS/Linux đã cài đặt sẽ kiểm tra bản cập nhật có chữ ký khi khởi động. Khi có bản mới, chọn **Cập nhật ngay** để tải/cài và khởi động lại, hoặc **Để sau** để hoãn đến lần kiểm tra tiếp theo. Draft Release chưa dùng được cho updater; maintainer phải xuất bản release sau khi kiểm tra. Workflow sẽ đưa `latest.json` sang manifest riêng của app để không bị release của project khác trong monorepo ghi đè. Bản đầu tiên có updater cần cài thủ công; portable Windows, nếu được phát hành riêng, vẫn phải cập nhật thủ công. Cấu hình và hồ sơ đăng nhập provider được giữ cục bộ.
 
 ## Đóng gói
 
 ### Build cục bộ
 
-```sh
-pnpm tauri build      # Build frontend, injected scripts và Rust release
+```powershell
+$env:TAURI_SIGNING_PRIVATE_KEY = 'src-tauri\updater.key'
+$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ''
+pnpm tauri build --ci # Build frontend, injected scripts, Rust release và gói updater có chữ ký
 ```
+
+Không đưa `src-tauri/updater.key` vào Git hoặc file cấu hình; GitHub Actions dùng secret cùng tên để build release. File `.env` không được Tauri CLI dùng cho việc ký.
 
 Đầu ra thường nằm tại:
 
@@ -83,7 +87,7 @@ Build cục bộ dùng phiên bản `0.0.0`; CI lấy phiên bản phát hành t
 
 ### Phát hành qua CI
 
-Đẩy tag `v*` để chạy release workflow. CI tạo bản Windows `.exe`/`.zip`, macOS `.dmg` và Linux `.AppImage` trong draft Release; cần rà soát thủ công trước khi publish. Quy trình nằm trong [release workflow](../.github/workflows/release.yml).
+Đẩy tag `multi-ai-chat-desktop-v*` với phiên bản trùng `package.json`, `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`. CI kiểm tra project, tạo gói updater cho Windows/macOS/Linux và gắn `latest.json` vào Draft Release; maintainer cần kiểm tra rồi publish. Cần cấu hình GitHub Actions secret `TAURI_SIGNING_PRIVATE_KEY`; private key không được commit. Workflow cấp gốc trong monorepo kích hoạt quá trình này; sau khi release được xuất bản, workflow cập nhật manifest riêng `multi-ai-chat-desktop-updates`.
 
 ## Lệnh thường dùng
 

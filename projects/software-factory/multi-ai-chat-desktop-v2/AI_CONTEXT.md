@@ -1,10 +1,10 @@
-# AI Context — MultiAiChat
+# AI Context — MultiAIChat
 
 **Phạm vi:** ràng buộc kỹ thuật và bảo mật riêng cho project. Hướng workflow chung nằm tại [Product Development Workflow](../../docs/product-development-workflow.md); bối cảnh repository tại [Factory AI Context](../../AI_CONTEXT.md).
 
 ## 1. Định danh và kiến trúc hiện có
 
-MultiAiChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
+MultiAIChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
 
 | Thành phần | Vị trí chuẩn | Trách nhiệm |
 |---|---|---|
@@ -16,7 +16,7 @@ MultiAiChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript 
 
 ## 2. Hướng phát triển
 
-Giữ MultiAiChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
+Giữ MultiAIChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
 
 Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
 
@@ -30,6 +30,9 @@ Các kết nối filesystem, GitHub write, IDE launch/control, terminal và buil
 - Adapter chỉ được phép thay đổi trong phạm vi schema/URL đã duyệt; không mở rộng domain hoặc quyền Tauri tùy tiện.
 - Giữ nguyên `LICENSE` và `NOTICE.md`; rà soát provenance và nội dung công khai trước khi thêm code hoặc tài liệu mới.
 - Không đưa handover, ghi chú điều phối riêng, plan nội bộ hoặc file môi trường lên repository công khai.
+- Tauri Updater chỉ áp dụng cho bản cài NSIS, macOS và Linux; portable ZIP cập nhật thủ công. Bản đầu tiên có updater cần cài thủ công.
+- Private updater key nằm trong `src-tauri/updater.key` (đã bị ignore) và GitHub Actions Secret `TAURI_SIGNING_PRIVATE_KEY`; không commit, in log, hoặc gửi key. Giữ bản sao lưu an toàn để còn ký được các bản tiếp theo.
+- Endpoint updater dùng release manifest riêng `multi-ai-chat-desktop-updates`; chỉ release đã publish mới có thể đưa bản cập nhật đến người dùng.
 
 ## 4. Kiểm chứng
 

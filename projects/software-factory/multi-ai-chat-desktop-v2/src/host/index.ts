@@ -2,8 +2,13 @@ import type { AIProvider, BridgeMessage, ProviderState } from '../../shared/type
 import { getVersion } from '@tauri-apps/api/app';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import { relaunch } from '@tauri-apps/plugin-process';
+import { check, type DownloadEvent, type Update } from '@tauri-apps/plugin-updater';
 import { onBridgeMessage } from '../bridge/bus';
 import type { AdapterNotice } from '../ui/reportBroken';
+
+export type AppUpdaterUpdate = Update;
+export type AppUpdaterEvent = DownloadEvent;
 
 export interface StoredSnapshotInfo {
   id: string;
@@ -42,6 +47,13 @@ export const host = {
   app: {
     version: (): Promise<string> => getVersion(),
     openExternal: (url: string): Promise<void> => invoke('open_external_url', { url }),
+  },
+  updater: {
+    check: (): Promise<Update | null> => check(),
+    close: (update: Update): Promise<void> => update.close(),
+    downloadAndInstall: (update: Update, onEvent?: (event: DownloadEvent) => void): Promise<void> =>
+      update.downloadAndInstall(onEvent),
+    relaunch: (): Promise<void> => relaunch(),
   },
   onNavBlocked: async (handler: (payload: NavBlockedPayload) => void): Promise<() => void> => {
     const unlisten = await listen<NavBlockedPayload>('nav://blocked', (event) => handler(event.payload));

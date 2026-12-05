@@ -101,9 +101,9 @@ describe('N4 preset catalog', () => {
     );
   });
 
-  it('shows localized descriptions beside each mode without clipping wrapped labels', () => {
+  it('exposes localized descriptions to assistive technology while wrapping card labels', () => {
     const tree = PresetCatalog({ mode: 'free', onSelectPreset: vi.fn(), locale: 'vi' });
-    const infoButtons = findAllElements(tree, (element) => element.type === 'button' && Boolean(propsOf(element)['aria-describedby']));
+    const cards = findAllElements(tree, (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined);
 
     expect(t('mode.free.name', 'vi')).toBe('Hỏi nhanh');
     expect(t('mode.consult.name', 'vi')).toBe('Xin Ý kiến');
@@ -111,27 +111,22 @@ describe('N4 preset catalog', () => {
     expect(t('mode.coding.name', 'vi')).toBe('Viết Code');
     expect(t('mode.roundtable.name', 'vi')).toBe('Bàn tròn');
     expect(t('preset.brainstorm.displayName', 'vi')).toBe('Lên ý tưởng');
-    expect(infoButtons).toHaveLength(PRESET_CATALOG.length);
+    expect(cards).toHaveLength(PRESET_CATALOG.length);
 
     for (const preset of PRESET_CATALOG) {
       const displayName = t(preset.displayNameKey, 'vi');
-      const tooltipId = `preset-info-preset-${preset.id}`;
-      const infoButton = infoButtons.find((button) => propsOf(button)['aria-describedby'] === tooltipId);
-      const tooltip = firstElement(tree, (element) => propsOf(element).id === tooltipId);
+      const card = cards.find((button) => textOf(button).includes(displayName));
+      const accessibleName = propsOf(card!)['aria-label'] ?? '';
+      const descriptionSnippet = t(preset.descriptionKey, 'vi').replace(/\{[^}]+\}/g, '').trim().split(/\s+/).slice(0, 3).join(' ');
 
-      expect(infoButton).toBeTruthy();
-      expect(propsOf(infoButton!)['aria-label']).toBe(formatI18n(t('preset.info.aria', 'vi'), { mode: displayName }));
-      expect(propsOf(tooltip).role).toBe('tooltip');
-      expect(textOf(tooltip)).toContain(displayName);
-      expect(textOf(tooltip)).toContain(t(preset.descriptionKey, 'vi'));
-      expect(propsOf(tooltip).className).toContain('group-hover:visible');
-      expect(propsOf(tooltip).className).toContain('group-focus-within:visible');
+      expect(card).toBeTruthy();
+      expect(accessibleName).toContain(displayName);
+      expect(accessibleName).toContain(descriptionSnippet);
+      const wrappedLabel = findAllElements(card, (element) => element.type === 'span' && Boolean(propsOf(element).className?.includes('whitespace-normal')))[0];
+      expect(wrappedLabel).toBeTruthy();
+      expect(propsOf(wrappedLabel!).className).toContain('break-words');
     }
-
-    const cards = findAllElements(tree, (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined);
-    expect(cards).toHaveLength(PRESET_CATALOG.length);
-    expect(cards.every((card) => propsOf(card).className?.includes('min-w-0'))).toBe(true);
-    expect(renderToStaticMarkup(tree)).toContain('max-w-[calc(100vw_-_2rem)]');
+    expect(renderToStaticMarkup(tree)).toContain('whitespace-normal');
   });
 
   it('defaults the standalone preset catalog to Vietnamese', () => {

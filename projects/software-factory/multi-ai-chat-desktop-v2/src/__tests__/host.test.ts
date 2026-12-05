@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const invokeMock = vi.hoisted(() => vi.fn());
 const listenMock = vi.hoisted(() => vi.fn());
+const updaterMock = vi.hoisted(() => ({ check: vi.fn() }));
+const processMock = vi.hoisted(() => ({ relaunch: vi.fn() }));
 
 vi.mock('@tauri-apps/api/app', () => ({
   getVersion: vi.fn(),
@@ -15,6 +17,9 @@ vi.mock('@tauri-apps/api/event', () => ({
   listen: listenMock,
 }));
 
+vi.mock('@tauri-apps/plugin-updater', () => updaterMock);
+vi.mock('@tauri-apps/plugin-process', () => processMock);
+
 import { ALL_AI_PROVIDERS } from '../../shared/constants';
 import { host } from '../host';
 
@@ -22,6 +27,30 @@ describe('host snapshot bindings', () => {
   beforeEach(() => {
     invokeMock.mockReset();
     listenMock.mockReset();
+    updaterMock.check.mockReset();
+    processMock.relaunch.mockReset();
+  });
+
+  it('keeps updater and relaunch plugin calls behind the host boundary', async () => {
+    const update = {
+      version: '1.2.3',
+      body: 'Release notes',
+      close: vi.fn().mockResolvedValue(undefined),
+      downloadAndInstall: vi.fn().mockResolvedValue(undefined),
+    };
+    const onEvent = vi.fn();
+    updaterMock.check.mockResolvedValueOnce(update);
+    processMock.relaunch.mockResolvedValueOnce(undefined);
+
+    await expect(host.updater.check()).resolves.toBe(update);
+    await host.updater.downloadAndInstall(update as never, onEvent);
+    await host.updater.close(update as never);
+    await host.updater.relaunch();
+
+    expect(updaterMock.check).toHaveBeenCalledOnce();
+    expect(update.downloadAndInstall).toHaveBeenCalledWith(onEvent);
+    expect(update.close).toHaveBeenCalledOnce();
+    expect(processMock.relaunch).toHaveBeenCalledOnce();
   });
 
   it('wraps snapshot commands with Tauri invoke argument names', async () => {

@@ -1,12 +1,12 @@
-# MultiAiChat
+# MultiAIChat
 
 **English** · Tiếng Việt (switch in Settings)
 
-Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAiChat is a Tauri 2 workflow hub, not a row of unrelated chat windows.
+Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
 
-> **Factory project:** This source is managed at `projects/multi-ai-chat-desktop/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
+> **Factory project:** This source is managed at `projects/software-factory/multi-ai-chat-desktop-v2/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
-[**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Download v1.9.8](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8) · [All releases](https://github.com/TED-H-com/multi-ai-chat-desktop/releases) · MIT · no API keys · no analytics
+[**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Download v1.9.9-beta.2](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2) · [All releases](https://github.com/IamLongLou/Dev_Forge-/releases) · MIT · no API keys · no analytics
 
 > This app automates provider web pages you already use. Provider UI changes can temporarily break an adapter, and automated use may be subject to each provider's terms. Use only accounts and content you are authorized to use. The app never bypasses login, subscription, age, rate-limit, or security checks.
 
@@ -16,15 +16,15 @@ Ask once. Let the AI services you enable answer, review, challenge, and refine o
 
 ## Install first
 
-Get the current stable release from the [**v1.9.8 download page**](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8).
+Get the current build from the [**MultiAIChat Desktop v1.9.9-beta.2 release**](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2).
 
 | Platform | Download | First-launch note |
 |---|---|---|
-| **Windows 10/11 x64** | `x64-setup.exe` or portable `.zip` | Artifacts are unsigned, so SmartScreen may warn. WebView2 is normally present; the installer can fetch it when missing. |
+| **Windows 10/11 x64** | `x64-setup.exe` | Artifacts are unsigned, so SmartScreen may warn. WebView2 is normally present; the installer can fetch it when missing. |
 | **macOS Apple Silicon** | `aarch64.dmg` | Ad-hoc signed, not Apple-notarized. No Intel build is published. Follow the steps below on first launch. |
 | **Linux x86_64** | `.AppImage` | Run `chmod +x Multi-AI*.AppImage`. Ubuntu 22.04 / Debian 12 or newer is recommended. |
 
-Open each provider pane once and sign in on the provider's real page. Credentials and cookies stay in that provider's isolated local WebView profile; MultiAiChat never asks for your password.
+Open each provider pane once and sign in on the provider's real page. Credentials and cookies stay in that provider's isolated local WebView profile; MultiAIChat-LongLou never asks for your password.
 
 Complete guest, email/mobile, or Facebook/Instagram sign-in **in the Meta pane** when required. A login in another browser cannot return to the isolated app profile.
 
@@ -36,7 +36,12 @@ Complete guest, email/mobile, or Facebook/Instagram sign-in **in the Meta pane**
 
 The ad-hoc signature protects bundle integrity and avoids the false “app is damaged” result seen in `v1.0.0`; only Developer ID signing plus notarization could remove this exception. Managed Macs may prohibit it.
 
-Portable Windows builds do not show in-app update controls. Update them manually from [GitHub Releases](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/latest). Installed builds can check for a newer release and open its download page, but the app does not download or install updates itself.
+Installed Windows, macOS, and Linux apps check for signed updates when they start. When one is available, choose **Update now** or **Later**; the updater downloads and installs the signed package, then restarts the app. A new build becomes available only after its GitHub Release is published; the release workflow then updates this app's dedicated manifest, separate from other projects in the monorepo. The first updater-enabled build must be installed manually; portable Windows copies, if distributed separately, remain manual-update only.
+
+## What's new in v1.9.9-beta.2
+
+- **In-app updates for installed builds.** Windows NSIS, Apple Silicon macOS, and Linux installations can check GitHub Releases, show an update prompt, and install a signed updater package after the user chooses **Update now**. **Later** postpones the update until the next check.
+- **Update signing.** Tauri verifies update packages with a dedicated public key. This does not replace Windows Authenticode signing or Apple Developer ID notarization; first-launch security warnings may still appear.
 
 ## What's new in v1.9.8
 
@@ -115,7 +120,7 @@ After a workflow finishes, continue from the bottom composer to keep the same ap
 - Each provider's cookies and browser profile remain under local app data and are never copied into snapshots or diagnostics.
 - Remote provider webviews are untrusted and receive **zero Tauri permissions**. Only the bundled local control pane can call app commands.
 - Optional adapter updates are data-only JSON, schema-validated, and cannot expand the provider/login/SSO URL scopes bundled with the app.
-- Snapshots are opt-in and local, with the shipped `metadata-only`, `hashes`, `prompt-text`, and `full-local` privacy tiers. There is no automatic full-conversation upload or sharing channel.
+- Snapshots are opt-in and local, with the shipped `metadata-only`, `hashes`, `prompt-text`, and `full-local` privacy tiers. There is no automatic full-conversation upload or sharing channel. The updater checks public release metadata and downloads signed packages; it does not send conversations or provider credentials.
 - Debug bundles, Markdown exports, and share/publish actions run only after an explicit user action. Adapter diagnostics exclude page text, input values, cookies, storage, URL queries, and fragments.
 
 Report vulnerabilities privately through [SECURITY.md](./SECURITY.md); never put cookies, tokens, account data, conversations, provider HTML, or local profile files in a public issue. Provider automation regressions can use the **Adapter broken** issue form after you review the in-app diagnostic preview.
@@ -129,7 +134,7 @@ Report vulnerabilities privately through [SECURITY.md](./SECURITY.md); never put
 - **Linux x86_64** packaging is CI-verified only; there is no current maintainer real-device launch report.
 - The v1.9.6 changes have automated coverage only and have not been retested live. No Chat/Work account was available, and no signed-in Grok page was captured live, so the next live check is a Chat/Work account sending one prompt automatically and a signed-in Grok pane staying Ready. Installed apps pick up the Grok and ChatGPT adapter updates through the adapter update (at startup and every six hours) since 2026-09-30, but the ChatGPT Chat/Work engine changes need v1.9.6. A provider engine that goes silent or wedges while its page is never replaced still waits out the 10-minute inactivity window and the 60-minute absolute cap. Meta stays on `inputStrategy: "default"`. Meta stop, new-session reset, and profile persistence remain unverified, and Grok Heavy was not exercised. Prior Windows packaged-launch evidence, the earlier Apple Silicon ChatGPT/Claude/Gemini login report (Grok remained on Cloudflare), and Linux CI-only packaging remain the current record. There is no new Windows, macOS, or Linux launch check for v1.9.6.
 - Meta AI guest, email/mobile, or Facebook/Instagram sign-in must finish in the Meta pane. A login in another browser cannot return to the app.
-- Snapshots/replay/checkpoints are compatibility-maintained in their shipped form. Beyond the experimental Meta AI standby, there is no marketplace, graph editor, further provider expansion, new persistence schema, embedded terminal agent, telemetry roadmap, Developer ID/notarization program, or self-updater planned for this feature-frozen edition.
+- Snapshots/replay/checkpoints are compatibility-maintained in their shipped form. The updater is for installed Windows and macOS builds; portable Windows copies remain manual-update only. Beyond the experimental Meta AI standby, there is no marketplace, graph editor, further provider expansion, new persistence schema, embedded terminal agent, telemetry roadmap, or Developer ID/notarization program planned for this feature-frozen edition.
 
 See the evidence-based [compatibility matrix](./docs/COMPATIBILITY.md). CI and automated tests are never presented as proof that a live provider account or real desktop device was exercised.
 
@@ -191,7 +196,7 @@ Read the [specification](./docs/SPEC.md), [architecture](./docs/ARCHITECTURE.md)
 
 ## Project and credits
 
-MultiAiChat is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
+MultiAIChat-LongLou is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
 
 Contributor thanks:
 

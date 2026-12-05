@@ -1,9 +1,9 @@
 # SPEC: Multi-AI Chat Desktop (Tauri 2)
 
-> Status: **v2.2.8 maintenance baseline, provider-selection contract extended** (twelve code-defined providers; user-selected active set and one standby)
-> Date: 2026-09-19
-> Authority: `docs/PLAN.md` final-scope table supersedes every historical `NEXT-PHASE` note in this document and in `.orchestration/` material.
-> Review history: v1.0 DRAFT received adversarial codex + grok review; v1.2.1 live-gated the callback-pull bridge; v2.1 retired the original fifth-provider experiment; v2.2 closed feature development after a commemorative theme that has since been removed; v2.2.5 hardens the response-language compatibility repair against provider echo; v2.2.6 surfaces Grok challenge state without starting automation on the challenge page; v2.2.7 repairs logged-out status detection and keeps Gemini's Google challenge passive; v2.2.8 admits Meta AI; the current owner-approved maintenance amendment adds seven providers, selectable activation, Meta AI as the default active service, and Claude as standby by default.
+> Status: **v2.2.8 maintenance baseline with owner-approved updater amendment** (twelve code-defined providers; user-selected active set and one standby)
+> Date: 2026-12-05
+> Authority: `docs/PLAN.md` final-scope table supersedes every historical `NEXT-PHASE` note in this document and in `.orchestration/` material; the owner-approved updater amendment below supersedes historical statements that self-update was closed.
+> Review history: v1.0 DRAFT received adversarial codex + grok review; v1.2.1 live-gated the callback-pull bridge; v2.1 retired the original fifth-provider experiment; v2.2 closed feature development after a commemorative theme that has since been removed; v2.2.5 hardens the response-language compatibility repair against provider echo; v2.2.6 surfaces Grok challenge state without starting automation on the challenge page; v2.2.7 repairs logged-out status detection and keeps Gemini's Google challenge passive; v2.2.8 admits Meta AI; later owner-approved amendments add selectable activation and Tauri Updater for installed release builds.
 > Audience: maintenance contributors. Existing snapshot/replay/checkpoint behavior is compatibility-maintained but has no vNext roadmap.
 
 ## 0. One-paragraph summary
@@ -21,6 +21,7 @@ A Tauri 2 desktop app with one main window: a React control pane and child webvi
 - G6. **SHIPPED floor:** MIT, community-forkable; `adapters/` contributable without touching Rust for existing providers.
 - G7. **FROZEN compatibility:** shipped sessions, snapshots, replay, checkpoints, local-file insertion, preset catalog, and process trace may receive bug fixes but no feature expansion or new persistence schema.
 - G8. **OWNER-APPROVED provider selection:** users may enable any subset of the twelve code-defined providers (minimum two), with one enabled provider selected as standby. Meta AI is enabled by default and Claude is the default standby; every workflow follows the selected active connections without changing its shipped sequence.
+- G9. **OWNER-APPROVED updater:** installed Windows NSIS, macOS Apple Silicon, and Linux AppImage builds check the project-specific signed manifest at startup and offer install-now/later. Portable builds remain manual-update only; updater signing does not replace OS publisher signing or notarization.
 
 ### 1.1 Declared behavior improvements (the ONLY intentional deviations)
 1. **Status tri-state**: `ProviderState` replaces the original boolean `connected` (ARCH D5 #1).
@@ -42,7 +43,7 @@ The shipped five-mode sequences, graph runtime, snapshots/replay, checkpoints, l
 - No additional platform architecture beyond the currently published Windows x64, macOS Apple Silicon, and Linux x86_64 artifacts.
 - No split-tree drag-and-drop layout. The v2 RAM model is chip/side/center, not a tempo-term pane tree.
 - No remote Tauri IPC to provider origins. No local WebSocket server for provider pages.
-- No Developer ID/notarization or self-updater program in this frozen edition; macOS DMGs use an ad-hoc bundle signature as a minimum integrity requirement, and GitHub Releases remains the documented distribution channel.
+- No Developer ID/notarization program in this frozen edition. An owner-approved amendment enables Tauri Updater for installed NSIS, macOS app bundle, and AppImage builds; portable builds remain manual-update only. macOS DMGs retain ad-hoc bundle signing, and OS publisher warnings may remain.
 - No provider IDs beyond the twelve code-defined services (`meta|chatgpt|claude|gemini|grok|deepseek|qwen|copilot|kimi|perplexity|aistudio|notebooklm`) via adapters alone; adding a thirteenth provider requires coordinated code changes and a new owner-approved contract amendment.
 - No adapter signing in v2.0 (schema validation + repo-pinned HTTPS only; signing remains v2+).
 - No workflow graph editor or pack marketplace.
@@ -53,8 +54,8 @@ The shipped five-mode sequences, graph runtime, snapshots/replay, checkpoints, l
 
 | Layer | Choice | Rationale |
 |---|---|---|
-| Shell | Tauri 2, **exact-patch pin** `=2.x.y` in Cargo.toml (tauri, tauri-build, all plugins aligned to same minor) | child webviews need `unstable` cargo feature (ARCH D1) |
-| Rust crates | tauri (features `["unstable"]`), tauri-plugin-updater (inactive compatibility dependency), tauri-plugin-dialog, tauri-plugin-opener, reqwest, serde/serde_json, tokio, thiserror | self-update is intentionally not registered in the frozen edition |
+| Shell | Tauri 2; exact-pin core, build crate, and plugins independently in Cargo.toml | child webviews need `unstable` cargo feature (ARCH D1); run Rust tests after changing the pinned versions |
+| Rust crates | tauri (features `["unstable"]`), tauri-plugin-updater, tauri-plugin-process, tauri-plugin-dialog, tauri-plugin-opener, reqwest, serde/serde_json, tokio, thiserror | signed updater applies only to installed platform bundles; plugin access remains scoped to the local control pane |
 | Frontend | React 18 + TypeScript 5 + Vite + Tailwind CSS | direct port of original sidepanel UI plus preset catalog/process trace |
 | State | Zustand | small, proven pattern (clean-room) |
 | Injected scripts | TypeScript compiled to IIFE strings via esbuild (build step), embedded via `include_str!` | one bundle per concern: bootstrap, engine |
@@ -657,10 +658,10 @@ Snapshot/replay/checkpoint persistence receives compatibility and data-loss fixe
 
 ## 12. Packaging / release
 
-- **SHIPPED:** final identifier `com.tedh.multiaichat`; Windows NSIS + portable zip, macOS Apple Silicon DMG, and Linux x86_64 AppImage.
-- **FROZEN policy:** `createUpdaterArtifacts` remains false. The app may detect a newer GitHub Release and open its page, but does not download or install updates. No updater endpoint, minisign registration, Developer ID, or notarization roadmap remains. Ad-hoc signing of the macOS bundle is mandatory and verified inside the produced DMG.
-- Portable zip job: after NSIS build, zip the raw `target/release` app dir + `README-portable.txt` (WebView2 preflight note). **`PORTABLE` marker file present ⇒ updater disabled at runtime AND the updater section is hidden in Settings.**
-- `release.yml`: annotated `v*` tag → version injection → verify → Windows/macOS/Linux bundles → draft GitHub Release with four artifact classes.
+- **SHIPPED:** final identifier `com.tedh.multiaichat`; Windows NSIS, macOS Apple Silicon DMG, and Linux x86_64 AppImage. Portable ZIP remains an optional manual-distribution path.
+- **OWNER-APPROVED updater amendment (2026-12-05):** `createUpdaterArtifacts` is true; Rust registers updater/process plugins; the UI checks at startup and offers install-now/later. Signed updater artifacts use the private key held only in an ignored local key file and GitHub Actions Secret. The first updater-enabled build must be installed manually; Windows Authenticode and Apple Developer ID/notarization remain unconfigured.
+- Portable zip job, when used: zip the raw `target/release` app dir + portable README (WebView2 preflight note). **`PORTABLE` marker file present ⇒ updater disabled at runtime.**
+- Root monorepo workflow: `multi-ai-chat-desktop-v*` tag → verify → Windows/macOS/Linux builds → draft versioned GitHub Release; publishing it copies `latest.json` to the project-specific `multi-ai-chat-desktop-updates` release.
 - `ci.yml`: TypeScript, ESLint, Vitest, adapter validation, Agent source-contract self-tests, and cross-platform Rust tests/`cargo clippy -- -D warnings` gates.
 - Capability tests are v2 gates: provider labels (`ai-<provider>`) MUST be absent from capabilities; no Tauri imports outside `src/host/`; provider webviews receive no `remote.urls`.
 
@@ -728,7 +729,7 @@ Snapshot/replay/checkpoint persistence receives compatibility and data-loss fixe
 
 1. Callback-pull transport is the frozen bridge implementation.
 2. The product remains in `teddashh/multi-ai-chat-desktop` with identifier `com.tedh.multiaichat` and name **Multi-AI Chat Desktop**.
-3. Adapter signing, Developer ID/notarization, and self-update are closed scope; ad-hoc macOS bundle signing is release integrity, not a new signing program.
+3. Adapter signing and Developer ID/notarization remain closed scope. Owner-approved Tauri Updater is limited to signed installed bundles; portable self-update is closed, and ad-hoc macOS bundle signing is release integrity, not publisher identity.
 4. Durable snapshots stay opt-in; snapshot/replay/checkpoint behavior is compatibility-only and will not gain new schemas or UI.
 5. Terminal-agent work, if pursued, is a separate product and repository.
 6. Presentation is limited to Light and Dark themes; provider marks are bundled locally and do not reskin provider pages.
@@ -736,6 +737,8 @@ Snapshot/replay/checkpoint persistence receives compatibility and data-loss fixe
 8. The code-defined provider catalog contains twelve services. Users may enable any subset of at least two with one enabled standby; Meta AI is enabled by default and Claude is the default standby. Every workflow uses selected enabled non-standby providers: Debate, Consult, and Coding include extra selected AIs as independent contributors, while each selected AI participates in every Roundtable and Brainstorm round. Consult requires at least two selected providers.
 
 ## 16. Changelog
+
+- **2026-12-05 owner-approved release amendment:** enables Tauri Updater for installed Windows NSIS, macOS Apple Silicon, and Linux AppImage builds; adds startup prompt with install-now/later, signed platform bundles, and a project-specific GitHub updater manifest. Portable bundles remain manual-update only; no OS publisher certificate/notarization is added.
 
 - **v2.2.8 (2026-09-19)**: bounded optional-provider amendment: adds Meta AI as the default standby in a five-provider catalog while enforcing exactly four active providers, preserves the original four-provider defaults and four-seat workflow semantics, documents capability-based guest composer detection, adds the supplied Meta portrait, and locks Meta-aware event-log/debug-bundle coverage.
 - **v2.2.7 (2026-07-18)**: provider connection-status repair: supports typed schema-v2 logged-out detectors without breaking schema v1, recognizes stale-composer login pages for ChatGPT and Grok, allows only Gemini's bounded Google `/sorry` challenge path, leaves that challenge document unmodified, and adds parser, URL-boundary, locale, and precedence tests.
@@ -770,7 +773,7 @@ Closed permanently in this repository:
 - workflow-pack import/export, marketplace, graph editor, promotion metrics, or telemetry;
 - thirteenth provider, changes to the shipped workflow sequences, embedded SDK/CLI agents, or terminal orchestration;
 - Docker/container source launch, automatic host-tool installation/uninstallation, or machine-wide rollback;
-- self-update, package-manager distribution, Developer ID/notarization program, or new platform matrix;
+- portable self-update, package-manager distribution, Developer ID/notarization program, or new platform matrix;
 - new workflow modes or changes to the five shipped sequences.
 
 ## 18. Presentation compatibility

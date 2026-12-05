@@ -1,6 +1,6 @@
 # Notices
 
-MultiAiChat is distributed under the [MIT License](./LICENSE).
+MultiAIChat is distributed under the [MIT License](./LICENSE).
 
 Portions of this project adapt MIT-licensed ideas or implementation patterns from:
 

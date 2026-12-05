@@ -25,12 +25,6 @@
 
 SPIKE-001 đến SPIKE-004 chỉ được bắt đầu sau khi Product Owner phê duyệt Technical Spike. Xem PROJECT_STATE.md và docs/development/technical-spike-plan.md.
 
-## Quy tắc cập nhật
-
-- Khi chuyển sang IN_PROGRESS, điền người phụ trách, branch và commit nền.
-- Khi chuyển sang REVIEW, ghi commit SHA và link PR/diff.
-- Chỉ chuyển DONE khi có tiêu chí nghiệm thu và bằng chứng cụ thể.
-- Mỗi task phải giới hạn phạm vi file, nêu phần ngoài phạm vi, kế hoạch test và dependency.
 
 ## Mẫu tạo task
 

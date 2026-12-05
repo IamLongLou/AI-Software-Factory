@@ -1,27 +1,27 @@
-# Mẫu báo cáo đánh giá Agent / Ý kiến độc lập
+# Mẫu báo cáo đánh giá tác nhân AI / Ý kiến độc lập
 
-Dùng mẫu này cho đánh giá kỹ thuật độc lập, gỡ lỗi, phản biện nghiên cứu hoặc rà soát bảo mật bằng bất kỳ provider/model phù hợp nào (ví dụ ChatGPT, Gemini, DeepSeek, Codex hoặc reviewer đã cấu hình). Báo cáo phải xác định chính xác project, task và revision nguồn.
+Dùng mẫu này cho đánh giá kỹ thuật độc lập, gỡ lỗi, phản biện nghiên cứu hoặc rà soát bảo mật bằng nhà cung cấp/mô hình phù hợp (ví dụ ChatGPT, Gemini, DeepSeek, Codex hoặc người đánh giá đã cấu hình). Báo cáo phải xác định chính xác dự án, nhiệm vụ và phiên bản nguồn.
 
 ## Thông tin chung
 
 - Ngày:
-- Project ID:
-- Task ID:
-- Người đánh giá / Agent:
-- Provider / Model:
-- Repository:
-- Branch:
-- Commit SHA hoặc Pull Request:
-- Tệp / diff / log được cung cấp:
+- Mã dự án:
+- Mã nhiệm vụ:
+- Người đánh giá / Tác nhân AI:
+- Nhà cung cấp / Mô hình:
+- Kho mã:
+- Nhánh:
+- Mã SHA commit hoặc Pull Request:
+- Tệp / phần thay đổi / nhật ký được cung cấp:
 - Câu hỏi hoặc phạm vi đánh giá:
 
 ## Bằng chứng và phân tích
 
 - Tóm tắt:
 - Phát hiện:
-- Mức độ: Critical / High / Medium / Low / Info
-- Trạng thái: Confirmed / Likely / Needs verification
-- Bước tái hiện hoặc lập luận kỹ thuật:
+- Mức độ: Nghiêm trọng / Cao / Trung bình / Thấp / Thông tin
+- Trạng thái: Đã xác nhận / Có khả năng đúng / Cần xác minh
+- Các bước tái hiện hoặc lập luận kỹ thuật:
 - Tác động:
 - Cách khắc phục đề xuất:
 - Kiểm thử đề xuất hoặc đã thực hiện:
@@ -30,18 +30,17 @@ Dùng mẫu này cho đánh giá kỹ thuật độc lập, gỡ lỗi, phản b
 
 ## Đánh giá bảo mật
 
-- [ ] Không lộ API key, mật khẩu, token, session hoặc private key.
-- [ ] Không có dữ liệu người dùng thật hoặc backup archive thật.
+- [ ] Không làm lộ khóa API, mật khẩu, token, phiên đăng nhập hoặc khóa riêng.
+- [ ] Không có dữ liệu người dùng thật hoặc bản sao lưu thật.
 - [ ] Không có lệnh phá hoại hoặc thao tác tệp ngoài phạm vi.
-- [ ] Không làm yếu cơ chế bảo mật hoặc đề xuất nâng quyền.
-- [ ] Việc dùng mạng, dependency và dịch vụ trả phí nằm trong phạm vi đã duyệt.
-- [ ] Không có nội dung chưa được phép công bố hoặc dữ liệu nhạy cảm trong artifact.
+- [ ] Không làm suy yếu cơ chế bảo mật hoặc đề xuất nâng quyền.
+- [ ] Việc sử dụng mạng, thư viện phụ thuộc và dịch vụ trả phí nằm trong phạm vi đã duyệt.
+- [ ] Không có nội dung chưa được phép công bố hoặc dữ liệu nhạy cảm trong sản phẩm bàn giao.
 
 ## Quyết định đánh giá
 
 - Kết luận: APPROVE / REQUEST_CHANGES / COMMENT / NEEDS_EVIDENCE
-- Thay đổi có thể được tích hợp không?
-- Phát hiện chưa giải quyết:
-- Quyết định cần Product Owner:
+- Có thể tích hợp thay đổi không?
+- Phát hiện chưa được giải quyết:
+- Quyết định cần Chủ sở hữu sản phẩm:
 - Liên kết bằng chứng:
-

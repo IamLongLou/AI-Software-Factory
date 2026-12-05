@@ -1,69 +1,42 @@
-# MultiAiChat@LongLou — Product Development Workbench
+# MultiAiChat@LongLou — Không gian làm việc phát triển sản phẩm
 
-**Vai trò:** ứng dụng hiện có là trung tâm tương tác, điều phối và tổng hợp nhiều AI để hỗ trợ phát triển sản phẩm phần mềm từ ý tưởng đến sản phẩm chạy thử.
+**Vai trò:** workbench trung tâm để phối hợp nhiều AI, thu thập kết quả và hỗ trợ phát triển sản phẩm phần mềm.
 
-## 1. Hướng thiết kế
+## 1. Nền tảng
 
-Giữ nguyên nền tảng MultiAiChat hiện tại: desktop app, AI WebView/providers, adapters, workflow modes, send/receive, session và giao diện. Phát triển tiếp các năng lực còn thiếu trên chính nền tảng đó.
-
-Không tổ chức hệ thống theo năm tầng. Không tạo Builder riêng, SDLC Orchestrator độc lập hoặc IDE thay thế. IDE như IntelliJ IDEA và VS Code vẫn là môi trường phát triển thực tế.
+MultiAiChat@LongLou tiếp tục phát triển trên nền tảng desktop app hiện có: AI WebView/providers, adapters, workflow modes, cơ chế gửi/nhận, session và giao diện. IntelliJ IDEA, VS Code hoặc IDE khác là môi trường phát triển bên ngoài ứng dụng.
 
 ## 2. Workflow
 
-`User Input → AI Selection & Task Assignment → Multi-AI Execution → Optional Tool Orchestration → Response Collection → Consolidation → Document/Artifact Output → Local/GitHub Handoff → IDE Development → Build/Run/Test → Feedback to MultiAiChat`
+`User Input → AI Selection & Task Assignment → Multi-AI Execution → Response Collection → Consolidation → Document/Artifact Output → Project Handoff → IDE Development → Build/Run/Test → Feedback`
 
-Chi tiết từng bước, vai trò và tiêu chí hoàn thành được mô tả tại [Product Development Workflow](../product-development-workflow.md).
+Chi tiết tại [Product Development Workflow](../product-development-workflow.md).
 
 ## 3. Năng lực sản phẩm
 
 | Năng lực | Mô tả |
 |---|---|
 | Project intake | Nhập mục tiêu, yêu cầu, bối cảnh và dữ liệu |
-| AI selection | Chọn các provider/model đã tích hợp trong workspace |
-| Task assignment | Giao nhiệm vụ khác nhau cho từng AI; xác định đầu ra |
-| Execution tracking | Theo dõi tiến độ, lỗi, timeout và phản hồi |
-| Response collection | Lưu phản hồi đúng AI, task và run |
-| Consolidation | So sánh, đối chiếu, chỉ ra mâu thuẫn và tạo kết quả thống nhất |
-| Document/artifact output | Tạo DOCX, Markdown, đặc tả, thiết kế, kế hoạch và file dự án |
-| Universal Tool Connector | Kết nối typed capabilities qua MCP, API và agent adapters |
-| Execution Gateway | Enforce authorization, approval, audit, limits, pause/cancel/revoke |
-| Project handoff | Chọn local folder hoặc GitHub repo/branch; xem trước file thay đổi |
-| IDE handoff | Mở project/tài liệu trong IntelliJ IDEA hoặc VS Code |
-| Development feedback | Nhận kết quả build/run/test và lỗi để tiếp tục giao việc cho AI |
+| AI selection | Chọn provider/model đã tích hợp |
+| Task assignment | Giao nhiệm vụ riêng cho từng AI |
+| Execution tracking | Theo dõi tiến độ, lỗi và phản hồi |
+| Response collection | Thu thập kết quả theo AI và nhiệm vụ |
+| Consolidation | So sánh và tổng hợp kết quả |
+| Document/artifact output | Tạo DOCX, Markdown, đặc tả, thiết kế và file dự án |
+| Universal Tool Connector | Kết nối MCP, API và agent adapters |
+| Project handoff | Bàn giao dự án vào thư mục hoặc GitHub |
+| IDE handoff | Mở dự án trong IntelliJ IDEA, VS Code hoặc IDE khác |
+| Development feedback | Tiếp nhận kết quả build/run/test để tiếp tục cải tiến |
 
-## 4. Vai trò thành phần
+## 4. Thành phần
 
-- **MultiAiChat:** giao diện và workflow trung tâm; giữ nguyên providers, adapters và persistence hiện có.
+- **MultiAiChat:** giao diện và workflow trung tâm.
 - **AI WebView/providers:** thực hiện nhiệm vụ theo phân công.
-- **Universal Tool Connector:** chuẩn hóa MCP, API và agent adapters thành các typed capabilities có phạm vi rõ.
-- **Execution Gateway:** kiểm soát quyền từng operation, phê duyệt side effect, audit và giới hạn tài nguyên.
-- **System VPN:** lớp VPN full-tunnel ở cấp Windows để bảo vệ đường truyền của mọi workflow chạy cục bộ; Proton VPN Free là lựa chọn ban đầu có thể thay thế.
-- **Network Privacy Manager:** thành phần provider-neutral, mặc định chỉ đọc trạng thái VPN/route và cảnh báo; không cài đặt hoặc tự cấu hình VPN.
-- **Collector/Consolidator:** thu nhận, truy xuất nguồn và tổng hợp.
+- **Universal Tool Connector:** kết nối các công cụ, API và agent.
+- **Collector/Consolidator:** thu nhận, so sánh và tổng hợp kết quả.
 - **IDE + AI assistant:** triển khai code, build, run, debug và test.
-- **Người dùng/PO:** quyết định nhiệm vụ, kiểm tra kết quả, phê duyệt side effect và nghiệm thu.
+- **Người dùng:** lựa chọn nhiệm vụ, công cụ và hướng phát triển.
 
-## 5. Security and execution boundaries
+## 5. Tích hợp đang nghiên cứu
 
-- Mỗi connector chỉ nhận capability và phạm vi tài nguyên cần thiết cho operation hiện tại.
-- MCP tiếp tục được hỗ trợ như giao thức connector cho những tích hợp cần sử dụng.
-- Các tích hợp từ xa không có quyền mặc định vào Windows, IntelliJ, terminal hoặc local Git workspace.
-- VPN trên Windows chỉ bảo vệ traffic chạy tại thiết bị; không bao phủ Worker/agent trên cloud. Môi trường cloud cần egress/privacy control riêng.
-- VPN không thay thế Egress Gateway, network enforcement hoặc MEM-007; đây là các lớp bảo vệ với mục tiêu khác nhau.
-- Không bundle VPN client hoặc lưu credential VPN trong MultiAiChat. Network Privacy Manager chỉ đọc trạng thái; Require VPN là chính sách người dùng tự bật.
-- Local execution cần trusted local Gateway/Agent và chỉ được bật sau khi đạt MEM-007.
-- Approval phải ràng buộc với user/workspace/task/run, operation plan, arguments và target; thay đổi operation cần approval mới.
-- Không tự commit vào protected branch, merge, release hoặc deploy; PO giữ quyền review/approval/merge.
-
-## 6. Tích hợp cần xác minh
-
-Connector adapters, Gateway, local agent, filesystem, GitHub write, terminal, build/test và Network Privacy Manager chưa được xem là khả năng đã triển khai chỉ dựa trên tài liệu thiết kế. Mỗi tích hợp cần POC, xác minh quyền, chi phí và giới hạn. Xem [System-wide Network Privacy](system-wide-network-privacy.md).
-
-## 7. Nguyên tắc
-
-- Reuse-first; không tạo workflow engine hoặc orchestrator song song.
-- Không ép một model hoặc vai trò AI cố định.
-- Giữ nguyên phản hồi nguồn và traceability.
-- Không che giấu mâu thuẫn giữa các AI.
-- Không tự ghi đè repository hoặc push khi chưa xác nhận.
-- Không gửi dữ liệu riêng/secret lên repository public.
+Connector adapters, GitHub integration, Project Viewer, IDE/agent integration, filesystem và build/test automation được mô tả trong tài liệu nghiên cứu tương ứng. Tình trạng từng năng lực được cập nhật trong [Factory State](../operations/factory-state.md).

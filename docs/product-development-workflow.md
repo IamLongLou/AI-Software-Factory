@@ -1,6 +1,6 @@
 # Quy trình phát triển sản phẩm bằng MultiAiChat
 
-**MultiAiChat@LongLou** là workbench thuộc phân hệ Software Factory. Ứng dụng phối hợp các AI WebView/provider hiện có, thu thập kết quả và hỗ trợ người dùng phát triển sản phẩm.
+**MultiAiChat** là workbench thuộc phân hệ Software Factory. Ứng dụng phối hợp các AI WebView/provider hiện có, thu thập kết quả và hỗ trợ người dùng phát triển sản phẩm.
 
 ## Luồng làm việc
 
@@ -18,7 +18,7 @@
 
 | Thành phần | Vai trò |
 |---|---|
-| MultiAiChat@LongLou | Workbench phối hợp AI |
+| MultiAiChat | Workbench phối hợp AI |
 | AI WebView/providers | Nghiên cứu, phân tích, thiết kế và phản biện |
 | Workflow Engine | Quản lý task và trạng thái workflow |
 | Universal Tool Connector | Kết nối MCP, API và agent adapters |

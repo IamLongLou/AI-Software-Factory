@@ -5,8 +5,8 @@ Phân hệ DevForge dành cho nghiên cứu, phân tích, tái tạo, xây dựn
 ## Sản phẩm hiện có
 
 - **MultiAiChat@LongLou** — ứng dụng desktop phối hợp nhiều AI, là sản phẩm/công cụ hiện có thuộc Software Factory.
-- Source hiện nằm tại [`multi-ai-chat-desktop-v2/`](multi-ai-chat-desktop-v2/). Đây là bản được cập nhật gần nhất trong repository; cần đối chiếu với [`../Du-an-mau/`](../Du-an-mau/) trước khi hợp nhất hoặc di chuyển vì hai bản còn khác biệt.
-- Không xóa bản cũ, không ghi đè hoặc di chuyển source trong bước tài liệu này.
+- Source hiện nằm tại [`multi-ai-chat-desktop-v2/`](multi-ai-chat-desktop-v2/). Đây là bản được cập nhật gần nhất trong repository; cần đối chiếu với [`multi-ai-chat-legacy-import/`](../Du-an-mau/) trước khi hợp nhất hoặc di chuyển vì hai bản còn khác biệt.
+- Bản import cũ được giữ tại `multi-ai-chat-legacy-import/`; chưa hợp nhất hoặc xóa source.
 
 ## Project hiện có
 

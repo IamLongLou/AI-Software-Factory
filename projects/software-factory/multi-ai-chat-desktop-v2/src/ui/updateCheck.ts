@@ -1,4 +1,5 @@
-export const DEFAULT_RELEASE_REPO = 'TED-H-com/multi-ai-chat-desktop';
+export const DEFAULT_RELEASE_REPO = 'IamLongLou/Dev_Forge-';
+const PROJECT_RELEASE_TAG_PREFIX = 'multi-ai-chat-desktop-v';
 
 export interface LatestRelease {
   tagName: string;
@@ -9,16 +10,19 @@ interface ParsedVersion {
   major: number;
   minor: number;
   patch: number;
+  prerelease?: string[];
 }
 
 function parseVersion(value: string): ParsedVersion | null {
-  const match = value.trim().match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[-+][0-9A-Za-z.-]+)?$/);
+  const normalized = value.trim().replace(/^multi-ai-chat-desktop-v/i, '').replace(/^v/i, '');
+  const match = normalized.match(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z.-]+)?$/);
   if (!match) return null;
 
   return {
     major: Number(match[1]),
-    minor: Number(match[2] ?? 0),
-    patch: Number(match[3] ?? 0),
+    minor: Number(match[2]),
+    patch: Number(match[3]),
+    prerelease: match[4]?.split('.'),
   };
 }
 
@@ -29,33 +33,61 @@ export function compareVersions(current: string, latest: string): boolean {
 
   if (latestVersion.major !== currentVersion.major) return latestVersion.major > currentVersion.major;
   if (latestVersion.minor !== currentVersion.minor) return latestVersion.minor > currentVersion.minor;
-  return latestVersion.patch > currentVersion.patch;
+  if (latestVersion.patch !== currentVersion.patch) return latestVersion.patch > currentVersion.patch;
+
+  if (!currentVersion.prerelease) return false;
+  if (!latestVersion.prerelease) return true;
+
+  const identifiers = Math.max(currentVersion.prerelease.length, latestVersion.prerelease.length);
+  for (let index = 0; index < identifiers; index += 1) {
+    const currentIdentifier = currentVersion.prerelease[index];
+    const latestIdentifier = latestVersion.prerelease[index];
+    if (currentIdentifier === latestIdentifier) continue;
+    if (currentIdentifier === undefined) return true;
+    if (latestIdentifier === undefined) return false;
+
+    const currentNumeric = /^\d+$/.test(currentIdentifier);
+    const latestNumeric = /^\d+$/.test(latestIdentifier);
+    if (currentNumeric && latestNumeric) return Number(latestIdentifier) > Number(currentIdentifier);
+    if (currentNumeric !== latestNumeric) return currentNumeric;
+    return latestIdentifier > currentIdentifier;
+  }
+
+  return false;
 }
 
 function isReleaseRepo(value: string): boolean {
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value);
 }
 
-function releaseFromJson(value: unknown): LatestRelease | null {
+function releaseFromJson(value: unknown, repo: string): LatestRelease | null {
   if (!value || typeof value !== 'object') return null;
-  const release = value as Partial<Record<'tag_name' | 'html_url', unknown>>;
-  if (typeof release.tag_name !== 'string' || typeof release.html_url !== 'string') return null;
+  const release = value as Partial<Record<'tag_name' | 'html_url' | 'draft', unknown>>;
+  if (
+    typeof release.tag_name !== 'string' ||
+    !release.tag_name.startsWith(PROJECT_RELEASE_TAG_PREFIX) ||
+    typeof release.html_url !== 'string' ||
+    release.draft === true
+  ) return null;
 
   try {
     const url = new URL(release.html_url);
-    if (url.protocol !== 'https:') return null;
+    if (url.origin !== 'https://github.com' || url.pathname !== `/${repo}/releases/tag/${release.tag_name}`) return null;
   } catch {
     return null;
   }
 
-  return { tagName: release.tag_name, htmlUrl: release.html_url };
+  return {
+    tagName: release.tag_name.replace(PROJECT_RELEASE_TAG_PREFIX, 'v'),
+    htmlUrl: release.html_url,
+  };
 }
 
 export async function fetchLatestRelease(repo = DEFAULT_RELEASE_REPO, signal?: AbortSignal): Promise<LatestRelease | null> {
   if (signal?.aborted || !isReleaseRepo(repo)) return null;
 
   try {
-    const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
       headers: {
         Accept: 'application/vnd.github+json',
       },
@@ -64,7 +96,13 @@ export async function fetchLatestRelease(repo = DEFAULT_RELEASE_REPO, signal?: A
     if (!response.ok) return null;
 
     const data: unknown = await response.json();
-    return releaseFromJson(data);
+    if (!Array.isArray(data)) return null;
+
+    return data.reduce<LatestRelease | null>((latest, item) => {
+      const candidate = releaseFromJson(item, repo);
+      if (!candidate) return latest;
+      return !latest || compareVersions(latest.tagName, candidate.tagName) ? candidate : latest;
+    }, null);
   } catch {
     return null;
   }

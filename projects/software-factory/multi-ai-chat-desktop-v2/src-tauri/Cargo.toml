@@ -1,7 +1,7 @@
 [package]
 name = "multi-ai-chat-desktop"
-version = "1.9.9-beta.1"
-description = "MultiAiChat"
+version = "1.9.9-beta.2"
+description = "MultiAIChat"
 authors = ["LongLou"]
 license = "MIT OR Apache-2.0"
 repository = ""
@@ -17,9 +17,9 @@ tauri-build = { version = "=2.6.3", features = [] }
 
 [dependencies]
 tauri = { version = "=2.11.5", features = ["unstable"] }
-# Inactive compatibility dependency (SPEC §2): no updater is registered.
-# Keep archive extraction disabled; the frozen app only opens GitHub Releases.
-tauri-plugin-updater = { version = "=2.10.1", default-features = false, features = ["rustls-tls"] }
+# Keep archive extraction enabled for signed macOS and Linux updater bundles.
+tauri-plugin-updater = { version = "=2.12.0", default-features = false, features = ["rustls-tls", "zip"] }
+tauri-plugin-process = "=2.3.1"
 tauri-plugin-dialog = "=2.7.1"
 tauri-plugin-opener = "=2.5.4"
 reqwest = { version = "0.12.12", features = ["json", "rustls-tls"], default-features = false }

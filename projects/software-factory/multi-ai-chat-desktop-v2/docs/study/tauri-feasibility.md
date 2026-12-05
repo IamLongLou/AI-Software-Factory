@@ -137,6 +137,10 @@ Reference evidence: both apps register `tauri-plugin-updater` in Rust (`refs/tem
 
 Recommended approach: use `tauri-plugin-updater` for the installer channel. For portable builds, either mark auto-update unsupported at first or implement a custom portable updater that downloads a zip/new exe, stages it beside the current app, and swaps on next restart with a helper process. Do not assume the stock plugin will update an arbitrary uninstalled single exe.
 
+### Owner-approved decision amendment — 2026-12-05
+
+The owner later approved the installer-channel updater. The current implementation registers `tauri-plugin-updater` and the process plugin, creates signed updater bundles, and prompts installed users to install now or later. Portable ZIP remains outside this update channel; the earlier warning about arbitrary portable executables still applies. The implementation uses project-specific GitHub Release tags and a dedicated `latest.json` release because the project is now inside a monorepo. A published cross-platform release and real Windows/macOS update smoke are still required before claiming end-to-end verification.
+
 ## 8. Remote config hot-reload
 
 VERDICT: CONFIRMED

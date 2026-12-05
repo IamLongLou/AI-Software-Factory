@@ -34,6 +34,8 @@ import { buildDebugBundle, debugBundleFilename } from '../diagnostics/debugBundl
 import { useEventLog } from './useEventLog';
 import { ModalDialog } from './ModalDialog';
 import { FeedbackForm } from './FeedbackForm';
+import { WindowsInstallHelp } from './WindowsInstallHelp';
+import { MacInstallHelp } from './MacInstallHelp';
 import { createSettingsPersistence } from './settingsPersistence';
 import { createTrailingDebounce, type TrailingDebounce } from './trailingDebounce';
 
@@ -431,6 +433,9 @@ export function SettingsModal({
                 </select>
               </label>
             </section>
+
+            <WindowsInstallHelp />
+            <MacInstallHelp />
 
             <section>
               <label className="block text-xs text-zinc-600 dark:text-zinc-400">

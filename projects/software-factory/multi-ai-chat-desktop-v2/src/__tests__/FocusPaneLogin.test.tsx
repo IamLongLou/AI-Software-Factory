@@ -48,6 +48,16 @@ function findButtonByAria(
   return undefined;
 }
 
+function findElement(node: ReactNode, predicate: (element: ReactElement) => boolean): ReactElement | undefined {
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (predicate(node)) return node;
+  for (const child of Children.toArray(node.props.children)) {
+    const element = findElement(child, predicate);
+    if (element) return element;
+  }
+  return undefined;
+}
+
 
 function harness(
   onOpenLogin = vi.fn<(provider: AIProvider) => Promise<void>>(),
@@ -121,14 +131,24 @@ function harness(
     vi.mocked(useEffect).mockReset();
     return tree;
   };
-  const stage = () => render().props.children[0] as ReactElement<{
-    onOpenLogin: (provider: AIProvider) => Promise<void>;
-    activateProvider: (provider: AIProvider) => Promise<void>;
-  }>;
+  const stage = () => {
+    const element = findElement(render(), (candidate) => {
+      const props = candidate.props as { onOpenLogin?: unknown; activateProvider?: unknown };
+      return typeof candidate.type === 'function'
+        && typeof props.onOpenLogin === 'function'
+        && typeof props.activateProvider === 'function';
+    });
+    expect(element).toBeDefined();
+    return element as ReactElement<{
+      onOpenLogin: (provider: AIProvider) => Promise<void>;
+      activateProvider: (provider: AIProvider) => Promise<void>;
+    }>;
+  };
+  const alert = () => findElement(render(), (element) => (element.props as { role?: string }).role === 'alert');
   const retry = () => {
-    const alert = render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-    expect(alert).toBeTruthy();
-    (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick();
+    const retryButton = findButton(alert(), t('provider.retry', 'en'));
+    expect(retryButton).toBeDefined();
+    retryButton!.props.onClick();
   };
   const clickStageButton = (label: string, moreMenuOpen = false) => {
     const element = stage();
@@ -143,25 +163,9 @@ function harness(
     if (moreMenuOpen) expect(closeMenu).toHaveBeenCalledWith(false);
   };
   const clickStuckRecover = (ariaIncludes = 'Click to reload and recover the connection') => {
-    const pane = render();
-    const stripEl = Children.toArray(pane.props.children).find(
-      (child) => isValidElement(child) && typeof (child.props as { reconnectProvider?: unknown }).reconnectProvider === 'function',
-    ) as ReactElement<{ reconnectProvider: (provider: AIProvider) => Promise<void> }> | undefined;
-    expect(stripEl).toBeDefined();
-    if (!stripEl) throw new Error('Provider status strip was not rendered');
-    const stripProps = stripEl.props;
-    const strip = (stripEl.type as (props: typeof stripProps) => ReactElement<{ children: ReactNode }>)(stripProps);
-    const grid = Children.toArray(strip.props.children)[1] as ReactElement<{ children: ReactNode }>;
-    for (const item of Children.toArray(grid.props.children)) {
-      if (!isValidElement(item)) continue;
-      const chip = (item.type as (props: object) => ReactNode)(item.props as object);
-      const button = findButtonByAria(chip, ariaIncludes);
-      if (button) {
-        button.props.onClick();
-        return;
-      }
-    }
-    expect(undefined).toBeDefined();
+    const button = findButtonByAria(render(), ariaIncludes);
+    expect(button).toBeDefined();
+    button!.props.onClick();
   };
   return {
     updatesAfterUnmount, unmount: () => { mounted = false; cleanup?.(); },
@@ -204,10 +208,10 @@ describe('FocusPane provider action failure recovery', () => {
     expect(ui.reportProvider).toHaveBeenCalledTimes(1);
     reject(new Error('report denied'));
     await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-    const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-    const retry = alert.props.children[1] as ReactElement<{ onClick: () => void }>;
-    retry.props.onClick();
-    retry.props.onClick();
+    const alert = findElement(ui.render(), (element) => (element.props as { role?: string }).role === 'alert');
+    const retryButton = findButton(alert, t('provider.retry', 'en'));
+    retryButton!.props.onClick();
+    retryButton!.props.onClick();
     ui.report();
     expect(ui.reportProvider).toHaveBeenCalledTimes(2);
     resolve();
@@ -278,9 +282,9 @@ describe('FocusPane provider action failure recovery', () => {
     reload.mockReturnValueOnce(retryPending);
     if (outcome === 'failure') {
       await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-      const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
+      const alert = findElement(ui.render(), (element) => (element.props as { role?: string }).role === 'alert');
       expect(alert).toBeTruthy();
-      const click = (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick;
+      const click = findButton(alert, t('provider.retry', 'en'))!.props.onClick;
       click(); click();
     } else {
       ui.reload();
@@ -311,9 +315,9 @@ describe('FocusPane provider action failure recovery', () => {
     onOpenLogin.mockReturnValueOnce(retryPending);
     if (outcome === 'failure') {
       await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-      const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
+      const alert = findElement(ui.render(), (element) => (element.props as { role?: string }).role === 'alert');
       expect(alert).toBeTruthy();
-      const click = (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick;
+      const click = findButton(alert, t('provider.retry', 'en'))!.props.onClick;
       click(); click();
     } else {
       ui.login();

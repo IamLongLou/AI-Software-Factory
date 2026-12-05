@@ -2,6 +2,10 @@
 
 > Last evidence review: 2026-11-06; source-scope update: 2026-12-02. The 2026-09-26 review reflected live `v1.9.4` evidence from a Windows zh-TW session and automated checks of later source changes. `v1.9.5` includes the page-replacement failure and the unconditional composer-fill yield. Those fixes have automated coverage only, and there is no live field check of them yet. The 2026-09-30 notes for ChatGPT adapter v9 and Grok adapter v8 are automated coverage only. `v1.9.6` ships the engine changes for ChatGPT's Chat/Work layout and bundles ChatGPT adapter v9 and Grok adapter v8; there is no live field check of them yet. This document records evidence, not a guarantee. Provider DOM and login flows can change without notice.
 
+## 2026-12-05 updater release amendment
+
+The owner approved enabling Tauri Updater for installed Windows NSIS, macOS Apple Silicon, and Linux AppImage builds. Source now registers the updater/process plugins, checks on app startup, offers **Update now** or **Later**, and verifies signed update bundles using a dedicated public key. Portable ZIP builds remain manual-update only. The first updater-enabled release must be installed manually; the signed update path has automated tests and a successful local signing check, but no published release or end-user update smoke has run yet. Tauri's update signature does not provide Windows Authenticode identity or Apple Developer ID notarization.
+
 ## 2026-12-04 SciSpace provider addition
 
 SciSpace is the thirteenth code-defined provider and is available as an opt-in service. Its v1 adapter targets the public SciSpace home/Agent surface with generic initial selectors; the official pages confirm SciSpace Agent and Chat PDF, but no authenticated composer, login, send, response-capture, or packaged-app smoke has been verified. Treat compatibility as **Pending** until a non-sensitive live test succeeds.
@@ -30,7 +34,7 @@ A loopback-only Vite probe with a disposable fake `.env` reproduces the marker d
 
 The four retained v1.9.7 downloads still match GitHub asset SHA-256 digests. That draft remains tied to commit `6bcf904`, not these later maintenance changes. Windows/Apple Silicon launch and signed-in provider smoke remain pending; issues #130/#132 and the draft release remain open/unpublished.
 
-The inactive, unregistered updater compatibility dependency retains its pinned version and TLS feature, with its unused archive-extraction feature disabled. Cargo's resolver removes zip 4.6.1 and its two exclusive helper crates without upgrading other Rust packages. This removes the three ZIP advisories from the resolved application graph without enabling a self-updater or changing any webview permissions. The separate [GLib VariantStrIter advisory](https://github.com/advisories/GHSA-wrw7-89jp-8q8g) remains: the GTK3/Tauri dependency line requires glib 0.18, whose latest published version is 0.18.5, while the published fix is in 0.20. The alert is not dismissed, and the npm audit result must not be read as a clean Rust audit.
+At that 2026-11-02 maintenance point, the inactive, unregistered updater compatibility dependency retained its pinned version and TLS feature, with archive extraction disabled. Cargo's resolver removed zip 4.6.1 and its two exclusive helper crates without upgrading other Rust packages. This removed three ZIP advisories from the resolved application graph without enabling a self-updater then or changing webview permissions. The separate [GLib VariantStrIter advisory](https://github.com/advisories/GHSA-wrw7-89jp-8q8g) remains: the GTK3/Tauri dependency line requires glib 0.18, whose latest published version is 0.18.5, while the published fix is in 0.20. The alert is not dismissed, and the npm audit result must not be read as a clean Rust audit.
 
 ## 2026-10-23 maintenance evidence
 

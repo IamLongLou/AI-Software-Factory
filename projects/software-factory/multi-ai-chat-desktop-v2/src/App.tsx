@@ -109,7 +109,8 @@ import { preflightFromResult, type PreflightSubject } from './ui/preflightFromRe
 import { processingAfterSend, processingAfterSettle, processingAfterWorkflowStatus } from './ui/processing';
 import { Resizer } from './ui/Resizer';
 import { SettingsModal } from './ui/SettingsModal';
-import { compareVersions, fetchLatestRelease } from './ui/updateCheck';
+import { UpdatePrompt } from './ui/UpdatePrompt';
+import { useAppUpdater } from './ui/useAppUpdater';
 import { withInitialMessageGuidance } from './ui/initialMessageGuidance';
 import {
   activeProvidersForStandby,
@@ -307,7 +308,6 @@ function isGeneratedImageResponse(content: string): boolean {
 export default function App() {
   const { locale, t: translate, setLanguage } = useI18n();
   const [runtimeAppVersion, setRuntimeAppVersion] = useState<string>();
-  const [availableUpdate, setAvailableUpdate] = useState<{ tagName: string; htmlUrl: string }>();
   useEffect(() => {
     void Promise.resolve()
       .then(() => host.dev.log('[MAC_AGENT] READY control-pane'))
@@ -359,6 +359,9 @@ export default function App() {
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [initialRestoreComplete, setInitialRestoreComplete] = useState(false);
+  const appUpdater = useAppUpdater(
+    Boolean(runtimeAppVersion && settingsLoaded && initialRestoreComplete && !appSettings.portable),
+  );
   const [connectionSnapshotLoaded, setConnectionSnapshotLoaded] = useState(false);
   const [focusPaneWidth, setFocusPaneWidth] = useState(() => defaultSettings().focusPaneWidth);
   const [workspaceLayout, setWorkspaceLayout] = useState(loadWorkspaceLayout);
@@ -374,6 +377,7 @@ export default function App() {
   const rightPinned = workspaceLayout.rightPinned;
   const bottomTool = workspaceLayout.bottomTool;
   const bottomHeight = workspaceLayout.bottomHeight;
+  const availableUpdateVersion = appUpdater.update?.version;
 
   const setPanelsSwapped = useCallback((next: boolean | ((current: boolean) => boolean)) => {
     setWorkspaceLayout((current) => ({ ...current, panelsSwapped: typeof next === 'function' ? next(current.panelsSwapped) : next }));
@@ -399,25 +403,6 @@ export default function App() {
   const [userHidden, setUserHidden] = useState<Set<AIProvider>>(() => new Set());
   const [centerHidden, setCenterHidden] = useState<Set<AIProvider>>(() => new Set());
   const [centerTransitionsInFlight, setCenterTransitionsInFlight] = useState<Set<AIProvider>>(() => new Set());
-  useEffect(() => {
-    if (!settingsLoaded || appSettings.portable) return;
-    const controller = new AbortController();
-    let disposed = false;
-    void (async () => {
-      try {
-        const currentVersion = await host.app.version();
-        if (disposed) return;
-        const latest = await fetchLatestRelease(undefined, controller.signal);
-        if (!disposed && latest && compareVersions(currentVersion, latest.tagName)) setAvailableUpdate(latest);
-      } catch {
-        // Update checks are best-effort; the manual check remains available in settings.
-      }
-    })();
-    return () => {
-      disposed = true;
-      controller.abort();
-    };
-  }, [appSettings.portable, settingsLoaded]);
   const paneRefs = useRef<Record<string, HTMLElement | null>>({});
   const centerStageRef = useRef<HTMLDivElement | null>(null);
   const queueCenterBounds = useMemo(
@@ -2306,7 +2291,7 @@ export default function App() {
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <img data-app-brand="true" src={appIconUrl} alt="" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
           <div className="min-w-0">
-            <h1 className="truncate text-[16px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat</h1>
+            <h1 className="truncate text-[16px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAIChat</h1>
             <p className="truncate text-[12px] leading-tight text-[var(--app-muted)]">LongHaiVuong Corporation™</p>
           </div>
         </div>
@@ -2890,24 +2875,19 @@ export default function App() {
         {!appSettings.portable ? (
           <button
             type="button"
-            className={`workbench-update-button ${availableUpdate ? 'has-update' : ''}`}
-            aria-label={availableUpdate
-              ? translate('settings.newVersionAvailable').replace('{version}', availableUpdate.tagName)
-              : locale === 'vi' ? 'Mở cài đặt cập nhật' : 'Open update settings'}
-            title={availableUpdate
-              ? translate('settings.newVersionAvailable').replace('{version}', availableUpdate.tagName)
-              : locale === 'vi' ? 'Mở cài đặt cập nhật' : 'Open update settings'}
-            onClick={() => {
-              if (availableUpdate) {
-                void host.app.openExternal(availableUpdate.htmlUrl).catch(() => setSettingsOpen(true));
-              } else {
-                setSettingsOpen(true);
-              }
-            }}
+            className={`workbench-update-button ${availableUpdateVersion ? 'has-update' : ''}`}
+            aria-label={availableUpdateVersion
+              ? translate('settings.newVersionAvailable').replace('{version}', availableUpdateVersion)
+              : translate('settings.checkForUpdates')}
+            title={availableUpdateVersion
+              ? translate('settings.newVersionAvailable').replace('{version}', availableUpdateVersion)
+              : translate('settings.checkForUpdates')}
+            onClick={appUpdater.openDialog}
+            disabled={!runtimeAppVersion || !settingsLoaded || appUpdater.status === 'checking'}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.5V2.8m-3 3 3-3 3 3M3 9.5v3h10v-3" /></svg>
             <span>{locale === 'vi' ? 'Cập nhật' : 'Update'}</span>
-            {availableUpdate ? <span className="workbench-update-dot" aria-hidden="true" /> : null}
+            {availableUpdateVersion ? <span className="workbench-update-dot" aria-hidden="true" /> : null}
           </button>
         ) : null}
       </footer>
@@ -2941,6 +2921,17 @@ export default function App() {
         activeModeRoleSettings={presetId === 'brainstorm' ? 'roundtable' : mode === 'free' ? undefined : mode}
         onClose={() => setSettingsOpen(false)}
         onSaved={applySavedSettings}
+      />
+      <UpdatePrompt
+        open={appUpdater.dialogOpen}
+        status={appUpdater.status}
+        version={appUpdater.update?.version}
+        currentVersion={runtimeAppVersion}
+        notes={appUpdater.update?.body}
+        progress={appUpdater.progress}
+        onUpdateNow={() => void appUpdater.install()}
+        onCheckAgain={appUpdater.openDialog}
+        onLater={appUpdater.dismiss}
       />
       {reportPreview ? (
         <ReportPreviewDialog

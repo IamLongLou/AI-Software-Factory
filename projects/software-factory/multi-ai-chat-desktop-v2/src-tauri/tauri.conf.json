@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MultiAiChat",
-  "version": "1.9.9-beta.1",
+  "productName": "MultiAIChat",
+  "version": "1.9.9-beta.2",
   "identifier": "com.tedh.multiaichat",
   "build": {
     "beforeDevCommand": "pnpm build:injected && pnpm dev",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MultiAiChat",
+        "title": "MultiAIChat",
         "width": 1280,
         "height": 800,
         "minWidth": 960,
@@ -50,9 +50,18 @@
         "type": "downloadBootstrapper"
       },
       "nsis": {
+        "installerIcon": "icons/icon.ico",
         "displayLanguageSelector": true
       }
     },
-    "createUpdaterArtifacts": false
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGNjM5Qjc2RTA1Q0IxRDAKUldUUXNWemdkcHRqYjF2eFIwZW1kSnBGN0N3cXVkRVlJbnBBZEtmSFpITUExdWhMTVZVQVBmU28K",
+      "endpoints": [
+        "https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-updates/latest.json"
+      ]
+    }
   }
 }

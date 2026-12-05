@@ -1,12 +1,12 @@
 # Project State — Multi-AI Chat Desktop
 
-**Project ID:** `multi-ai-chat-desktop`
-**Cập nhật:** 2026-12-03
-**Trạng thái:** SOURCE_IMPORT merged; UI_UPDATE verified; no release generated.
+**Project ID:** `multi-ai-chat-desktop-v2`
+**Cập nhật:** 2026-12-05
+**Trạng thái:** Tauri Updater đã tích hợp; local Windows installer đã ký updater; GitHub Draft Release và DMG đang chờ Actions.
 
 ## 1. Trạng thái hiện tại
 
-- Source ứng dụng và tài liệu công khai đã được đưa vào project riêng dưới `projects/multi-ai-chat-desktop/`.
+- Source ứng dụng và tài liệu công khai nằm tại `projects/software-factory/multi-ai-chat-desktop-v2/` trong monorepo đích.
 - Bản nguồn đầu vào không có `.git`, vì vậy không thể xác minh commit gốc hoặc đối chiếu lịch sử chính xác.
 - `LICENSE` và `NOTICE.md` được giữ nguyên. Dependency, build output, file môi trường và tài liệu nội bộ được loại khỏi import.
 - Các thay đổi gồm cập nhật ghi công, URL NotebookLM, chuyển chọn provider/standby ra ngoài Settings, nhãn tiếng Việt cho sáu chế độ và popover giải thích từng chế độ.
@@ -14,16 +14,16 @@
 - UI được cập nhật theo bố cục IDE: activity rail, status bar, responsive preset grid, điều chỉnh bố cục panel và JetBrains run configurations.
 - Sidebar bổ sung quản lý phiên (đổi tên, chuyển phiên, xóa); mô tả và trạng thái sẵn sàng của preset được hiển thị trực tiếp, với yêu cầu tối thiểu hai provider sẵn sàng cho các preset không phải Free.
 - Adapter và quyền provider không nằm trong phạm vi thay đổi; chưa tạo release.
+- Bản cài đặt NSIS/macOS/Linux dùng Tauri Updater có chữ ký riêng; build đầu tiên cần cài thủ công. Portable ZIP không tự cập nhật.
 
 ## 2. Bằng chứng kiểm thử
 
-Đã xác minh trên Windows trong project import, với `Node.js v26.14.0` và `pnpm 11.0.0`:
+Đã xác minh trên Windows trong phiên cập nhật ngày 2026-12-05:
 
-- `pnpm install --frozen-lockfile` — PASS.
-- `pnpm build` — PASS.
-- `pnpm verify` — PASS trên source cập nhật ngày 2026-12-03: injected bundles, typecheck, lint, 75 Vitest files/874 tests, 22 agent contract tests và adapter schema/seed checks.
-- `git diff --cached --check` — PASS trước khi tạo commit `4dc34d0`.
-- Secret-pattern scan trên source, adapters, scripts và docs — không phát hiện token theo các định dạng phổ biến đã kiểm tra.
+- `pnpm verify` — PASS: typecheck, lint, 80 Vitest files/893 tests, 22 agent contract tests và adapter schema/seed checks.
+- `cargo test --manifest-path src-tauri\Cargo.toml --lib` — PASS: 94 tests.
+- `pnpm tauri build --ci --bundles nsis` — PASS: tạo NSIS `.exe` và chữ ký updater `.exe.sig` cho `1.9.9-beta.2`.
+- Private updater key nằm trong file local bị ignore và repository Actions Secret; không được commit.
 
 Snapshot nguồn ban đầu không có `.git`, nên commit upstream gốc chưa thể xác minh.
 
@@ -31,4 +31,4 @@ Snapshot nguồn ban đầu không có `.git`, nên commit upstream gốc chưa 
 
 - Snapshot nguồn đầu vào không có `.git`; không thể xác minh commit upstream ban đầu.
 - `pnpm verify` kiểm chứng build và automated tests, không khẳng định mọi provider đăng nhập/gửi/nhận end-to-end.
-- Chưa tạo release hoặc installer.
+- Chưa có DMG hoặc GitHub Release; build Mac cần runner macOS và workflow cấp gốc của monorepo.

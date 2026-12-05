@@ -73,8 +73,8 @@ control pane（local origin webview，full IPC 權限）跑 TypeScript workflow 
 ### D7: 打包與發佈 ✅ 定稿
 - **主軌**：NSIS installer + Evergreen WebView2 bootstrapper（Win11 內建 runtime；Win10 由 bootstrapper 補）
 - **副軌**：portable zip（解壓即跑 + WebView2 preflight 檢查），BAT 已驗證此模式；**不承諾 single-exe**（WebView2 fixed runtime 250MB+，不現實）
-- **Auto-update**：`tauri-plugin-updater` + minisign **只服務 installer 軌**（Windows updater artifact 本質是 NSIS/MSI，feasibility Q7）；portable 軌 v1 標示不支援自動更新（v2 再做自訂 swap-on-restart updater）
-- **CI**：抄改 BAT `release.yml`（MIT），tag-dispatch → verify → matrix build → GitHub Release + updater manifest 到固定 `manifests` release；版本號由 git tag 注入，repo 保持 `0.0.1-dev`
+- **Auto-update（2026-12-05 owner-approved amendment）**：`tauri-plugin-updater` + minisign 僅服務 Windows NSIS、macOS app bundle 與 Linux AppImage 安裝版；啟動時檢查，由使用者選擇立即更新或稍後，再下載、安裝並重新啟動。Portable ZIP 維持手動更新；updater 簽章不取代 Authenticode 或 Apple notarization。
+- **CI**：monorepo 根層 workflow 使用 `multi-ai-chat-desktop-v*` tag → verify → matrix build → Draft GitHub Release；發布後更新專用 `multi-ai-chat-desktop-updates` manifest，避免其他 project 的 release 干擾。
 - Code signing：初期無證書 → SmartScreen 說明文件；後期買證書
 
 ## 3. 元件圖

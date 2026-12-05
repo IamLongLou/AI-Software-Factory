@@ -1,14 +1,14 @@
 # MultiAiChat — Bản phát hành
 
-## Phiên bản mới nhất trong danh mục này: v1.9.9-beta.2
+## Phiên bản mới nhất trong danh mục này: v1.9.9-beta.3
 
-<https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2>
+<https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.3>
 
-- **Tên bản phát hành:** MultiAIChat Desktop v1.9.9-beta.2
+- **Tên bản phát hành:** MultiAIChat Desktop v1.9.9-beta.3
 - **Kênh:** Beta (bản thử nghiệm, có thể còn lỗi)
 - **Trạng thái:** Đã phát hành trên GitHub Releases
-- **Tag:** `multi-ai-chat-desktop-v1.9.9-beta.2`
-- **Commit nguồn:** `c5899a6ce4e71c38d81dc3ea58c10d7a021e617a`
+- **Tag:** `multi-ai-chat-desktop-v1.9.9-beta.3`
+- **Commit nguồn:** `6b1dff54d5a5da4bf58317269d20527d110cc0c6`
 
 ## Chọn đúng bộ cài theo máy tính
 
@@ -16,9 +16,10 @@ Chỉ tải tệp cài đặt tương ứng với hệ điều hành của bạn
 
 | Hệ điều hành | Bộ cài dành cho người dùng | Kiến trúc máy | Ghi chú |
 |---|---|---|---|
-| **Windows** | [Tải bộ cài Windows (.exe)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.2/MultiAIChat_1.9.9-beta.2_x64-setup.exe) | x64 (Intel/AMD 64-bit) | Dành cho máy tính Windows 64-bit. |
-| **macOS** | [Tải bộ cài macOS (.dmg)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.2/MultiAIChat_1.9.9-beta.2_aarch64.dmg) | ARM64 / Apple Silicon | Dành cho máy Mac dùng chip Apple Silicon (M-series). Không dùng cho Mac Intel. |
-| **Linux** | [Tải ứng dụng Linux (.AppImage)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.2/MultiAIChat_1.9.9-beta.2_amd64.AppImage) | x86_64 / amd64 | Dành cho Linux 64-bit. |
+| **Windows** | [Tải bộ cài Windows (.exe)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.3/MultiAIChat_1.9.9-beta.3_x64-setup.exe) | x64 (Intel/AMD 64-bit) | Dành cho máy tính Windows 64-bit. |
+| **macOS** | [Tải bộ cài macOS (.dmg)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.3/MultiAIChat_1.9.9-beta.3_aarch64.dmg) | ARM64 / Apple Silicon | Dành cho máy Mac dùng chip Apple Silicon (M-series). Không dùng cho Mac Intel. |
+| **macOS** | [Tải bộ cài macOS cho Mac Intel (.dmg)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.3/MultiAIChat_1.9.9-beta.3_x64.dmg) | x64 / Intel | Dành cho máy Mac dùng bộ xử lý Intel. |
+| **Linux** | [Tải ứng dụng Linux (.AppImage)](https://github.com/IamLongLou/Dev_Forge-/releases/download/multi-ai-chat-desktop-v1.9.9-beta.3/MultiAIChat_1.9.9-beta.3_amd64.AppImage) | x86_64 / amd64 | Dành cho Linux 64-bit. |
 
 Nếu chưa chắc máy đang dùng hệ điều hành hoặc loại chip nào, hãy kiểm tra thông tin giới thiệu/thông tin hệ thống của máy trước khi tải.
 
@@ -27,12 +28,14 @@ Nếu chưa chắc máy đang dùng hệ điều hành hoặc loại chip nào, 
 ### Windows
 
 1. Nhấn **Tải bộ cài Windows (.exe)** ở bảng trên.
-2. Chờ tải xong, mở tệp `MultiAIChat_1.9.9-beta.2_x64-setup.exe`.
+2. Chờ tải xong, mở tệp `MultiAIChat_1.9.9-beta.3_x64-setup.exe`.
 3. Nếu Windows hỏi xác nhận chạy trình cài đặt, kiểm tra tên tệp và xác nhận chỉ khi bạn đã tải từ trang phát hành chính thức này.
 4. Làm theo hướng dẫn trên màn hình để hoàn tất cài đặt.
 5. Mở **MultiAiChat** từ màn hình Desktop hoặc menu Start (nếu trình cài đặt tạo lối tắt).
 
-### macOS (Apple Silicon)
+### macOS (Apple Silicon hoặc Intel)
+
+Chọn đúng tệp `.dmg` theo loại chip của máy Mac: `aarch64` dành cho Apple Silicon (M-series), `x64` dành cho Mac Intel.
 
 1. Nhấn **Tải bộ cài macOS (.dmg)** ở bảng trên.
 2. Mở tệp `.dmg` vừa tải.
@@ -66,4 +69,4 @@ Các tệp sau dành cho cập nhật hoặc xác minh kỹ thuật, không ph�
 - `latest.json`: thông tin phiên bản cho cơ chế cập nhật.
 - Các tệp `.sig`: chữ ký đi kèm gói cập nhật.
 
-Nếu cần xem toàn bộ tệp, ghi chú phát hành và lịch sử phiên bản, mở [trang GitHub Releases của MultiAiChat](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2).
+Nếu cần xem toàn bộ tệp, ghi chú phát hành và lịch sử phiên bản, mở [trang GitHub Releases của MultiAiChat](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.3).

@@ -6,11 +6,8 @@ DevForge tổ chức sản phẩm theo phân hệ. Mỗi phân hệ có mục ti
 - [Software Factory](software-factory/README.md) — nghiên cứu và phát triển phần mềm; MultiAiChat@LongLou là sản phẩm hiện có.
 - [Open Science](open-science/README.md) — nền tảng nghiên cứu khoa học mở; hiện là định hướng.
 
-## Project độc lập
-- [Telegram Auto Backup](telegram-auto-backup/README.md) — project/case study độc lập.
-
 ## Lưu ý source MultiAiChat
 
-Hiện có hai bản source gần nhau tại `Du-an-mau/` và `multi-ai-chat-desktop-v2/`. Chúng không được coi là hai sản phẩm riêng. Chưa di chuyển/xóa bản nào trong bước tổ chức tài liệu; cần đối chiếu và chọn bản chuẩn trước khi thực hiện migration sang thư mục phân hệ Software Factory.
+Hiện có hai bản source MultiAiChat gần nhau tại `Du-an-mau/` và `software-factory/multi-ai-chat-desktop-v2/`. Chúng không được coi là hai sản phẩm riêng. Chưa di chuyển/xóa bản nào trong bước tổ chức tài liệu; cần đối chiếu và chọn bản chuẩn trước khi thực hiện migration sang thư mục phân hệ Software Factory.
 
 Xem [định hướng hệ sinh thái](../docs/ecosystem-direction.md).

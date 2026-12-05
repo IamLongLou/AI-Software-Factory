@@ -39,7 +39,7 @@ export function buildMarkdown(
   provenance: ExportProvenance = {},
 ): { title: string; content: string } {
   const modeInfo = provenance.preset ?? CHAT_MODES[mode];
-  const title = `MultiAIChat — ${modeInfo.icon} ${modeInfo.name}`;
+  const title = `MultiAiChat — ${modeInfo.icon} ${modeInfo.name}`;
   const lines: string[] = [
     `# ${title}`,
     `> Exported: ${exportedAt.toLocaleString()}`,

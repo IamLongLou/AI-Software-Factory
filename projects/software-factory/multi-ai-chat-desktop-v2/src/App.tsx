@@ -2306,7 +2306,7 @@ export default function App() {
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <img data-app-brand="true" src={appIconUrl} alt="" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
           <div className="min-w-0">
-            <h1 className="truncate text-[16px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAIChat</h1>
+            <h1 className="truncate text-[16px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat</h1>
             <p className="truncate text-[12px] leading-tight text-[var(--app-muted)]">LongHaiVuong Corporation™</p>
           </div>
         </div>

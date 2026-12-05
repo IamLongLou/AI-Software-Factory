@@ -73,7 +73,12 @@ jobs:
             args: --ci
           - os: macos-latest
             platform: macos
+            target: aarch64-apple-darwin
             args: --ci --target aarch64-apple-darwin --bundles dmg,app
+          - os: macos-15-intel
+            platform: macos
+            target: x86_64-apple-darwin
+            args: --ci --target x86_64-apple-darwin --bundles dmg,app
           - os: ubuntu-latest
             platform: linux
             args: --ci
@@ -102,10 +107,10 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable 2026-07-16
 
-      - name: Add Apple Silicon Rust target
+      - name: Add macOS Rust target
         if: matrix.platform == 'macos'
         working-directory: ${{ env.PROJECT_DIR }}
-        run: rustup target add aarch64-apple-darwin
+        run: rustup target add ${{ matrix.target }}
 
       - name: Install Linux WebKitGTK build dependencies
         if: matrix.platform == 'linux'

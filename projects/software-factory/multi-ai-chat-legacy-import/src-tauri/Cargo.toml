@@ -1,7 +1,7 @@
 [package]
 name = "multi-ai-chat-desktop"
 version = "0.0.0"
-description = "MultiAIChat-LongLou"
+description = "MultiAiChat"
 authors = ["Ted Huang"]
 license = "MIT"
 repository = ""

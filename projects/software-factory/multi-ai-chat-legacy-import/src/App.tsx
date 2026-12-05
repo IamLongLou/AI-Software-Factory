@@ -2207,7 +2207,7 @@ export default function App() {
             </svg>
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-[14.5px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat@LongLou</h1>
+            <h1 className="truncate text-[14.5px] font-semibold leading-tight tracking-tight text-[var(--app-ink)]">MultiAiChat</h1>
             <p className="truncate text-[11px] leading-tight text-[var(--app-muted)]">{activeSessionDisplayTitle}</p>
           </div>
         </div>

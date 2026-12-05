@@ -1,8 +1,8 @@
-# MultiAIChat
+# MultiAiChat
 
 **English** · Tiếng Việt (switch in Settings)
 
-Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
+Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAiChat is a Tauri 2 workflow hub, not a row of unrelated chat windows.
 
 > **Factory project:** This source is managed at `projects/multi-ai-chat-desktop/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
@@ -24,7 +24,7 @@ Get the current stable release from the [**v1.9.8 download page**](https://githu
 | **macOS Apple Silicon** | `aarch64.dmg` | Ad-hoc signed, not Apple-notarized. No Intel build is published. Follow the steps below on first launch. |
 | **Linux x86_64** | `.AppImage` | Run `chmod +x Multi-AI*.AppImage`. Ubuntu 22.04 / Debian 12 or newer is recommended. |
 
-Open each provider pane once and sign in on the provider's real page. Credentials and cookies stay in that provider's isolated local WebView profile; MultiAIChat-LongLou never asks for your password.
+Open each provider pane once and sign in on the provider's real page. Credentials and cookies stay in that provider's isolated local WebView profile; MultiAiChat never asks for your password.
 
 Complete guest, email/mobile, or Facebook/Instagram sign-in **in the Meta pane** when required. A login in another browser cannot return to the isolated app profile.
 
@@ -191,7 +191,7 @@ Read the [specification](./docs/SPEC.md), [architecture](./docs/ARCHITECTURE.md)
 
 ## Project and credits
 
-MultiAIChat-LongLou is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
+MultiAiChat is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
 
 Contributor thanks:
 

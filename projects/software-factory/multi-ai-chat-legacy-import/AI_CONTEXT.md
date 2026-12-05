@@ -1,10 +1,10 @@
-# AI Context — MultiAiChat@LongLou
+# AI Context — MultiAiChat
 
 **Phạm vi:** ràng buộc kỹ thuật và bảo mật riêng cho project. Hướng workflow chung nằm tại [Product Development Workflow](../../docs/product-development-workflow.md); bối cảnh repository tại [Factory AI Context](../../AI_CONTEXT.md).
 
 ## 1. Định danh và kiến trúc hiện có
 
-MultiAiChat@LongLou là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
+MultiAiChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
 
 | Thành phần | Vị trí chuẩn | Trách nhiệm |
 |---|---|---|

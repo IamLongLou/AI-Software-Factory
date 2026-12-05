@@ -6,7 +6,7 @@ DevForge được tổ chức theo các phân hệ sản phẩm. Mỗi phân h�
 
 | Phân hệ | Mục tiêu | Thành phần hiện có / trạng thái |
 |---|---|---|
-| [Software Factory](../../projects/software-factory/README.md) | Nghiên cứu, phân tích, tái tạo và phát triển phần mềm | MultiAiChat@LongLou và Telegram Auto Backup đã được xếp vào phân hệ |
+| [Software Factory](../../projects/software-factory/README.md) | Nghiên cứu, phân tích, tái tạo và phát triển phần mềm | MultiAiChat và Telegram Auto Backup đã được xếp vào phân hệ |
 | [Open Science](../../projects/open-science/README.md) | Khám phá, đọc, tổ chức và trích dẫn nghiên cứu khoa học mở | Mới ở giai đoạn định hướng; chưa xác minh có chức năng triển khai |
 
 ## Các dự án thuộc Software Factory

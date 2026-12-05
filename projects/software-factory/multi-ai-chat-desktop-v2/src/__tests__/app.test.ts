@@ -75,7 +75,7 @@ describe('App workflow controls', () => {
   it('shows the reference branding and conversation sidebar heading', () => {
     const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'vi', children: createElement(App) }));
 
-    expect(html).toContain('MultiAIChat');
+    expect(html).toContain('MultiAiChat');
     expect(html).toContain('LongHaiVuong Corporation™');
     expect(html).toContain('<h2 class="min-w-0 truncate text-[15px] font-semibold tracking-tight text-[var(--app-ink)]">Cuộc trò chuyện</h2>');
     expect(html.match(/w-\[56px\]/g)).toHaveLength(2);

@@ -19,11 +19,11 @@ DevForge phát triển thành nhiều dòng sản phẩm có khả năng liên k
 
 Sản phẩm và năng lực định hướng:
 
-- **MultiAiChat@LongLou:** ứng dụng làm việc với nhiều AI và điều phối quy trình. Đây là một sản phẩm thuộc Software Factory, không phải toàn bộ phân hệ.
+- **MultiAiChat:** ứng dụng làm việc với nhiều AI và điều phối quy trình. Đây là một sản phẩm thuộc Software Factory, không phải toàn bộ phân hệ.
 - **Quy trình khảo sát và tái tạo website/giao diện:** kiểm tra các trang và hành trình sử dụng được phép truy cập, ghi nhận cách giao diện hoạt động, sau đó tái tạo và kiểm chứng sản phẩm.
 - **Các quy trình phát triển phần mềm trong tương lai:** phân tích yêu cầu, khảo sát kiến trúc, bàn giao triển khai, kiểm thử, so sánh và cải tiến qua từng vòng.
 
-MultiAiChat@LongLou và Telegram Auto Backup được xếp dưới `projects/software-factory/`. Bản MultiAiChat V2 là bản đang được ưu tiên xem xét; bản nhập từ kho cũ được giữ riêng tại `multi-ai-chat-legacy-import/` để đối chiếu. Chưa có việc loại bỏ hay hợp nhất mã nguồn giữa hai bản.
+MultiAiChat và Telegram Auto Backup được xếp dưới `projects/software-factory/`. Bản MultiAiChat V2 là bản đang được ưu tiên xem xét; bản nhập từ kho cũ được giữ riêng tại `multi-ai-chat-legacy-import/` để đối chiếu. Chưa có việc loại bỏ hay hợp nhất mã nguồn giữa hai bản.
 
 ### 2. Open Science — Phân hệ khoa học mở
 

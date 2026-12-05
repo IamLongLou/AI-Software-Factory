@@ -6,7 +6,7 @@
 
 ## Scope
 
-AI-Sister Commemorative Edition keeps its original four-character ensemble for MultiAIChat-LongLou and supplies an additional standalone Meta AI portrait for its default-active provider surface. It changes only the app-owned interface: panel surfaces, accents, provider portraits, active-speaker states, process rows, and the compact ensemble hero. Providers without supplied artwork use provider-colored initials. Provider webpages, automation selectors, workflow order, snapshots, and stored sessions are unchanged.
+AI-Sister Commemorative Edition keeps its original four-character ensemble for MultiAiChat and supplies an additional standalone Meta AI portrait for its default-active provider surface. It changes only the app-owned interface: panel surfaces, accents, provider portraits, active-speaker states, process rows, and the compact ensemble hero. Providers without supplied artwork use provider-colored initials. Provider webpages, automation selectors, workflow order, snapshots, and stored sessions are unchanged.
 
 The supplied ensemble image is intentionally used as a compact hero and brand mark rather than a full-window background so its low-resolution detail remains readable. Provider portraits appear only where they improve speaker recognition; Meta AI does not alter the original four-character ensemble.
 

@@ -39,7 +39,7 @@ export function buildMarkdown(
   provenance: ExportProvenance = {},
 ): { title: string; content: string } {
   const modeInfo = provenance.preset ?? CHAT_MODES[mode];
-  const title = `MultiAIChat-LongLou — ${modeInfo.icon} ${modeInfo.name}`;
+  const title = `MultiAiChat — ${modeInfo.icon} ${modeInfo.name}`;
   const lines: string[] = [
     `# ${title}`,
     `> Exported: ${exportedAt.toLocaleString()}`,
@@ -76,8 +76,8 @@ function appendSnapshotProvenance(lines: string[], snapshot: ExecutionSnapshot):
   if (adapterVersions.length > 0) lines.push(`> Adapter versions: ${adapterVersions.join(', ')}`);
 }
 
-/** `multiaichat-longlou-<mode>-YYYY-MM-DD-HH-mm-ss.md` */
+/** `multiaichat-<mode>-YYYY-MM-DD-HH-mm-ss.md` */
 export function exportFilename(mode: ChatMode, exportedAt: Date, presetId?: string): string {
   const ts = exportedAt.toISOString().slice(0, 19).replace(/[T:]/g, '-');
-  return `multiaichat-longlou-${presetId ?? mode}-${ts}.md`;
+  return `multiaichat-${presetId ?? mode}-${ts}.md`;
 }

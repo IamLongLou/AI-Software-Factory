@@ -1,10 +1,10 @@
-# MultiAiChat@LongLou — Không gian làm việc phát triển sản phẩm
+# MultiAiChat — Không gian làm việc phát triển sản phẩm
 
 **Vai trò:** workbench trung tâm để phối hợp nhiều AI, thu thập kết quả và hỗ trợ phát triển sản phẩm phần mềm.
 
 ## 1. Nền tảng
 
-MultiAiChat@LongLou tiếp tục phát triển trên nền tảng desktop app hiện có: AI WebView/providers, adapters, workflow modes, cơ chế gửi/nhận, session và giao diện. IntelliJ IDEA, VS Code hoặc IDE khác là môi trường phát triển bên ngoài ứng dụng.
+MultiAiChat tiếp tục phát triển trên nền tảng desktop app hiện có: AI WebView/providers, adapters, workflow modes, cơ chế gửi/nhận, session và giao diện. IntelliJ IDEA, VS Code hoặc IDE khác là môi trường phát triển bên ngoài ứng dụng.
 
 ## 2. Workflow
 

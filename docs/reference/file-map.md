@@ -6,6 +6,7 @@
 |---|---|
 | [README.md](../../README.md) | Giới thiệu DevForge |
 | [AI_CONTEXT.md](../../AI_CONTEXT.md) | Bối cảnh hệ sinh thái và tình trạng hiện tại |
+| [Favorites](../../Favorites/README.md) | Danh mục mã nguồn mở tham khảo |
 | [Định hướng hệ sinh thái](../ecosystem-direction.md) | Lộ trình Software Factory và Open Science |
 | [Software Factory](../../projects/software-factory/README.md) | Phân hệ phát triển phần mềm |
 | [Open Science](../../projects/open-science/README.md) | Phân hệ khoa học mở |

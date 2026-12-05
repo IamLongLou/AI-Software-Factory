@@ -8,11 +8,11 @@ DevForge phát triển từ mã nguồn Multi-AI Chat hiện có, mở rộng th
 
 Quy trình Software Factory: người dùng nhập yêu cầu → chọn AI → giao nhiệm vụ → thu thập và tổng hợp phản hồi → tạo tài liệu/sản phẩm → bàn giao dự án → tiếp tục phát triển trong IDE → build/run/test → đưa kết quả trở lại để cải tiến.
 
-MultiAiChat@LongLou là workbench thuộc Software Factory, không phải toàn bộ DevForge. Hệ sinh thái không sử dụng mô hình kiến trúc 5 tầng.
+MultiAiChat là workbench thuộc Software Factory, không phải toàn bộ DevForge. Hệ sinh thái không sử dụng mô hình kiến trúc 5 tầng.
 
 ## Các phân hệ
 
-- [Software Factory](projects/software-factory/README.md) — nghiên cứu, phân tích, tái tạo và phát triển phần mềm; gồm MultiAiChat@LongLou và Telegram Auto Backup.
+- [Software Factory](projects/software-factory/README.md) — nghiên cứu, phân tích, tái tạo và phát triển phần mềm; gồm MultiAiChat và Telegram Auto Backup.
 - [Open Science](projects/open-science/README.md) — định hướng thư viện và quy trình nghiên cứu khoa học mở; hiện ở giai đoạn định hướng.
 - [Định hướng hệ sinh thái](docs/ecosystem-direction.md) — lộ trình phát triển độc lập và kết nối hai phân hệ.
 

@@ -2,6 +2,11 @@
 
 Tài liệu cấp repository về workflow, kiến trúc, trạng thái, nghiên cứu kỹ thuật và tham chiếu. Tài liệu riêng và mã nguồn từng sản phẩm nằm trong `projects/`.
 
+## Hệ sinh thái và phân hệ
+- [DevForge Ecosystem Direction](ecosystem-direction.md) — định hướng, lộ trình và mô hình liên kết Software Factory/Open Science.
+- [Software Factory](../projects/software-factory/README.md) — phân hệ phát triển phần mềm.
+- [Open Science](../projects/open-science/README.md) — phân hệ nghiên cứu khoa học mở.
+
 ## Nền tảng và workflow
 - [Product Development Workflow](product-development-workflow.md) — quy trình phát triển hiện hành.
 - [Product Workbench Architecture](architecture/multi-ai-chat-workbench.md) — vai trò và ranh giới các thành phần.

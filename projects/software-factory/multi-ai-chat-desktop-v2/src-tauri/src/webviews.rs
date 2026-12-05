@@ -2414,7 +2414,7 @@ fn now_ms() -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::Mutex;
+    use tokio::sync::Mutex;
 
     use tauri::{PhysicalPosition, PhysicalSize};
 
@@ -2444,7 +2444,7 @@ mod tests {
         PERMISSION_SHIM_JS, PROVIDER_BROWSER_ARGS,
     };
 
-    static GROK_RUNTIME_TEST_LOCK: Mutex<()> = Mutex::new(());
+    static GROK_RUNTIME_TEST_LOCK: Mutex<()> = Mutex::const_new(());
 
     fn url(input: &str) -> tauri::Url {
         tauri::Url::parse(input).expect("test URL should parse")
@@ -3166,7 +3166,7 @@ mod tests {
 
     #[test]
     fn body_detected_grok_challenge_revokes_the_positive_title_epoch() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3265,7 +3265,7 @@ mod tests {
 
     #[tokio::test]
     async fn session_reset_waits_for_an_in_flight_grok_navigation() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().await;
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
             guard.status_boot.remove("grok");
@@ -3298,7 +3298,7 @@ mod tests {
 
     #[test]
     fn grok_navigation_rejects_late_status_from_the_previous_document_boot() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3340,7 +3340,7 @@ mod tests {
 
     #[test]
     fn failed_grok_navigation_restores_the_live_document_boot() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3374,7 +3374,7 @@ mod tests {
 
     #[test]
     fn navigation_start_lease_reopens_manual_recovery_and_ignores_stale_tokens() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3411,7 +3411,7 @@ mod tests {
 
     #[test]
     fn delayed_external_auth_return_cannot_take_over_a_newer_grok_document() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3448,7 +3448,7 @@ mod tests {
 
     #[test]
     fn popup_recovery_reservation_is_single_owner_and_manual_navigation_supersedes_it() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         {
             let mut guard = runtime().lock().expect("provider runtime lock");
@@ -3493,7 +3493,7 @@ mod tests {
 
     #[test]
     fn claimed_popup_recovery_rolls_back_on_failure_and_close_invalidates_it() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
+        let _test_guard = GROK_RUNTIME_TEST_LOCK.blocking_lock();
         let provider = "grok";
         let mut previous_state = state_with(provider, "loaded", "unknown", "blocked", false);
         previous_state.bridge = "degraded".into();

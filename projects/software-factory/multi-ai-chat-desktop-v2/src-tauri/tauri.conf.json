@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MultiAIChat",
+  "productName": "MultiAiChat",
   "version": "1.9.9-beta.1",
   "identifier": "com.tedh.multiaichat",
   "build": {
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MultiAIChat",
+        "title": "MultiAiChat",
         "width": 1280,
         "height": 800,
         "minWidth": 960,

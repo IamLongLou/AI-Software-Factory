@@ -22,7 +22,7 @@ Initial product:
 - Website/UI reverse-engineering and cloning workflow: inspect permitted pages and user journeys, document frontend behavior and accessible interfaces, then reproduce and validate the product.
 - Future software workflows: requirements, architecture, implementation handoff, testing, comparison and iterative improvement.
 
-The current MultiAIChat source remains in its existing project directory during this documentation-first restructuring. A physical move or consolidation must preserve source, license, notices, build configuration, tests and Git history, and must first identify the canonical copy.
+MultiAiChat@LongLou and Telegram Auto Backup are grouped under `projects/software-factory/`. The newer MultiAiChat V2 tree is the current candidate; the earlier import is preserved at `multi-ai-chat-legacy-import/` pending reconciliation. No source was discarded or consolidated.
 
 ### 2. Open Science
 

@@ -356,7 +356,7 @@ Meta AI is code-defined and bundled. It is enabled by default and is part of the
 
 | Field | meta |
 |---|---|
-| schemaVersion / adapterVersion | `1` / `3` |
+| schemaVersion / adapterVersion | `1` / `4` |
 | urls.app / urls.login | `https://www.meta.ai` / `https://www.meta.ai` |
 | urls.match | `www.meta.ai/*` · `meta.ai/*` |
 | urls.ssoMatch | `auth.meta.com/*` · `auth.meta.ai/*` · `www.facebook.com/*` · `m.facebook.com/*` · `facebook.com/*` · `www.instagram.com/*` · `instagram.com/*` |
@@ -366,7 +366,7 @@ Meta AI is code-defined and bundled. It is enabled by default and is part of the
 | loginDetectors | the enabled composer selectors above · `button[aria-label="Send"]` |
 | loggedOutDetectors | inert input/textarea variants · `[data-testid="login-button"]` |
 | thinking / stop | composer stop test id · `button[aria-label="Stop"]` |
-| inputStrategy / doneDelayMs | `default` / `5000` |
+| inputStrategy / doneDelayMs | `prosemirror-paste` / `5000` |
 
 Meta AI status is capability-based: a visible, editable, non-inert composer reports `login:'logged_in'` even when a login control or inert prehydration field is also present. An inert composer or login control reports `logged_out` only when no usable composer is found. This does not bypass login, regional availability, rate limits, or later provider-side gates; those remain live-smoke concerns and surface through normal provider-error diagnostics.
 

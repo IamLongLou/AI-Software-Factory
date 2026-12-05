@@ -7,7 +7,6 @@ export function Resizer({
   value,
   min,
   max,
-  className,
 }: {
   label: string;
   axis?: 'x' | 'y';
@@ -15,7 +14,6 @@ export function Resizer({
   value: number;
   min: number;
   max: number;
-  className?: string;
 }) {
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -71,7 +69,7 @@ export function Resizer({
       aria-valuemax={max}
       aria-valuenow={value}
       tabIndex={0}
-      className={`ai-sister-width-resizer h-full bg-zinc-50 transition-colors dark:bg-zinc-900${className ? ` ${className}` : ''}`}
+      className="ai-sister-width-resizer h-full bg-zinc-50 dark:bg-zinc-900 transition-colors"
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
     >

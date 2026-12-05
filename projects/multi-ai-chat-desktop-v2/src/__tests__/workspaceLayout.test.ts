@@ -1,71 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_WORKSPACE_LAYOUT, loadWorkspaceLayout, saveWorkspaceLayout } from '../ui/workspaceLayout';
+import { loadWorkspaceLayout, saveWorkspaceLayout } from '../ui/workspaceLayout';
 
-const STORAGE_KEY = 'mac_four_edge_workbench_layout_v3';
+afterEach(() => vi.unstubAllGlobals());
 
-describe('workspace layout', () => {
-  let storedValue: string | null = null;
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    storedValue = null;
+describe('workspace layout preference', () => {
+  it('uses defaults when storage is missing or malformed', () => {
+    vi.stubGlobal('localStorage', { getItem: () => '{' });
+    expect(loadWorkspaceLayout()).toEqual({ orientation: 'horizontal', panelsSwapped: false, focusPaneHeight: 600, chatPaneHeight: 600 });
   });
 
-  it('uses the default split ratio when no layout has been saved', () => {
-    vi.stubGlobal('localStorage', {
-      getItem: () => storedValue,
-      setItem: (_key: string, value: string) => {
-        storedValue = value;
-      },
-    });
-
-    expect(loadWorkspaceLayout().centerSplitRatio).toBe(0.5);
-    expect(loadWorkspaceLayout().leftSidebarWidth).toBe(240);
+  it('normalizes invalid values and clamps restored panel heights', () => {
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ orientation: 'invalid', panelsSwapped: true, focusPaneHeight: 5000 }) });
+    expect(loadWorkspaceLayout()).toEqual({ orientation: 'horizontal', panelsSwapped: true, focusPaneHeight: 1400, chatPaneHeight: 600 });
   });
 
-  it('clamps a saved split ratio to its supported range', () => {
-    storedValue = JSON.stringify({ centerSplitRatio: 0.9 });
-    vi.stubGlobal('localStorage', {
-      getItem: (key: string) => (key === STORAGE_KEY ? storedValue : null),
-      setItem: (_key: string, value: string) => {
-        storedValue = value;
-      },
-    });
-
-    expect(loadWorkspaceLayout().centerSplitRatio).toBe(0.78);
+  it('migrates vertical preferences to the fixed horizontal layout and enforces minimum height', () => {
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ focusPaneHeight: 360, orientation: 'vertical' }) });
+    expect(loadWorkspaceLayout()).toEqual({ orientation: 'horizontal', panelsSwapped: false, focusPaneHeight: 520, chatPaneHeight: 600 });
   });
 
-  it('persists the resized split ratio', () => {
-    vi.stubGlobal('localStorage', {
-      getItem: () => storedValue,
-      setItem: (_key: string, value: string) => {
-        storedValue = value;
-      },
-    });
-
-    saveWorkspaceLayout({ ...DEFAULT_WORKSPACE_LAYOUT, centerSplitRatio: 0.62 });
-
-    expect(JSON.parse(storedValue ?? '{}').centerSplitRatio).toBe(0.62);
-    expect(loadWorkspaceLayout().centerSplitRatio).toBe(0.62);
-  });
-
-  it('persists and clamps the resized left sidebar width', () => {
-    vi.stubGlobal('localStorage', {
-      getItem: (key: string) => (key === STORAGE_KEY ? storedValue : null),
-      setItem: (_key: string, value: string) => {
-        storedValue = value;
-      },
-    });
-
-    saveWorkspaceLayout({ ...DEFAULT_WORKSPACE_LAYOUT, leftSidebarWidth: 310 });
-
-    expect(JSON.parse(storedValue ?? '{}').leftSidebarWidth).toBe(310);
-    expect(loadWorkspaceLayout().leftSidebarWidth).toBe(310);
-
-    storedValue = JSON.stringify({ leftSidebarWidth: 900 });
-    expect(loadWorkspaceLayout().leftSidebarWidth).toBe(420);
-
-    storedValue = JSON.stringify({ leftSidebarWidth: 80 });
-    expect(loadWorkspaceLayout().leftSidebarWidth).toBe(180);
+  it('persists orientation, panel order, and height together', () => {
+    const setItem = vi.fn();
+    vi.stubGlobal('localStorage', { setItem });
+    const layout = { orientation: 'vertical' as const, panelsSwapped: true, focusPaneHeight: 620, chatPaneHeight: 720 };
+    saveWorkspaceLayout(layout);
+    expect(setItem).toHaveBeenCalledWith('multi-ai-chat-workspace-layout', JSON.stringify(layout));
   });
 });

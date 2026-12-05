@@ -226,29 +226,21 @@ describe('FocusPane provider header', () => {
     expect(html).toContain('Open in browser');
   });
 
-  it('keeps provider chips available and offers an explicit fullscreen exit', () => {
+  it('hides the connection strip while the stage is temporarily expanded so the webview gets the full pane', () => {
     const collapsed = renderFocusPane({ stageExpanded: false });
     const expanded = renderFocusPane({ stageExpanded: true });
 
     expect(collapsed).toContain('Expand');
-    expect(collapsed).toContain('aria-expanded="false"');
-    expect(collapsed).toContain('aria-label="ChatGPT: Ready"');
-    expect(expanded).toContain('Exit fullscreen');
-    expect(expanded).toContain('aria-expanded="true"');
-    expect(expanded).toContain('aria-label="ChatGPT: Ready"');
+    expect(collapsed).toContain('AI connections');
+    expect(expanded).toContain('Restore');
+    expect(expanded).not.toContain('AI connections');
   });
 
-  it('shows a localized fullscreen exit label in Vietnamese', () => {
-    const expanded = renderFocusPane({ stageExpanded: true, language: 'vi' });
-
-    expect(expanded).toContain('Thoát toàn màn hình');
-  });
-
-  it('does not expose fullscreen controls without a toggle callback', () => {
+  it('ignores an expanded state when no restore callback is available', () => {
     const html = renderFocusPane({ stageExpanded: true, stageToggleEnabled: false });
 
-    expect(html).not.toContain('Exit fullscreen');
-    expect(html).toContain('aria-label="ChatGPT: Ready"');
+    expect(html).not.toContain('Restore');
+    expect(html).toContain('AI connections');
   });
 
   it('uses a fixed-px stage floor that cannot out-grow the connection strip at large font sizes', () => {

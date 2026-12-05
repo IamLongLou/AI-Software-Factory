@@ -1,9 +1,9 @@
 [package]
 name = "multi-ai-chat-desktop"
-version = "1.9.9-beta.1"
-description = "MultiAIChat"
-authors = ["LongLou"]
-license = "MIT OR Apache-2.0"
+version = "0.0.0"
+description = "MultiAIChat-LongLou"
+authors = ["Ted Huang"]
+license = "MIT"
 repository = ""
 edition = "2021"
 rust-version = "1.78"

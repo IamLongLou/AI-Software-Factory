@@ -543,7 +543,7 @@ describe('workflow engine', () => {
     expect(host.provider.send).not.toHaveBeenCalled();
   });
 
-  it('keeps response-language metadata out of every free and serial provider prompt', async () => {
+  it('applies the same Auto response-language policy to every free and serial provider prompt', async () => {
     const policy = createResponseLanguagePolicy('auto', 'vi');
     const freePrompts: string[] = [];
     vi.mocked(host.provider.send).mockImplementation(async (provider, prompt) => {
@@ -561,10 +561,14 @@ describe('workflow engine', () => {
     ).resolves.toEqual({ ok: true });
 
     expect(freePrompts).toHaveLength(2);
-    expect(freePrompts).toEqual([
-      'Explain dependency injection in simple terms.',
-      'Explain dependency injection in simple terms.',
-    ]);
+    for (const prompt of freePrompts) {
+      expect(prompt).toContain('Explain dependency injection in simple terms.');
+      expect(prompt).toContain('<response-language-policy version="1" setting="auto" interface-locale="vi">');
+      expect(prompt).toContain('primary language of the user-authored prose');
+      expect(prompt).toContain('Vietnamese (vi) (the app interface language fallback)');
+      expect(prompt.startsWith('<response-language-policy')).toBe(true);
+      expect(prompt.endsWith('Explain dependency injection in simple terms.')).toBe(true);
+    }
 
     vi.mocked(host.provider.send).mockClear();
     const serialPrompts: string[] = [];
@@ -583,9 +587,13 @@ describe('workflow engine', () => {
     ).resolves.toEqual({ ok: true });
 
     expect(serialPrompts).toHaveLength(4);
-    expect(serialPrompts.every((prompt) => prompt.includes('Should cities ban private cars downtown?'))).toBe(true);
-    expect(serialPrompts.every((prompt) => !prompt.includes('<response-language-policy'))).toBe(true);
-    expect(serialPrompts.every((prompt) => !prompt.includes('Apply this policy to any natural-language text'))).toBe(true);
+    expect(
+      serialPrompts.every((prompt) =>
+        prompt.includes('<response-language-policy version="1" setting="auto" interface-locale="vi">'),
+      ),
+    ).toBe(true);
+    expect(serialPrompts.every((prompt) => prompt.includes('Do not infer it from these workflow instructions, other AI responses'))).toBe(true);
+    expect(serialPrompts.every((prompt) => prompt.startsWith('<response-language-policy'))).toBe(true);
   });
 
   it('replays restored conversation context without replacing the current snapshot question', async () => {

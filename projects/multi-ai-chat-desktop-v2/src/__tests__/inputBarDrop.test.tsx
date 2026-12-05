@@ -288,7 +288,7 @@ describe('InputBar file acquisition', () => {
     const currentTarget = { contains: vi.fn(() => true) };
 
     dragEnter(renderer);
-    expect(rootClassName(renderer)).toContain('border-[var(--app-success)]');
+    expect(rootClassName(renderer)).toContain('border-emerald-500');
 
     propsOf(renderer.tree).onDragLeave?.({
       ...fileDragEvent([]),
@@ -297,7 +297,7 @@ describe('InputBar file acquisition', () => {
     });
 
     expect(currentTarget.contains).toHaveBeenCalledWith(relatedTarget);
-    expect(rootClassName(renderer)).toContain('border-[var(--app-success)]');
+    expect(rootClassName(renderer)).toContain('border-emerald-500');
 
     propsOf(renderer.tree).onDragLeave?.({
       ...fileDragEvent([]),
@@ -305,7 +305,7 @@ describe('InputBar file acquisition', () => {
       relatedTarget: null,
     });
 
-    expect(rootClassName(renderer)).not.toContain('border-[var(--app-success)]');
+    expect(rootClassName(renderer)).not.toContain('border-emerald-500');
   });
 });
 
@@ -470,13 +470,7 @@ function chipNames(renderer: Renderer): string[] {
 }
 
 function readingChipCount(renderer: Renderer): number {
-  return findAllElements(
-    renderer.tree,
-    (element) =>
-      element.type === 'span' &&
-      propsOf(element).className === 'shrink-0 text-[var(--app-muted)]' &&
-      textOf(element) === t('input.reading', 'en'),
-  ).length;
+  return findAllElements(renderer.tree, (element) => element.type === 'span' && textOf(element) === t('input.reading', 'en')).length;
 }
 
 function alertText(renderer: Renderer): string {

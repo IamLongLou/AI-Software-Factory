@@ -48,6 +48,26 @@ function findButtonByAria(
   return undefined;
 }
 
+function findElement(
+  node: ReactNode,
+  predicate: (element: ReactElement) => boolean,
+): ReactElement | undefined {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const element = findElement(child, predicate);
+      if (element) return element;
+    }
+    return undefined;
+  }
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (predicate(node)) return node;
+  for (const child of Children.toArray(node.props.children)) {
+    const element = findElement(child, predicate);
+    if (element) return element;
+  }
+  return undefined;
+}
+
 
 function harness(
   onOpenLogin = vi.fn<(provider: AIProvider) => Promise<void>>(),
@@ -113,15 +133,28 @@ function harness(
     vi.mocked(useEffect).mockReset();
     return tree;
   };
-  const stage = () => render().props.children[0] as ReactElement<{
-    onOpenLogin: (provider: AIProvider) => Promise<void>;
-    activateProvider: (provider: AIProvider) => Promise<void>;
-  }>;
-  const retry = () => {
-    const alert = render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-    expect(alert).toBeTruthy();
-    (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick();
+  const stage = () => {
+    const element = findElement(
+      render(),
+      (candidate) => typeof (candidate.props as { onOpenLogin?: unknown }).onOpenLogin === 'function',
+    );
+    if (!element) throw new Error('Focus stage was not rendered');
+    return element as ReactElement<{
+      onOpenLogin: (provider: AIProvider) => Promise<void>;
+      activateProvider: (provider: AIProvider) => Promise<void>;
+    }>;
   };
+  const retryAction = () => {
+    const alert = findElement(render(), (element) => (element.props as { role?: string }).role === 'alert');
+    const button = alert && findElement(
+      alert,
+      (element) => element.type === 'button' && typeof (element.props as { onClick?: unknown }).onClick === 'function',
+    ) as ReactElement<{ onClick: () => void }> | undefined;
+    expect(button).toBeDefined();
+    if (!button) throw new Error('Retry action was not rendered');
+    return button.props.onClick;
+  };
+  const retry = () => retryAction()();
   const clickStageButton = (label: string, moreMenuOpen = false) => {
     const element = stage();
     const closeMenu = vi.fn();
@@ -136,28 +169,13 @@ function harness(
   };
   const clickStuckRecover = (ariaIncludes = 'Click to reload and recover the connection') => {
     const pane = render();
-    const stripEl = Children.toArray(pane.props.children).find(
-      (child) => isValidElement(child) && typeof (child.props as { reconnectProvider?: unknown }).reconnectProvider === 'function',
-    ) as ReactElement<{ reconnectProvider: (provider: AIProvider) => Promise<void> }> | undefined;
-    expect(stripEl).toBeDefined();
-    if (!stripEl) throw new Error('Provider status strip was not rendered');
-    const stripProps = stripEl.props;
-    const strip = (stripEl.type as (props: typeof stripProps) => ReactElement<{ children: ReactNode }>)(stripProps);
-    const grid = Children.toArray(strip.props.children)[1] as ReactElement<{ children: ReactNode }>;
-    for (const item of Children.toArray(grid.props.children)) {
-      if (!isValidElement(item)) continue;
-      const chip = (item.type as (props: object) => ReactNode)(item.props as object);
-      const button = findButtonByAria(chip, ariaIncludes);
-      if (button) {
-        button.props.onClick();
-        return;
-      }
-    }
-    expect(undefined).toBeDefined();
+    const button = findButtonByAria(pane, ariaIncludes);
+    expect(button).toBeDefined();
+    button?.props.onClick();
   };
   return {
     updatesAfterUnmount, unmount: () => { mounted = false; cleanup?.(); },
-    render, stage, retry, onOpenLogin, changeProviderPresentation, syncBounds, states, reportProvider,
+    render, stage, retry, retryAction, onOpenLogin, changeProviderPresentation, syncBounds, states, reportProvider,
     report: () => clickStageButton('Report', true),
     reload: () => clickStageButton('Reload', true),
     login: () => clickStageButton('Login'),
@@ -196,10 +214,9 @@ describe('FocusPane provider action failure recovery', () => {
     expect(ui.reportProvider).toHaveBeenCalledTimes(1);
     reject(new Error('report denied'));
     await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-    const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-    const retry = alert.props.children[1] as ReactElement<{ onClick: () => void }>;
-    retry.props.onClick();
-    retry.props.onClick();
+    const retry = ui.retryAction();
+    retry();
+    retry();
     ui.report();
     expect(ui.reportProvider).toHaveBeenCalledTimes(2);
     resolve();
@@ -270,10 +287,9 @@ describe('FocusPane provider action failure recovery', () => {
     reload.mockReturnValueOnce(retryPending);
     if (outcome === 'failure') {
       await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-      const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-      expect(alert).toBeTruthy();
-      const click = (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick;
-      click(); click();
+      const retry = ui.retryAction();
+      retry();
+      retry();
     } else {
       ui.reload();
     }
@@ -303,10 +319,9 @@ describe('FocusPane provider action failure recovery', () => {
     onOpenLogin.mockReturnValueOnce(retryPending);
     if (outcome === 'failure') {
       await vi.waitFor(() => expect(renderToStaticMarkup(ui.render())).toContain('role="alert"'));
-      const alert = ui.render().props.children[1] as ReactElement<{ children: ReactElement[] }>;
-      expect(alert).toBeTruthy();
-      const click = (alert.props.children[1] as ReactElement<{ onClick: () => void }>).props.onClick;
-      click(); click();
+      const retry = ui.retryAction();
+      retry();
+      retry();
     } else {
       ui.login();
     }

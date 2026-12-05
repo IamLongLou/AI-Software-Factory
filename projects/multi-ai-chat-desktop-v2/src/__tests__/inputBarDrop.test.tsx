@@ -288,7 +288,7 @@ describe('InputBar file acquisition', () => {
     const currentTarget = { contains: vi.fn(() => true) };
 
     dragEnter(renderer);
-    expect(rootClassName(renderer)).toContain('border-emerald-500');
+    expect(rootClassName(renderer)).toContain('border-emerald-400/70');
 
     propsOf(renderer.tree).onDragLeave?.({
       ...fileDragEvent([]),
@@ -297,7 +297,7 @@ describe('InputBar file acquisition', () => {
     });
 
     expect(currentTarget.contains).toHaveBeenCalledWith(relatedTarget);
-    expect(rootClassName(renderer)).toContain('border-emerald-500');
+    expect(rootClassName(renderer)).toContain('border-emerald-400/70');
 
     propsOf(renderer.tree).onDragLeave?.({
       ...fileDragEvent([]),
@@ -305,7 +305,7 @@ describe('InputBar file acquisition', () => {
       relatedTarget: null,
     });
 
-    expect(rootClassName(renderer)).not.toContain('border-emerald-500');
+    expect(rootClassName(renderer)).not.toContain('border-emerald-400/70');
   });
 });
 
@@ -470,7 +470,13 @@ function chipNames(renderer: Renderer): string[] {
 }
 
 function readingChipCount(renderer: Renderer): number {
-  return findAllElements(renderer.tree, (element) => element.type === 'span' && textOf(element) === t('input.reading', 'en')).length;
+  return findAllElements(
+    renderer.tree,
+    (element) =>
+      element.type === 'div' &&
+      propsOf(element).className?.startsWith('flex max-w-full items-center gap-2 rounded-md border px-2 py-1 text-xs') === true &&
+      findAllElements(element, (child) => child.type === 'span' && textOf(child) === t('input.reading', 'en')).length > 0,
+  ).length;
 }
 
 function alertText(renderer: Renderer): string {

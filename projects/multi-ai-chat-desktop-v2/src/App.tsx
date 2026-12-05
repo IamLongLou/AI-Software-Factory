@@ -73,10 +73,8 @@ import { saveSessionSidebarCollapsed } from './ui/sessionSidebarPreference';
 import { StepTimeoutDialog, type StepTimeoutDialogState } from './ui/StepTimeoutDialog';
 import { findScrollActiveProvider, isTranscriptNearEnd, scrollTranscriptToEnd, scrollTranscriptToProviderMessage } from './ui/transcriptScroll';
 import {
-  DEFAULT_FOCUS_LAYOUT_CONSTRAINTS,
   clampFocusPaneWidth,
   createLatestTaskQueue,
-  dragFocusPaneWidth,
   driveCenteredProviderToStage as driveCenteredProviderToStageCommand,
   nonEmptyRect,
   throttleWithFrame,

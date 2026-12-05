@@ -226,26 +226,24 @@ describe('FocusPane provider header', () => {
     expect(html).toContain('Open in browser');
   });
 
-  it('hides the connection strip while the stage is temporarily expanded so the webview gets the full pane', () => {
+  it('keeps provider connections available while the stage is temporarily expanded', () => {
     const collapsed = renderFocusPane({ stageExpanded: false });
     const expanded = renderFocusPane({ stageExpanded: true });
 
-    expect(collapsed).toContain('Expand');
-    expect(collapsed).toContain('AI connections');
-    expect(expanded).toContain('Restore');
-    expect(expanded).not.toContain('AI connections');
+    expect(collapsed).toContain(t('provider.expandStage', 'en'));
+    expect(collapsed).toContain('aria-label="Meta AI: Ready"');
+    expect(expanded).toContain(t('provider.collapseStage', 'en'));
+    expect(expanded).toContain('aria-label="Meta AI: Ready"');
   });
 
   it('ignores an expanded state when no restore callback is available', () => {
     const html = renderFocusPane({ stageExpanded: true, stageToggleEnabled: false });
 
-    expect(html).not.toContain('Restore');
-    expect(html).toContain('AI connections');
+    expect(html).not.toContain(t('provider.collapseStage', 'en'));
+    expect(html).toContain('aria-label="Meta AI: Ready"');
   });
 
-  it('uses a fixed-px stage floor that cannot out-grow the connection strip at large font sizes', () => {
-    // min-h-40 (10rem) would scale with the user-configurable, unbounded root font-size
-    // and eventually exceed the old 280px floor, pushing the connection strip off-screen again.
+  it('uses a fixed-px stage floor independent of the user-configurable root font size', () => {
     const centered = renderFocusPane({ centeredProvider: 'chatgpt' });
     const firstRun = renderFocusPane({
       centeredProvider: null,
@@ -255,7 +253,7 @@ describe('FocusPane provider header', () => {
     });
 
     for (const html of [centered, firstRun]) {
-      expect(html).toContain('min-h-[160px]');
+      expect(html).toContain('min-h-[180px]');
       expect(html).not.toMatch(/min-h-40(?!\d)/);
     }
   });

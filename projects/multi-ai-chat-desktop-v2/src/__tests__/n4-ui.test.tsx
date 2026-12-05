@@ -9,7 +9,7 @@ import {
   DEFAULT_ROUNDTABLE_ROLES,
 } from '../../shared/constants';
 import type { AIProvider, BridgeMessage, ProviderState } from '../../shared/types';
-import { formatI18n, t } from '../i18n/t';
+import { t } from '../i18n/t';
 import { PresetCatalog } from '../ui/PresetCatalog';
 import { ProcessTrace } from '../ui/ProcessTrace';
 import { createProcessTrace, reduceProcessTraceEvent } from '../ui/processTraceModel';
@@ -65,7 +65,7 @@ function response(provider: AIProvider, action: 'RESPONSE_CHUNK' | 'RESPONSE_DON
 }
 
 describe('N4 preset catalog', () => {
-  it.each(['en', 'vi'] as const)('renders the six built-in cards with %s time meta only', (locale) => {
+  it.each(['en', 'vi'] as const)('renders the six built-in cards with %s display names', (locale) => {
     const tree = PresetCatalog({
       mode: 'free',
       onSelectPreset: vi.fn(),
@@ -82,13 +82,7 @@ describe('N4 preset catalog', () => {
     for (const preset of PRESET_CATALOG) {
       const card = cardButtons.find((button) => textOf(button).includes(t(preset.displayNameKey, locale)));
       expect(card).toBeTruthy();
-      if (!preset.metaKey) throw new Error(`Missing meta key for ${preset.id}`);
-      const meta = preset.id === 'brainstorm'
-        ? locale === 'vi'
-          ? '12 vòng · 4 AI · 48 đóng góp · 5 giai đoạn'
-          : '12 rounds · 4 AIs · 48 contributions · 5 phases'
-        : t(preset.metaKey, locale);
-      expect(textOf(card)).toContain(meta);
+      expect(textOf(card)).toContain(t(preset.displayNameKey, locale));
       expect(textOf(card)).not.toContain(t(preset.descriptionKey, locale));
       expect(textOf(card)).not.toContain(t(preset.costLabelKey, locale));
       expect(textOf(card)).not.toContain('RAM');
@@ -98,37 +92,32 @@ describe('N4 preset catalog', () => {
     );
   });
 
-  it('shows localized descriptions beside each mode without clipping wrapped labels', () => {
+  it('exposes localized descriptions accessibly and wraps card titles', () => {
     const tree = PresetCatalog({ mode: 'free', onSelectPreset: vi.fn(), locale: 'vi' });
-    const infoButtons = findAllElements(tree, (element) => element.type === 'button' && Boolean(propsOf(element)['aria-describedby']));
+    const cards = findAllElements(
+      tree,
+      (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined,
+    );
 
     expect(t('mode.free.name', 'vi')).toBe('Hỏi nhanh');
     expect(t('mode.consult.name', 'vi')).toBe('Xin Ý kiến');
     expect(t('mode.debate.name', 'vi')).toBe('Tranh Luận');
     expect(t('mode.coding.name', 'vi')).toBe('Viết Code');
-    expect(t('mode.roundtable.name', 'vi')).toBe('Bàn m.éo');
+    expect(t('mode.roundtable.name', 'vi')).toBe('Bàn tròn');
     expect(t('preset.brainstorm.displayName', 'vi')).toBe('Lên ý tưởng');
-    expect(infoButtons).toHaveLength(PRESET_CATALOG.length);
+    expect(cards).toHaveLength(PRESET_CATALOG.length);
 
     for (const preset of PRESET_CATALOG) {
       const displayName = t(preset.displayNameKey, 'vi');
-      const tooltipId = `preset-info-preset-${preset.id}`;
-      const infoButton = infoButtons.find((button) => propsOf(button)['aria-describedby'] === tooltipId);
-      const tooltip = firstElement(tree, (element) => propsOf(element).id === tooltipId);
+      const card = cards.find((button) => textOf(button).includes(displayName));
 
-      expect(infoButton).toBeTruthy();
-      expect(propsOf(infoButton!)['aria-label']).toBe(formatI18n(t('preset.info.aria', 'vi'), { mode: displayName }));
-      expect(propsOf(tooltip).role).toBe('tooltip');
-      expect(textOf(tooltip)).toContain(displayName);
-      expect(textOf(tooltip)).toContain(t(preset.descriptionKey, 'vi'));
-      expect(propsOf(tooltip).className).toContain('group-hover:visible');
-      expect(propsOf(tooltip).className).toContain('group-focus-within:visible');
+      expect(card).toBeTruthy();
+      expect(propsOf(card!)['aria-label']).toContain(displayName);
+      expect(propsOf(card!)['aria-label']).toContain(t(preset.descriptionKey, 'vi'));
+      expect(propsOf(card!).className).toContain('min-w-0');
     }
 
-    const cards = findAllElements(tree, (element) => element.type === 'button' && propsOf(element)['aria-pressed'] !== undefined);
-    expect(cards).toHaveLength(PRESET_CATALOG.length);
-    expect(cards.every((card) => propsOf(card).className?.includes('min-w-0'))).toBe(true);
-    expect(renderToStaticMarkup(tree)).toContain('max-w-[calc(100vw_-_2rem)]');
+    expect(renderToStaticMarkup(tree)).not.toContain('role="tooltip"');
   });
 
   it('defaults the standalone preset catalog to Vietnamese', () => {
@@ -199,12 +188,12 @@ describe('N4 preset catalog', () => {
     );
 
     expect(html).toContain('grid-cols-2');
-    expect(html).toContain('min-h-12');
+    expect(html).toContain('min-h-[4.25rem]');
   });
 
   it.each([
-    ['en', 'Select at least 2 AIs'],
-    ['vi', 'Chọn ít nhất 2 AI'],
+    ['en', 'At least 2 selected AIs'],
+    ['vi', 'Ít nhất 2 AI đã chọn'],
   ] as const)('shows the Consult participant minimum in %s', (locale, expected) => {
     const states = Object.fromEntries(
       DEFAULT_FREE_TARGET_PROVIDERS.map((provider) => [

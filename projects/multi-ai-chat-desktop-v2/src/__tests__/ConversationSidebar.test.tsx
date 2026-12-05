@@ -112,6 +112,9 @@ const defaultLabels: ConversationSidebarLabels = {
   empty: 'No history',
   deleteConversation: 'Delete',
   confirmDeleteConversation: 'Confirm delete',
+  renameConversation: 'Rename conversation',
+  saveName: 'Save',
+  cancelRename: 'Cancel',
 };
 
 const mockSessions = [
@@ -138,7 +141,7 @@ function renderSidebar(overrides: Record<string, unknown> = {}): Renderer {
     tree: undefined as unknown as ReactElement,
     render() {
       hookRuntime.begin(() => renderer.render());
-      renderer.tree = ConversationSidebar(renderer.props as Parameters<typeof ConversationSidebar>[0]);
+      renderer.tree = ConversationSidebar(renderer.props as Parameters<typeof ConversationSidebar>[0])!;
     },
     update(props) {
       renderer.props = { ...renderer.props, ...props };

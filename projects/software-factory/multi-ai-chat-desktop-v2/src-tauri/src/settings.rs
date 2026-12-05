@@ -705,7 +705,7 @@ mod tests {
 
     #[test]
     fn normalizes_enabled_provider_subset_and_one_standby() {
-        for standby in PROVIDERS.iter().copied() {
+        for standby in PROVIDERS {
             let normalized = normalize_settings_value(json!({
                 "settingsSchemaVersion": 3,
                 "standbyProvider": standby,
@@ -718,7 +718,7 @@ mod tests {
                 active.len(),
                 normalized["enabledProviders"].as_array().unwrap().len() - 1
             );
-            assert!(!active.contains(&standby));
+            assert!(!active.contains(standby));
         }
 
         for invalid in [json!(null), json!("unknown"), json!(42)] {

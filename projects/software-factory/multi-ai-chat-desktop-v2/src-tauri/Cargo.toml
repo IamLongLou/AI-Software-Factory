@@ -1,6 +1,6 @@
 [package]
 name = "multi-ai-chat-desktop"
-version = "1.9.9-beta.2"
+version = "1.9.9-beta.3"
 description = "MultiAIChat"
 authors = ["LongLou"]
 license = "MIT OR Apache-2.0"

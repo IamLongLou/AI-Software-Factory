@@ -1,6 +1,6 @@
 {
   "name": "multi-ai-chat-desktop",
-  "version": "1.9.9-beta.2",
+  "version": "1.9.9-beta.3",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.0.0",

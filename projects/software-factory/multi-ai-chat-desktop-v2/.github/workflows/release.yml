@@ -136,7 +136,7 @@ jobs:
 
       - name: Build Windows portable zip
         if: matrix.platform == 'windows'
-        run: pnpm pack:portable -- --input src-tauri/target/release --out dist/portable --name "MultiAIChat-${{ steps.version.outputs.version }}-windows-portable.zip"
+        run: pnpm pack:portable -- --input src-tauri/target/release --out dist/portable --name "MultiAiChat-${{ steps.version.outputs.version }}-windows-portable.zip"
 
       - name: Upload Windows artifacts
         if: matrix.platform == 'windows'

@@ -2,7 +2,7 @@
 
 **Cập nhật:** 2026-12-05
 
-DevForge gồm hai phân hệ: **Software Factory** và **Open Science**. MultiAiChat@LongLou và Telegram Auto Backup thuộc Software Factory. Open Science hiện ở giai đoạn định hướng.
+DevForge gồm hai phân hệ: **Software Factory** và **Open Science**. MultiAiChat và Telegram Auto Backup thuộc Software Factory. Open Science hiện ở giai đoạn định hướng.
 
 ## Quy trình Software Factory
 
@@ -19,7 +19,7 @@ Chi tiết: [Quy trình phát triển sản phẩm](../product-development-workf
 
 | Năng lực | Trạng thái |
 |---|---|
-| MultiAiChat@LongLou | Sản phẩm hiện có; trạng thái kỹ thuật nằm trong thư mục dự án |
+| MultiAiChat | Sản phẩm hiện có; trạng thái kỹ thuật nằm trong thư mục dự án |
 | Telegram Auto Backup | Sản phẩm hiện có; trạng thái kỹ thuật nằm trong thư mục dự án |
 | Open Science | Định hướng, chưa xác minh triển khai |
 | Kết nối AI và workflow | Có nền tảng trong MultiAiChat; khả năng mở rộng được mô tả trong tài liệu nghiên cứu |

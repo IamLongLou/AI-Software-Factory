@@ -36,7 +36,7 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 - [Open Science](projects/open-science/README.md) — định hướng thư viện và workflow nghiên cứu khoa học mở; hiện ở giai đoạn định hướng, chưa có implementation được xác minh.
 - [Định hướng hệ sinh thái](docs/ecosystem-direction.md) — lộ trình phát triển độc lập và kết nối hai phân hệ.
 
-Source MultiAiChat hiện có hai bản trong repository: `projects/multi-ai-chat-desktop-v2/` và `projects/Du-an-mau/`. Chưa di chuyển/xóa bản nào trong thay đổi tài liệu này; cần đối chiếu và xác nhận bản chuẩn trước khi hợp nhất.
+Source MultiAiChat hiện có hai bản trong repository: `projects/software-factory/multi-ai-chat-desktop-v2/` và `projects/software-factory/telegram-auto-backup/`; bản import cũ `projects/Du-an-mau/` vẫn đang chờ đối chiếu. Chưa di chuyển/xóa bản nào trong thay đổi tài liệu này; cần đối chiếu và xác nhận bản chuẩn trước khi hợp nhất.
 
 Các project độc lập khác được giữ nguyên; xem [Projects Index](docs/operations/projects-index.md).
 

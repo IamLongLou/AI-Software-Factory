@@ -6,7 +6,7 @@ Ask once. Let the AI services you enable answer, review, challenge, and refine o
 
 > **Factory project:** This source is managed at `projects/software-factory/multi-ai-chat-desktop-v2/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
-[**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Download v1.9.9-beta.2](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2) · [All releases](https://github.com/IamLongLou/Dev_Forge-/releases) · MIT · no API keys · no analytics
+[**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [GitHub Releases](https://github.com/IamLongLou/Dev_Forge-/releases) · MIT · no API keys · no analytics
 
 > This app automates provider web pages you already use. Provider UI changes can temporarily break an adapter, and automated use may be subject to each provider's terms. Use only accounts and content you are authorized to use. The app never bypasses login, subscription, age, rate-limit, or security checks.
 
@@ -16,7 +16,7 @@ Ask once. Let the AI services you enable answer, review, challenge, and refine o
 
 ## Install first
 
-Get the current build from the [**MultiAIChat Desktop v1.9.9-beta.2 release**](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2).
+The updater-enabled `v1.9.9-beta.2` build is currently a Draft Release and is not publicly downloadable. After reviewing and publishing it, download the installers from the [**MultiAIChat Desktop Releases page**](https://github.com/IamLongLou/Dev_Forge-/releases).
 
 | Platform | Download | First-launch note |
 |---|---|---|

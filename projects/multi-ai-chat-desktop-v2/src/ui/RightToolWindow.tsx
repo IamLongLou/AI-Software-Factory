@@ -5,7 +5,7 @@ import type { Locale } from '../i18n/resolve';
 import { formatI18n, t } from '../i18n/t';
 import { isSendable } from '../workflow/sendability';
 import { buildAdapterPermissionSummary } from './adapterPermissions';
-import { AiSisterAvatar } from './AiSisterTheme';
+import { ProviderIcon } from './ProviderIcon';
 import { AdapterAccessPanel } from './FocusPane';
 import {
   MODE_ROLE_FIELDS,
@@ -145,7 +145,7 @@ export function RightToolWindow({
         className="flex items-center justify-between gap-2.5 px-3 py-2.5 text-xs transition-colors hover:bg-[var(--app-soft)]/50"
       >
         <div className="flex min-w-0 items-center gap-2.5">
-          <AiSisterAvatar provider={provider} size="xs" active={state.thinking} />
+          <ProviderIcon provider={provider} size="xs" active={state.thinking} />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="truncate font-medium text-[var(--app-ink)]">

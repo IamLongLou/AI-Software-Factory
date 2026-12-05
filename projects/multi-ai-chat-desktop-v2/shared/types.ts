@@ -13,7 +13,8 @@ export type AIProvider =
   | 'kimi'
   | 'perplexity'
   | 'aistudio'
-  | 'notebooklm';
+  | 'notebooklm'
+  | 'scispace';
 
 // Snapshot schema compatibility alias.
 export type AIProviderV2 = AIProvider;

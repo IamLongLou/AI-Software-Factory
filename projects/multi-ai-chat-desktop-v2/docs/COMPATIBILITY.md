@@ -2,6 +2,10 @@
 
 > Last evidence review: 2026-11-06; source-scope update: 2026-12-02. The 2026-09-26 review reflected live `v1.9.4` evidence from a Windows zh-TW session and automated checks of later source changes. `v1.9.5` includes the page-replacement failure and the unconditional composer-fill yield. Those fixes have automated coverage only, and there is no live field check of them yet. The 2026-09-30 notes for ChatGPT adapter v9 and Grok adapter v8 are automated coverage only. `v1.9.6` ships the engine changes for ChatGPT's Chat/Work layout and bundles ChatGPT adapter v9 and Grok adapter v8; there is no live field check of them yet. This document records evidence, not a guarantee. Provider DOM and login flows can change without notice.
 
+## 2026-12-04 SciSpace provider addition
+
+SciSpace is the thirteenth code-defined provider and is available as an opt-in service. Its v1 adapter targets the public SciSpace home/Agent surface with generic initial selectors; the official pages confirm SciSpace Agent and Chat PDF, but no authenticated composer, login, send, response-capture, or packaged-app smoke has been verified. Treat compatibility as **Pending** until a non-sensitive live test succeeds.
+
 ## 2026-12-02 provider-selection source update
 
 The catalog now contains twelve code-defined providers. Meta AI is enabled by default and Claude is the default standby; Settings allows users to enable any subset of at least two services, and every workflow uses the user's selected enabled non-standby connections. Debate, Consult, and Coding use additional selected services as independent contributors; Roundtable and Brainstorm include every selected service in each round. The seven newly bundled provider adapters below have initial selectors and URL scopes only; no authenticated login, send, completion, or packaged-app smoke is claimed. NotebookLM requires an existing notebook/source set before its composer may appear.
@@ -126,6 +130,7 @@ Gemini may redirect an embedded session to `https://www.google.com/sorry/index?.
 | Perplexity | v1 initial selectors | **Pending**: login, prompt insertion, auto-send, capture, and new session | Not a compatibility claim |
 | Google AI Studio | v1 initial selectors | **Pending**: login, prompt insertion, auto-send, capture, and new session | Not a compatibility claim |
 | NotebookLM | v1 initial selectors | **Pending**: requires a populated notebook; login, prompt insertion, auto-send, capture, and new session | Not a compatibility claim |
+| SciSpace | v1 initial selectors | **Pending**: authenticated Agent/Chat composer, prompt insertion, auto-send, capture, and new session | Not a compatibility claim |
 
 ## Product behavior
 

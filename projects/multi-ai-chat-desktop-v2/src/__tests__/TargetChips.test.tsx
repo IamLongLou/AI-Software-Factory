@@ -87,6 +87,7 @@ interface ElementProps {
   onClick?: () => void;
   type?: string;
   className?: string;
+  'aria-label'?: string;
 }
 
 interface Renderer {
@@ -206,5 +207,18 @@ describe('TargetChips', () => {
     expect(buttons).toHaveLength(2);
     expect(propsOf(buttons[0]).disabled).toBe(false);
     expect(propsOf(buttons[1]).disabled).toBe(true);
+  });
+
+  it('explains that a logged-out provider needs sign-in', () => {
+    const states = {
+      ...defaultStates,
+      scispace: { ...defaultStates.scispace, login: 'logged_out' as const },
+    };
+    const renderer = renderTargetChips({ providers: ['scispace'], states });
+    const button = findAllElements(renderer.tree, (element) => element.type === 'button')[0];
+
+    expect(button).toBeDefined();
+    expect(propsOf(button!).disabled).toBe(true);
+    expect(propsOf(button!)['aria-label']).toBe('SciSpace: Sign in');
   });
 });

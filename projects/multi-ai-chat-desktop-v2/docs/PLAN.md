@@ -11,7 +11,7 @@
 |---|---|
 | Core product | Twelve code-defined provider choices; users enable a subset (minimum two), with one enabled standby and all other enabled providers active. Meta AI is enabled by default, Claude is the default standby, and every workflow uses the user's selected active targets. Five workflow modes remain shipped. |
 | Snapshot / replay / checkpoints | Keep the shipped implementation for compatibility. No new schema, comparison UI, sharing format, or reproducibility roadmap. |
-| Final feature | ✅ One optional **AI-Sister Commemorative Edition** theme showing the original four characters together, with supplied portraits for the original providers and Meta AI; additional providers use colored initials. |
+| Branding | Light and Dark themes, bundled provider marks, and the supplied dragon app icon; the commemorative edition is no longer shipped. |
 | Final hardening | Correct runtime version provenance, session-safe Markdown export metadata, a main-webview-only Tauri capability, production CSP, non-expanding remote adapter URL scopes, security/compatibility templates, the versioned Agent-Ready Source Release contract, challenge-passive provider/Cloudflare WebView startup, Grok History isolation, Claude login detection, response-language routing, activity-aware long-response timeouts with an absolute safety cap, a Brainstorm graph with 12 rounds for every selected AI, and provider selection with Meta-default/Claude-standby settings. Shipped workflow sequences remain fixed, but their provider participants follow the user's selection. |
 | Agent source lane | ✅ Explicit-only Codex/Claude Skills, strict manifest/schema, deterministic doctor/audit/launch/status/stop commands, app-level READY evidence, identity-safe stop, local receipts, dry-run, and cross-platform contract tests. No host-tool installer or automatic rollback. |
 | Maintenance | Fix provider DOM adapters and compatibility, response-language routing regressions, security issues, data-loss bugs, dependency/build failures, and release blockers. The seven newly bundled adapters are initial selector sets and require live smoke before compatibility can be claimed. |
@@ -33,13 +33,12 @@ This amendment may ship before live guest-access behavior is exhaustively charac
 - Free targets, role assignments, preset readiness, snapshot replay, and restored settings repair themselves to the active four-provider lineup; no workflow silently grows a fifth seat.
 - Bundled, schema-valid `adapters/meta.json` plus bounded Meta navigation/SSO scopes.
 - When Meta needs login, the Focus pane points to email/mobile login if offered and explains that Facebook/Instagram sign-in is not embedded. The guidance does not gate a usable guest composer or promise an email/mobile option.
-- AI-Sister Meta portrait sourced from the private AI-Sister web app and recorded in the theme notice.
 - Event log, provider filter, and debug bundle recognize `meta` as **Meta AI**, including provider error/status and adapter-version events, without storing prompt or response bodies.
 
 **Acceptance**
 
 - `pnpm verify` and the relevant Rust tests pass.
-- Automated tests cover default Meta standby, every possible standby swap, host-side standby denial, workflow/replay repair, Meta adapter behavior, the real Meta portrait (no text fallback), and Meta-aware diagnostics.
+- Automated tests cover default Meta standby, every possible standby swap, host-side standby denial, workflow/replay repair, Meta adapter behavior, and Meta-aware diagnostics.
 - Manual: activate Meta AI, confirm current guest or login-gated state is reported honestly, send/receive when the composer is usable, force one provider error and confirm it is filterable/exportable as Meta AI, restart, and confirm the selected standby plus all profile sessions persist.
 - Release notes call Meta AI experimental and state both invariants: the original four remain default and exactly four providers are active at a time.
 

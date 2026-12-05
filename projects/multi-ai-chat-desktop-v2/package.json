@@ -1,6 +1,6 @@
 {
   "name": "multi-ai-chat-desktop",
-  "version": "0.0.0",
+  "version": "1.9.9-beta.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.0.0",
@@ -22,13 +22,13 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "verify": "pnpm build:injected && pnpm typecheck && pnpm lint && pnpm test && pnpm agent:verify && node scripts/check-adapters.mjs",
-    "pull:upstream": "node scripts/pull-upstream.mjs"
+    "verify": "pnpm build:injected && pnpm typecheck && pnpm lint && pnpm test && pnpm agent:verify && node scripts/check-adapters.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "2.11.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "simple-icons": "16.39.0",
     "zustand": "^5.0.2"
   },
   "devDependencies": {

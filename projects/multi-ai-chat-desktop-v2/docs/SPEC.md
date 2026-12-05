@@ -3,12 +3,12 @@
 > Status: **v2.2.8 maintenance baseline, provider-selection contract extended** (twelve code-defined providers; user-selected active set and one standby)
 > Date: 2026-09-19
 > Authority: `docs/PLAN.md` final-scope table supersedes every historical `NEXT-PHASE` note in this document and in `.orchestration/` material.
-> Review history: v1.0 DRAFT received adversarial codex + grok review; v1.2.1 live-gated the callback-pull bridge; v2.1 retired the original fifth-provider experiment; v2.2 closes feature development after one final AI-Sister commemorative theme; v2.2.5 hardens the response-language compatibility repair against provider echo; v2.2.6 surfaces Grok challenge state without starting automation on the challenge page; v2.2.7 repairs logged-out status detection and keeps Gemini's Google challenge passive; v2.2.8 admits Meta AI; the current owner-approved maintenance amendment adds seven providers, selectable activation, Meta AI as the default active service, and Claude as standby by default.
+> Review history: v1.0 DRAFT received adversarial codex + grok review; v1.2.1 live-gated the callback-pull bridge; v2.1 retired the original fifth-provider experiment; v2.2 closed feature development after a commemorative theme that has since been removed; v2.2.5 hardens the response-language compatibility repair against provider echo; v2.2.6 surfaces Grok challenge state without starting automation on the challenge page; v2.2.7 repairs logged-out status detection and keeps Gemini's Google challenge passive; v2.2.8 admits Meta AI; the current owner-approved maintenance amendment adds seven providers, selectable activation, Meta AI as the default active service, and Claude as standby by default.
 > Audience: maintenance contributors. Existing snapshot/replay/checkpoint behavior is compatibility-maintained but has no vNext roadmap.
 
 ## 0. One-paragraph summary
 
-A Tauri 2 desktop app with one main window: a React control pane and child webviews for providers selected in Settings. The code-defined catalog contains ChatGPT, Claude, Gemini, Grok, Meta AI, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, and NotebookLM; users may enable any subset of at least two services and select one enabled service as standby. Meta AI is enabled by default, Claude is the default standby, and every workflow uses the user's selected enabled non-standby connections. Debate, Consult, and Coding assign selected AIs to their core roles and include additional selections as independent contributors; Roundtable and Brainstorm give every selected AI a turn in each round. The user types once; DOM automation sends through usable local web sessions and aggregates responses into five top-level modes and the Brainstorm preset. Zero API keys and isolated local provider profiles remain the product core. A provider is usable when its live composer is available; the app neither promises nor bypasses provider login policy. Adapter JSON can be maintained when provider DOM changes. Sessions, snapshots, replay, checkpoints, diagnostics, and source-launch Skills remain available in their shipped form. No marketplace, graph editor, thirteenth provider, embedded terminal agent, or snapshot vNext is planned. The optional AI-Sister Commemorative Edition theme remains presentation-only; the response-language rule in §1.1 #5 is a maintenance compatibility repair.
+A Tauri 2 desktop app with one main window: a React control pane and child webviews for providers selected in Settings. The code-defined catalog contains ChatGPT, Claude, Gemini, Grok, Meta AI, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, and NotebookLM; users may enable any subset of at least two services and select one enabled service as standby. Meta AI is enabled by default, Claude is the default standby, and every workflow uses the user's selected enabled non-standby connections. Debate, Consult, and Coding assign selected AIs to their core roles and include additional selections as independent contributors; Roundtable and Brainstorm give every selected AI a turn in each round. The user types once; DOM automation sends through usable local web sessions and aggregates responses into five top-level modes and the Brainstorm preset. Zero API keys and isolated local provider profiles remain the product core. A provider is usable when its live composer is available; the app neither promises nor bypasses provider login policy. Adapter JSON can be maintained when provider DOM changes. Sessions, snapshots, replay, checkpoints, diagnostics, and source-launch Skills remain available in their shipped form. The interface supports Light and Dark themes, and provider marks are bundled locally. No marketplace, graph editor, thirteenth provider, embedded terminal agent, or snapshot vNext is planned; the response-language rule in §1.1 #5 is a maintenance compatibility repair.
 
 ## 1. Goals / Non-goals (v2.1)
 
@@ -20,8 +20,7 @@ A Tauri 2 desktop app with one main window: a React control pane and child webvi
 - G5. **SHIPPED floor:** Windows NSIS installer and portable zip, macOS Apple Silicon DMG, Linux x86_64 AppImage, and tag-driven draft Releases.
 - G6. **SHIPPED floor:** MIT, community-forkable; `adapters/` contributable without touching Rust for existing providers.
 - G7. **FROZEN compatibility:** shipped sessions, snapshots, replay, checkpoints, local-file insertion, preset catalog, and process trace may receive bug fixes but no feature expansion or new persistence schema.
-- G8. **FINAL addition:** one optional AI-Sister Commemorative Edition theme; it must not alter provider automation, workflow ordering, security boundaries, or the default readable theme.
-- G9. **OWNER-APPROVED provider selection:** users may enable any subset of the twelve code-defined providers (minimum two), with one enabled provider selected as standby. Meta AI is enabled by default and Claude is the default standby; every workflow follows the selected active connections without changing its shipped sequence.
+- G8. **OWNER-APPROVED provider selection:** users may enable any subset of the twelve code-defined providers (minimum two), with one enabled provider selected as standby. Meta AI is enabled by default and Claude is the default standby; every workflow follows the selected active connections without changing its shipped sequence.
 
 ### 1.1 Declared behavior improvements (the ONLY intentional deviations)
 1. **Status tri-state**: `ProviderState` replaces the original boolean `connected` (ARCH D5 #1).
@@ -35,7 +34,7 @@ Everything else must match the original extension's observable behavior. Any oth
 
 ### 1.2 Frozen capability boundary
 
-The shipped five-mode sequences, graph runtime, snapshots/replay, checkpoints, local sessions, diagnostics, preset catalog, focus layout, and local-file insertion form the compatibility boundary. Maintenance may repair data loss, crashes, inaccessible UI, or provider breakage. The provider catalog is code-defined at twelve services; users may enable any subset, with at least two enabled and exactly one selected as standby. Meta AI is enabled by default, Claude is the default standby, and every workflow uses selected enabled non-standby providers. Debate, Consult, and Coding retain their shipped role sequence while adding independent contributions from any further selected providers; Roundtable and Brainstorm scale their participants to the full selection. Maintenance must not introduce new workflow-pack formats, snapshot schemas, graph editing, telemetry, a thirteenth provider ID, or background services. The commemorative theme is presentation-only.
+The shipped five-mode sequences, graph runtime, snapshots/replay, checkpoints, local sessions, diagnostics, preset catalog, focus layout, and local-file insertion form the compatibility boundary. Maintenance may repair data loss, crashes, inaccessible UI, or provider breakage. The provider catalog is code-defined at twelve services; users may enable any subset, with at least two enabled and exactly one selected as standby. Meta AI is enabled by default, Claude is the default standby, and every workflow uses selected enabled non-standby providers. Debate, Consult, and Coding retain their shipped role sequence while adding independent contributions from any further selected providers; Roundtable and Brainstorm scale their participants to the full selection. Maintenance must not introduce new workflow-pack formats, snapshot schemas, graph editing, telemetry, a thirteenth provider ID, or background services. Presentation is limited to Light and Dark themes.
 
 ### Non-goals (v2.1)
 - No API-key mode. This is not a deferred option: zero-key web-session identity is the product core.
@@ -356,7 +355,7 @@ Meta AI is code-defined and bundled. It is enabled by default and is part of the
 
 | Field | meta |
 |---|---|
-| schemaVersion / adapterVersion | `1` / `4` |
+| schemaVersion / adapterVersion | `1` / `3` |
 | urls.app / urls.login | `https://www.meta.ai` / `https://www.meta.ai` |
 | urls.match | `www.meta.ai/*` · `meta.ai/*` |
 | urls.ssoMatch | `auth.meta.com/*` · `auth.meta.ai/*` · `www.facebook.com/*` · `m.facebook.com/*` · `facebook.com/*` · `www.instagram.com/*` · `instagram.com/*` |
@@ -366,7 +365,7 @@ Meta AI is code-defined and bundled. It is enabled by default and is part of the
 | loginDetectors | the enabled composer selectors above · `button[aria-label="Send"]` |
 | loggedOutDetectors | inert input/textarea variants · `[data-testid="login-button"]` |
 | thinking / stop | composer stop test id · `button[aria-label="Stop"]` |
-| inputStrategy / doneDelayMs | `prosemirror-paste` / `5000` |
+| inputStrategy / doneDelayMs | `default` / `5000` |
 
 Meta AI status is capability-based: a visible, editable, non-inert composer reports `login:'logged_in'` even when a login control or inert prehydration field is also present. An inert composer or login control reports `logged_out` only when no usable composer is found. This does not bypass login, regional availability, rate limits, or later provider-side gates; those remain live-smoke concerns and surface through normal provider-error diagnostics.
 
@@ -732,7 +731,7 @@ Snapshot/replay/checkpoint persistence receives compatibility and data-loss fixe
 3. Adapter signing, Developer ID/notarization, and self-update are closed scope; ad-hoc macOS bundle signing is release integrity, not a new signing program.
 4. Durable snapshots stay opt-in; snapshot/replay/checkpoint behavior is compatibility-only and will not gain new schemas or UI.
 5. Terminal-agent work, if pursued, is a separate product and repository.
-6. The only final presentation work is the AI-Sister ensemble commemorative theme: its ensemble remains the original four characters, with one supplied Meta AI portrait for optional-provider identity surfaces.
+6. Presentation is limited to Light and Dark themes; provider marks are bundled locally and do not reskin provider pages.
 7. The repository-scoped Agent-Ready Source Release remains a narrow source-launch contract, not Docker, a package manager, daemon, embedded agent SDK, or host rollback system.
 8. The code-defined provider catalog contains twelve services. Users may enable any subset of at least two with one enabled standby; Meta AI is enabled by default and Claude is the default standby. Every workflow uses selected enabled non-standby providers: Debate, Consult, and Coding include extra selected AIs as independent contributors, while each selected AI participates in every Roundtable and Brainstorm round. Consult requires at least two selected providers.
 
@@ -756,7 +755,7 @@ Snapshot/replay/checkpoint persistence receives compatibility and data-loss fixe
 
 ## 17. Feature-freeze and maintenance policy
 
-Allowed after the commemorative edition:
+Allowed in maintenance:
 
 - provider selector/DOM compatibility fixes and adapter hot-updates for all twelve code-defined providers;
 - security fixes, privacy corrections, data-loss prevention, and crash fixes;
@@ -774,6 +773,6 @@ Closed permanently in this repository:
 - self-update, package-manager distribution, Developer ID/notarization program, or new platform matrix;
 - new workflow modes or changes to the five shipped sequences.
 
-## 18. Final AI-Sister commemorative theme
+## 18. Presentation compatibility
 
-The final scoped feature is the shipped optional presentation theme featuring the original four AI-Sister characters together. It adds supplied artwork, provider avatars (including a separate supplied Meta AI portrait used while Meta is active or on standby), active-speaker treatment, color tokens, and themed panel surfaces while preserving the original four-character ensemble, default theme, text contrast, keyboard focus, reduced-motion behavior, responsive layout, and every provider/workflow behavior. New providers without supplied artwork use provider-colored initials. Asset provenance and implementation scope are defined in `docs/AI-SISTER-THEME.md`.
+The shipped interface supports Light and Dark themes only. Settings saved by older releases with an unsupported theme value fall back to Light; provider marks are rendered from bundled local SVG paths.

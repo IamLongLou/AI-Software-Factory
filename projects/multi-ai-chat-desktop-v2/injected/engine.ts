@@ -56,12 +56,15 @@ interface SendActivationResult {
 
 const SELECTOR_RETRY_INTERVAL_MS = 250;
 const INPUT_SELECTOR_TIMEOUT_MS = 2500;
+const INPUT_SETTLE_TIMEOUT_MS = 250;
+const INPUT_SETTLE_POLL_MS = 25;
 const SEND_BUTTON_SELECTOR_TIMEOUT_MS = 800;
 const PRE_SEND_DELAY_MS = 800;
 const SEND_RETRY_DELAY_MS = 1500;
 const SEND_FINAL_VERIFY_DELAY_MS = 1500;
 const CHATGPT_INITIAL_SEND_CONFIRMATION_DELAY_MS = 10_000;
 const CHATGPT_FALLBACK_SEND_CONFIRMATION_DELAY_MS = 4_000;
+const COMPOSER_AUTH_PROVIDERS = new Set<AIProvider>(['meta', 'scispace', 'aistudio', 'notebooklm']);
 const CHATGPT_USER_MESSAGE_SELECTORS = [
   '[data-message-author-role="user"]',
   '[data-testid="user-message"]',
@@ -281,6 +284,10 @@ class InactiveSendOperationError extends Error {
 
   let adapter: AdapterConfig | undefined;
   let statusInterval: number | undefined;
+  let statusMutationTimer: number | undefined;
+  let lastReportedStatusSignature: string | undefined;
+  let statusObserver: MutationObserver | undefined;
+  let statusObserverPending = false;
   let responseTimeout: number | undefined;
   let finishResponseTimeout: number | undefined;
   let checkDoneInterval: number | undefined;
@@ -394,8 +401,12 @@ class InactiveSendOperationError extends Error {
     adapter = next;
     state.adapterVersion = next.adapterVersion;
     if (statusInterval !== undefined) window.clearInterval(statusInterval);
+    if (statusMutationTimer !== undefined) window.clearTimeout(statusMutationTimer);
+    statusMutationTimer = undefined;
+    lastReportedStatusSignature = undefined;
     reportStatus();
     statusInterval = window.setInterval(reportStatus, timing('statusIntervalMs', 10_000));
+    observeProviderStatus();
     observeResponses();
   }
 
@@ -493,7 +504,7 @@ class InactiveSendOperationError extends Error {
     if (activeAdapter.provider === 'grok') {
       return queryLastVisible([...GROK_LIVE_TEXTAREA_SELECTORS, ...activeAdapter.inputSelectors]);
     }
-    if (activeAdapter.provider === 'meta') {
+    if (COMPOSER_AUTH_PROVIDERS.has(activeAdapter.provider)) {
       return queryFirstUsable(activeAdapter.inputSelectors);
     }
     return queryFirst(activeAdapter.inputSelectors);
@@ -536,7 +547,7 @@ class InactiveSendOperationError extends Error {
     return false;
   }
 
-  function reportStatus() {
+  function reportStatus(force = true) {
     if (!adapter) {
       bridge.emit({ v: 1, action: 'STATUS_REPORT', payload: { dom: 'unknown', bootId: bridge.bootId } });
       return;
@@ -544,9 +555,9 @@ class InactiveSendOperationError extends Error {
     let login: 'logged_in' | 'logged_out' | 'blocked' = 'logged_out';
     if (isProviderChallengeActive(adapter.provider)) {
       login = 'blocked';
-    } else if (adapter.provider === 'meta' && queryInput(adapter) !== null) {
-      // A usable composer wins. After Facebook/Instagram login the page can still
-      // expose a login control or an inert prehydration field beside the real editor.
+    } else if (COMPOSER_AUTH_PROVIDERS.has(adapter.provider) && queryInput(adapter) !== null) {
+      // These pages may keep a sign-in control beside an active composer. Only a
+      // visible, editable composer is evidence that the embedded session can send.
       login = 'logged_in';
     } else if (hasDetector(adapter.loggedOutDetectors) || adapter.provider === 'meta') {
       // Meta does not treat a visible but gated composer, or Send alone, as logged in.
@@ -560,11 +571,46 @@ class InactiveSendOperationError extends Error {
     } else if (adapter.provider === 'gemini' && location.hostname === 'gemini.google.com') {
       login = 'blocked';
     }
+    const thinking = isGenerating();
+    const signature = `${login}:${thinking}`;
+    if (!force && signature === lastReportedStatusSignature) return;
+    lastReportedStatusSignature = signature;
     bridge.emit({
       v: 1,
       action: 'STATUS_REPORT',
       provider: adapter.provider,
-      payload: { dom: 'ready', login, thinking: isGenerating(), bootId: bridge.bootId },
+      payload: { dom: 'ready', login, thinking, bootId: bridge.bootId },
+    });
+  }
+
+  function scheduleStatusReport() {
+    if (!adapter || statusMutationTimer !== undefined) return;
+    statusMutationTimer = window.setTimeout(() => {
+      statusMutationTimer = undefined;
+      reportStatus(false);
+    }, 250);
+  }
+
+  function observeProviderStatus() {
+    if (statusObserver) return;
+    const body = document.body;
+    if (!body) {
+      if (!statusObserverPending) {
+        statusObserverPending = true;
+        document.addEventListener('DOMContentLoaded', () => {
+          statusObserverPending = false;
+          observeProviderStatus();
+        }, { once: true });
+      }
+      return;
+    }
+    statusObserver = new MutationObserver(scheduleStatusReport);
+    statusObserver.observe(body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['aria-label', 'class', 'data-testid', 'disabled', 'hidden', 'inert', 'style'],
     });
   }
 
@@ -709,6 +755,7 @@ class InactiveSendOperationError extends Error {
         throw new ChallengeActiveError();
       }
     };
+    let stagedInput = input;
     try {
       assertCanMutate();
       const fillChars = text.length;
@@ -716,10 +763,22 @@ class InactiveSendOperationError extends Error {
       const fillStartedAt = Date.now();
       await syncFillTitleTurn();
       assertCanMutate();
-      await inputStrategies[activeAdapter.inputStrategy](input, text, assertCanMutate);
+      try {
+        await inputStrategies[activeAdapter.inputStrategy](stagedInput, text, assertCanMutate);
+        assertCanMutate();
+        await assertInputLanded(stagedInput, text, activeAdapter.inputStrategy, assertCanMutate);
+      } catch (error) {
+        if (activeAdapter.provider !== 'meta' || !(error instanceof InputInjectionError)) throw error;
+        assertCanMutate();
+        const currentInput = queryInput(activeAdapter);
+        if (!currentInput) throw error;
+        stagedInput = currentInput;
+        logEngine('meta input injection retry after composer mismatch');
+        await inputStrategies[activeAdapter.inputStrategy](stagedInput, text, assertCanMutate);
+        assertCanMutate();
+        await assertInputLanded(stagedInput, text, activeAdapter.inputStrategy, assertCanMutate);
+      }
       emitComposerFill('done', fillChars, Math.max(0, Date.now() - fillStartedAt));
-      assertCanMutate();
-      assertInputLanded(input, text, activeAdapter.inputStrategy);
     } catch (error) {
       if (error instanceof ChallengeActiveError) {
         if (!challengeErrorAsDone) cancelResponseWait();
@@ -736,7 +795,7 @@ class InactiveSendOperationError extends Error {
       return undefined;
     }
 
-    return { activeAdapter, input, injectionStartedAt };
+    return { activeAdapter, input: stagedInput, injectionStartedAt };
   }
 
   async function sendMessage(text: string, providerHint: AIProvider | undefined, sendOperation: number) {
@@ -1098,7 +1157,7 @@ class InactiveSendOperationError extends Error {
       await inputStrategies[activeAdapter.inputStrategy](liveInput, pendingPromptText, assertCanMutate);
       emitComposerFill('done', fillChars, Math.max(0, Date.now() - fillStartedAt));
       assertCanMutate();
-      assertInputLanded(liveInput, pendingPromptText, activeAdapter.inputStrategy);
+      await assertInputLanded(liveInput, pendingPromptText, activeAdapter.inputStrategy, assertCanMutate);
       logEngine(`${provider} send path: restored prompt into remounted composer`);
       return liveInput;
     } catch (error) {
@@ -1146,6 +1205,14 @@ class InactiveSendOperationError extends Error {
       if (!inserted) throw new InputInjectionError('execCommand insertText returned false');
       el.dispatchEvent(new Event('input', { bubbles: true }));
       assertCanMutate();
+      if (!composerTextMatches(el, text)) {
+        el.replaceChildren();
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        el.appendChild(paragraph);
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+        assertCanMutate();
+      }
     }
   }
 
@@ -1155,13 +1222,11 @@ class InactiveSendOperationError extends Error {
     tryFocus(editor, 'prosemirror editor');
     assertCanMutate();
 
-    // Some rich-editor adapters also serve native input/textarea composer cohorts. Route those
-    // through the native value setter and emit the metadata their controlled state needs.
-    if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
-      const inputPrototype = el instanceof HTMLTextAreaElement
-        ? window.HTMLTextAreaElement.prototype
-        : window.HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(inputPrototype, 'value')?.set;
+    // Grok currently serves both ProseMirror and native textarea composer cohorts. The adapter's
+    // frozen seed still names the ProseMirror strategy, so route a live textarea through React's
+    // native value setter instead of trying to paste/replace DOM children inside it.
+    if (el instanceof HTMLTextAreaElement) {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
       assertCanMutate();
       if (setter) setter.call(el, text);
       else el.value = text;
@@ -1289,7 +1354,14 @@ class InactiveSendOperationError extends Error {
     for (let index = responseEls.length - 1; index >= 0; index -= 1) {
       const response = responseEls[index];
       if (chatGptAnchor && !elementFollows(chatGptAnchor, response)) continue;
-      if (!chatGptAnchor && waitingForResponse && responseBaselineEls.has(response)) continue;
+      if (
+        !chatGptAnchor &&
+        waitingForResponse &&
+        adapter.provider !== 'scispace' &&
+        responseBaselineEls.has(response)
+      ) {
+        continue;
+      }
       if (isUserMessageElement(response)) continue;
       const text = extractResponseText(response);
       if (!chatGptAnchor && waitingForResponse && text && !responseTextIsBeyondBaseline(text, responseEls)) continue;
@@ -1746,6 +1818,16 @@ class InactiveSendOperationError extends Error {
   function checkIfDone(expectedGeneration = activeResponseGeneration) {
     if (!waitingForResponse || expectedGeneration !== activeResponseGeneration) return;
     if (failIfTurnCompletionTimedOut(expectedGeneration)) return;
+    if (adapter?.provider === 'scispace' && lastResponseText) {
+      const stableResponseMs = Math.max(
+        timing('doneDelayMs', 3000),
+        timing('backupPollMs', 3000) * 2,
+      );
+      if (Date.now() - lastCompletionActivityAt >= stableResponseMs) {
+        finishResponse(expectedGeneration);
+        return;
+      }
+    }
     if (isGenerating()) {
       resetChatGptTerminalGate();
       if (checkDoneInterval === undefined) {
@@ -1941,9 +2023,22 @@ class InactiveSendOperationError extends Error {
     return input.textContent ?? '';
   }
 
-  function assertInputLanded(input: Element, text: string, strategy: InputStrategyName) {
+  async function assertInputLanded(
+    input: Element,
+    text: string,
+    strategy: InputStrategyName,
+    assertCanMutate: ChallengeMutationGuard,
+  ) {
     if (!text.trim()) return;
     if (composerTextMatches(input, text)) return;
+    if (getInputText(input).trim()) {
+      const deadline = Date.now() + INPUT_SETTLE_TIMEOUT_MS;
+      while (Date.now() < deadline) {
+        await new Promise<void>((resolve) => window.setTimeout(resolve, INPUT_SETTLE_POLL_MS));
+        assertCanMutate();
+        if (composerTextMatches(input, text)) return;
+      }
+    }
     if (!getInputText(input).trim()) throw new InputInjectionError(`${strategy} left editor empty after injection`);
     throw new InputInjectionError(`${strategy} produced mismatched editor text after injection`);
   }

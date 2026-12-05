@@ -33,6 +33,7 @@ const PROVIDERS: &[&str] = &[
     "perplexity",
     "aistudio",
     "notebooklm",
+    "scispace",
 ];
 const DEFAULT_ENABLED_PROVIDERS: &[&str] = &["meta", "chatgpt", "claude", "gemini", "grok"];
 const DEFAULT_STANDBY_PROVIDER: &str = "claude";
@@ -656,6 +657,7 @@ mod tests {
             "perplexity",
             "aistudio",
             "notebooklm",
+            "scispace",
         ] {
             assert_eq!(defaults["presentation"][provider], json!("chip"));
         }

@@ -34,7 +34,8 @@
         "kimi",
         "perplexity",
         "aistudio",
-        "notebooklm"
+        "notebooklm",
+        "scispace"
       ]
     },
     "displayName": { "type": "string", "minLength": 1 },

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schemaVersion": 1,
-  "adapterVersion": 4,
+  "adapterVersion": 3,
   "provider": "meta",
   "displayName": "Meta AI",
   "urls": {
@@ -38,7 +38,7 @@
   "loggedOutDetectors": ["[inert] input[aria-label=\"Ask Meta AI\"]", "[inert] textarea[data-ecto-composer-prehydration-input]", "[data-testid=\"login-button\"]"],
   "thinkingDetectors": ["[data-testid=\"composer-stop-button\"]", "button[aria-label=\"Stop\"]"],
   "stopButtonSelectors": ["[data-testid=\"composer-stop-button\"]", "button[aria-label=\"Stop\"]"],
-  "inputStrategy": "prosemirror-paste",
+  "inputStrategy": "default",
   "sendStrategy": "click",
   "timing": { "doneDelayMs": 5000, "chunkDebounceMs": 600, "statusIntervalMs": 10000, "backupPollMs": 3000 }
 }

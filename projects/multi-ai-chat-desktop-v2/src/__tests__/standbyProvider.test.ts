@@ -9,6 +9,7 @@ import {
   activeProvidersForStandby,
   defaultSettings,
   normalizeSettings,
+  providersToOpenAtStartup,
   reconcileEnabledTargets,
 } from '../ui/settingsModel';
 
@@ -42,6 +43,16 @@ describe('optional standby provider', () => {
 
     expect(settings.enabledProviders).toEqual(['meta', 'claude', 'deepseek']);
     expect(activeProvidersForStandby(settings.standbyProvider, settings.enabledProviders)).toEqual(['meta', 'deepseek']);
+  });
+
+  it('opens every enabled non-standby provider at startup without relying on prior open state', () => {
+    const settings = normalizeSettings({
+      enabledProviders: ['deepseek', 'chatgpt', 'claude'],
+      standbyProvider: 'claude',
+      openProviders: [],
+    });
+
+    expect(providersToOpenAtStartup(settings)).toEqual(['chatgpt', 'deepseek']);
   });
 
   it('adds newly enabled services to free targets without discarding the user selection', () => {

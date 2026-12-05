@@ -33,6 +33,7 @@ import {
 import { buildDebugBundle, debugBundleFilename } from '../diagnostics/debugBundle';
 import { useEventLog } from './useEventLog';
 import { ModalDialog } from './ModalDialog';
+import { FeedbackForm } from './FeedbackForm';
 import { createSettingsPersistence } from './settingsPersistence';
 import { createTrailingDebounce, type TrailingDebounce } from './trailingDebounce';
 
@@ -142,6 +143,7 @@ export function SettingsModal({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<SettingsError | undefined>();
   const [updateCheck, setUpdateCheck] = useState<UpdateCheckState>({ status: 'idle' });
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const closeTimerRef = useRef<number | undefined>(undefined);
   const settingsPersistenceRef = useRef(createSettingsPersistence(host.settings));
   const fontSizeDebounceRef = useRef<TrailingDebounce<PendingFontSizeUpdate> | undefined>(undefined);
@@ -175,6 +177,7 @@ export function SettingsModal({
     setSaving(false);
     setError(undefined);
     setUpdateCheck({ status: 'idle' });
+    setFeedbackOpen(false);
     void settingsPersistenceRef.current
       .load()
       .then((loaded) => {
@@ -460,7 +463,6 @@ export function SettingsModal({
                 >
                   <option value="light">{t('settings.themeLight')}</option>
                   <option value="dark">{t('settings.themeDark')}</option>
-                  <option value="ai-sister">{t('settings.themeAiSister')}</option>
                 </select>
               </label>
             </section>
@@ -565,9 +567,22 @@ export function SettingsModal({
               ) : null}
             </section>
 
-            {!draft.portable ? (
-              <section className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-4">
-                <span className="block text-xs text-zinc-600 dark:text-zinc-400">{t('settings.updates')}</span>
+            <section className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="block text-xs text-zinc-600 dark:text-zinc-400">
+                  {draft.portable ? t('feedback.section') : t('settings.updates')}
+                </span>
+                {!feedbackOpen ? (
+                  <button
+                    type="button"
+                    className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    onClick={() => setFeedbackOpen(true)}
+                  >
+                    {t('feedback.button')}
+                  </button>
+                ) : null}
+              </div>
+              {!draft.portable ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
@@ -593,8 +608,9 @@ export function SettingsModal({
                     <span className="text-xs text-red-700 dark:text-red-300">{t('settings.updateCheckFailed')} {updateCheck.message}</span>
                   ) : null}
                 </div>
-              </section>
-            ) : null}
+              ) : null}
+              {feedbackOpen ? <FeedbackForm onCancel={() => setFeedbackOpen(false)} /> : null}
+            </section>
 
             <details className="group border-t border-zinc-200 pt-4 dark:border-zinc-800">
               <summary className="cursor-pointer list-none rounded px-1 py-2 focus-visible:outline-offset-2">

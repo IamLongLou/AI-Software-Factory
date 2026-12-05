@@ -106,6 +106,27 @@ describe('FocusPane provider header', () => {
     expect(renderHeader('logged_out')).not.toContain('Use guest chat or email/mobile login');
   });
 
+  it.each(['scispace', 'aistudio', 'notebooklm'] as const)('explains provider-scoped sign-in for %s', (provider) => {
+    const html = renderFocusPane({
+      centeredProvider: provider,
+      presentation: { ...defaultPresentation(), [provider]: 'center' },
+      stateOverrides: { [provider]: { login: 'logged_out' } },
+    });
+
+    expect(html).toContain(t('provider.embeddedLoginGuidance', 'en'));
+  });
+
+  it('keeps NotebookLM notebook guidance off other provider pages', () => {
+    const renderLoggedOut = (provider: 'scispace' | 'notebooklm') => renderFocusPane({
+      centeredProvider: provider,
+      presentation: { ...defaultPresentation(), [provider]: 'center' },
+      stateOverrides: { [provider]: { login: 'logged_out' } },
+    });
+
+    expect(renderLoggedOut('scispace')).not.toContain('NotebookLM');
+    expect(renderLoggedOut('notebooklm')).toContain('NotebookLM');
+  });
+
   it.each(['text', 'native'] as const)('keeps translated Meta login guidance outside the webview bounds in %s view', (centerSurface) => {
     for (const language of ['en', 'vi'] as const) {
       const guidance = renderToStaticMarkup(<>{t('provider.metaLoginGuidance', language)}</>);
@@ -226,24 +247,34 @@ describe('FocusPane provider header', () => {
     expect(html).toContain('Open in browser');
   });
 
-  it('keeps provider connections available while the stage is temporarily expanded', () => {
+  it('keeps provider chips available and offers an explicit fullscreen exit', () => {
     const collapsed = renderFocusPane({ stageExpanded: false });
     const expanded = renderFocusPane({ stageExpanded: true });
 
-    expect(collapsed).toContain(t('provider.expandStage', 'en'));
-    expect(collapsed).toContain('aria-label="Meta AI: Ready"');
-    expect(expanded).toContain(t('provider.collapseStage', 'en'));
-    expect(expanded).toContain('aria-label="Meta AI: Ready"');
+    expect(collapsed).toContain('Expand');
+    expect(collapsed).toContain('aria-expanded="false"');
+    expect(collapsed).toContain('aria-label="ChatGPT: Ready"');
+    expect(expanded).toContain('Exit fullscreen');
+    expect(expanded).toContain('aria-expanded="true"');
+    expect(expanded).toContain('aria-label="ChatGPT: Ready"');
   });
 
-  it('ignores an expanded state when no restore callback is available', () => {
+  it('shows a localized fullscreen exit label in Vietnamese', () => {
+    const expanded = renderFocusPane({ stageExpanded: true, language: 'vi' });
+
+    expect(expanded).toContain('Thoát toàn màn hình');
+  });
+
+  it('does not expose fullscreen controls without a toggle callback', () => {
     const html = renderFocusPane({ stageExpanded: true, stageToggleEnabled: false });
 
-    expect(html).not.toContain(t('provider.collapseStage', 'en'));
-    expect(html).toContain('aria-label="Meta AI: Ready"');
+    expect(html).not.toContain('Exit fullscreen');
+    expect(html).toContain('aria-label="ChatGPT: Ready"');
   });
 
-  it('uses a fixed-px stage floor independent of the user-configurable root font size', () => {
+  it('uses a fixed-px stage floor that cannot out-grow the connection strip at large font sizes', () => {
+    // min-h-40 (10rem) would scale with the user-configurable, unbounded root font-size
+    // and eventually exceed the old 280px floor, pushing the connection strip off-screen again.
     const centered = renderFocusPane({ centeredProvider: 'chatgpt' });
     const firstRun = renderFocusPane({
       centeredProvider: null,
@@ -253,7 +284,7 @@ describe('FocusPane provider header', () => {
     });
 
     for (const html of [centered, firstRun]) {
-      expect(html).toContain('min-h-[180px]');
+      expect(html).toContain('min-h-[160px]');
       expect(html).not.toMatch(/min-h-40(?!\d)/);
     }
   });

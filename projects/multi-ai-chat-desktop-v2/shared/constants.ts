@@ -18,6 +18,7 @@ export const ALL_AI_PROVIDERS = [
   'perplexity',
   'aistudio',
   'notebooklm',
+  'scispace',
 ] as const satisfies readonly AIProvider[];
 
 export const AI_PROVIDERS: Record<AIProvider, {
@@ -97,6 +98,12 @@ export const AI_PROVIDERS: Record<AIProvider, {
     url: 'https://notebook.google.com/',
     loginUrl: 'https://notebook.google.com/',
     color: '#1a73e8',
+  },
+  scispace: {
+    name: 'SciSpace',
+    url: 'https://scispace.com/',
+    loginUrl: 'https://scispace.com/',
+    color: '#2563eb',
   },
 };
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Locale } from '../i18n/resolve';
 import { t } from '../i18n/t';
-import { AiSisterAvatar } from './AiSisterTheme';
+import { ProviderIcon } from './ProviderIcon';
 import { ModalDialog } from './ModalDialog';
 import { MarkdownText } from './MarkdownText';
 import type { ProcessTraceState, ProcessTraceStep, ProcessTraceStepStatus } from './processTraceModel';
@@ -50,7 +50,7 @@ export function ProcessTrace({
                 >
                   <span className="flex items-center gap-1" aria-hidden="true">
                     <span className={`h-2 w-2 rounded-full ${statusDotClass(step.status)}`} />
-                    {step.provider ? <AiSisterAvatar provider={step.provider} size="xs" active={step.status === 'active'} /> : null}
+                    {step.provider ? <ProviderIcon provider={step.provider} size="xs" active={step.status === 'active'} /> : null}
                   </span>
                   <span className={`truncate text-[0.6875rem] font-medium uppercase ${statusClass(step.status)}`}>{statusLabel(step.status, locale)}</span>
                   <span className="min-w-0 truncate text-zinc-800 dark:text-zinc-200">
@@ -75,7 +75,7 @@ export function ProcessTrace({
           <div className="flex items-start justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
             <div>
               <h2 id="process-trace-detail-title" className="flex items-center gap-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                {detailStep.provider ? <AiSisterAvatar provider={detailStep.provider} size="md" active={detailStep.status === 'active'} /> : null}
+                {detailStep.provider ? <ProviderIcon provider={detailStep.provider} size="md" active={detailStep.status === 'active'} /> : null}
                 <span>{detailStep.label}</span>
               </h2>
               <div className={`mt-1 text-xs uppercase ${statusClass(detailStep.status)}`}>{statusLabel(detailStep.status, locale)}</div>

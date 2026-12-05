@@ -7,6 +7,7 @@ export interface WorkspaceLayoutState {
   chatPaneHeight: number;
   focusStageHeight: number | null;
   leftSidebarOpen: boolean;
+  leftSidebarWidth: number;
   rightTool: RightToolId | null;
   rightPinned: boolean;
   bottomTool: BottomToolId | null;
@@ -18,10 +19,13 @@ const MIN_SPLIT_RATIO = 0.28;
 const MAX_SPLIT_RATIO = 0.78;
 const MIN_STAGE_HEIGHT = 180;
 const MAX_STAGE_HEIGHT = 1100;
+const DEFAULT_STAGE_HEIGHT = 360;
 const MIN_BOTTOM_HEIGHT = 150;
 const MAX_BOTTOM_HEIGHT = 420;
 const MIN_CHAT_PANE_HEIGHT = 420;
 const MAX_CHAT_PANE_HEIGHT = 1200;
+export const MIN_LEFT_SIDEBAR_WIDTH = 180;
+export const MAX_LEFT_SIDEBAR_WIDTH = 420;
 
 export const DEFAULT_WORKSPACE_LAYOUT: WorkspaceLayoutState = {
   panelsSwapped: false,
@@ -29,6 +33,7 @@ export const DEFAULT_WORKSPACE_LAYOUT: WorkspaceLayoutState = {
   chatPaneHeight: 590,
   focusStageHeight: null,
   leftSidebarOpen: true,
+  leftSidebarWidth: 240,
   rightTool: null,
   rightPinned: true,
   bottomTool: null,
@@ -45,7 +50,14 @@ function clampSplitRatio(value: unknown): number {
 function clampFocusStageHeight(value: unknown): number | null {
   if (value === null || value === undefined) return null;
   if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-  return Math.max(MIN_STAGE_HEIGHT, Math.min(MAX_STAGE_HEIGHT, Math.round(value)));
+  return clampFocusStageHeightToAvailable(value);
+}
+
+export function clampFocusStageHeightToAvailable(value: number, availableHeight = MAX_STAGE_HEIGHT): number {
+  const requestedHeight = Number.isFinite(value) ? Math.round(value) : DEFAULT_STAGE_HEIGHT;
+  const requestedMax = Number.isFinite(availableHeight) ? Math.floor(availableHeight) : MAX_STAGE_HEIGHT;
+  const maxHeight = Math.max(MIN_STAGE_HEIGHT, Math.min(MAX_STAGE_HEIGHT, requestedMax));
+  return Math.max(MIN_STAGE_HEIGHT, Math.min(maxHeight, requestedHeight));
 }
 
 function clampBottomHeight(value: unknown): number {
@@ -60,6 +72,13 @@ function clampChatPaneHeight(value: unknown): number {
     return DEFAULT_WORKSPACE_LAYOUT.chatPaneHeight;
   }
   return Math.max(MIN_CHAT_PANE_HEIGHT, Math.min(MAX_CHAT_PANE_HEIGHT, Math.round(value)));
+}
+
+export function clampLeftSidebarWidth(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return DEFAULT_WORKSPACE_LAYOUT.leftSidebarWidth;
+  }
+  return Math.max(MIN_LEFT_SIDEBAR_WIDTH, Math.min(MAX_LEFT_SIDEBAR_WIDTH, Math.round(value)));
 }
 
 function validRightTool(value: unknown): RightToolId | null {
@@ -83,6 +102,7 @@ export function loadWorkspaceLayout(): WorkspaceLayoutState {
       chatPaneHeight: clampChatPaneHeight(parsed.chatPaneHeight),
       focusStageHeight: clampFocusStageHeight(parsed.focusStageHeight),
       leftSidebarOpen: parsed.leftSidebarOpen !== false,
+      leftSidebarWidth: clampLeftSidebarWidth(parsed.leftSidebarWidth),
       rightTool: validRightTool(parsed.rightTool),
       rightPinned: parsed.rightPinned !== false,
       bottomTool: validBottomTool(parsed.bottomTool),
@@ -103,6 +123,7 @@ export function saveWorkspaceLayout(layout: WorkspaceLayoutState): void {
         chatPaneHeight: clampChatPaneHeight(layout.chatPaneHeight),
         focusStageHeight: clampFocusStageHeight(layout.focusStageHeight),
         leftSidebarOpen: Boolean(layout.leftSidebarOpen),
+        leftSidebarWidth: clampLeftSidebarWidth(layout.leftSidebarWidth),
         rightTool: validRightTool(layout.rightTool),
         rightPinned: Boolean(layout.rightPinned),
         bottomTool: validBottomTool(layout.bottomTool),

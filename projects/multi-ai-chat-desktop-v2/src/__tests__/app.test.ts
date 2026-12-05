@@ -65,20 +65,50 @@ describe('App workflow controls', () => {
     expect(html).not.toContain('每步先問我再送出');
   });
 
-  it('places workflow controls after the conversation dock and before the focus pane', () => {
+  it('places workflow controls above the active workspace', () => {
     const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
 
     expect(html).toContain('id="workflow-control-shelf"');
-    expect(html).toContain('data-workspace-panel="focus"');
-    expect(html.indexOf('id="workflow-control-shelf"')).toBeLessThan(html.indexOf('data-workspace-panel="focus"'));
+    expect(html.indexOf('id="workflow-control-shelf"')).toBeLessThan(html.indexOf('workbench-center-grid'));
   });
 
-  it('uses the current Factory identity without the legacy commemorative card', () => {
+  it('shows the reference branding and conversation sidebar heading', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'vi', children: createElement(App) }));
+
+    expect(html).toContain('MultiAIChat');
+    expect(html).toContain('LongHaiVuong Corporation™');
+    expect(html).toContain('<h2 class="min-w-0 truncate text-[15px] font-semibold tracking-tight text-[var(--app-ink)]">Cuộc trò chuyện</h2>');
+    expect(html.match(/w-\[56px\]/g)).toHaveLength(2);
+    expect(html).not.toContain('w-[68px]');
+    expect(html).toContain('h-[60px]');
+    expect(html).toContain('h-[40px]');
+  });
+
+  it('uses the supplied app mark without rendering the removed commemorative theme', () => {
     const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
 
-    expect(html).toContain('AI Software Factory');
+    expect(html).toContain('data-app-brand="true"');
+    expect(html).not.toContain('AI-Sister Commemorative Edition');
     expect(html).toContain('app-shell');
-    expect(html).not.toContain('ai-sister-ensemble-card');
+  });
+
+  it('provides an accessible fullscreen control for the AI Chat panel', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
+
+    expect(html).toContain('aria-label="Expand AI Chat"');
+    expect(html).toContain('id="messages"');
+  });
+
+  it('shows the beta marquee and app version in the status bar', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'vi', children: createElement(App) }));
+    const statusBar = html.match(/<footer[^>]*workbench-status-bar[\s\S]*?<\/footer>/)?.[0];
+
+    expect(html).toContain('aria-label="Bản thử nghiệm"');
+    expect(html).toContain('workbench-experiment-track');
+    expect(statusBar).toContain('workbench-update-button');
+    expect(statusBar).toContain('Cập nhật');
+    expect(statusBar).toContain('BETA');
+    expect(statusBar).toContain('Phiên bản thử nghiệm beta');
   });
 });
 

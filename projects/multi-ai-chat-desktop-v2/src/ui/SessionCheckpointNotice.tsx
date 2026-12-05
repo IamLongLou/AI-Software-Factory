@@ -18,11 +18,11 @@ export function SessionCheckpointNotice({
 }) {
   const displayMode = modeName(notice.checkpoint.mode, locale);
   return (
-    <section className="mt-3 border border-amber-900 bg-amber-950 px-3 py-2 text-xs text-amber-100">
+    <section className="mt-3 rounded-lg border border-[color-mix(in_srgb,var(--app-accent)_30%,var(--app-line))] bg-[var(--app-accent-soft)] px-3 py-2 text-xs text-[var(--app-ink)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="font-medium">{formatI18n(t('sessionCheckpoint.interrupted', locale), { mode: displayMode })}</div>
-          <div className="mt-1 text-amber-200">
+          <div className="mt-1 text-[var(--app-muted)]">
             {t('sessionCheckpoint.step', locale)} {notice.checkpoint.stepIndex}
             {notice.checkpoint.pendingCheckpointNodeId ? ` · ${t('sessionCheckpoint.pending', locale)} ${notice.checkpoint.pendingCheckpointNodeId}` : ''}
           </div>
@@ -31,14 +31,14 @@ export function SessionCheckpointNotice({
           {notice.replaySnapshot && onReplay ? (
             <button
               type="button"
-              className="border border-emerald-700 px-2 py-1 text-emerald-100 hover:bg-emerald-950 disabled:cursor-not-allowed disabled:opacity-50"
+              className="border border-[color-mix(in_srgb,var(--app-accent)_45%,var(--app-line))] px-2 py-1 text-[var(--app-accent)] hover:bg-[var(--app-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50"
               onClick={onReplay}
               disabled={replaying}
             >
               {t('sessionCheckpoint.replay', locale)}
             </button>
           ) : null}
-          <button type="button" className="border border-amber-700 px-2 py-1 hover:bg-amber-900" onClick={onDismiss}>
+          <button type="button" className="border border-[color-mix(in_srgb,var(--app-accent)_45%,var(--app-line))] px-2 py-1 text-[var(--app-accent)] hover:bg-[var(--app-accent-soft)]" onClick={onDismiss}>
             {t('sessionCheckpoint.dismiss', locale)}
           </button>
         </div>

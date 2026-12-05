@@ -102,6 +102,8 @@ describe('SessionCheckpointNotice', () => {
 
     expect(html).toContain(formatI18n(t('sessionCheckpoint.interrupted', locale), { mode: modeName('debate', locale) }));
     expect(html).toContain(`${t('sessionCheckpoint.step', locale)} 2`);
+    expect(html).toContain('bg-[var(--app-accent-soft)]');
+    expect(html).not.toContain('amber-');
 
     propsOf(firstElement(tree, (element) => element.type === 'button' && textOf(element).includes(t('sessionCheckpoint.dismiss', locale)))).onClick?.();
     expect(onDismiss).toHaveBeenCalledTimes(1);

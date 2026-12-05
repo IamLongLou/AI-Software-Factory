@@ -33,7 +33,7 @@ export interface AppSettings {
   settingsSchemaVersion: number;
   language: LanguageSetting;
   responseLanguage: ResponseLanguageSetting;
-  theme: 'light' | 'dark' | 'ai-sister';
+  theme: 'light' | 'dark';
   fontSize: number;
   layoutMode: 'focus';
   focusPaneWidth: number;
@@ -61,6 +61,10 @@ export function activeProvidersForStandby(
   enabledProviders: readonly AIProvider[] = DEFAULT_ENABLED_PROVIDERS,
 ): AIProvider[] {
   return ALL_AI_PROVIDERS.filter((provider) => enabledProviders.includes(provider) && provider !== standbyProvider);
+}
+
+export function providersToOpenAtStartup(settings: Pick<AppSettings, 'enabledProviders' | 'standbyProvider'>): AIProvider[] {
+  return activeProvidersForStandby(settings.standbyProvider, settings.enabledProviders);
 }
 
 export function settingsWithStandbyProvider(settings: AppSettings, standbyProvider: AIProvider): AppSettings {
@@ -192,7 +196,7 @@ function snapshotRedactionTier(value: unknown, fallback: SnapshotRedactionTier):
 }
 
 function theme(value: unknown, fallback: AppSettings['theme']): AppSettings['theme'] {
-  return value === 'light' || value === 'dark' || value === 'ai-sister' ? value : fallback;
+  return value === 'light' || value === 'dark' ? value : fallback;
 }
 
 export const DEFAULT_FONT_SIZE = 16;

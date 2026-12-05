@@ -197,6 +197,7 @@ pub(crate) fn all_provider_states() -> Vec<String> {
         "perplexity",
         "aistudio",
         "notebooklm",
+        "scispace",
     ]
     .into_iter()
     .map(str::to_string)
@@ -234,6 +235,7 @@ fn init_adapters() {
         ("perplexity", include_str!("../../adapters/perplexity.json")),
         ("aistudio", include_str!("../../adapters/aistudio.json")),
         ("notebooklm", include_str!("../../adapters/notebooklm.json")),
+        ("scispace", include_str!("../../adapters/scispace.json")),
     ] {
         match serde_json::from_str::<Adapter>(text)
             .map_err(|error| error.to_string())
@@ -755,12 +757,24 @@ mod tests {
     }
 
     #[test]
+    fn claude_app_url_opens_a_new_conversation() {
+        let claude = adapters().get("claude").expect("Claude adapter is bundled");
+
+        assert_eq!(claude.urls.app, "https://claude.ai/new");
+    }
+
+    #[test]
     fn app_hosts_cover_the_app_surface_but_never_sso_hosts() {
         let hosts = app_hosts_for_provider("chatgpt").unwrap();
         assert!(hosts.contains(&"chatgpt.com".to_string()));
         assert!(hosts.contains(&"chat.openai.com".to_string()));
         assert!(!hosts.contains(&"auth.openai.com".to_string()));
         assert!(!hosts.contains(&"auth0.openai.com".to_string()));
+
+        let scispace_hosts = app_hosts_for_provider("scispace").unwrap();
+        assert!(scispace_hosts.contains(&"scispace.com".to_string()));
+        assert!(scispace_hosts.contains(&"www.scispace.com".to_string()));
+        assert!(!scispace_hosts.contains(&"accounts.google.com".to_string()));
 
         for provider in [
             "chatgpt",
@@ -775,6 +789,7 @@ mod tests {
             "perplexity",
             "aistudio",
             "notebooklm",
+            "scispace",
         ] {
             assert!(!app_hosts_for_provider(provider).unwrap().is_empty());
         }
@@ -932,6 +947,7 @@ mod tests {
             ("grok", "https://accounts.google.de/ServiceLogin"),
             ("chatgpt", "https://accounts.google.com.tw/accounts/SetSID"),
             ("claude", "https://accounts.google.com.tw/accounts/SetSID"),
+            ("scispace", "https://accounts.google.com/o/oauth2/v2/auth"),
             ("grok", "https://accounts.google.com.tw/accounts/SetSID"),
             (
                 "grok",
@@ -982,6 +998,7 @@ mod tests {
             ("gemini", "http://www.google.com/sorry"),
             ("chatgpt", "https://www.google.com/sorry/index"),
             ("claude", "https://www.google.com/sorry/index"),
+            ("scispace", "https://accounts.google.evil.com/o/oauth2/"),
             ("grok", "https://www.google.com/sorry/index"),
             ("meta", "https://auth.meta.com.evil.net/login"),
             ("meta", "https://auth.meta.ai.evil.net/login"),
@@ -1071,7 +1088,7 @@ mod tests {
     fn meta_initial_seed_is_registered_and_keeps_navigation_narrow() {
         let meta = adapters().get("meta").expect("Meta adapter is bundled");
         assert_eq!(meta.display_name, "Meta AI");
-        assert_eq!(meta.adapter_version, 4);
+        assert_eq!(meta.adapter_version, 3);
         assert_eq!(meta.urls.app, "https://www.meta.ai");
         assert_eq!(meta.urls.login, "https://www.meta.ai");
         assert_eq!(

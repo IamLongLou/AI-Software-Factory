@@ -336,7 +336,7 @@ textarea {
 
 .hero-art {
   position: relative;
-  min-height: 500px;
+  min-height: 350px;
   align-self: stretch;
 }
 
@@ -344,11 +344,11 @@ textarea {
   position: absolute;
   inset: 8% 5% 18%;
   border-radius: 46%;
-  background: radial-gradient(circle, rgba(118, 75, 215, 0.27), rgba(153, 106, 229, 0.08) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.26), rgba(59, 130, 246, 0.08) 48%, transparent 72%);
   filter: blur(4px);
 }
 
-.ensemble-card {
+.brand-card {
   position: absolute;
   z-index: 2;
   top: 4%;
@@ -361,13 +361,13 @@ textarea {
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.67);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(30, 24, 51, 0.97), rgba(66, 45, 105, 0.95));
+  background: linear-gradient(145deg, rgba(5, 18, 43, 0.97), rgba(11, 54, 112, 0.95));
   box-shadow: var(--shadow);
   color: white;
   transform: rotate(1.4deg);
 }
 
-.ensemble-image {
+.brand-image {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 23px;
@@ -375,65 +375,26 @@ textarea {
   object-fit: cover;
 }
 
-.ensemble-copy {
+.brand-copy {
   display: flex;
   flex-direction: column;
   gap: 11px;
 }
 
-.ensemble-copy strong {
+.brand-copy strong {
   font-size: clamp(1.25rem, 2.2vw, 1.85rem);
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
-.ensemble-kicker {
-  color: #cbbcf2;
+.brand-kicker {
+  color: #9ee8ff;
   font-size: 0.65rem;
   font-weight: 850;
   letter-spacing: 0.11em;
   line-height: 1.45;
   text-transform: uppercase;
 }
-
-.provider-row {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 8%;
-  left: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.provider-avatar {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 7px 8px;
-  border: 1px solid rgba(61, 51, 91, 0.13);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 32px rgba(47, 35, 76, 0.1);
-  color: var(--ink-soft);
-  font-size: 0.67rem;
-  font-weight: 790;
-}
-
-.provider-avatar img {
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
-  object-fit: cover;
-}
-
-.provider-chatgpt { transform: translateY(10px) rotate(-2deg); }
-.provider-claude { transform: translateY(-4px) rotate(1deg); }
-.provider-gemini { transform: translateY(4px) rotate(-1deg); }
-.provider-grok { transform: translateY(-9px) rotate(2deg); }
 
 .status-strip {
   border-block: 1px solid var(--line-dark);
@@ -1178,14 +1139,14 @@ code {
   }
 
   .hero-art {
-    min-height: 450px;
+    min-height: 330px;
   }
 
-  .ensemble-card {
+  .brand-card {
     grid-template-columns: 1fr;
   }
 
-  .ensemble-copy {
+  .brand-copy {
     display: none;
   }
 
@@ -1232,17 +1193,17 @@ code {
   }
 
   .hero-art {
-    min-height: 520px;
+    min-height: 360px;
     max-width: 600px;
     width: 100%;
     justify-self: center;
   }
 
-  .ensemble-card {
+  .brand-card {
     grid-template-columns: minmax(190px, 1fr) minmax(140px, 0.7fr);
   }
 
-  .ensemble-copy {
+  .brand-copy {
     display: flex;
   }
 
@@ -1365,30 +1326,16 @@ code {
   }
 
   .hero-art {
-    min-height: 420px;
+    min-height: 360px;
   }
 
-  .ensemble-card {
+  .brand-card {
     right: 8%;
     grid-template-columns: 1fr;
   }
 
-  .ensemble-copy {
+  .brand-copy {
     display: none;
-  }
-
-  .provider-row {
-    gap: 5px;
-  }
-
-  .provider-avatar {
-    padding: 7px 4px;
-    font-size: 0.56rem;
-  }
-
-  .provider-avatar img {
-    width: 48px;
-    height: 48px;
   }
 
   .status-inner {

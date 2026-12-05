@@ -32,9 +32,9 @@ const expected = {
   },
   claude: {
     schemaVersion: 1,
-    adapterVersion: 5,
+    adapterVersion: 6,
     urls: {
-      app: 'https://claude.ai',
+      app: 'https://claude.ai/new',
       login: 'https://claude.ai/login',
       match: ['claude.ai/*'],
       ssoMatch: ['auth.anthropic.com/*', 'accounts.google.com/*', 'gsi.google.com/*', 'https://www.google.com/accounts', 'accounts.google.com.tw/*'],
@@ -92,7 +92,7 @@ const expected = {
   },
   meta: {
     schemaVersion: 1,
-    adapterVersion: 4,
+    adapterVersion: 3,
     urls: {
       app: 'https://www.meta.ai',
       login: 'https://www.meta.ai',
@@ -107,7 +107,7 @@ const expected = {
         'instagram.com/*',
       ],
     },
-    inputStrategy: 'prosemirror-paste',
+    inputStrategy: 'default',
     doneDelayMs: 5000,
     chunkDebounceMs: 600,
     inputSelectors: [
@@ -273,6 +273,26 @@ const expected = {
     loginDetectors: ['textarea[placeholder]', 'textarea', '[contenteditable="true"][role="textbox"]'],
     loggedOutDetectors: ['a[href*="accounts.google.com"]', 'button[aria-label*="Sign in"]'],
     thinkingDetectors: ['button[aria-label*="Stop"]', '[class*="loading"]'],
+    stopButtonSelectors: ['button[aria-label*="Stop"]'],
+  },
+  scispace: {
+    schemaVersion: 1,
+    adapterVersion: 4,
+    urls: {
+      app: 'https://scispace.com/',
+      login: 'https://scispace.com/',
+      match: ['scispace.com/*', 'www.scispace.com/*'],
+      ssoMatch: ['accounts.google.com/*'],
+    },
+    inputStrategy: 'default',
+    doneDelayMs: 5000,
+    chunkDebounceMs: 600,
+    inputSelectors: ['textarea[placeholder]', 'textarea', '[contenteditable="true"][role="textbox"]', '[contenteditable="true"]'],
+    sendButtonSelectors: ['button[type="submit"]', 'button[aria-label*="Send"]', 'button[aria-label*="Submit"]'],
+    responseSelectors: ['[data-testid*="message"]', '[data-testid*="assistant"]', '[data-message-author-role="assistant"]', '[class*="assistant-message"]', '[class*="answer-content"]', '[class*="message-content"]', '[class*="markdown"]', '[class*="prose"]'],
+    loginDetectors: ['textarea[placeholder]', 'textarea', '[contenteditable="true"][role="textbox"]', '[contenteditable="true"]'],
+    loggedOutDetectors: ['input[type="email"]', 'input[type="password"]', 'a[href*="/login"]', 'a[href*="/signin"]'],
+    thinkingDetectors: ['button[aria-label*="Stop"]'],
     stopButtonSelectors: ['button[aria-label*="Stop"]'],
   },
 };

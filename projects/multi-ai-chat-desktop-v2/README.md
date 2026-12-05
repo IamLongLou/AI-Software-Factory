@@ -1,8 +1,8 @@
-# MultiAIChat-LongLou
+# MultiAIChat
 
 **English** · Tiếng Việt (switch in Settings)
 
-Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, and NotebookLM. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
+Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, NotebookLM, and SciSpace. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
 
 > **Factory project:** This source is managed at `projects/multi-ai-chat-desktop/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
@@ -10,9 +10,9 @@ Ask once. Let the AI services you enable answer, review, challenge, and refine o
 
 > This app automates provider web pages you already use. Provider UI changes can temporarily break an adapter, and automated use may be subject to each provider's terms. Use only accounts and content you are authorized to use. The app never bypasses login, subscription, age, rate-limit, or security checks.
 
-> The seven newer provider integrations have initial selector sets and still need live login/send/response smoke tests. NotebookLM requires an existing notebook with sources.
+> The eight newer provider integrations have initial selector sets and still need live login/send/response smoke tests. NotebookLM requires an existing notebook with sources; SciSpace's authenticated Agent/Chat composer also needs a live smoke test.
 
-> **Project status:** six presets, five underlying workflow modes, snapshot/replay tools, and the optional AI-Sister Commemorative Edition remain feature-frozen. ChatGPT and Claude compatibility repairs, safer reply delivery, and security maintenance are included in this desktop update.
+> **Project status:** six presets, five underlying workflow modes, and snapshot/replay tools remain feature-frozen. The interface uses Light and Dark themes with bundled provider marks. ChatGPT and Claude compatibility repairs, safer reply delivery, and security maintenance are included in this desktop update.
 
 ## Install first
 
@@ -89,7 +89,6 @@ Choose Desktop when you want a dedicated workspace and the full local workflow t
 - **Readable, faithful output.** Safe semantic Markdown supports headings, nested lists, links, quotes, fenced code, and scrollable tables while preserving math source. Image-only ChatGPT responses can also complete.
 - **Reproducible work.** Opt-in snapshots with frozen privacy tiers, replay, checkpoints, Markdown export, provider diagnostics, and a 2,000-event deduplicated in-memory log remain available.
 - **English and Vietnamese interface.** Switch between English and Tiếng Việt in Settings. Auto response language follows an explicit request, then the current question and conversation, using the selected interface language only as fallback.
-- **AI-Sister Commemorative Edition.** The optional four-character theme decorates only app-owned surfaces and never reskins provider pages.
 - **Agent-ready source launch.** Explicit Codex and Claude Code repository Skills can audit prerequisites and launch the local source app without building an installer.
 
 ## Workflows
@@ -176,8 +175,6 @@ pnpm verify
 pnpm tauri dev
 ```
 
-This project is a subdirectory of the upstream monorepo, so a plain `git pull` cannot update it independently. Run `pnpm pull:upstream` to sync this project from the upstream `main` branch. Local-only files are kept; files changed locally are skipped and reported for manual merging.
-
 Useful lifecycle checks:
 
 ```sh
@@ -194,7 +191,7 @@ Read the [specification](./docs/SPEC.md), [architecture](./docs/ARCHITECTURE.md)
 
 ## Project and credits
 
-MultiAIChat-LongLou is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com). The commemorative artwork is included with project-specific permission and is not independently offered under the MIT software license; see its [artwork notice](./src/assets/themes/ai-sister/NOTICE.md).
+MultiAIChat-LongLou is MIT-licensed software created by **Ted Huang / TED-H** ([TED@TED-H.com](mailto:TED@TED-H.com), [ted-h.com](https://ted-h.com)) and sponsored by [AI-Sister.com](https://ai-sister.com).
 
 Contributor thanks:
 

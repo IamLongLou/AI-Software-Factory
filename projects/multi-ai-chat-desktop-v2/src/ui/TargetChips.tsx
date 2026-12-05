@@ -3,7 +3,7 @@ import type { AIProvider, ProviderState } from '../../shared/types';
 import type { Locale } from '../i18n/resolve';
 import { t } from '../i18n/t';
 import { isSendable } from '../workflow';
-import { AiSisterAvatar } from './AiSisterTheme';
+import { ProviderIcon } from './ProviderIcon';
 import { toggleTarget } from './targets';
 
 export function TargetChips({
@@ -30,7 +30,9 @@ export function TargetChips({
           ? active
             ? t('connection.readySelected', locale)
             : t('connection.readyOff', locale)
-          : t('connection.notReady', locale);
+          : states[provider].login === 'logged_out'
+            ? t('connection.needsLogin', locale)
+            : t('connection.notReady', locale);
         const fullLabel = `${AI_PROVIDERS[provider].name}: ${statusText}`;
         return (
           <button
@@ -41,23 +43,13 @@ export function TargetChips({
             title={fullLabel}
             aria-label={fullLabel}
             aria-pressed={active && sendable}
-            className={`ai-sister-target-chip inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`ai-sister-target-chip inline-flex h-7 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
               active && sendable
-                ? 'border-emerald-500/40 bg-emerald-500/12 text-[var(--app-ink)]'
-                : 'border-[var(--app-line)] bg-[var(--app-soft)]/70 text-[var(--app-muted)] hover:text-[var(--app-ink)] disabled:cursor-not-allowed disabled:opacity-55'
+                ? 'border-[color-mix(in_srgb,var(--app-accent)_48%,var(--app-line))] bg-[var(--app-accent-soft)] text-[var(--app-ink)]'
+                : 'border-[var(--app-line)] bg-[var(--app-surface)] dark:bg-[var(--app-soft)] text-[var(--app-muted)] hover:border-[var(--app-line-strong)] hover:text-[var(--app-ink)] disabled:cursor-not-allowed disabled:opacity-50'
             }`}
           >
-            <AiSisterAvatar provider={provider} size="xs" active={states[provider].thinking} />
-            <span
-              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                sendable
-                  ? active
-                    ? 'bg-emerald-400'
-                    : 'bg-emerald-500/50'
-                  : 'bg-amber-400/75'
-              }`}
-              aria-hidden="true"
-            />
+            <ProviderIcon provider={provider} size="xs" active={states[provider].thinking} />
             <span className="truncate">{AI_PROVIDERS[provider].name}</span>
           </button>
         );

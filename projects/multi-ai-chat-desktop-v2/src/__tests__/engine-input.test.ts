@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import aistudioAdapterSeed from '../../adapters/aistudio.json';
 import chatgptAdapterSeed from '../../adapters/chatgpt.json';
 import claudeAdapterSeed from '../../adapters/claude.json';
 import grokAdapterSeed from '../../adapters/grok.json';
+import notebooklmAdapterSeed from '../../adapters/notebooklm.json';
+import scispaceAdapterSeed from '../../adapters/scispace.json';
 import type { AIProvider, BridgeMessage } from '../../shared/types';
 
 const PRE_SEND_DELAY_MS = 800;
@@ -91,7 +94,7 @@ function metaAdapter(overrides: Partial<TestAdapter> = {}): Partial<TestAdapter>
     loggedOutDetectors: [META_INERT_INPUT_SELECTOR, META_INERT_TEXTAREA_SELECTOR, '[data-testid="login-button"]'],
     thinkingDetectors: [META_STOP_BUTTON_SELECTOR, 'button[aria-label="Stop"]'],
     stopButtonSelectors: [META_STOP_BUTTON_SELECTOR, 'button[aria-label="Stop"]'],
-    inputStrategy: 'prosemirror-paste',
+    inputStrategy: 'default',
     sendStrategy: 'click',
     ...overrides,
   };
@@ -319,6 +322,30 @@ describe('injected engine input hardening', () => {
     });
   });
 
+  it('updates provider readiness promptly when the composer appears after navigation', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    const handler = await installEngine(env);
+
+    dispatchAdapter(handler, grokAdapterWithoutTextarea());
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider: 'grok',
+      payload: { login: 'logged_out' },
+    });
+
+    env.detectorElements.set(LEGACY_GROK_EDITOR_SELECTOR, [new FakeElement(env.document, 'div')]);
+    FakeMutationObserver.notify();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider: 'grok',
+      payload: { login: 'logged_in' },
+    });
+  });
+
   it('reports localized Grok login buttons before a stale composer', async () => {
     const env = createEnv({ inputKind: 'textarea' });
     env.detectorElements.set('button', [new FakeElement(env.document, 'button', '請先登入')]);
@@ -515,11 +542,9 @@ describe('injected engine input hardening', () => {
     const input = env.input as FakeInputElement;
     input.setAttribute('aria-label', 'Ask Meta AI');
     const prompt = '請用 Meta AI 比較 **A** 與 `B`。';
-    const inputEvents: FakeInputEvent[] = [];
+    const inputEventValues: string[] = [];
     input.onDispatch = (event) => {
-      if (event.type !== 'input') return;
-      inputEvents.push(event as FakeInputEvent);
-      if (!(event instanceof FakeInputEvent)) input.value = 'stale controlled value';
+      if (event.type === 'input') inputEventValues.push(input.value);
     };
     let submitted = '';
     if (env.sendButton) {
@@ -528,43 +553,19 @@ describe('injected engine input hardening', () => {
         input.setVisibleText('');
       };
     }
-    env.detectorElements.set(META_SEND_BUTTON_SELECTOR, env.sendButton ? [env.sendButton] : []);
     const handler = await installEngine(env);
-    dispatchAdapter(handler, metaAdapter());
+    dispatchAdapter(handler, { provider: 'meta' });
 
     send(handler, prompt, 'meta');
     await flushMicrotasks();
 
     expect(input.value).toBe(prompt);
-    expect(inputEvents).toHaveLength(1);
-    expect(inputEvents[0]).toMatchObject({ inputType: 'insertText', data: prompt });
+    expect(inputEventValues).toEqual([prompt]);
 
     await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
 
     expect(submitted).toBe(prompt);
     expect(env.sendButton?.clickCount).toBe(1);
-    expect(errorDone(env)).toBeUndefined();
-  });
-
-  it('uses an InputEvent for Meta AI textarea composers', async () => {
-    vi.useFakeTimers();
-    const env = createEnv({ inputKind: 'textarea' });
-    const input = env.input as FakeTextAreaElement;
-    input.setAttribute('data-ecto-composer-prehydration-input', '');
-    const prompt = 'Meta textarea prompt';
-    const inputEvents: FakeInputEvent[] = [];
-    input.onDispatch = (event) => {
-      if (event.type === 'input') inputEvents.push(event as FakeInputEvent);
-    };
-    const handler = await installEngine(env);
-    dispatchAdapter(handler, metaAdapter());
-
-    send(handler, prompt, 'meta');
-    await flushMicrotasks();
-
-    expect(input.value).toBe(prompt);
-    expect(inputEvents).toHaveLength(1);
-    expect(inputEvents[0]).toMatchObject({ inputType: 'insertText', data: prompt });
     expect(errorDone(env)).toBeUndefined();
   });
 
@@ -640,6 +641,54 @@ describe('injected engine input hardening', () => {
       action: 'STATUS_REPORT',
       provider: 'meta',
       payload: { dom: 'ready', login: 'logged_in', thinking: false, bootId: 'boot1' },
+    });
+  });
+
+  it.each([
+    ['scispace', scispaceAdapterSeed, scispaceAdapterSeed.loggedOutDetectors[0]],
+    ['aistudio', aistudioAdapterSeed, aistudioAdapterSeed.loggedOutDetectors[0]],
+    ['notebooklm', notebooklmAdapterSeed, notebooklmAdapterSeed.loggedOutDetectors[0]],
+  ] as const)('recognizes a usable %s composer despite a leftover sign-in link', async (provider, seed, signInSelector) => {
+    const env = createEnv({ inputKind: 'textarea' });
+    const textarea = env.input as FakeTextAreaElement;
+    textarea.setAttribute('placeholder', 'Ask a question');
+    const composerSelector = seed.inputSelectors[0];
+    if (!composerSelector) throw new Error(`${provider} adapter has no composer selector`);
+    env.detectorElements.set(composerSelector, [textarea]);
+    env.detectorElements.set(signInSelector, [new FakeElement(env.document, 'a', 'Sign in')]);
+    const handler = await installEngine(env);
+
+    dispatchAdapter(handler, {
+      provider,
+      inputSelectors: seed.inputSelectors,
+      loginDetectors: seed.loginDetectors,
+      loggedOutDetectors: seed.loggedOutDetectors,
+    });
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider,
+      payload: { dom: 'ready', login: 'logged_in', thinking: false },
+    });
+  });
+
+  it('reports SciSpace logged in when its usable composer is contenteditable without a textbox role', async () => {
+    const env = createEnv({ inputKind: 'contenteditable' });
+    env.input.setAttribute('contenteditable', 'true');
+    env.detectorElements.set(scispaceAdapterSeed.loggedOutDetectors[0], [new FakeElement(env.document, 'a', 'Sign in')]);
+    const handler = await installEngine(env);
+
+    dispatchAdapter(handler, {
+      provider: 'scispace',
+      inputSelectors: scispaceAdapterSeed.inputSelectors,
+      loginDetectors: scispaceAdapterSeed.loginDetectors,
+      loggedOutDetectors: scispaceAdapterSeed.loggedOutDetectors,
+    });
+
+    expect(env.emitted.at(-1)).toMatchObject({
+      action: 'STATUS_REPORT',
+      provider: 'scispace',
+      payload: { dom: 'ready', login: 'logged_in', thinking: false },
     });
   });
 
@@ -1048,19 +1097,108 @@ describe('injected engine input hardening', () => {
     expect(errorDone(env)).toBeUndefined();
   });
 
-  it('routes assertInputLanded failure through error-as-DONE', async () => {
+  it.each(['meta', 'perplexity'] as const)('repairs mismatched contenteditable text before sending to %s', async (provider) => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'contenteditable' });
+    env.input.setAttribute('contenteditable', 'true');
+    env.document.execCommandResult = true;
+    env.document.execCommandMutates = true;
+    const prompt = 'ê';
+    let corruptNextInput = true;
+    env.input.onDispatch = (event) => {
+      if (event.type === 'input' && corruptNextInput) {
+        corruptNextInput = false;
+        env.input.setVisibleText(`${prompt}unexpected`);
+      }
+    };
+    let submitted = '';
+    if (env.sendButton) {
+      env.sendButton.onClick = () => {
+        submitted = env.input.textContent;
+        env.input.setVisibleText('');
+      };
+    }
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, { provider });
+
+    send(handler, prompt, provider);
+    await flushMicrotasks();
+
+    expect(env.input.textContent).toBe(prompt);
+    expect(errorDone(env)).toBeUndefined();
+
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
+
+    expect(submitted).toBe(prompt);
+    expect(env.sendButton?.clickCount).toBe(1);
+  });
+
+  it('retries Meta input once when the controlled composer resets the inserted value', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'input' });
+    const input = env.input as FakeInputElement;
+    input.setAttribute('aria-label', 'Ask Meta AI');
+    env.detectorElements.set(META_INPUT_SELECTOR, [input]);
+    env.detectorElements.set(META_SEND_BUTTON_SELECTOR, env.sendButton ? [env.sendButton] : []);
+    const prompt = 'ê';
+    let resetComposer = true;
+    input.onDispatch = (event) => {
+      if (event.type !== 'input' || !resetComposer) return;
+      resetComposer = false;
+      input.setVisibleText('e');
+    };
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, metaAdapter());
+
+    send(handler, prompt, 'meta');
+    await flushMicrotasks();
+    await vi.advanceTimersByTimeAsync(300);
+    await flushMicrotasks();
+
+    expect(input.value).toBe(prompt);
+    expect(errorDone(env)).toBeUndefined();
+    expect(env.sendButton?.clickCount).toBe(0);
+  });
+
+  it.each(['kimi', 'meta', 'perplexity'] as const)('waits for the controlled editor to settle before reporting an injection failure for %s', async (provider) => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    const prompt = 'test thử nghiệm';
+    env.input.onDispatch = (event) => {
+      if (event.type !== 'input') return;
+      env.input.setVisibleText(`${prompt}pending`);
+      window.setTimeout(() => env.input.setVisibleText(prompt), 40);
+    };
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, { provider });
+
+    send(handler, prompt, provider);
+    await flushMicrotasks();
+    await vi.advanceTimersByTimeAsync(50);
+    await flushMicrotasks();
+
+    expect(env.input.textContent).toBe(prompt);
+    expect(errorDone(env)).toBeUndefined();
+  });
+
+  it('repairs an empty contenteditable when execCommand reports success without inserting text', async () => {
     vi.useFakeTimers();
     const env = createEnv({ inputKind: 'contenteditable' });
     env.document.execCommandResult = true;
     env.document.execCommandMutates = false;
+    if (env.sendButton) env.sendButton.onClick = () => env.input.setVisibleText('');
     const handler = await installEngine(env);
     dispatchAdapter(handler);
 
     send(handler, 'hello');
     await flushMicrotasks();
 
-    expect(errorDone(env)?.payload).toBe('[Error: grok input injection failed: default left editor empty after injection]');
-    expect(env.sendButton?.clickCount).toBe(0);
+    expect(env.input.textContent).toBe('hello');
+    expect(errorDone(env)).toBeUndefined();
+
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
+
+    expect(env.sendButton?.clickCount).toBe(1);
   });
 
   it('routes execCommand injection failure through error-as-DONE', async () => {
@@ -2251,6 +2389,62 @@ describe('injected engine input hardening', () => {
 
     expect(env.emitted).toContainEqual({ v: 1, action: 'RESPONSE_CHUNK', provider: 'grok', payload: 'native answer' });
     expect(env.emitted).toContainEqual({ v: 1, action: 'RESPONSE_DONE', provider: 'grok', payload: 'native answer' });
+  });
+
+  it('captures a SciSpace prose answer when unrelated loading UI remains visible', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    env.detectorElements.set('[class*="loading"]', [new FakeElement(env.document, 'div')]);
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, {
+      provider: 'scispace',
+      responseSelectors: scispaceAdapterSeed.responseSelectors,
+      thinkingDetectors: scispaceAdapterSeed.thinkingDetectors,
+      timing: { doneDelayMs: 10, chunkDebounceMs: 0, statusIntervalMs: 1_000_000, backupPollMs: 10 },
+    });
+
+    send(handler, 'bạn là gì?', 'scispace');
+    await flushMicrotasks();
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS);
+    env.detectorElements.set('[class*="prose"]', [
+      new FakeElement(env.document, 'div', 'Tôi là trợ lý AI của SciSpace.'),
+    ]);
+    await vi.advanceTimersByTimeAsync(30);
+
+    expect(env.emitted).toContainEqual({
+      v: 1,
+      action: 'RESPONSE_DONE',
+      provider: 'scispace',
+      payload: 'Tôi là trợ lý AI của SciSpace.',
+    });
+  });
+
+  it('captures a SciSpace answer when the existing markdown body is reused', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    const markdownBody = new FakeElement(env.document, 'div', 'Earlier SciSpace answer');
+    markdownBody.setAttribute('class', 'markdown-body');
+    env.detectorElements.set('[class*="markdown"]', [markdownBody]);
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, {
+      provider: 'scispace',
+      responseSelectors: scispaceAdapterSeed.responseSelectors,
+      thinkingDetectors: scispaceAdapterSeed.thinkingDetectors,
+      timing: { doneDelayMs: 10, chunkDebounceMs: 0, statusIntervalMs: 1_000_000, backupPollMs: 10 },
+    });
+
+    send(handler, 'Câu hỏi mới', 'scispace');
+    await flushMicrotasks();
+    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS);
+    markdownBody.setVisibleText('Câu trả lời mới từ SciSpace.');
+    await vi.advanceTimersByTimeAsync(30);
+
+    expect(env.emitted).toContainEqual({
+      v: 1,
+      action: 'RESPONSE_DONE',
+      provider: 'scispace',
+      payload: 'Câu trả lời mới từ SciSpace.',
+    });
   });
 
   it('ignores a newly rendered user prompt until the provider answer starts', async () => {

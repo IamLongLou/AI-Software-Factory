@@ -30,11 +30,15 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 | `docs/architecture/system-wide-network-privacy.md` | Định hướng VPN toàn hệ thống, Network Privacy Manager và ranh giới bảo vệ mạng |
 | `docs/operations/` | Chỉ dẫn vận hành còn hiệu lực và danh mục dự án |
 
-## Project hiện có
+## Các phân hệ
 
-- [MultiAiChat@LongLou](projects/Du-an-mau/README.md) — ứng dụng desktop Tauri 2, React/TypeScript, Rust; các AI provider được tích hợp qua WebView.
-- [MultiAIChat Desktop V2](projects/multi-ai-chat-desktop-v2/README.md) — bản V2 riêng, gồm source ứng dụng và tài liệu kỹ thuật của dự án.
-- Các project khác được giữ nguyên trong `projects/`; xem [Projects Index](docs/operations/projects-index.md).
+- [Software Factory](projects/software-factory/README.md) — nghiên cứu, phân tích, tái tạo và phát triển phần mềm; **MultiAiChat@LongLou** là sản phẩm hiện có thuộc phân hệ này.
+- [Open Science](projects/open-science/README.md) — định hướng thư viện và workflow nghiên cứu khoa học mở; hiện ở giai đoạn định hướng, chưa có implementation được xác minh.
+- [Định hướng hệ sinh thái](docs/ecosystem-direction.md) — lộ trình phát triển độc lập và kết nối hai phân hệ.
+
+Source MultiAiChat hiện có hai bản trong repository: `projects/multi-ai-chat-desktop-v2/` và `projects/Du-an-mau/`. Chưa di chuyển/xóa bản nào trong thay đổi tài liệu này; cần đối chiếu và xác nhận bản chuẩn trước khi hợp nhất.
+
+Các project độc lập khác được giữ nguyên; xem [Projects Index](docs/operations/projects-index.md).
 
 ## Nguyên tắc thay đổi
 

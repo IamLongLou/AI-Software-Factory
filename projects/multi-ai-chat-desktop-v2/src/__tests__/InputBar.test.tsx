@@ -87,13 +87,11 @@ interface InputBarProps {
   sendBlocked?: boolean;
   blockedMessage?: string;
   isProcessing: boolean;
-  preparingSession?: boolean;
   locale?: "en" | "vi";
 }
 
 interface ElementProps {
   'aria-label'?: string;
-  role?: string;
   children?: ReactNode;
   className?: string;
   disabled?: boolean;
@@ -214,17 +212,6 @@ describe('InputBar', () => {
   it('shows processing placeholder when isProcessing is true', () => {
     const renderer = renderInputBar({ isProcessing: true });
     expect(textarea(renderer).placeholder).toBe(t('input.workflowRunning', 'en'));
-  });
-
-  it('explains that the AI session is loading while a send is waiting', () => {
-    const renderer = renderInputBar({ isProcessing: true, preparingSession: true });
-
-    expect(findAllElements(renderer.tree, (element) => propsOf(element).role === 'status').map(textOf)).toContain(
-      t('input.preparingSession', 'en'),
-    );
-    expect(
-      findAllElements(renderer.tree, (element) => Boolean(propsOf(element).className?.includes('animate-spin'))),
-    ).toHaveLength(1);
   });
 
   it('shows cancel button and calls onCancel when isProcessing is true', () => {

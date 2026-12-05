@@ -92,7 +92,7 @@ const expected = {
   },
   meta: {
     schemaVersion: 1,
-    adapterVersion: 3,
+    adapterVersion: 4,
     urls: {
       app: 'https://www.meta.ai',
       login: 'https://www.meta.ai',
@@ -107,7 +107,7 @@ const expected = {
         'instagram.com/*',
       ],
     },
-    inputStrategy: 'default',
+    inputStrategy: 'prosemirror-paste',
     doneDelayMs: 5000,
     chunkDebounceMs: 600,
     inputSelectors: [

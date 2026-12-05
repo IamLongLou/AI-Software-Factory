@@ -1,14 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_FREE_TARGET_PROVIDERS } from '../../shared/constants';
-import type { AIProvider, ProviderState } from '../../shared/types';
 import {
   buildConversationReplayContext,
-  canResetProviderSession,
   createActiveProviderResponse,
   createConversationMessageId,
   ensureFreshProviderSessions,
   pendingProviderSessionResets,
-  providerSessionResetPlan,
   ProviderSessionResetError,
   questionWithConversationContext,
   type ProviderSessionResetHost,
@@ -68,28 +65,6 @@ describe('conversation continuity', () => {
     expect(host.newSession).toHaveBeenCalledWith('gemini');
   });
 
-  it('shares an in-flight reset between background warming and the first send', async () => {
-    let finishReset!: () => void;
-    const resetPromise = new Promise<void>((resolve) => {
-      finishReset = resolve;
-    });
-    const host: ProviderSessionResetHost = {
-      resetBootState: vi.fn(),
-      newSession: vi.fn(() => resetPromise),
-    };
-    const inFlight = new Map<AIProvider, Promise<void>>();
-
-    const backgroundWarm = ensureFreshProviderSessions(['claude'], host, inFlight);
-    const firstSend = ensureFreshProviderSessions(['claude'], host, inFlight);
-
-    expect(host.newSession).toHaveBeenCalledTimes(1);
-    expect(host.resetBootState).toHaveBeenCalledTimes(1);
-    finishReset();
-    await Promise.all([backgroundWarm, firstSend]);
-
-    expect(inFlight.size).toBe(0);
-  });
-
   it('rejects failed resets while reporting providers that completed successfully', async () => {
     const host: ProviderSessionResetHost = {
       resetBootState: vi.fn(),
@@ -117,38 +92,5 @@ describe('conversation continuity', () => {
         (provider) => provider !== 'chatgpt',
       ),
     ).toEqual(['grok']);
-  });
-
-  it('keeps every provider pending and waits for unloaded providers before resetting', () => {
-    const providers = ['chatgpt', 'gemini', 'grok'] as const;
-    const isLoaded = (provider: AIProvider) => provider !== 'gemini';
-    const plan = providerSessionResetPlan(providers, isLoaded, true);
-
-    expect(plan).toEqual({ pending: ['chatgpt', 'gemini', 'grok'], immediate: [] });
-    expect(pendingProviderSessionResets(new Set(plan.pending), providers, isLoaded)).toEqual(['chatgpt', 'grok']);
-    expect(pendingProviderSessionResets(new Set(plan.pending), providers, () => true)).toEqual(providers);
-    expect(providerSessionResetPlan(providers, isLoaded).immediate).toEqual(['chatgpt', 'grok']);
-  });
-
-  it('resets only providers whose page is fully ready and signed in', () => {
-    const pending = new Set<AIProvider>(['chatgpt', 'claude', 'gemini', 'grok', 'deepseek']);
-    const states: Partial<Record<AIProvider, Pick<ProviderState, 'webview' | 'dom' | 'login'>>> = {
-      chatgpt: { webview: 'loaded', dom: 'ready', login: 'logged_in' },
-      claude: { webview: 'loaded', dom: 'ready', login: 'logged_out' },
-      gemini: { webview: 'loaded', dom: 'ready', login: 'blocked' },
-      grok: { webview: 'loaded', dom: 'ready', login: 'unknown' },
-      deepseek: { webview: 'loaded', dom: 'unknown', login: 'logged_in' },
-    } as const;
-
-    expect(
-      pendingProviderSessionResets(
-        pending,
-        ['chatgpt', 'claude', 'gemini', 'grok', 'deepseek'],
-        (provider) => {
-          const state = states[provider];
-          return state ? canResetProviderSession(state) : false;
-        },
-      ),
-    ).toEqual(['chatgpt']);
   });
 });

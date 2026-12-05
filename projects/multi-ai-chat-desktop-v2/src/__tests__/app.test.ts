@@ -65,36 +65,20 @@ describe('App workflow controls', () => {
     expect(html).not.toContain('每步先問我再送出');
   });
 
-  it('places workflow controls above the active workspace', () => {
+  it('places workflow controls after the conversation dock and before the focus pane', () => {
     const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
 
     expect(html).toContain('id="workflow-control-shelf"');
-    expect(html.indexOf('id="workflow-control-shelf"')).toBeLessThan(html.indexOf('workbench-center-grid'));
+    expect(html).toContain('data-workspace-panel="focus"');
+    expect(html.indexOf('id="workflow-control-shelf"')).toBeLessThan(html.indexOf('data-workspace-panel="focus"'));
   });
 
-  it('includes the optional AI-Sister commemorative surface without changing the default app structure', () => {
+  it('uses the current Factory identity without the legacy commemorative card', () => {
     const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
 
-    expect(html).toContain('ai-sister-ensemble-card');
-    expect(html).toContain('AI-Sister Commemorative Edition');
+    expect(html).toContain('AI Software Factory');
     expect(html).toContain('app-shell');
-  });
-
-  it('provides an accessible fullscreen control for the AI Chat panel', () => {
-    const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'en', children: createElement(App) }));
-
-    expect(html).toContain('aria-label="Expand AI Chat"');
-    expect(html).toContain('id="messages"');
-  });
-
-  it('shows the beta marquee and app version in the status bar', () => {
-    const html = renderToStaticMarkup(createElement(I18nProvider, { language: 'vi', children: createElement(App) }));
-    const statusBar = html.match(/<footer[^>]*workbench-status-bar[\s\S]*?<\/footer>/)?.[0];
-
-    expect(html).toContain('aria-label="Bản thử nghiệm"');
-    expect(html).toContain('workbench-experiment-track');
-    expect(statusBar).toContain('BETA');
-    expect(statusBar).toContain('Phiên bản thử nghiệm beta');
+    expect(html).not.toContain('ai-sister-ensemble-card');
   });
 });
 

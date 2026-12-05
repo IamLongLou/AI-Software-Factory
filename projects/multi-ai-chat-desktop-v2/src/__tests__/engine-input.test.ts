@@ -91,7 +91,7 @@ function metaAdapter(overrides: Partial<TestAdapter> = {}): Partial<TestAdapter>
     loggedOutDetectors: [META_INERT_INPUT_SELECTOR, META_INERT_TEXTAREA_SELECTOR, '[data-testid="login-button"]'],
     thinkingDetectors: [META_STOP_BUTTON_SELECTOR, 'button[aria-label="Stop"]'],
     stopButtonSelectors: [META_STOP_BUTTON_SELECTOR, 'button[aria-label="Stop"]'],
-    inputStrategy: 'default',
+    inputStrategy: 'prosemirror-paste',
     sendStrategy: 'click',
     ...overrides,
   };
@@ -319,30 +319,6 @@ describe('injected engine input hardening', () => {
     });
   });
 
-  it('updates provider readiness promptly when the composer appears after navigation', async () => {
-    vi.useFakeTimers();
-    const env = createEnv({ inputKind: 'textarea' });
-    const handler = await installEngine(env);
-
-    dispatchAdapter(handler, grokAdapterWithoutTextarea());
-
-    expect(env.emitted.at(-1)).toMatchObject({
-      action: 'STATUS_REPORT',
-      provider: 'grok',
-      payload: { login: 'logged_out' },
-    });
-
-    env.detectorElements.set(LEGACY_GROK_EDITOR_SELECTOR, [new FakeElement(env.document, 'div')]);
-    FakeMutationObserver.notify();
-    await vi.advanceTimersByTimeAsync(250);
-
-    expect(env.emitted.at(-1)).toMatchObject({
-      action: 'STATUS_REPORT',
-      provider: 'grok',
-      payload: { login: 'logged_in' },
-    });
-  });
-
   it('reports localized Grok login buttons before a stale composer', async () => {
     const env = createEnv({ inputKind: 'textarea' });
     env.detectorElements.set('button', [new FakeElement(env.document, 'button', '請先登入')]);
@@ -539,9 +515,11 @@ describe('injected engine input hardening', () => {
     const input = env.input as FakeInputElement;
     input.setAttribute('aria-label', 'Ask Meta AI');
     const prompt = '請用 Meta AI 比較 **A** 與 `B`。';
-    const inputEventValues: string[] = [];
+    const inputEvents: FakeInputEvent[] = [];
     input.onDispatch = (event) => {
-      if (event.type === 'input') inputEventValues.push(input.value);
+      if (event.type !== 'input') return;
+      inputEvents.push(event as FakeInputEvent);
+      if (!(event instanceof FakeInputEvent)) input.value = 'stale controlled value';
     };
     let submitted = '';
     if (env.sendButton) {
@@ -550,19 +528,43 @@ describe('injected engine input hardening', () => {
         input.setVisibleText('');
       };
     }
+    env.detectorElements.set(META_SEND_BUTTON_SELECTOR, env.sendButton ? [env.sendButton] : []);
     const handler = await installEngine(env);
-    dispatchAdapter(handler, { provider: 'meta' });
+    dispatchAdapter(handler, metaAdapter());
 
     send(handler, prompt, 'meta');
     await flushMicrotasks();
 
     expect(input.value).toBe(prompt);
-    expect(inputEventValues).toEqual([prompt]);
+    expect(inputEvents).toHaveLength(1);
+    expect(inputEvents[0]).toMatchObject({ inputType: 'insertText', data: prompt });
 
     await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
 
     expect(submitted).toBe(prompt);
     expect(env.sendButton?.clickCount).toBe(1);
+    expect(errorDone(env)).toBeUndefined();
+  });
+
+  it('uses an InputEvent for Meta AI textarea composers', async () => {
+    vi.useFakeTimers();
+    const env = createEnv({ inputKind: 'textarea' });
+    const input = env.input as FakeTextAreaElement;
+    input.setAttribute('data-ecto-composer-prehydration-input', '');
+    const prompt = 'Meta textarea prompt';
+    const inputEvents: FakeInputEvent[] = [];
+    input.onDispatch = (event) => {
+      if (event.type === 'input') inputEvents.push(event as FakeInputEvent);
+    };
+    const handler = await installEngine(env);
+    dispatchAdapter(handler, metaAdapter());
+
+    send(handler, prompt, 'meta');
+    await flushMicrotasks();
+
+    expect(input.value).toBe(prompt);
+    expect(inputEvents).toHaveLength(1);
+    expect(inputEvents[0]).toMatchObject({ inputType: 'insertText', data: prompt });
     expect(errorDone(env)).toBeUndefined();
   });
 
@@ -1046,60 +1048,19 @@ describe('injected engine input hardening', () => {
     expect(errorDone(env)).toBeUndefined();
   });
 
-  it.each(['meta', 'perplexity'] as const)('repairs mismatched contenteditable text before sending to %s', async (provider) => {
-    vi.useFakeTimers();
-    const env = createEnv({ inputKind: 'contenteditable' });
-    env.input.setAttribute('contenteditable', 'true');
-    env.document.execCommandResult = true;
-    env.document.execCommandMutates = true;
-    const prompt = 'ê';
-    let corruptNextInput = true;
-    env.input.onDispatch = (event) => {
-      if (event.type === 'input' && corruptNextInput) {
-        corruptNextInput = false;
-        env.input.setVisibleText(`${prompt}unexpected`);
-      }
-    };
-    let submitted = '';
-    if (env.sendButton) {
-      env.sendButton.onClick = () => {
-        submitted = env.input.textContent;
-        env.input.setVisibleText('');
-      };
-    }
-    const handler = await installEngine(env);
-    dispatchAdapter(handler, { provider });
-
-    send(handler, prompt, provider);
-    await flushMicrotasks();
-
-    expect(env.input.textContent).toBe(prompt);
-    expect(errorDone(env)).toBeUndefined();
-
-    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
-
-    expect(submitted).toBe(prompt);
-    expect(env.sendButton?.clickCount).toBe(1);
-  });
-
-  it('repairs an empty contenteditable when execCommand reports success without inserting text', async () => {
+  it('routes assertInputLanded failure through error-as-DONE', async () => {
     vi.useFakeTimers();
     const env = createEnv({ inputKind: 'contenteditable' });
     env.document.execCommandResult = true;
     env.document.execCommandMutates = false;
-    if (env.sendButton) env.sendButton.onClick = () => env.input.setVisibleText('');
     const handler = await installEngine(env);
     dispatchAdapter(handler);
 
     send(handler, 'hello');
     await flushMicrotasks();
 
-    expect(env.input.textContent).toBe('hello');
-    expect(errorDone(env)).toBeUndefined();
-
-    await vi.advanceTimersByTimeAsync(PRE_SEND_DELAY_MS + SEND_RETRY_DELAY_MS + 1);
-
-    expect(env.sendButton?.clickCount).toBe(1);
+    expect(errorDone(env)?.payload).toBe('[Error: grok input injection failed: default left editor empty after injection]');
+    expect(env.sendButton?.clickCount).toBe(0);
   });
 
   it('routes execCommand injection failure through error-as-DONE', async () => {

@@ -63,10 +63,6 @@ export function activeProvidersForStandby(
   return ALL_AI_PROVIDERS.filter((provider) => enabledProviders.includes(provider) && provider !== standbyProvider);
 }
 
-export function providersToOpenAtStartup(settings: Pick<AppSettings, 'enabledProviders' | 'standbyProvider'>): AIProvider[] {
-  return activeProvidersForStandby(settings.standbyProvider, settings.enabledProviders);
-}
-
 export function settingsWithStandbyProvider(settings: AppSettings, standbyProvider: AIProvider): AppSettings {
   if (standbyProvider === settings.standbyProvider || !settings.enabledProviders.includes(standbyProvider)) return settings;
 

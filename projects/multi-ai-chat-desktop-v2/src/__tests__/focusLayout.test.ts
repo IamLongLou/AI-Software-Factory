@@ -10,7 +10,6 @@ import {
 } from '../ui/focusLayout';
 import { applyPresentationTransitionCommand, waitForPresentationTargetBounds, type PresentationCommandHost } from '../ui/presentationCommands';
 import { DEFAULT_FONT_SIZE, MIN_FONT_SIZE, normalizeSettings } from '../ui/settingsModel';
-import { clampFocusStageHeightToAvailable } from '../ui/workspaceLayout';
 
 function rect(width: number, height: number): DOMRectReadOnly {
   return { x: 10, y: 20, width, height, top: 20, left: 10, right: 10 + width, bottom: 20 + height, toJSON: () => ({}) };
@@ -43,13 +42,6 @@ describe('focus layout helpers', () => {
     expect(dragFocusPaneWidth(620, -500, 420, 900)).toBe(420);
     expect(dragFocusPaneWidth(620, 500, 420, 900)).toBe(900);
     expect(dragFocusPaneWidth(620, 25, 420, 900)).toBe(645);
-  });
-
-  it('keeps the resized focus stage within the available panel height', () => {
-    expect(clampFocusStageHeightToAvailable(760, 420)).toBe(420);
-    expect(clampFocusStageHeightToAvailable(260, 420)).toBe(260);
-    expect(clampFocusStageHeightToAvailable(760, 120)).toBe(180);
-    expect(clampFocusStageHeightToAvailable(1400)).toBe(1100);
   });
 
   it('filters zero-area rectangles until layout has real bounds', () => {

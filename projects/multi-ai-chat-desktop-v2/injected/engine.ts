@@ -281,10 +281,6 @@ class InactiveSendOperationError extends Error {
 
   let adapter: AdapterConfig | undefined;
   let statusInterval: number | undefined;
-  let statusMutationTimer: number | undefined;
-  let lastReportedStatusSignature: string | undefined;
-  let statusObserver: MutationObserver | undefined;
-  let statusObserverPending = false;
   let responseTimeout: number | undefined;
   let finishResponseTimeout: number | undefined;
   let checkDoneInterval: number | undefined;
@@ -398,12 +394,8 @@ class InactiveSendOperationError extends Error {
     adapter = next;
     state.adapterVersion = next.adapterVersion;
     if (statusInterval !== undefined) window.clearInterval(statusInterval);
-    if (statusMutationTimer !== undefined) window.clearTimeout(statusMutationTimer);
-    statusMutationTimer = undefined;
-    lastReportedStatusSignature = undefined;
     reportStatus();
     statusInterval = window.setInterval(reportStatus, timing('statusIntervalMs', 10_000));
-    observeProviderStatus();
     observeResponses();
   }
 
@@ -544,7 +536,7 @@ class InactiveSendOperationError extends Error {
     return false;
   }
 
-  function reportStatus(force = true) {
+  function reportStatus() {
     if (!adapter) {
       bridge.emit({ v: 1, action: 'STATUS_REPORT', payload: { dom: 'unknown', bootId: bridge.bootId } });
       return;
@@ -568,46 +560,11 @@ class InactiveSendOperationError extends Error {
     } else if (adapter.provider === 'gemini' && location.hostname === 'gemini.google.com') {
       login = 'blocked';
     }
-    const thinking = isGenerating();
-    const signature = `${login}:${thinking}`;
-    if (!force && signature === lastReportedStatusSignature) return;
-    lastReportedStatusSignature = signature;
     bridge.emit({
       v: 1,
       action: 'STATUS_REPORT',
       provider: adapter.provider,
-      payload: { dom: 'ready', login, thinking, bootId: bridge.bootId },
-    });
-  }
-
-  function scheduleStatusReport() {
-    if (!adapter || statusMutationTimer !== undefined) return;
-    statusMutationTimer = window.setTimeout(() => {
-      statusMutationTimer = undefined;
-      reportStatus(false);
-    }, 250);
-  }
-
-  function observeProviderStatus() {
-    if (statusObserver) return;
-    const body = document.body;
-    if (!body) {
-      if (!statusObserverPending) {
-        statusObserverPending = true;
-        document.addEventListener('DOMContentLoaded', () => {
-          statusObserverPending = false;
-          observeProviderStatus();
-        }, { once: true });
-      }
-      return;
-    }
-    statusObserver = new MutationObserver(scheduleStatusReport);
-    statusObserver.observe(body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-      attributeFilter: ['aria-label', 'class', 'data-testid', 'disabled', 'hidden', 'inert', 'style'],
+      payload: { dom: 'ready', login, thinking: isGenerating(), bootId: bridge.bootId },
     });
   }
 
@@ -1189,14 +1146,6 @@ class InactiveSendOperationError extends Error {
       if (!inserted) throw new InputInjectionError('execCommand insertText returned false');
       el.dispatchEvent(new Event('input', { bubbles: true }));
       assertCanMutate();
-      if (!composerTextMatches(el, text)) {
-        el.replaceChildren();
-        const paragraph = document.createElement('p');
-        paragraph.textContent = text;
-        el.appendChild(paragraph);
-        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
-        assertCanMutate();
-      }
     }
   }
 
@@ -1206,11 +1155,13 @@ class InactiveSendOperationError extends Error {
     tryFocus(editor, 'prosemirror editor');
     assertCanMutate();
 
-    // Grok currently serves both ProseMirror and native textarea composer cohorts. The adapter's
-    // frozen seed still names the ProseMirror strategy, so route a live textarea through React's
-    // native value setter instead of trying to paste/replace DOM children inside it.
-    if (el instanceof HTMLTextAreaElement) {
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+    // Some rich-editor adapters also serve native input/textarea composer cohorts. Route those
+    // through the native value setter and emit the metadata their controlled state needs.
+    if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
+      const inputPrototype = el instanceof HTMLTextAreaElement
+        ? window.HTMLTextAreaElement.prototype
+        : window.HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(inputPrototype, 'value')?.set;
       assertCanMutate();
       if (setter) setter.call(el, text);
       else el.value = text;

@@ -32,7 +32,6 @@ const CHALLENGE_SIGNALS_JSON: &str = include_str!(concat!(
 const PROVIDER_BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows";
 const NEW_SESSION_READY_TIMEOUT_SECS: u64 = 30;
 const NEW_SESSION_READY_POLL_MS: u64 = 150;
-const GROK_NAVIGATION_RESERVATION_WAIT_SECS: u64 = 3;
 const GROK_POPUP_RECOVERY_DELAY_MS: u64 = 500;
 const GROK_EXTERNAL_AUTH_RETURN_DELAY_MS: u64 = 1_000;
 const GROK_NAVIGATION_START_LEASE_MS: u64 = 15_000;
@@ -328,26 +327,6 @@ fn prepare_grok_navigation(provider: &str) -> Result<u64, String> {
         .map_err(|_| "provider state poisoned".to_string())?;
     prepare_grok_navigation_locked(&mut guard, provider)
         .ok_or_else(|| format!("provider navigation is already in progress: {provider}"))
-}
-
-async fn prepare_grok_navigation_for_new_session(provider: &str) -> Result<u64, String> {
-    let deadline =
-        tokio::time::Instant::now() + Duration::from_secs(GROK_NAVIGATION_RESERVATION_WAIT_SECS);
-    loop {
-        match prepare_grok_navigation(provider) {
-            Ok(epoch) => return Ok(epoch),
-            Err(error)
-                if provider == "grok"
-                    && error == "provider navigation is already in progress: grok" =>
-            {
-                if tokio::time::Instant::now() >= deadline {
-                    return Err(error);
-                }
-                tokio::time::sleep(Duration::from_millis(NEW_SESSION_READY_POLL_MS)).await;
-            }
-            Err(error) => return Err(error),
-        }
-    }
 }
 
 fn prepare_grok_navigation_locked(guard: &mut ProviderRuntime, provider: &str) -> Option<u64> {
@@ -764,29 +743,6 @@ fn current_grok_document_epoch(provider: &str) -> u64 {
         .unwrap_or_default()
 }
 
-fn grok_title_signal_epoch(current_epoch: u64, pending_epoch: Option<u64>) -> u64 {
-    pending_epoch.unwrap_or_else(|| current_epoch.max(1))
-}
-
-fn observed_grok_title_epoch(provider: &str) -> u64 {
-    runtime()
-        .lock()
-        .ok()
-        .map(|guard| {
-            let current_epoch = guard
-                .grok_document_epoch
-                .get(provider)
-                .copied()
-                .unwrap_or_default();
-            let pending_epoch = guard
-                .grok_pending_navigation
-                .get(provider)
-                .map(|pending| pending.epoch);
-            grok_title_signal_epoch(current_epoch, pending_epoch)
-        })
-        .unwrap_or_default()
-}
-
 fn set_grok_app_title_signal(provider: &str, observed_epoch: u64, active: bool) {
     if provider != "grok" {
         return;
@@ -1184,9 +1140,7 @@ pub async fn provider_open(
         .background_throttling(BackgroundThrottlingPolicy::Disabled)
         .additional_browser_args(PROVIDER_BROWSER_ARGS)
         .on_document_title_changed(move |webview, title| {
-            // Tauri may deliver the title callback before PageLoadEvent::Started. Associate an
-            // early title with the pending document so the later page-finished retry can use it.
-            let document_epoch = observed_grok_title_epoch(&title_provider);
+            let document_epoch = current_grok_document_epoch(&title_provider);
             handle_provider_document_title(&title_app, &title_provider, &title);
             let Some(title_signal) = webview
                 .url()
@@ -1708,7 +1662,7 @@ pub async fn provider_new_session(
     let adapter = adapters::get_adapter(&provider)?;
     let app_url = tauri::Url::parse(&adapter.urls.app)
         .map_err(|error| format!("invalid provider app URL: {error}"))?;
-    let prepared_epoch = prepare_grok_navigation_for_new_session(&provider).await?;
+    let prepared_epoch = prepare_grok_navigation(&provider)?;
     if let Err(error) = begin_session_reset(&app, &provider) {
         cancel_grok_navigation(&provider, prepared_epoch);
         return Err(error);
@@ -1729,10 +1683,22 @@ pub async fn provider_new_session(
     let deadline =
         tokio::time::Instant::now() + Duration::from_secs(NEW_SESSION_READY_TIMEOUT_SECS);
     while tokio::time::Instant::now() < deadline {
-        // The bridge accepts only a fresh boot ID and reports ready DOM state; checking it again
-        // through a separate eval callback makes readiness depend on an unrelated transport.
-        if session_reset_ready_boot(&provider).is_some() {
-            return Ok(());
+        if let Some(status_boot) = session_reset_ready_boot(&provider) {
+            let expected_boot =
+                serde_json::to_string(&status_boot).map_err(|error| error.to_string())?;
+            let matches_current_document = eval_provider_with_callback(
+                &app,
+                &provider,
+                &format!(
+                    "Boolean(window.__MAC_BRIDGE__ && window.__MAC_BRIDGE__.bootId === {expected_boot})"
+                ),
+            )
+            .await
+            .ok()
+            .is_some_and(|raw| eval_callback_reports_true(&raw));
+            if matches_current_document {
+                return Ok(());
+            }
         }
         tokio::time::sleep(Duration::from_millis(NEW_SESSION_READY_POLL_MS)).await;
     }
@@ -2273,6 +2239,18 @@ fn fresh_session_boot(previous_boot: Option<&str>, incoming_boot: Option<&str>) 
     incoming_boot.is_some_and(|incoming| previous_boot != Some(incoming))
 }
 
+fn eval_callback_reports_true(raw: &str) -> bool {
+    eval_callback_boolean(raw) == Some(true)
+}
+
+fn eval_callback_boolean(raw: &str) -> Option<bool> {
+    match serde_json::from_str::<serde_json::Value>(raw) {
+        Ok(serde_json::Value::Bool(value)) => Some(value),
+        Ok(serde_json::Value::String(value)) => serde_json::from_str::<bool>(&value).ok(),
+        _ => None,
+    }
+}
+
 fn session_reset_ready_boot(provider: &str) -> Option<String> {
     runtime().lock().ok().and_then(|guard| {
         if guard.pending_session_boot.contains_key(provider)
@@ -2422,21 +2400,20 @@ mod tests {
         accept_status_for_session_reset, adopt_grok_bridge_boot, bridge_resets_on_boot_rotation,
         cancel_grok_navigation, cancel_grok_popup_recovery, cancel_session_reset,
         challenge_auxiliary_navigation_allowed, claim_grok_popup_recovery, confirm_grok_page_load,
-        decide_new_window_action, delayed_grok_bridge_script, expire_grok_navigation_start_lease,
-        fresh_session_boot, gemini_sorry_navigation_active, generic_staleness_dispatch_allowed,
-        grok_app_title_ready, grok_auth_popup_may_complete_login, grok_bridge_drive_allowed,
-        grok_bridge_host_action, grok_bridge_install_ready, grok_bridge_result_is_current,
-        grok_challenge_title_active, grok_document_title_signal,
-        grok_external_auth_handoff_needs_app_return, grok_external_auth_return_is_current,
-        grok_popup_recovery_claim_is_current, grok_popup_recovery_needed, grok_reconnect_allowed,
-        grok_stale_reason, grok_title_signal_epoch, parse_grok_bridge_drive_outcome,
-        physical_bounds, popup_initial_title, prepare_grok_external_auth_return,
-        prepare_grok_navigation, prepare_grok_navigation_for_new_session,
-        prepare_grok_popup_recovery, provider_document_allows_generic_eval,
-        provider_show_should_focus, provider_state_allows_control_eval,
-        provider_uses_document_start_bridge, provider_uses_permission_shim,
-        record_grok_bridge_challenge, reset_state_for_page_load, retire_grok_document, runtime,
-        session_reset_ready_boot, should_drive_grok_bridge,
+        decide_new_window_action, delayed_grok_bridge_script, eval_callback_reports_true,
+        expire_grok_navigation_start_lease, fresh_session_boot, gemini_sorry_navigation_active,
+        generic_staleness_dispatch_allowed, grok_app_title_ready,
+        grok_auth_popup_may_complete_login, grok_bridge_drive_allowed, grok_bridge_host_action,
+        grok_bridge_install_ready, grok_bridge_result_is_current, grok_challenge_title_active,
+        grok_document_title_signal, grok_external_auth_handoff_needs_app_return,
+        grok_external_auth_return_is_current, grok_popup_recovery_claim_is_current,
+        grok_popup_recovery_needed, grok_reconnect_allowed, grok_stale_reason,
+        parse_grok_bridge_drive_outcome, physical_bounds, popup_initial_title,
+        prepare_grok_external_auth_return, prepare_grok_navigation, prepare_grok_popup_recovery,
+        provider_document_allows_generic_eval, provider_show_should_focus,
+        provider_state_allows_control_eval, provider_uses_document_start_bridge,
+        provider_uses_permission_shim, record_grok_bridge_challenge, reset_state_for_page_load,
+        retire_grok_document, runtime, should_drive_grok_bridge,
         should_drive_grok_bridge_from_background, should_reset_bridge_on_boot_rotation,
         staleness_action, state_with, Bounds, GrokBridgeDriveOutcome, GrokBridgeDriveResult,
         GrokBridgeHostAction, GrokDocumentTitleSignal, GrokNavigationOwner, NewWindowAction,
@@ -2512,13 +2489,6 @@ mod tests {
         assert!(challenge_check < first_provider_write);
         serde_json::from_str::<serde_json::Value>(CHALLENGE_SIGNALS_JSON)
             .expect("shared challenge signals must remain valid JSON");
-    }
-
-    #[test]
-    fn grok_title_events_bind_to_the_pending_or_initial_document_epoch() {
-        assert_eq!(grok_title_signal_epoch(3, Some(4)), 4);
-        assert_eq!(grok_title_signal_epoch(0, None), 1);
-        assert_eq!(grok_title_signal_epoch(4, None), 4);
     }
 
     #[test]
@@ -3228,75 +3198,6 @@ mod tests {
     }
 
     #[test]
-    fn session_reset_finishes_from_a_fresh_ready_status() {
-        let provider = "test-session-reset-ready-status";
-        {
-            let mut guard = runtime().lock().expect("provider runtime lock");
-            guard.status_boot.insert(provider.into(), "boot-old".into());
-            guard
-                .pending_session_boot
-                .insert(provider.into(), Some("boot-old".into()));
-            guard.states.insert(
-                provider.into(),
-                state_with(provider, "loaded", "unknown", "logged_in", false),
-            );
-        }
-
-        assert!(session_reset_ready_boot(provider).is_none());
-        assert!(accept_status_for_session_reset(provider, Some("boot-new")));
-        {
-            let mut guard = runtime().lock().expect("provider runtime lock");
-            guard.states.insert(
-                provider.into(),
-                state_with(provider, "loaded", "ready", "logged_in", false),
-            );
-        }
-
-        assert_eq!(
-            session_reset_ready_boot(provider).as_deref(),
-            Some("boot-new")
-        );
-
-        let mut guard = runtime().lock().expect("provider runtime lock");
-        guard.states.remove(provider);
-        guard.status_boot.remove(provider);
-        guard.pending_session_boot.remove(provider);
-    }
-
-    #[tokio::test]
-    async fn session_reset_waits_for_an_in_flight_grok_navigation() {
-        let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
-        {
-            let mut guard = runtime().lock().expect("provider runtime lock");
-            guard.status_boot.remove("grok");
-            guard.grok_adopted_boot.remove("grok");
-            guard.grok_pending_navigation.remove("grok");
-            guard.grok_document_epoch.remove("grok");
-            guard.pending_session_boot.remove("grok");
-        }
-
-        let in_flight_epoch =
-            prepare_grok_navigation("grok").expect("first navigation reservation");
-        let reset = tokio::spawn(prepare_grok_navigation_for_new_session("grok"));
-        tokio::time::sleep(std::time::Duration::from_millis(10)).await;
-        assert_eq!(confirm_grok_page_load("grok"), in_flight_epoch);
-
-        let reset_epoch = reset
-            .await
-            .expect("session reset task should finish")
-            .expect("session reset should acquire navigation after the current load starts");
-        assert!(reset_epoch > in_flight_epoch);
-        cancel_grok_navigation("grok", reset_epoch);
-
-        let mut guard = runtime().lock().expect("provider runtime lock");
-        guard.status_boot.remove("grok");
-        guard.grok_adopted_boot.remove("grok");
-        guard.grok_pending_navigation.remove("grok");
-        guard.grok_document_epoch.remove("grok");
-        guard.pending_session_boot.remove("grok");
-    }
-
-    #[test]
     fn grok_navigation_rejects_late_status_from_the_previous_document_boot() {
         let _test_guard = GROK_RUNTIME_TEST_LOCK.lock().expect("Grok test lock");
         let provider = "grok";
@@ -3586,6 +3487,15 @@ mod tests {
         guard.grok_pending_navigation.remove(provider);
         guard.last_push_ms.remove(provider);
         guard.stale_check_sent.remove(provider);
+    }
+
+    #[test]
+    fn session_reset_parses_native_and_wrapped_eval_booleans() {
+        assert!(eval_callback_reports_true("true"));
+        assert!(eval_callback_reports_true(r#""true""#));
+        assert!(!eval_callback_reports_true("false"));
+        assert!(!eval_callback_reports_true(r#""false""#));
+        assert!(!eval_callback_reports_true("null"));
     }
 
     #[test]

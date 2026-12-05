@@ -1,24 +1,10 @@
-# DevForge
+# MultiAIChat-LongLou
 
-**Tri thức là tài sản chung của nhân loại.**
+**English** · Tiếng Việt (switch in Settings)
 
-DevForge là nền tảng phát triển phần mềm tích hợp trí tuệ nhân tạo, kết hợp nhiều mô hình AI, công cụ kỹ thuật, tác tử và quy trình tự động hóa.
+Ask once. Let the AI services you enable answer, review, challenge, and refine one another. The catalog includes Meta AI, ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Microsoft Copilot, Kimi, Perplexity, Google AI Studio, and NotebookLM. Meta AI is enabled by default and Claude is the default standby. MultiAIChat-LongLou is a Tauri 2 workflow hub, not a row of unrelated chat windows.
 
-Nền tảng tập trung vào học tập, nghiên cứu công nghệ, phân tích mã nguồn, xây dựng ứng dụng và phát triển phần mềm mã nguồn mở. Kiến trúc định hướng theo mô-đun, có khả năng mở rộng và hạn chế phụ thuộc vào một nhà cung cấp AI.
-
-## Các nhóm năng lực
-
-- **Multi-AI Chat:** Trao đổi, tranh biện, tham vấn, hỗ trợ lập trình và phát triển ý tưởng với nhiều mô hình AI.
-- **Developer Workflows:** Quy trình chuyên biệt kết hợp AI và công cụ để thực hiện tác vụ phát triển phần mềm. *Website UI Clone* là workflow đề xuất, chưa được tích hợp.
-- **Software Building:** Định hướng mở rộng cho phân tích, thiết kế, xây dựng, kiểm thử và hoàn thiện ứng dụng.
-
-**Nền tảng kỹ thuật hiện tại:** ứng dụng desktop Tauri 2, giao diện React/TypeScript, backend Rust; các nhà cung cấp AI được hiển thị trong WebView riêng và được điều phối qua adapter/workflow.
-
-**Ngôn ngữ giao diện:** English · Tiếng Việt (có thể chuyển trong Settings).
-
-> **Lưu ý về phạm vi đổi tên:** DevForge là tên và định vị sản phẩm được thống nhất. Project ID, đường dẫn thư mục, tên package và nhãn trong giao diện chưa được đổi trong thay đổi tài liệu này.
-
-> **Factory project:** This V2 copy is managed at `projects/multi-ai-chat-desktop-v2/` (Project ID `multi-ai-chat-desktop-v2`). Its source lineage is the original project at `projects/Du-an-mau/` (Project ID `multi-ai-chat-desktop`). See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
+> **Factory project:** This source is managed at `projects/multi-ai-chat-desktop/`. See [project state](PROJECT_STATE.md) and [agent context](AI_CONTEXT.md).
 
 [**Visit the official website →**](https://ted-h-com.github.io/multi-ai-chat-desktop/) · [Download v1.9.8](https://github.com/TED-H-com/multi-ai-chat-desktop/releases/tag/v1.9.8) · [All releases](https://github.com/TED-H-com/multi-ai-chat-desktop/releases) · MIT · no API keys · no analytics
 
@@ -189,6 +175,8 @@ pnpm install --frozen-lockfile
 pnpm verify
 pnpm tauri dev
 ```
+
+This project is a subdirectory of the upstream monorepo, so a plain `git pull` cannot update it independently. Run `pnpm pull:upstream` to sync this project from the upstream `main` branch. Local-only files are kept; files changed locally are skipped and reported for manual merging.
 
 Useful lifecycle checks:
 

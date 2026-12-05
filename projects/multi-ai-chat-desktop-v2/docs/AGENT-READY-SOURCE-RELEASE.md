@@ -4,9 +4,9 @@
 > Machine-readable source of truth: [`agent-release.json`](../agent-release.json)<br>
 > Schema: [`agent-release.schema.json`](../agent-release.schema.json)
 
-This document defines a conservative interface through which a local coding agent can audit, launch, verify, inspect, and stop the MultiAIChat source app. It is a source-development lane, not a replacement for normal release artifacts.
+This document defines a conservative interface through which a local coding agent can audit, launch, verify, inspect, and stop the MultiAIChat-LongLou source app. It is a source-development lane, not a replacement for normal release artifacts.
 
-本文件定義一套保守、可驗證的介面，讓本機 coding agent 能審計、啟動、確認、檢查與停止 MultiAIChat 原始碼版。這是「原始碼開發通道」，不是一般安裝版本的替代品。
+本文件定義一套保守、可驗證的介面，讓本機 coding agent 能審計、啟動、確認、檢查與停止 MultiAIChat-LongLou 原始碼版。這是「原始碼開發通道」，不是一般安裝版本的替代品。
 
 ## Two Distribution Lanes
 

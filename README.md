@@ -14,8 +14,7 @@ MultiAiChat là workbench thuộc Software Factory, không phải toàn bộ Dev
 
 - [Software Factory](projects/software-factory/README.md) — nghiên cứu, phân tích, tái tạo và phát triển phần mềm; gồm MultiAiChat và Telegram Auto Backup.
 - [Open Science](projects/open-science/README.md) — định hướng thư viện và quy trình nghiên cứu khoa học mở; hiện ở giai đoạn định hướng.
-- [DevOps](docs/operations/README.md) — tài liệu và hoạt động DevOps của hệ sinh thái.
-- [Release](Release/README.md) — danh mục tập trung các bản phát hành phần mềm, độc lập với DevOps.
+- [Release](Release/README.md) — danh mục tập trung các bản phát hành phần mềm, độc lập với quy trình DevOps.
 - [Favorites](Favorites/README.md) — danh mục mã nguồn mở đã sử dụng hoặc tham khảo.
 - [Định hướng hệ sinh thái](docs/ecosystem-direction.md) — lộ trình phát triển độc lập và kết nối hai phân hệ.
 

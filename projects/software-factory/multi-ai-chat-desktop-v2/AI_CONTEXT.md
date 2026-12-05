@@ -1,10 +1,10 @@
-# AI Context — MultiAIChat
+# AI Context — MultiAiChat
 
 **Phạm vi:** ràng buộc kỹ thuật và bảo mật riêng cho project. Hướng workflow chung nằm tại [Product Development Workflow](../../docs/product-development-workflow.md); bối cảnh repository tại [Factory AI Context](../../AI_CONTEXT.md).
 
 ## 1. Định danh và kiến trúc hiện có
 
-MultiAIChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
+MultiAiChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript và backend Rust. Các provider AI được hiển thị trong WebView riêng; adapter và workflow điều phối việc gửi prompt, thu nhận phản hồi và tổng hợp.
 
 | Thành phần | Vị trí chuẩn | Trách nhiệm |
 |---|---|---|
@@ -16,7 +16,7 @@ MultiAIChat là ứng dụng desktop Tauri 2 với giao diện React/TypeScript 
 
 ## 2. Hướng phát triển
 
-Giữ MultiAIChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
+Giữ MultiAiChat hiện tại làm công cụ chính. Phát triển tiếp khả năng nhập yêu cầu, chọn AI, giao nhiệm vụ riêng, thu thập phản hồi, tổng hợp tài liệu/artefact và bàn giao dự án sang local folder/GitHub để mở trong IntelliJ IDEA hoặc VS Code.
 
 Không thay thế AI WebView/providers bằng API model mới; không tạo Builder, Factory Orchestrator hoặc IDE riêng. Tận dụng AI coding assistant có sẵn trong IDE cho phần triển khai code.
 

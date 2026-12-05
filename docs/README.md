@@ -19,7 +19,6 @@ Tài liệu cấp kho mã nguồn về định hướng, quy trình, kiến trú
 ## Nghiên cứu kỹ thuật
 - [Tự động hóa trình duyệt và thu thập dữ liệu web](research/browser-automation-and-web-capture.md)
 - [Bức tranh công cụ](research/tooling-landscape.md)
-- [Bộ kết nối AI dùng chung](research/ai-coordination/tier-2-universal-ai-connectors.md)
 - [Đánh giá AI Roundtable và OpenTeam](research/audits/ai-roundtable-requirements-and-openteam-audit.md)
 - [Thử nghiệm mẫu gửi tin nhắn theo lịch](research/ai-coordination/scheduled-message-phase2-poc.md)
 - [Thử nghiệm mẫu gửi thông điệp bằng chứng SRC theo lịch](research/ai-coordination/scheduled-src-evidence-message-poc.md)

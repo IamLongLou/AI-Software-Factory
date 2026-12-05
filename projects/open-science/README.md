@@ -19,14 +19,6 @@ Xây dựng một thư viện nghiên cứu mở, ưu tiên tài liệu miễn p
 7. **Không gian nghiên cứu (Research Workspace):** tổ chức bộ sưu tập, ghi chú và bảng đối chiếu bằng chứng.
 8. **Nghiên cứu có AI hỗ trợ (AI Research):** chỉ xem xét sau khi nền tảng dữ liệu và trích dẫn đã ổn định.
 
-## Nguyên tắc dữ liệu và quyền sử dụng
-
-- Mục tiêu sản phẩm là cho phép người dùng truy cập miễn phí; điều đó không có nghĩa mọi nội dung trên Internet đều được phép sao chép.
-- Ưu tiên giấy phép CC0, CC-BY, phạm vi công cộng (public domain) và các giấy phép cho phép hành vi sử dụng dự kiến.
-- Với tài liệu chỉ được phép đọc tại nguồn, chỉ lưu thông tin mô tả và liên kết; không tự ý tải hoặc phân phối lại toàn văn.
-- Không vượt tường phí (paywall), cơ chế đăng nhập, giới hạn tần suất truy cập (rate limit) hoặc biện pháp kiểm soát truy cập.
-- Mỗi tài liệu phải giữ mã định danh, nguồn gốc, trạng thái giấy phép/quyền truy cập và liên kết đến nguồn ban đầu.
-- Tách thông tin mô tả (metadata), nội dung toàn văn (full text) và dữ liệu trích xuất thành các lớp riêng biệt.
 
 ## Các nguồn cần đánh giá
 

@@ -32,7 +32,7 @@ Trong Claude Code, `/launch-multi-ai-chat` chạy cùng quy trình và bổ sung
 
 ### Dùng bản cài đặt
 
-Tải bản phù hợp từ [GitHub Releases](https://github.com/IamLongLou/Dev_Forge-/releases/tag/multi-ai-chat-desktop-v1.9.9-beta.2): Windows `x64-setup.exe`, macOS `.dmg`, hoặc Linux `.AppImage`.
+Ứng viên `v1.9.9-beta.2` hiện là Draft Release, chưa tải công khai được. Sau khi maintainer kiểm tra và publish, tải Windows `x64-setup.exe`, macOS `.dmg`, hoặc Linux `.AppImage` từ [GitHub Releases](https://github.com/IamLongLou/Dev_Forge-/releases).
 
 ## Cập nhật
 

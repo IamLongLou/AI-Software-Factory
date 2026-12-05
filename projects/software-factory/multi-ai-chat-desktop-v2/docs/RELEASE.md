@@ -27,18 +27,13 @@ match `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml`. C
 builds Tauri updater artifacts for Windows NSIS, macOS DMG, and Linux AppImage, then creates a draft
 Release with `latest.json`. It does not publish automatically.
 
-The current public-testing candidate is `1.9.9-beta.2`. To build it, a maintainer pushes the matching tag:
-
-```sh
-git tag -a multi-ai-chat-desktop-v1.9.9-beta.2 -m "MultiAIChat Desktop v1.9.9-beta.2"
-git push origin multi-ai-chat-desktop-v1.9.9-beta.2
-```
+The public-testing candidate `1.9.9-beta.2` has been built as a Draft Release, including Windows, Apple Silicon macOS, and Linux signed updater artifacts. It is not available to testers until a maintainer reviews and publishes the draft. The first updater-enabled build must be installed manually; subsequent published builds can update it.
 
 ## What CI Produces
 
 - Windows: NSIS setup `.exe` and signed updater bundle.
 - Linux: `.AppImage`.
-- macOS: ad-hoc-signed `.dmg`; CI mounts it and strictly verifies the embedded `.app` signature.
+- macOS: ad-hoc-signed `.dmg` plus `.app.tar.gz` and `.sig` updater artifacts; CI mounts the DMG and strictly verifies the embedded `.app` signature.
 
 The Tauri updater prompts installed users at startup and installs only packages signed by the configured updater key. Portable Windows builds, if produced separately, remain manual-update only. A Draft Release is not visible to the updater; publish the release after reviewing the artifacts. The release-published workflow copies its `latest.json` to the dedicated per-project manifest release.
 

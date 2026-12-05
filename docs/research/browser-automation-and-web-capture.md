@@ -2,7 +2,7 @@
 
 **Ngày kiểm tra:** 2026-12-05  
 **Phạm vi:** Ui.Vision RPA và PrprprWarp; khảo sát giao diện website bằng trình duyệt trên Windows.  
-**Trạng thái:** Nghiên cứu nguồn công khai; chưa có benchmark thực tế trên SciSpace và chưa phê duyệt tích hợp vào MultiAiChat@LongLou.
+**Trạng thái:** Nghiên cứu nguồn công khai; chưa có benchmark thực tế trên SciSpace và chưa phê duyệt tích hợp vào MultiAiChat.
 
 ## Kết luận nhanh
 

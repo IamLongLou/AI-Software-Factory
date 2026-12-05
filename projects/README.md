@@ -8,6 +8,6 @@ DevForge tổ chức sản phẩm theo phân hệ. Mỗi phân hệ có mục ti
 
 ## Lưu ý source MultiAiChat
 
-Hiện có hai bản source MultiAiChat gần nhau tại `Du-an-mau/` và `software-factory/multi-ai-chat-desktop-v2/`. Chúng không được coi là hai sản phẩm riêng. Chưa di chuyển/xóa bản nào trong bước tổ chức tài liệu; cần đối chiếu và chọn bản chuẩn trước khi thực hiện migration sang thư mục phân hệ Software Factory.
+Hai project hiện tại đã nằm trong `software-factory/`: MultiAiChat@LongLou và Telegram Auto Backup. Bản import MultiAiChat cũ được giữ tại `software-factory/multi-ai-chat-legacy-import/` để đối chiếu, không được xem là sản phẩm thứ ba. Source chưa bị hợp nhất hoặc xóa.
 
 Xem [định hướng hệ sinh thái](../docs/ecosystem-direction.md).

@@ -5,6 +5,8 @@ DevForge là hệ sinh thái gồm hai phân hệ có thể hoạt động độ
 - **Software Factory:** nghiên cứu, phân tích, tái tạo và phát triển phần mềm. MultiAiChat và Telegram Auto Backup thuộc phân hệ này.
 - **Open Science:** khám phá, tiếp cận, tổ chức và trích dẫn tri thức khoa học mở. Hiện có tài liệu định hướng; chưa xác minh sản phẩm đã triển khai.
 
+**Favorites** là danh mục độc lập ở thư mục gốc, lưu các dự án mã nguồn mở đã sử dụng hoặc tham khảo; không phải phân hệ sản phẩm của DevForge.
+
 Thông điệp chung: **Tri thức là tài sản chung của nhân loại.**
 
 ## Quy trình Software Factory
@@ -15,6 +17,7 @@ MultiAiChat là workbench hiện có, không phải toàn bộ DevForge. DevForg
 
 ## Cấu trúc kho mã nguồn
 
+- `Favorites/`: danh mục mã nguồn mở tham khảo.
 - `projects/software-factory/`: các sản phẩm thuộc Software Factory.
 - `projects/open-science/`: tài liệu và sản phẩm thuộc Open Science.
 - `docs/`: định hướng, quy trình, nghiên cứu và trạng thái chung.

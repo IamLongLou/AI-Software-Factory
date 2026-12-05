@@ -101,7 +101,7 @@ Phases are a roadmap, not delivery commitments or current implementation status.
 ## Current repository mapping
 
 - Repository-level direction and ecosystem documentation: `docs/`.
-- Software Factory's current MultiAIChat source: `projects/multi-ai-chat-desktop-v2/` (current maintained candidate; verify before any source migration).
+- Software Factory's current MultiAIChat source: `projects/software-factory/multi-ai-chat-desktop-v2/` (current maintained candidate; verify before any source migration).
 - Earlier imported copy: `projects/Du-an-mau/` (contains differences, including project-specific theme assets; do not delete or overwrite until reconciled).
 - Open Science: roadmap and source policy are documented here; implementation has not started.
-- Other independent projects remain separate until explicitly assigned to a subsystem.
+- Telegram Auto Backup is also placed under `projects/software-factory/telegram-auto-backup/`. The older duplicate MultiAiChat import at `projects/Du-an-mau/` remains pending reconciliation; it is not a separate product.

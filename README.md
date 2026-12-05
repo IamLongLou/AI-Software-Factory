@@ -1,6 +1,6 @@
-# AI Software Factory
+# DevForge
 
-**AI Software Factory là repository định hướng và lưu trữ các dự án; DevForge là nền tảng phát triển phần mềm tích hợp AI đang được phát triển trong repository.**
+**DevForge là hệ sinh thái gồm các phân hệ Software Factory và Open Science, phát triển độc lập nhưng có khả năng liên kết.**
 
 ## Hướng phát triển hiện tại
 
@@ -30,11 +30,15 @@ Chi tiết: [Multi-AI Product Development Workflow](docs/product-development-wor
 | `docs/architecture/system-wide-network-privacy.md` | Định hướng VPN toàn hệ thống, Network Privacy Manager và ranh giới bảo vệ mạng |
 | `docs/operations/` | Chỉ dẫn vận hành còn hiệu lực và danh mục dự án |
 
-## Project hiện có
+## Các phân hệ
 
-- [MultiAiChat@LongLou](projects/Du-an-mau/README.md) — ứng dụng desktop Tauri 2, React/TypeScript, Rust; các AI provider được tích hợp qua WebView.
-- [MultiAIChat Desktop V2](projects/multi-ai-chat-desktop-v2/README.md) — bản V2 riêng, gồm source ứng dụng và tài liệu kỹ thuật của dự án.
-- Các project khác được giữ nguyên trong `projects/`; xem [Projects Index](docs/operations/projects-index.md).
+- [Software Factory](projects/software-factory/README.md) — nghiên cứu, phân tích, tái tạo và phát triển phần mềm; **MultiAiChat@LongLou** là sản phẩm hiện có thuộc phân hệ này.
+- [Open Science](projects/open-science/README.md) — định hướng thư viện và workflow nghiên cứu khoa học mở; hiện ở giai đoạn định hướng, chưa có implementation được xác minh.
+- [Định hướng hệ sinh thái](docs/ecosystem-direction.md) — lộ trình phát triển độc lập và kết nối hai phân hệ.
+
+Hai project hiện tại đã được đặt dưới `projects/software-factory/`: MultiAiChat@LongLou và Telegram Auto Backup. Bản import MultiAiChat cũ được giữ riêng tại `projects/software-factory/multi-ai-chat-legacy-import/` để đối chiếu; chưa xóa hay hợp nhất source.
+
+Các phân hệ và project được liệt kê tại [Projects Index](docs/operations/projects-index.md).
 
 ## Nguyên tắc thay đổi
 

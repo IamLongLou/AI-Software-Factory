@@ -1,7 +1,7 @@
 # Factory State
 
 **Cập nhật:** 2026-12-04  
-**Hướng hiện hành:** MultiAiChat@LongLou là trung tâm điều phối quá trình phát triển sản phẩm bằng nhiều AI. VPN full-tunnel cấp Windows được chọn làm định hướng bảo vệ đường truyền dùng chung cho workflow local; Proton VPN Free là ứng viên khuyến nghị, còn Network Privacy Manager chưa triển khai.
+**Hướng hiện hành:** DevForge phát triển theo hai phân hệ: Software Factory và Open Science. MultiAiChat@LongLou thuộc Software Factory; Open Science đang ở giai đoạn định hướng. VPN full-tunnel cấp Windows được chọn làm định hướng bảo vệ đường truyền dùng chung cho workflow local; Proton VPN Free là ứng viên khuyến nghị, còn Network Privacy Manager chưa triển khai.
 
 ## Baseline
 
@@ -10,6 +10,12 @@ Workflow hiện hành:
 `User Input → AI Selection & Task Assignment → Multi-AI Execution → Response Collection → Consolidation → Document/Artifact Output → Local/GitHub Handoff → IDE Development → Build/Run/Test → Feedback Loop`
 
 Chi tiết: [Product Development Workflow](../product-development-workflow.md) · [System-wide Network Privacy](../architecture/system-wide-network-privacy.md).
+
+## Phân hệ hiện tại
+
+- **Software Factory:** MultiAiChat@LongLou là sản phẩm hiện có. Repository đang có hai bản source gần nhau tại `projects/multi-ai-chat-desktop-v2/` và `projects/Du-an-mau/`; chưa hợp nhất.
+- **Open Science:** đã có định hướng tại `projects/open-science/README.md`; chưa có crawler, kho dữ liệu hoặc reader được xác minh.
+- **Tầm nhìn liên kết:** xem [Ecosystem Direction](../ecosystem-direction.md).
 
 ## Project hiện có
 

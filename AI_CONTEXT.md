@@ -1,10 +1,10 @@
 # AI_CONTEXT.md — Repository Context
 
-Repository `IamLongLou/AI-Software-Factory` là nơi lưu tài liệu định hướng và nhiều project. Repository hiện ở chế độ Public; mọi nội dung commit phải được xem là công khai.
+Repository `IamLongLou/Dev_Forge-` là nơi lưu tài liệu định hướng và nhiều project. Repository hiện ở chế độ Public; mọi nội dung commit phải được xem là công khai.
 
 ## Hướng sản phẩm hiện tại
 
-**DevForge là định hướng sản phẩm: nền tảng phát triển phần mềm tích hợp AI, với thông điệp “Tri thức là tài sản chung của nhân loại”.** Multi-AI Chat là codebase/phân hệ nền tảng hiện có; các nhóm năng lực định hướng gồm Multi-AI Chat, Developer Workflows và Software Building. Workflow phối hợp AI hiện hành nằm tại [docs/product-development-workflow.md](docs/product-development-workflow.md).
+**DevForge là hệ sinh thái gồm các phân hệ độc lập nhưng có thể liên kết: Software Factory và Open Science.** Software Factory tập trung nghiên cứu, phân tích, tái tạo và phát triển phần mềm; MultiAiChat@LongLou là sản phẩm hiện có thuộc phân hệ này. Open Science tập trung khám phá, tiếp cận, tổ chức và trích dẫn tri thức khoa học mở; hiện là định hướng, chưa có implementation được xác minh. Thông điệp chung: “Tri thức là tài sản chung của nhân loại”. Xem [Ecosystem Direction](docs/ecosystem-direction.md). Workflow phối hợp AI hiện hành nằm tại [docs/product-development-workflow.md](docs/product-development-workflow.md).
 
 Luồng hiện có: người dùng nhập yêu cầu → chọn các AI WebView/provider đã tích hợp → giao nhiệm vụ riêng → điều phối và thu thập phản hồi → tổng hợp/đối chiếu → tạo tài liệu và artefact → bàn giao vào local folder hoặc GitHub → mở bằng IntelliJ IDEA/VS Code → dùng AI assistant trong IDE để phát triển → build/run/test → đưa kết quả về DevForge để cải tiến. Đây là mô tả workflow hiện hành; không hàm ý mọi bước bàn giao và IDE đã được triển khai.
 

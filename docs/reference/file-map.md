@@ -8,6 +8,9 @@ Bản đồ điều hướng tài liệu cấp Factory. Mã nguồn và tài li�
 |---|---|
 | [README.md](../../README.md) | Giới thiệu DevForge và repository |
 | [AI_CONTEXT.md](../../AI_CONTEXT.md) | Bối cảnh, nguyên tắc làm việc và bảo toàn project |
+| [DevForge Ecosystem Direction](../ecosystem-direction.md) | Định hướng và lộ trình các phân hệ |
+| [Software Factory](../../projects/software-factory/README.md) | Phân hệ phát triển phần mềm |
+| [Open Science](../../projects/open-science/README.md) | Phân hệ nghiên cứu khoa học mở |
 | [Product Development Workflow](../product-development-workflow.md) | Workflow phát triển sản phẩm |
 | [Factory State](../operations/factory-state.md) | Trạng thái và mức độ xác minh |
 | [Projects Index](../operations/projects-index.md) | Danh mục project |

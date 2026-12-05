@@ -1,15 +1,13 @@
 # Projects
 
-Mỗi thư mục con là một project độc lập; source, dependency, build, task, tài liệu và state không đặt ở root hoặc trộn giữa các project.
+DevForge tổ chức sản phẩm theo phân hệ. Mỗi phân hệ có mục tiêu, lộ trình và tài liệu riêng; source, dependency, build, test và trạng thái của từng sản phẩm vẫn được quản lý độc lập.
 
-## Danh mục
-- [MultiAiChat@LongLou](Du-an-mau/README.md) — project gốc, ID `multi-ai-chat-desktop`; thư mục được đổi tên nhưng giữ source lineage.
-- [DevForge](multi-ai-chat-desktop-v2/README.md) — nền tảng phát triển phần mềm tích hợp AI; codebase V2 hiện tại, ID `multi-ai-chat-desktop-v2`.
-- [Telegram Auto Backup](telegram-auto-backup/README.md) — case study đầu tiên.
+## Phân hệ
+- [Software Factory](software-factory/README.md) — nghiên cứu và phát triển phần mềm; MultiAiChat@LongLou là sản phẩm hiện có.
+- [Open Science](open-science/README.md) — nền tảng nghiên cứu khoa học mở; hiện là định hướng.
 
-## Quy tắc
-- Project ID ổn định, chữ thường, dấu gạch ngang và được ghi trong `PROJECT_STATE.md`; thư mục thường theo `projects/<project-id>/`. Nếu thư mục được đổi tên, cập nhật danh mục và các liên kết liên quan; không suy ra ID từ tên thư mục.
-- Mỗi project tự quản lý README, AI_CONTEXT, PROJECT_STATE, source, docs, test và task board.
-- Policy/workflow dùng chung ở root và `docs/operations/ai-coordination/`; project chỉ giữ ràng buộc riêng và link tới rule chung.
-- Không đặt file riêng của project trực tiếp trong `projects/` hoặc root.
-- Xem [File Map](../docs/reference/file-map.md) để xác định nguồn chuẩn.
+## Lưu ý source MultiAiChat
+
+Hai project hiện tại đã nằm trong `software-factory/`: MultiAiChat@LongLou và Telegram Auto Backup. Bản import MultiAiChat cũ được giữ tại `software-factory/multi-ai-chat-legacy-import/` để đối chiếu, không được xem là sản phẩm thứ ba. Source chưa bị hợp nhất hoặc xóa.
+
+Xem [định hướng hệ sinh thái](../docs/ecosystem-direction.md).

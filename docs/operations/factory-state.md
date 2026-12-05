@@ -1,51 +1,50 @@
-# Factory State
+# Trạng thái DevForge
 
 **Cập nhật:** 2026-12-04  
-**Hướng hiện hành:** DevForge phát triển theo hai phân hệ: Software Factory và Open Science. MultiAiChat@LongLou thuộc Software Factory; Open Science đang ở giai đoạn định hướng. VPN full-tunnel cấp Windows được chọn làm định hướng bảo vệ đường truyền dùng chung cho workflow local; Proton VPN Free là ứng viên khuyến nghị, còn Network Privacy Manager chưa triển khai.
+**Định hướng hiện tại:** DevForge phát triển theo hai phân hệ Software Factory và Open Science. MultiAiChat@LongLou thuộc Software Factory; Open Science đang ở giai đoạn định hướng. VPN toàn tuyến (full-tunnel) ở cấp Windows được chọn làm định hướng bảo vệ đường truyền dùng chung cho các quy trình chạy trên máy người dùng. Proton VPN Free là lựa chọn được khuyến nghị ban đầu; Network Privacy Manager chưa được triển khai.
 
-## Baseline
+## Nền tảng hiện tại
 
-Workflow hiện hành:
+Quy trình làm việc đang hướng tới:
 
-`User Input → AI Selection & Task Assignment → Multi-AI Execution → Response Collection → Consolidation → Document/Artifact Output → Local/GitHub Handoff → IDE Development → Build/Run/Test → Feedback Loop`
+`Người dùng nhập yêu cầu → Chọn AI và giao nhiệm vụ → Các AI thực hiện → Thu thập phản hồi → Tổng hợp → Xuất tài liệu/sản phẩm → Bàn giao vào máy hoặc GitHub → Phát triển trong IDE → Biên dịch/Chạy/Kiểm thử → Tiếp nhận phản hồi`
 
-Chi tiết: [Product Development Workflow](../product-development-workflow.md) · [System-wide Network Privacy](../architecture/system-wide-network-privacy.md).
+Chi tiết: [Quy trình phát triển sản phẩm](../product-development-workflow.md) · [Bảo vệ quyền riêng tư mạng toàn hệ thống](../architecture/system-wide-network-privacy.md).
 
-## Phân hệ hiện tại
+## Các phân hệ hiện tại
 
-- **Software Factory:** MultiAiChat@LongLou là sản phẩm hiện có. Repository đang có hai bản source gần nhau tại `projects/multi-ai-chat-desktop-v2/` và `projects/Du-an-mau/`; chưa hợp nhất.
-- **Open Science:** đã có định hướng tại `projects/open-science/README.md`; chưa có crawler, kho dữ liệu hoặc reader được xác minh.
-- **Tầm nhìn liên kết:** xem [Ecosystem Direction](../ecosystem-direction.md).
+- **Software Factory:** MultiAiChat@LongLou là sản phẩm hiện có. Hai bản mã nguồn đang được giữ tại `projects/software-factory/multi-ai-chat-desktop-v2/` và `projects/software-factory/multi-ai-chat-legacy-import/`; chưa hợp nhất.
+- **Open Science:** đã có tài liệu định hướng tại `projects/open-science/README.md`; chưa xác minh có chương trình thu thập dữ liệu, kho tài liệu hoặc trình đọc.
+- **Tầm nhìn liên kết:** xem [Định hướng hệ sinh thái](../ecosystem-direction.md).
 
-## Project hiện có
+## Dự án hiện có
 
-- `multi-ai-chat-desktop`: source ứng dụng MultiAiChat@LongLou; giữ nguyên project và trạng thái riêng tại [PROJECT_STATE](../../projects/multi-ai-chat-desktop/PROJECT_STATE.md).
-- Các project khác: xem [Projects Index](projects-index.md). Không xóa hoặc di chuyển source code trong đợt thay đổi định hướng này.
+- MultiAiChat@LongLou và Telegram Auto Backup được liệt kê tại [Danh mục dự án](projects-index.md). Mỗi dự án tiếp tục giữ mã nguồn và trạng thái riêng.
 
 ## Trạng thái năng lực
 
 | Năng lực | Trạng thái |
 |---|---|
-| AI WebView/providers và workflow hiện có | Có trong project; xem project state |
-| Giao nhiệm vụ riêng cho từng AI | Năng lực cần thiết kế/bổ sung |
-| Thu thập phản hồi có traceability | Cần đánh giá và bổ sung |
-| Tổng hợp kết quả thành tài liệu | Cần thiết kế/bổ sung |
-| Xuất DOCX/Markdown/artefact | Cần xác minh implementation |
-| Universal Tool Connector (MCP/API/agent adapters) | Định hướng; cần khảo sát và PoC |
-| Execution Gateway | Ranh giới bảo mật bắt buộc; implementation/readiness cần đánh giá |
-| Local Agent / Windows / IntelliJ / CLI execution | Chưa bật; chặn bởi MEM-007 |
-| System-wide VPN direction | Đã chọn; dùng VPN full-tunnel độc lập ở cấp Windows; chưa tích hợp vào ứng dụng |
-| Proton VPN Free | VPN client khuyến nghị ban đầu; dịch vụ bên ngoài, không phải dependency bắt buộc |
-| Network Privacy Manager | Định hướng; chưa triển khai; cần PoC read-only status/route và Privacy Preflight |
-| Handoff local/GitHub | Cần PoC |
-| Mở project trong IntelliJ/VS Code | Cần PoC |
-| Nhận build/run/test feedback | Cần PoC |
+| AI WebView/nhà cung cấp AI và quy trình hiện có | Có trong dự án; xem tài liệu trạng thái riêng |
+| Giao nhiệm vụ riêng cho từng AI | Cần thiết kế hoặc bổ sung |
+| Thu thập phản hồi kèm khả năng truy vết | Cần đánh giá và bổ sung |
+| Tổng hợp kết quả thành tài liệu | Cần thiết kế hoặc bổ sung |
+| Xuất DOCX/Markdown/sản phẩm đầu ra | Cần xác minh mã nguồn thực tế |
+| Bộ kết nối công cụ dùng chung (MCP/API/bộ kết nối tác tử) | Định hướng; cần khảo sát và thử nghiệm mẫu (PoC) |
+| Cổng thực thi (Execution Gateway) | Ranh giới bảo mật bắt buộc; cần đánh giá mức độ sẵn sàng và phần triển khai |
+| Thực thi tác vụ qua tác tử cục bộ/Windows/IntelliJ/CLI | Chưa bật; bị chặn bởi yêu cầu MEM-007 |
+| Định hướng VPN toàn hệ thống | Đã chọn; sử dụng VPN toàn tuyến độc lập ở cấp Windows, chưa tích hợp vào ứng dụng |
+| Proton VPN Free | Ứng dụng VPN được khuyến nghị ban đầu; là dịch vụ bên ngoài, không phải thành phần bắt buộc |
+| Network Privacy Manager | Mới là định hướng; chưa triển khai; cần thử nghiệm đọc trạng thái/tuyến mạng và kiểm tra quyền riêng tư trước khi chạy |
+| Bàn giao vào máy/GitHub | Cần thử nghiệm mẫu |
+| Mở dự án trong IntelliJ/VS Code | Cần thử nghiệm mẫu |
+| Tiếp nhận phản hồi từ biên dịch/chạy/kiểm thử | Cần thử nghiệm mẫu |
 
-Không đánh dấu tính năng là hoàn thành khi chưa có bằng chứng chạy thực tế. System-wide VPN là lựa chọn vận hành bên ngoài; không tuyên bố Network Privacy Manager hay VPN integration đã được triển khai. Chi tiết: [System-wide Network Privacy](../architecture/system-wide-network-privacy.md).
+Không đánh dấu tính năng là hoàn thành khi chưa có bằng chứng chạy thực tế. VPN toàn hệ thống là lựa chọn vận hành bên ngoài; không tuyên bố Network Privacy Manager hoặc tích hợp VPN trong ứng dụng đã được triển khai. Chi tiết: [Bảo vệ quyền riêng tư mạng toàn hệ thống](../architecture/system-wide-network-privacy.md).
 
 ## Quy tắc bảo toàn
 
-- Không thay đổi source code của project khi chỉ cập nhật tài liệu Factory.
-- Không ghi trực tiếp lên main; dùng branch/PR.
-- Không commit secret, private transcript hoặc dữ liệu người dùng thật vào repository public.
-- PO là người duy nhất phê duyệt/merge thay đổi sản phẩm; không auto-merge.
+- Không thay đổi mã nguồn của dự án khi chỉ cập nhật tài liệu cấp Factory.
+- Không ghi trực tiếp lên nhánh `main`; sử dụng nhánh riêng và yêu cầu hợp nhất (Pull Request).
+- Không đưa khóa bí mật, hội thoại riêng tư hoặc dữ liệu người dùng thật vào kho mã nguồn công khai.
+- Product Owner (PO) là người duy nhất phê duyệt và hợp nhất thay đổi sản phẩm; không tự động hợp nhất.

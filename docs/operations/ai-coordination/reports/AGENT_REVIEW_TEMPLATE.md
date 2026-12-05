@@ -45,10 +45,3 @@ Dùng mẫu này cho đánh giá kỹ thuật độc lập, gỡ lỗi, phản b
 - Quyết định cần Product Owner:
 - Liên kết bằng chứng:
 
-## Quy tắc
-
-- Đánh giá một commit hoặc PR cụ thể, không đánh giá snapshot dự án không xác định.
-- Không tuyên bố đã kiểm tra tệp riêng tư nếu thực tế chưa được cung cấp hoặc chưa xác minh quyền truy cập.
-- Phân biệt phân tích tĩnh với lệnh/test thực sự đã chạy.
-- Reviewer chỉ đưa ra tư vấn; không được tự phê duyệt việc thực thi của chính mình hoặc Agent khác.
-- Không đánh dấu APPROVE khi còn phát hiện Critical/High chưa giải quyết, trừ khi Product Owner chấp nhận rủi ro rõ ràng.

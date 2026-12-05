@@ -7,7 +7,6 @@
 
 DevForge là một hệ sinh thái mở, biến tri thức thành những giá trị và sản phẩm có thể ứng dụng trong thực tế. Hệ sinh thái kết nối các không gian làm việc độc lập dành cho phát triển phần mềm và nghiên cứu khoa học; mỗi không gian có thể hoạt động riêng nhưng vẫn trao đổi dữ liệu và kết quả với nhau.
 
-**Nguyên tắc xuyên suốt:** Tri thức là tài sản chung của nhân loại.
 
 DevForge phát triển thành nhiều dòng sản phẩm có khả năng liên kết, không phải một ứng dụng khổng lồ. Mỗi phân hệ tự quản lý lĩnh vực, quy trình, mô hình dữ liệu và trải nghiệm sử dụng; các năng lực dùng chung chỉ được hình thành khi có ranh giới và giao diện tích hợp rõ ràng.
 

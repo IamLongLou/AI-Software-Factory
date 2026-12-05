@@ -2,14 +2,6 @@
 
 **BLUF:** tạo đúng scaffold/prototype trong Product Brief đã duyệt; không tự quyết định scope/architecture. Áp dụng **Tinh-gọn-mạnh**: yêu cầu cụ thể, câu chủ động, bỏ lặp; giữ path, contract, security, test và acceptance.
 
-## Nguyên tắc thực hiện
-
-- Chỉ triển khai nội dung nằm trong Product Brief đã được duyệt.
-- Giữ nguyên stack, kiến trúc và ranh giới module đã được chấp thuận.
-- Không tự mở rộng phạm vi hoặc thay đổi công nghệ nền tảng.
-- Không đưa credential, dữ liệu cá nhân hoặc dữ liệu người dùng thật vào mã nguồn.
-- Không thực hiện thao tác production hoặc thao tác Telegram thật nếu chưa được cho phép.
-- Mọi thay đổi phải được ghi nhận trong báo cáo bàn giao và manifest.
 
 ## Tiêu chí bàn giao
 

@@ -82,17 +82,6 @@ Trong DevForge:
 
 Các giai đoạn trên là lộ trình định hướng, không phải cam kết thời hạn bàn giao hoặc xác nhận trạng thái triển khai hiện tại.
 
-## Nguyên tắc kiến trúc và quản trị
-
-- Giữ mỗi phân hệ độc lập, dễ hiểu và có thể vận hành riêng.
-- Ưu tiên tái sử dụng mã nguồn hiện có trước khi tạo dịch vụ nền tảng mới.
-- Phân biệt rõ năng lực đã triển khai, đã kiểm thử, đang đề xuất và chưa xác minh.
-- Bảo toàn nguồn gốc dữ liệu, điều khoản giấy phép và thông tin ghi công.
-- Không tìm cách vượt qua đăng nhập, tường phí, giới hạn tần suất hoặc cơ chế kiểm soát truy cập.
-- Không phân phối lại nội dung nếu giấy phép hoặc sự cho phép không cho phép.
-- Không đưa thông tin xác thực, cookie, hội thoại riêng tư hoặc dữ liệu người dùng vào kho mã nguồn công khai.
-- Thực hiện thay đổi qua nhánh và yêu cầu hợp nhất (Pull Request). Chỉ Product Owner được quyền phê duyệt và hợp nhất.
-- Tích hợp giữa các phân hệ phải có quy ước giao tiếp, quyền hạn và cách xử lý lỗi rõ ràng.
 
 ## Những điều không nằm trong mục tiêu
 
